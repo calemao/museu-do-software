@@ -8,3 +8,7 @@
 | 27/11/2026 | Banco: H2 em arquivo, com perfil PostgreSQL. |
 | 27/11/2026 | Nome do projeto e do repositório: museu-do-software. |
 | 27/11/2026 | Repositório privado até a entrega. |
+| 27/11/2026 | O campo `evento.tipo` passa a se chamar `categoria`, com lista fechada de valores. |
+| 27/11/2026 | Personagem usa o campo `tipo` (PESSOA ou ORGANIZACAO), sem herança de classes no PI. |
+| 27/11/2026 | Interações com tipos de evento e tipos de alvo fixos; rota `/api/estatisticas` incluída. |
+| 27/11/2026 | Entrega em camadas: mínimo até 03/12, meta até 05/12. A planilha de pesquisa é a fonte única do conteúdo. |
