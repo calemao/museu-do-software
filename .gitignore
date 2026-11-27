@@ -1,0 +1,18 @@
+# segredos
+.env
+.env.*
+*.pem
+*.key
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# dependências e builds (para quando houver código)
+node_modules/
+target/
+build/
+dist/
+*.log
