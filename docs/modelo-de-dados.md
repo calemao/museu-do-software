@@ -31,3 +31,10 @@ evento_relacao, evento_personagem, evento_tecnologia, evento_fonte, personagem_f
 - POST: `/api/sessoes`, `/api/interacoes`.
 
 Os nomes exatos de colunas e restrições serão fechados nas migrações do Flyway.
+
+## Carga de conteúdo
+- `conteudo/*.txt`: exportação das abas Eventos, Personagens, Tecnologias, Exposições e Relações (separador ` || `).
+- `python scripts/gerar_seed.py` gera `api/src/main/resources/db/migration/V3__conteudo_inicial.sql`. Não editar o V3 à mão: alterar a planilha, atualizar o `.txt` e gerar de novo.
+- Fontes: o gerador separa as referências do campo "Fonte (consultável)"; referências sem URL ficam só com o título.
+- Relações entre eventos são gravadas nos dois sentidos para navegação.
+- Datas "a verificar" de nascimento e falecimento entram como nulas.
