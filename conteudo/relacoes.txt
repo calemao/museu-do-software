@@ -1,0 +1,18 @@
+# Exportacao da aba Relacoes da planilha. Ficam de fora as relacoes marcadas como "proposta pelo projeto"
+# (linhas 16 a 18 da aba), ate serem confirmadas em fonte. Separador " || ".
+# evento A || tipo de relacao || evento B || base da relacao
+Unix || Base técnica || Linguagem C || Ritchie: o Unix foi reescrito em C em 1973 (Britannica, linha da Linguagem C)
+PLURIX || Desdobramento || TROPIX || WICS/SBC: o TROPIX é desdobramento direto do PLURIX
+SOX || Contexto || Lei 7.232 – Política Nacional de Informática || WICS/SBC: sistemas da época foram licenciados no período da reserva de mercado
+PLURIX || Contexto || Lei 7.232 – Política Nacional de Informática || Núcleo de Memória do NCE: sistema licenciado a empresas nacionais no período da reserva
+Lei 7.646 – Lei do Software de 1987 || Sucessão || Lei 9.609 – Lei do Software || Planalto: a Lei 7.646 foi revogada pela Lei 9.609/1998
+FORTRAN || Base técnica || FUSP: compilador FORTRAN de Valdemar Setzer na USP || O FUSP é um compilador para FORTRAN (IME/USP)
+FORTRAN || Base técnica || COPPEFOR || O COPPEFOR é um compilador FORTRAN (NCE/UFRJ)
+Serpro e os primeiros grandes sistemas nacionais || Sucessão || Declaração do IRPF pela internet || Serpro: IRPF processado eletronicamente desde 1968 e transmitido pela internet em 1997
+Registro do domínio .br || Sucessão || Primeira conexão do Brasil à internet || Cronologia do CGI.br e da Pesquisa FAPESP
+Primeira conexão do Brasil à internet || Sucessão || Início da internet comercial no Brasil || Pesquisa FAPESP: até 1994 a conexão da FAPESP era o único acesso do país
+Início da internet comercial no Brasil || Contexto || Criação do CGI.br || RNP e Senado: o Comitê Gestor surge no mesmo ano em que a internet comercial se abre
+Linux || Base técnica || Conectiva Linux || A Conectiva distribuiu uma distribuição Linux em português
+Transformer || Base técnica || Lançamento do ChatGPT || A arquitetura Transformer é a base dos modelos de linguagem atuais (linha do Transformer)
+Transformer || Base técnica || MariTalk e Sabiá (Maritaca AI) || Segundo a Maritaca AI, os modelos Sabiá 4 usam a arquitetura Transformer (Fast Company Brasil)
+Primeira conexão do Brasil à internet || Contexto || World Wide Web || A Web chega ao Brasil em 1993 (Virgílio Almeida)

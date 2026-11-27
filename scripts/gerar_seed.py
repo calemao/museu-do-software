@@ -176,6 +176,37 @@ def https(url):
     return url if url.startswith("http") else "https://" + url
 
 
+def norm(texto):
+    t = unicodedata.normalize("NFD", texto).encode("ascii", "ignore").decode().lower()
+    return re.sub(r'["\u201c\u201d]', "", t).strip()
+
+
+ALIASES = {  # nomes curtos usados nas abas -> titulo completo do evento
+    "str": "Sistema de Pagamentos Brasileiro e o STR",
+    "criacao do cgi.br": "Criação do Comitê Gestor da Internet no Brasil (CGI.br)",
+    "fundacao da sbc": "Fundação da Sociedade Brasileira de Computação (SBC)",
+}
+
+
+def achar_evento(ref, eventos):
+    r = norm(ref)
+    r = norm(ALIASES.get(r, ref))
+    for e in eventos:
+        t = norm(e[3])
+        if t == r or t.startswith(r + ":") or t.startswith(r + " "):
+            return e[0]
+    raise ValueError("evento nao encontrado para a referencia: " + ref)
+
+
+def ano_de(texto):
+    m = re.search(r"\d{4}", sem_apostrofo(texto))
+    return int(m[0]) if m else None
+
+
+def nulo_se_verificar(texto):
+    return None if texto in ("", "-", "a verificar") else texto
+
+
 class Fontes:
     def __init__(self):
         self.itens = {}
@@ -226,20 +257,72 @@ def main():
             f"{sql(s)}, {sql(titulo)}, {sql(resumo)}, {sql(exib)}, {ano}, {num(mes)}, {num(dia)}, {sql(prec)}, "
             f"{'TRUE' if br else 'FALSE'}, {sql(cat)}, {sql(prio)});")
 
+    # ---- personagens e tecnologias
+    registros = {"personagem": [], "tecnologia": []}
+    saida += ["", "-- Personagens"]
+    for slug_, nome, tipo, nasc, fal, pais, papel, evs, fonte in ler("personagens.txt"):
+        saida.append(
+            "INSERT INTO personagem (slug, nome, tipo, ano_nascimento, ano_falecimento, pais, biografia) VALUES "
+            f"({sql(slug_)}, {sql(nome)}, {sql('PESSOA' if tipo == 'Pessoa' else 'ORGANIZACAO')}, "
+            f"{num(ano_de(nasc) if nulo_se_verificar(nasc) else None)}, {num(ano_de(fal) if nulo_se_verificar(fal) else None)}, "
+            f"{sql(nulo_se_verificar(pais))}, {sql(papel)});")
+        registros["personagem"].append((slug_, [achar_evento(r, eventos) for r in evs.split("; ")], fontes.registrar(fonte)))
+    saida += ["", "-- Tecnologias"]
+    for slug_, nome, cat, ano, desc, _br, evs, fonte in ler("tecnologias.txt"):
+        saida.append(
+            "INSERT INTO tecnologia (slug, nome, categoria, ano_criacao, descricao) VALUES "
+            f"({sql(slug_)}, {sql(nome)}, {sql(cat)}, {num(ano_de(ano))}, {sql(desc)});")
+        registros["tecnologia"].append((slug_, [achar_evento(r, eventos) for r in evs.split("; ")], fontes.registrar(fonte)))
+
+    # ---- exposicoes e relacoes
+    saida += ["", "-- Exposicoes"]
+    exposicoes = []
+    for ordem, slug_, titulo, desc, evs in ler("exposicoes.txt"):
+        saida.append(f"INSERT INTO exposicao (slug, titulo, descricao, ordem) VALUES ({sql(slug_)}, {sql(titulo)}, {sql(desc)}, {int(ordem)});")
+        exposicoes.append((slug_, [achar_evento(r, eventos) for r in evs.split("; ")]))
+    relacoes = [(achar_evento(a, eventos), tipo, achar_evento(b, eventos)) for a, tipo, b, _ in ler("relacoes.txt")]
+
+    # ---- fontes (agora com todas as fontes registradas) e ligacoes
     saida += ["", "-- Fontes"]
     for chave in fontes.ordem:
         _, titulo, url = fontes.itens[chave]
         saida.append(f"INSERT INTO fonte (titulo, url, acessado_em) VALUES ({sql(titulo[:500])}, "
                      f"{sql(https(url)[:1000]) if url else 'NULL'}, DATE '{ACESSO}');")
-    saida += ["", "-- Evento x Fonte (o id da fonte segue a ordem de insercao acima)"]
+
+    def fonte_sub(fid):
+        _, titulo, url = fontes.itens[fontes.ordem[fid - 1]]
+        cond = f"url = {sql(https(url)[:1000])}" if url else "url IS NULL"
+        return f"(SELECT id FROM fonte WHERE titulo = {sql(titulo[:500])} AND {cond})"
+
+    saida += ["", "-- Ligacoes"]
     for e in eventos:
         for fid in e[-1]:
             saida.append(f"INSERT INTO evento_fonte (evento_id, fonte_id) VALUES "
-                         f"((SELECT id FROM evento WHERE slug = {sql(e[0])}), "
-                         f"(SELECT id FROM fonte WHERE titulo = {sql(fontes.itens[fontes.ordem[fid - 1]][1][:500])} "
-                         f"AND {'url = ' + sql(https(fontes.itens[fontes.ordem[fid - 1]][2])[:1000]) if fontes.itens[fontes.ordem[fid - 1]][2] else 'url IS NULL'}));")
+                         f"((SELECT id FROM evento WHERE slug = {sql(e[0])}), {fonte_sub(fid)});")
+    for slug_, evs, fids in registros["personagem"]:
+        for ev in dict.fromkeys(evs):
+            saida.append(f"INSERT INTO evento_personagem (evento_id, personagem_id) VALUES "
+                         f"((SELECT id FROM evento WHERE slug = {sql(ev)}), (SELECT id FROM personagem WHERE slug = {sql(slug_)}));")
+        for fid in fids:
+            saida.append(f"INSERT INTO personagem_fonte (personagem_id, fonte_id) VALUES "
+                         f"((SELECT id FROM personagem WHERE slug = {sql(slug_)}), {fonte_sub(fid)});")
+    for slug_, evs, fids in registros["tecnologia"]:
+        for ev in dict.fromkeys(evs):
+            saida.append(f"INSERT INTO evento_tecnologia (evento_id, tecnologia_id) VALUES "
+                         f"((SELECT id FROM evento WHERE slug = {sql(ev)}), (SELECT id FROM tecnologia WHERE slug = {sql(slug_)}));")
+        for fid in fids:
+            saida.append(f"INSERT INTO tecnologia_fonte (tecnologia_id, fonte_id) VALUES "
+                         f"((SELECT id FROM tecnologia WHERE slug = {sql(slug_)}), {fonte_sub(fid)});")
+    for slug_, evs in exposicoes:
+        for pos, ev in enumerate(evs):  # ordem a partir de 0 (@OrderColumn)
+            saida.append(f"INSERT INTO exposicao_evento (exposicao_id, evento_id, ordem) VALUES "
+                         f"((SELECT id FROM exposicao WHERE slug = {sql(slug_)}), (SELECT id FROM evento WHERE slug = {sql(ev)}), {pos});")
+    for a, tipo, b in relacoes:  # nos dois sentidos, para navegar a partir de qualquer evento
+        for x, y in ((a, b), (b, a)):
+            saida.append(f"INSERT INTO evento_relacao (evento_id, relacionado_id, tipo_relacao) VALUES "
+                         f"((SELECT id FROM evento WHERE slug = {sql(x)}), (SELECT id FROM evento WHERE slug = {sql(y)}), {sql(tipo)});")
     SAIDA.write_text("\n".join(saida) + "\n", encoding="utf-8")
-    print(f"{len(eventos)} eventos, {len(fontes.ordem)} fontes -> {SAIDA.relative_to(RAIZ)}")
+    print(f"{len(eventos)} eventos, {len(registros['personagem'])} personagens, {len(registros['tecnologia'])} tecnologias, {len(exposicoes)} exposicoes, {len(relacoes)} relacoes, {len(fontes.ordem)} fontes -> {SAIDA.relative_to(RAIZ)}")
 
 
 if __name__ == "__main__":

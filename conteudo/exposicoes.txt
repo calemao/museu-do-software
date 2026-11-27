@@ -1,0 +1,8 @@
+# Exportacao da aba Exposicoes da planilha (sem a coluna Observacao). Separador " || ".
+# ordem || slug || titulo || descricao || eventos (na ordem de exibicao)
+1 || da-ideia-ao-algoritmo || Da ideia ao algoritmo || Os primeiros passos teóricos: de Lovelace a Turing e ao programa armazenado. || Note G de Ada Lovelace; Turing: On Computable Numbers; Plankalkül (Konrad Zuse); First Draft of a Report on the EDVAC
+2 || linguagens-que-mudaram-tudo || Linguagens que mudaram a programação || FORTRAN, COBOL, C e Java, e o que cada uma trouxe. || FORTRAN; COBOL / CODASYL; Linguagem C; Java
+3 || o-brasil-escreve-seu-software || O Brasil escreve o seu próprio software || Do compilador de Setzer ao PLURIX e ao SOX: os sistemas feitos no país antes e durante a reserva de mercado. || FUSP; CESCEM; Serpro e os primeiros grandes sistemas nacionais; COPPEFOR; SOD; PLURIX; SOX; Siafi
+4 || software-livre-e-internet || Software livre e a chegada da internet || GNU, Linux, a Web e a formação da internet brasileira. || Projeto GNU; World Wide Web; Linux; Registro do domínio .br; Primeira conexão do Brasil à internet; Início da internet comercial; Criação do CGI.br; Conectiva Linux
+5 || leis-e-direitos-digitais || Leis do software e dos dados || As leis brasileiras que moldaram o software, da política de informática à LGPD. || Lei 7.232; Lei 7.646; Lei 9.609; ICP-Brasil; Marco Civil da Internet; LGPD
+6 || plataformas-e-ia || Plataformas, pagamentos e IA || Do STR ao Pix, do gov.br às IAs em português. || Sistema de Pagamentos Brasileiro e o STR; App Store; Docker; Transformer; Lançamento do ChatGPT; Pix; gov.br; Open Banking; MariTalk e Sabiá; Amazônia IA
