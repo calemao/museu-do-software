@@ -1,0 +1,6 @@
+# Perfil PostgreSQL: java -jar museu.jar --spring.profiles.active=postgres
+spring:
+  datasource:
+    url: ${MUSEU_DB_URL:jdbc:postgresql://localhost:5432/museu}
+    username: ${MUSEU_DB_USER:museu}
+    password: ${MUSEU_DB_PASSWORD:}

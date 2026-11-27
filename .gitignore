@@ -19,3 +19,6 @@ dist/
 
 # Resultado das verificacoes locais
 .verificacao/
+
+# Banco H2 local da API
+api/data/

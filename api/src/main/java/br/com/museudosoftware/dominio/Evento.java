@@ -1,0 +1,97 @@
+package br.com.museudosoftware.dominio;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.util.LinkedHashSet;
+import java.util.Set;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
+
+@Entity
+@Table(name = "evento")
+public class Evento {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "periodo_id")
+    private Periodo periodo;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "eixo_id")
+    private Eixo eixo;
+
+    private String slug;
+
+    @Column(length = 300)
+    private String titulo;
+
+    @Column(length = 2000)
+    private String resumo;
+
+    @Column(length = 20000)
+    private String texto;
+
+    private String dataExibicao;
+
+    private Integer ano;
+
+    private Integer mes;
+
+    private Integer dia;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    private Precisao precisao;
+
+    private boolean brasil;
+
+    private String categoria;
+
+    @Enumerated(EnumType.STRING)
+    @JdbcTypeCode(SqlTypes.VARCHAR)
+    private Prioridade prioridade;
+
+    @Column(length = 4000)
+    private String observacao;
+
+    @ManyToMany
+    @JoinTable(name = "evento_fonte",
+            joinColumns = @JoinColumn(name = "evento_id"),
+            inverseJoinColumns = @JoinColumn(name = "fonte_id"))
+    private Set<Fonte> fontes = new LinkedHashSet<>();
+
+    protected Evento() {
+    }
+
+    public Long getId() { return id; }
+    public Periodo getPeriodo() { return periodo; }
+    public Eixo getEixo() { return eixo; }
+    public String getSlug() { return slug; }
+    public String getTitulo() { return titulo; }
+    public String getResumo() { return resumo; }
+    public String getTexto() { return texto; }
+    public String getDataExibicao() { return dataExibicao; }
+    public Integer getAno() { return ano; }
+    public Integer getMes() { return mes; }
+    public Integer getDia() { return dia; }
+    public Precisao getPrecisao() { return precisao; }
+    public boolean isBrasil() { return brasil; }
+    public String getCategoria() { return categoria; }
+    public Prioridade getPrioridade() { return prioridade; }
+    public String getObservacao() { return observacao; }
+    public Set<Fonte> getFontes() { return fontes; }
+}
