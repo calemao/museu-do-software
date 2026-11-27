@@ -16,3 +16,6 @@ target/
 build/
 dist/
 *.log
+
+# Resultado das verificacoes locais
+.verificacao/
