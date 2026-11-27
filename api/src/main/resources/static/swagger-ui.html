@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Museu do Software - API</title>
+  <link rel="stylesheet" href="/swagger-ui/swagger-ui.css">
+  <style>
+    /* Tema escuro: inverte as cores da interface e restaura os blocos de codigo. */
+    html { background: #1b1b1b; filter: invert(90%) hue-rotate(180deg); }
+    body { margin: 0; }
+    .swagger-ui .microlight, .swagger-ui .highlight-code > .microlight { filter: invert(100%) hue-rotate(180deg); }
+    .swagger-ui .opblock .opblock-summary-method { filter: none; }
+  </style>
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="/swagger-ui/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: "/v3/api-docs",
+      dom_id: "#swagger-ui",
+      deepLinking: true,
+      layout: "BaseLayout"
+    });
+  </script>
+</body>
+</html>
