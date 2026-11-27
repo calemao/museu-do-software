@@ -74,6 +74,24 @@ public class Evento {
             inverseJoinColumns = @JoinColumn(name = "fonte_id"))
     private Set<Fonte> fontes = new LinkedHashSet<>();
 
+    @ManyToMany
+    @JoinTable(name = "evento_personagem",
+            joinColumns = @JoinColumn(name = "evento_id"),
+            inverseJoinColumns = @JoinColumn(name = "personagem_id"))
+    private Set<Personagem> personagens = new LinkedHashSet<>();
+
+    @ManyToMany
+    @JoinTable(name = "evento_tecnologia",
+            joinColumns = @JoinColumn(name = "evento_id"),
+            inverseJoinColumns = @JoinColumn(name = "tecnologia_id"))
+    private Set<Tecnologia> tecnologias = new LinkedHashSet<>();
+
+    @ManyToMany
+    @JoinTable(name = "evento_relacao",
+            joinColumns = @JoinColumn(name = "evento_id"),
+            inverseJoinColumns = @JoinColumn(name = "relacionado_id"))
+    private Set<Evento> relacionados = new LinkedHashSet<>();
+
     protected Evento() {
     }
 
@@ -94,4 +112,7 @@ public class Evento {
     public Prioridade getPrioridade() { return prioridade; }
     public String getObservacao() { return observacao; }
     public Set<Fonte> getFontes() { return fontes; }
+    public Set<Personagem> getPersonagens() { return personagens; }
+    public Set<Tecnologia> getTecnologias() { return tecnologias; }
+    public Set<Evento> getRelacionados() { return relacionados; }
 }

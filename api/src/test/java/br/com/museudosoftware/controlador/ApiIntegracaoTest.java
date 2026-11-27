@@ -59,4 +59,27 @@ class ApiIntegracaoTest {
         mvc.perform(get("/api/eventos/nao-existe"))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void listasDeConteudoRespondem200() throws Exception {
+        for (String rota : new String[] {"/api/eixos", "/api/personagens", "/api/tecnologias",
+                "/api/exposicoes", "/api/fontes", "/api/eventos", "/api/eventos?brasil=true"}) {
+            mvc.perform(get(rota)).andExpect(status().isOk());
+        }
+    }
+
+    @Test
+    void buscaExigeTermoComDoisCaracteres() throws Exception {
+        mvc.perform(get("/api/busca").param("q", "a")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/busca")).andExpect(status().isBadRequest());
+        mvc.perform(get("/api/busca").param("q", "cobol")).andExpect(status().isOk());
+    }
+
+    @Test
+    void retorna404ParaPersonagemTecnologiaEExposicaoInexistentes() throws Exception {
+        mvc.perform(get("/api/personagens/nao-existe")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/tecnologias/nao-existe")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/exposicoes/nao-existe")).andExpect(status().isNotFound());
+        mvc.perform(get("/api/periodos/nao-existe/eventos")).andExpect(status().isNotFound());
+    }
 }

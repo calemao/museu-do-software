@@ -8,7 +8,11 @@ import br.com.museudosoftware.dominio.Interacao;
 import br.com.museudosoftware.dominio.Periodo;
 import br.com.museudosoftware.dominio.Prioridade;
 import br.com.museudosoftware.dominio.Precisao;
+import br.com.museudosoftware.dominio.Exposicao;
+import br.com.museudosoftware.dominio.Personagem;
 import br.com.museudosoftware.dominio.Sessao;
+import br.com.museudosoftware.dominio.Tecnologia;
+import br.com.museudosoftware.dominio.TipoPersonagem;
 import br.com.museudosoftware.dominio.TipoEvento;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -56,17 +60,79 @@ public final class Dtos {
         }
     }
 
+    public record RefDto(String slug, String nome) {
+    }
+
     public record EventoDetalheDto(String slug, String titulo, String resumo, String texto,
                                    String dataExibicao, Integer ano, Integer mes, Integer dia,
                                    Precisao precisao, boolean brasil, String categoria,
                                    Prioridade prioridade, String periodoSlug, String eixoSlug,
-                                   List<FonteDto> fontes) {
+                                   List<FonteDto> fontes, List<RefDto> personagens,
+                                   List<RefDto> tecnologias, List<EventoResumoDto> relacionados) {
         public static EventoDetalheDto de(Evento e) {
             return new EventoDetalheDto(e.getSlug(), e.getTitulo(), e.getResumo(), e.getTexto(),
                     e.getDataExibicao(), e.getAno(), e.getMes(), e.getDia(), e.getPrecisao(),
                     e.isBrasil(), e.getCategoria(), e.getPrioridade(), e.getPeriodo().getSlug(),
-                    e.getEixo().getSlug(), e.getFontes().stream().map(FonteDto::de).toList());
+                    e.getEixo().getSlug(),
+                    e.getFontes().stream().map(FonteDto::de).toList(),
+                    e.getPersonagens().stream().map(p -> new RefDto(p.getSlug(), p.getNome())).toList(),
+                    e.getTecnologias().stream().map(t -> new RefDto(t.getSlug(), t.getNome())).toList(),
+                    e.getRelacionados().stream().map(EventoResumoDto::de).toList());
         }
+    }
+
+    public record PersonagemResumoDto(String slug, String nome, TipoPersonagem tipo,
+                                      Integer anoNascimento, Integer anoFalecimento, String pais) {
+        public static PersonagemResumoDto de(Personagem p) {
+            return new PersonagemResumoDto(p.getSlug(), p.getNome(), p.getTipo(),
+                    p.getAnoNascimento(), p.getAnoFalecimento(), p.getPais());
+        }
+    }
+
+    public record PersonagemDetalheDto(String slug, String nome, TipoPersonagem tipo,
+                                       Integer anoNascimento, Integer anoFalecimento, String pais,
+                                       String biografia, List<FonteDto> fontes,
+                                       List<EventoResumoDto> eventos) {
+        public static PersonagemDetalheDto de(Personagem p) {
+            return new PersonagemDetalheDto(p.getSlug(), p.getNome(), p.getTipo(),
+                    p.getAnoNascimento(), p.getAnoFalecimento(), p.getPais(), p.getBiografia(),
+                    p.getFontes().stream().map(FonteDto::de).toList(),
+                    p.getEventos().stream().map(EventoResumoDto::de).toList());
+        }
+    }
+
+    public record TecnologiaResumoDto(String slug, String nome, String categoria, Integer anoCriacao) {
+        public static TecnologiaResumoDto de(Tecnologia t) {
+            return new TecnologiaResumoDto(t.getSlug(), t.getNome(), t.getCategoria(), t.getAnoCriacao());
+        }
+    }
+
+    public record TecnologiaDetalheDto(String slug, String nome, String categoria, Integer anoCriacao,
+                                       String descricao, List<FonteDto> fontes,
+                                       List<EventoResumoDto> eventos) {
+        public static TecnologiaDetalheDto de(Tecnologia t) {
+            return new TecnologiaDetalheDto(t.getSlug(), t.getNome(), t.getCategoria(), t.getAnoCriacao(),
+                    t.getDescricao(), t.getFontes().stream().map(FonteDto::de).toList(),
+                    t.getEventos().stream().map(EventoResumoDto::de).toList());
+        }
+    }
+
+    public record ExposicaoResumoDto(String slug, String titulo, String descricao, Integer ordem) {
+        public static ExposicaoResumoDto de(Exposicao e) {
+            return new ExposicaoResumoDto(e.getSlug(), e.getTitulo(), e.getDescricao(), e.getOrdem());
+        }
+    }
+
+    public record ExposicaoDetalheDto(String slug, String titulo, String descricao, Integer ordem,
+                                      List<EventoResumoDto> eventos) {
+        public static ExposicaoDetalheDto de(Exposicao e) {
+            return new ExposicaoDetalheDto(e.getSlug(), e.getTitulo(), e.getDescricao(), e.getOrdem(),
+                    e.getEventos().stream().map(EventoResumoDto::de).toList());
+        }
+    }
+
+    public record BuscaDto(String termo, List<EventoResumoDto> eventos,
+                           List<PersonagemResumoDto> personagens, List<TecnologiaResumoDto> tecnologias) {
     }
 
     public record SessaoRequest(@Size(max = 60) String dispositivo) {
