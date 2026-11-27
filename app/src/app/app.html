@@ -1,0 +1,38 @@
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="topo-interno">
+    <a class="marca" routerLink="/" aria-label="Museu do Software, página inicial">
+      <span class="marca-icone" aria-hidden="true">{{ '{' }}&nbsp;{{ '}' }}</span>
+      <span>Museu do Software</span>
+    </a>
+
+    <button type="button" class="menu-botao" aria-controls="menu-principal"
+            [attr.aria-expanded]="menuAberto()" (click)="alternarMenu()">
+      Menu
+    </button>
+
+    <nav id="menu-principal" class="menu" [class.aberto]="menuAberto()" aria-label="Principal">
+      <ul>
+        <li><a routerLink="/linha-do-tempo" routerLinkActive="ativo">Linha do tempo</a></li>
+        <li><a routerLink="/personagens" routerLinkActive="ativo">Pessoas</a></li>
+        <li><a routerLink="/tecnologias" routerLinkActive="ativo">Tecnologias</a></li>
+        <li><a routerLink="/exposicoes" routerLinkActive="ativo">Percursos</a></li>
+        <li><a routerLink="/busca" routerLinkActive="ativo">Busca</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="rodape">
+  <p>Museu do Software · Projeto Integrador 2026/2 · SENAI FATESG</p>
+  <p>
+    Todo verbete aponta para fontes consultáveis.
+    <a routerLink="/referencias">Referências</a> ·
+    <a routerLink="/uso">Uso do museu</a>
+  </p>
+</footer>

@@ -1,0 +1,147 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.pular {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background: var(--cor-destaque);
+  color: #fff;
+  border-radius: 0 0 var(--raio) var(--raio);
+
+  &:focus {
+    top: 0;
+  }
+}
+
+.topo {
+  background: var(--cor-topo);
+  color: var(--cor-topo-texto);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 25%);
+}
+
+.topo-interno {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.15rem;
+  padding: 0.35rem 0;
+}
+
+.marca-icone {
+  font-family: var(--fonte-codigo);
+  background: var(--cor-topo-texto);
+  color: var(--cor-topo);
+  border-radius: var(--raio);
+  padding: 0.1rem 0.45rem;
+  font-size: 0.95rem;
+}
+
+.menu-botao {
+  margin-left: auto;
+  background: transparent;
+  color: inherit;
+  border: 1px solid currentcolor;
+  border-radius: var(--raio);
+  padding: 0.45rem 0.9rem;
+  min-height: 2.75rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu {
+  display: none;
+  flex-basis: 100%;
+
+  &.aberto {
+    display: block;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  a {
+    display: block;
+    padding: 0.7rem 0.25rem;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+
+    &:hover {
+      border-bottom-color: currentcolor;
+    }
+
+    &.ativo {
+      border-bottom-color: var(--cor-acento);
+      font-weight: 700;
+    }
+  }
+}
+
+@media (min-width: 52rem) {
+  .menu-botao {
+    display: none;
+  }
+
+  .menu {
+    display: block;
+    flex-basis: auto;
+    margin-left: auto;
+
+    ul {
+      flex-direction: row;
+      gap: 1.25rem;
+    }
+
+    a {
+      padding: 0.6rem 0.1rem;
+    }
+  }
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  outline: none;
+}
+
+.rodape {
+  background: var(--cor-superficie);
+  border-top: 1px solid var(--cor-borda);
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+
+  p {
+    margin: 0.25rem 0;
+  }
+}
