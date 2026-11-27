@@ -40,8 +40,8 @@ if ($cmd) { $mvn = $cmd.Source }
 if (-not $mvn) {
     $versao = '3.9.11'
     $destino = 'C:\Dev\tools'
-    $home = Join-Path $destino ("apache-maven-" + $versao)
-    $exe = Join-Path $home 'bin\mvn.cmd'
+    $pastaMaven = Join-Path $destino ("apache-maven-" + $versao)
+    $exe = Join-Path $pastaMaven 'bin\mvn.cmd'
     if (-not (Test-Path $exe)) {
         Registrar "== Baixando Maven $versao"
         New-Item -ItemType Directory -Force $destino | Out-Null
