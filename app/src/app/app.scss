@@ -170,19 +170,6 @@
   color: var(--cor-suave);
 }
 
-/* celular: so a lupa, botao redondo */
-@media (max-width: 40rem) {
-  .busca-botao {
-    padding: 0;
-    justify-content: center;
-  }
-
-  .busca-texto,
-  .busca-kbd {
-    display: none;
-  }
-}
-
 @media (pointer: coarse) {
   .busca-kbd {
     display: none;

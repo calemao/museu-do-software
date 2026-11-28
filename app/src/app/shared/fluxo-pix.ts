@@ -46,8 +46,8 @@ const ATORES: { id: Ator; nome: string }[] = [
         @for (e of etapas; track $index) {
           <li>
             <button type="button" class="peca" [class.feita]="$index < indice()" [attr.aria-pressed]="$index === indice()"
-                    [attr.aria-label]="'Etapa ' + ($index + 1) + ': ' + e.titulo" (click)="indice.set($index)">
-              <span class="num">{{ $index + 1 }}</span>
+                    (click)="indice.set($index)">
+              <span class="num"><span class="sr-only">Etapa </span>{{ $index + 1 }}</span>
               <span class="nome">{{ e.titulo }}</span>
               <span class="sub">{{ e.sistema }}</span>
             </button>

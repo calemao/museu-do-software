@@ -1,4 +1,5 @@
 import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { ViewportScroller } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
@@ -26,6 +27,8 @@ export class App {
   protected readonly exato = { paths: 'exact', queryParams: 'exact', fragment: 'ignored', matrixParams: 'ignored' } as const;
 
   constructor() {
+    // links para uma secao (#id) param abaixo do cabecalho fixo, e nao escondidos atras dele
+    inject(ViewportScroller).setOffset([0, 88]);
     const destroyRef = inject(DestroyRef);
 
     let primeira = true;
