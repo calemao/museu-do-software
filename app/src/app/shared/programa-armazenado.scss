@@ -1,0 +1,168 @@
+:host {
+  display: block;
+  clear: both;
+  margin: 2rem 0;
+}
+
+.arquitetura {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background:
+    linear-gradient(var(--cor-grade) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--cor-superficie);
+  box-shadow: var(--sombra-repouso);
+
+  h3 {
+    margin: 0.2rem 0 1rem;
+    font-size: 1.25rem;
+  }
+
+  .rotulo {
+    margin: 0;
+  }
+}
+
+.diagrama {
+  position: relative;
+  display: grid;
+  gap: 1.75rem 1.25rem;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  grid-template-areas:
+    'entrada   controle    saida'
+    'entrada   aritmetica  saida'
+    'externa   memoria     memoria';
+}
+
+.parte {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.15rem;
+  min-height: 4.5rem;
+  padding: 0.6rem;
+  border: 2px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover,
+  &[aria-pressed='true'] {
+    border-color: var(--cor-periodo, var(--cor-acento));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 18%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+.entrada { grid-area: entrada; }
+.controle { grid-area: controle; }
+.aritmetica { grid-area: aritmetica; }
+.saida { grid-area: saida; }
+.memoria { grid-area: memoria; }
+.externa { grid-area: externa; }
+
+.sigla {
+  font-family: var(--fonte-codigo);
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--cor-historia);
+}
+
+.nome {
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.conteudo-memoria {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+
+  span {
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    font-family: var(--fonte-codigo);
+    font-size: 0.72rem;
+    border: 1px solid var(--cor-borda-forte);
+  }
+
+  span:first-child {
+    border-color: var(--cor-acento);
+    color: var(--cor-acento);
+  }
+}
+
+/* fios entre as partes (decorativos) */
+.fio {
+  position: absolute;
+  z-index: 0;
+  background: var(--cor-borda-forte);
+}
+
+.fio-cpu {
+  left: 50%;
+  top: 2rem;
+  bottom: 2rem;
+  width: 2px;
+}
+
+.fio-entrada,
+.fio-saida {
+  top: 50%;
+  height: 2px;
+  left: 18%;
+  right: 18%;
+}
+
+.fio-saida {
+  top: 30%;
+}
+
+.fio-externa {
+  bottom: 2.2rem;
+  left: 15%;
+  width: 30%;
+  height: 2px;
+}
+
+.descricao {
+  min-height: 3.2rem;
+  margin: 1.25rem 0 0.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--cor-periodo, var(--cor-acento));
+  background: color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 7%, transparent);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  font-size: 0.95rem;
+}
+
+.nota {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cor-suave);
+}
+
+@media (max-width: 34rem) {
+  .diagrama {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'entrada    saida'
+      'controle   controle'
+      'aritmetica aritmetica'
+      'memoria    memoria'
+      'externa    externa';
+    gap: 0.75rem;
+  }
+
+  .fio {
+    display: none;
+  }
+}

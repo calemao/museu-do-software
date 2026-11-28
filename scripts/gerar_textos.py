@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Gera a migracao repetivel R__textos_e_midias.sql a partir de:
 
-  conteudo/midias.txt        exportacao da aba "Midias" da planilha (campos separados por " || ")
+  conteudo/midias.txt        exportacao da aba "Midias" da planilha (12 colunas, campos separados por " || "):
+                             verbete || ordem || titulo || url da imagem || pagina de origem || autor ou instituicao ||
+                             licenca ou situacao || credito exibido || legenda || texto alternativo || provisoria || observacao
   conteudo/textos/<slug>.md  texto ampliado de cada verbete (secao "@@ fontes" + secao "@@ texto")
 
 Por ser repetivel (R__), o Flyway reaplica o arquivo sempre que ele muda: nao e preciso apagar api/data.
@@ -40,13 +42,17 @@ def ler_midias(slugs):
     midias = {}
     for n, linha in linhas(CONTEUDO / "midias.txt"):
         campos = [c.strip() for c in re.split(r"\s*\|\|\s*", linha.strip())]
-        if len(campos) != 9:
-            sys.exit(f"midias.txt:{n}: esperados 9 campos, vieram {len(campos)}")
-        slug, ordem, url, legenda, alt, credito, licenca, origem, provisoria = campos
+        if len(campos) == 11:  # observacao vazia no fim da linha
+            campos.append("")
+        if len(campos) != 12:
+            sys.exit(f"midias.txt:{n}: esperados 12 campos, vieram {len(campos)}")
+        slug, ordem, _titulo, url, origem, _autor, licenca, credito, legenda, alt, provisoria, _obs = campos
         if slug not in slugs:
             sys.exit(f"midias.txt:{n}: verbete inexistente '{slug}'")
         if not alt:
             sys.exit(f"midias.txt:{n}: texto alternativo obrigatorio")
+        if not url.startswith("https://") or not origem.startswith("https://"):
+            sys.exit(f"midias.txt:{n}: url da imagem e pagina de origem devem ser https")
         midias.setdefault(slug, []).append(
             dict(ordem=int(ordem), url=url, legenda=legenda, alt=alt, credito=credito,
                  licenca=licenca, origem=origem, provisoria=provisoria.lower().startswith("s")))
@@ -92,6 +98,9 @@ def main():
         for ref in re.findall(r"\[\[imagem (\d+)\]\]", texto):
             if not 1 <= int(ref) <= n_imgs:
                 sys.exit(f"{arq.name}: [[imagem {ref}]] nao existe ({n_imgs} imagens em midias.txt)")
+        for ref in re.findall(r"\]\(/evento/([a-z0-9-]+)\)", texto):
+            if ref not in slugs:
+                sys.exit(f"{arq.name}: link para verbete inexistente '/evento/{ref}'")
         total_textos += 1
         saida.append(f"-- {slug}")
         saida.append(f"UPDATE evento SET texto = {sql(texto)} WHERE slug = {sql(slug)};")

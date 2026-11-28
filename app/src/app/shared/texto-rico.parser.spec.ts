@@ -17,6 +17,18 @@ describe('analisar (texto ampliado)', () => {
     ]);
   });
 
+  it('preserva a indentacao dos blocos de codigo e reconhece interativos', () => {
+    const b = analisar('```fortran Soma\n      DO 10 I = 1, 100\n   10 CONTINUE\n```\n\n[[interativo maquina-turing]]');
+    expect(b[0]).toEqual({ tipo: 'codigo', linguagem: 'fortran', titulo: 'Soma', linhas: ['      DO 10 I = 1, 100', '   10 CONTINUE'] });
+    expect(b[1]).toEqual({ tipo: 'interativo', nome: 'maquina-turing' });
+  });
+
+  it('reconhece links internos e externos', () => {
+    const p = inline('veja [Unix](/evento/unix) e [W3C](https://www.w3.org)');
+    expect(p[1]).toEqual({ t: 'Unix', tipo: 'link', href: '/evento/unix' });
+    expect(p[3]).toEqual({ t: 'W3C', tipo: 'link', href: 'https://www.w3.org' });
+  });
+
   it('texto nulo vira lista vazia', () => {
     expect(analisar(null)).toEqual([]);
   });

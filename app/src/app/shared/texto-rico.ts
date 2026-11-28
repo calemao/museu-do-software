@@ -1,13 +1,16 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Midia } from '../core/models';
+import { RouterLink } from '@angular/router';
 import { Figura } from './figura';
+import { MaquinaTuring } from './maquina-turing';
+import { ProgramaArmazenado } from './programa-armazenado';
 import { Inline, analisar } from './texto-rico.parser';
 
 /** Renderiza o texto ampliado de um verbete em blocos (sem innerHTML: nada do texto vira HTML). */
 @Component({
   selector: 'app-texto-rico',
-  imports: [Figura, NgTemplateOutlet],
+  imports: [Figura, NgTemplateOutlet, RouterLink, MaquinaTuring, ProgramaArmazenado],
   template: `
     <ng-template #trecho let-partes>
       @for (p of partes; track $index) {
@@ -15,6 +18,10 @@ import { Inline, analisar } from './texto-rico.parser';
           @case ('negrito') {<strong>{{ p.t }}</strong>}
           @case ('italico') {<em>{{ p.t }}</em>}
           @case ('codigo') {<code>{{ p.t }}</code>}
+          @case ('link') {
+            @if (p.href?.startsWith('/')) {<a [routerLink]="p.href">{{ p.t }}</a>}
+            @else {<a [href]="p.href" target="_blank" rel="noopener noreferrer">{{ p.t }}<span class="sr-only"> (abre em nova aba)</span></a>}
+          }
           @default {{{ p.t }}}
         }
       }
@@ -54,6 +61,21 @@ import { Inline, analisar } from './texto-rico.parser';
         @case ('imagem') {
           @if (midias()[b.indice]; as m) {
             <app-figura [midia]="m" (ampliar)="abrir.emit(b.indice)" />
+          }
+        }
+        @case ('codigo') {
+          <figure class="bloco-codigo">
+            <figcaption>
+              <span class="linguagem">{{ b.linguagem }}</span>
+              @if (b.titulo) {<span>{{ b.titulo }}</span>}
+            </figcaption>
+            <pre tabindex="0"><code>@for (l of b.linhas; track $index) {<span class="linha">{{ l || ' ' }}</span>}</code></pre>
+          </figure>
+        }
+        @case ('interativo') {
+          @switch (b.nome) {
+            @case ('maquina-turing') { <app-maquina-turing /> }
+            @case ('programa-armazenado') { <app-programa-armazenado /> }
           }
         }
         @case ('comparar') {
