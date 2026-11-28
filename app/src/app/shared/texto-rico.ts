@@ -3,7 +3,12 @@ import { Component, computed, input, output } from '@angular/core';
 import { Midia } from '../core/models';
 import { RouterLink } from '@angular/router';
 import { Figura } from './figura';
+import { Atencao } from './atencao';
 import { CamadasGnuLinux } from './camadas-gnu-linux';
+import { CpfDigitos } from './cpf-digitos';
+import { Diagrama } from './diagrama';
+import { DIAGRAMAS } from './diagramas';
+import { Recursao } from './recursao';
 import { FluxoLlm } from './fluxo-llm';
 import { FluxoPix } from './fluxo-pix';
 import { Jvm } from './jvm';
@@ -14,7 +19,7 @@ import { Inline, analisar } from './texto-rico.parser';
 /** Renderiza o texto ampliado de um verbete em blocos (sem innerHTML: nada do texto vira HTML). */
 @Component({
   selector: 'app-texto-rico',
-  imports: [Figura, NgTemplateOutlet, RouterLink, MaquinaTuring, ProgramaArmazenado, CamadasGnuLinux, Jvm, FluxoPix, FluxoLlm],
+  imports: [Figura, NgTemplateOutlet, RouterLink, MaquinaTuring, ProgramaArmazenado, CamadasGnuLinux, Jvm, FluxoPix, FluxoLlm, CpfDigitos, Recursao, Atencao, Diagrama],
   template: `
     <ng-template #trecho let-partes>
       @for (p of partes; track $index) {
@@ -84,6 +89,12 @@ import { Inline, analisar } from './texto-rico.parser';
             @case ('jvm') { <app-jvm /> }
             @case ('fluxo-pix') { <app-fluxo-pix /> }
             @case ('fluxo-llm') { <app-fluxo-llm /> }
+            @case ('cpf-digitos') { <app-cpf-digitos /> }
+            @case ('recursao') { <app-recursao /> }
+            @case ('atencao') { <app-atencao /> }
+            @default {
+              @if (diagramas[b.nome]) { <app-diagrama [nome]="b.nome" /> }
+            }
           }
         }
         @case ('comparar') {
@@ -100,6 +111,7 @@ import { Inline, analisar } from './texto-rico.parser';
   styleUrl: './texto-rico.scss',
 })
 export class TextoRico {
+  protected readonly diagramas = DIAGRAMAS;
   readonly texto = input<string | null>(null);
   readonly midias = input<Midia[]>([]);
   readonly abrir = output<number>();

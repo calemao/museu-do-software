@@ -12,7 +12,7 @@ Projeto Integrador 2026/2 (SENAI FATESG, Engenharia de Software, 6º período). 
 
 ## Situação
 
-API (Java 21, Spring Boot 3.4, Flyway, H2) e front-end (Angular) funcionando, com 68 eventos e 15 verbetes ampliados com imagens, fontes e interativos.
+API (Java 21, Spring Boot 3.4, Flyway, H2) e front-end (Angular) funcionando, com 68 eventos, todos com texto ampliado, fontes e imagem ou ilustração interativa. Auditoria em `docs/auditoria-verbetes.md`.
 
 ## Estrutura
 
@@ -28,7 +28,7 @@ API (Java 21, Spring Boot 3.4, Flyway, H2) e front-end (Angular) funcionando, co
 # testes da API (instala o Maven em C:\Dev\tools se faltar)
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1
 
-# API em http://localhost:8080 (Swagger em /swagger-ui.html)
+# API em http://localhost:8080 (documentação em /swagger-ui.html; interface original em /swagger-claro)
 cd api; mvn spring-boot:run
 
 # em outro terminal: front-end em http://localhost:4200
@@ -58,7 +58,7 @@ Testes do front-end: `cd app; npm test -- --watch=false`.
 ## Textos ampliados e imagens dos verbetes
 
 - `conteudo/textos/<slug>.md`: texto ampliado do verbete (seções `@@ fontes` e `@@ texto`). No texto: `## Seção`, `- lista`, `> **Rótulo.** destaque`, `:: data | marco`, `[[imagem N]]`, `[[comparar N M]]`, `[[interativo nome]]`, blocos de código com três crases e links internos `[texto](/evento/slug)`.
-- Interativos disponíveis: `maquina-turing`, `programa-armazenado`, `camadas-gnu-linux`, `jvm`, `fluxo-pix`, `fluxo-llm` (registrados em `app/src/app/shared/texto-rico.ts` e em `INTERATIVOS` no gerador).
+- Interativos: componentes próprios registrados no `@switch` de `app/src/app/shared/texto-rico.ts` e ilustrações configuráveis em `app/src/app/shared/diagramas.ts`. O gerador lê os dois arquivos e recusa nomes desconhecidos e verbetes sem imagem nem recurso visual.
 - Fluxo das imagens: aba "Mídias" da planilha → baixar como CSV → `python3 scripts/midias_csv_para_txt.py Midias.csv` (gera `conteudo/midias.txt`) → `python3 scripts/gerar_textos.py`. Não edite `midias.txt` à mão: a alteração parte da planilha.
 - `python3 scripts/gerar_textos.py` valida verbetes, imagens, links internos, interativos e tamanhos de coluna e gera `R__textos_e_midias.sql`, migração repetível: o Flyway a reaplica quando muda, sem apagar `api\data`.
 

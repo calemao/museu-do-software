@@ -7,6 +7,11 @@ import { FluxoPix } from './fluxo-pix';
 import { Jvm } from './jvm';
 import { TextoRico } from './texto-rico';
 import { provideRouter } from '@angular/router';
+import { Atencao } from './atencao';
+import { CpfDigitos, digitoCpf } from './cpf-digitos';
+import { Diagrama } from './diagrama';
+import { DIAGRAMAS } from './diagramas';
+import { Recursao } from './recursao';
 
 function montar<T>(tipo: Type<T>) {
   const f = TestBed.configureTestingModule({ providers: [provideRouter([])] }).createComponent(tipo);
@@ -74,5 +79,67 @@ describe('interativos dos verbetes', () => {
     const el = f.nativeElement as HTMLElement;
     expect(el.querySelector('app-fluxo-pix')).not.toBeNull();
     expect(el.querySelector('app-jvm')).not.toBeNull();
+  });
+});
+
+describe('ilustrações e interativos novos', () => {
+  it('dígitos do CPF: o número fictício 123.456.789 gera 09', () => {
+    expect(digitoCpf([1, 2, 3, 4, 5, 6, 7, 8, 9]).digito).toBe(0);
+    expect(digitoCpf([1, 2, 3, 4, 5, 6, 7, 8, 9, 0]).digito).toBe(9);
+    const { f, el } = montar(CpfDigitos);
+    expect(el.querySelector('.cpf')?.textContent).toBe('123.456.789-09');
+    const campo = el.querySelector('input') as HTMLInputElement;
+    campo.value = '11144477';
+    campo.dispatchEvent(new Event('input'));
+    f.detectChanges();
+    expect(el.querySelector('.descricao')?.textContent).toContain('Faltam 1');
+  });
+
+  it('recursão: empilha até fatorial(1) e devolve 24', () => {
+    const { f, el } = montar(Recursao);
+    const passo = botao(el, 'Próximo passo');
+    for (let i = 0; i < 4; i++) {
+      passo.click();
+      f.detectChanges();
+    }
+    expect(el.querySelectorAll('.quadro').length).toBe(4);
+    for (let i = 0; i < 4; i++) {
+      passo.click();
+      f.detectChanges();
+    }
+    expect(el.querySelector('.descricao')?.textContent).toContain('fatorial(4) = 24');
+    expect(passo.disabled).toBe(true);
+  });
+
+  it('atenção: "ela" olha principalmente para "caixa"', () => {
+    const { el } = montar(Atencao);
+    expect(el.querySelector('.descricao')?.textContent).toContain('"caixa"');
+  });
+
+  it('diagrama: todos os registrados abrem e navegam', () => {
+    for (const nome of Object.keys(DIAGRAMAS)) {
+      const f = TestBed.configureTestingModule({ providers: [provideRouter([])] }).createComponent(Diagrama);
+      f.componentRef.setInput('nome', nome);
+      f.detectChanges();
+      const el = f.nativeElement as HTMLElement;
+      expect(el.querySelector('h3')?.textContent, nome).toBe(DIAGRAMAS[nome].titulo);
+      const pecas = el.querySelectorAll<HTMLButtonElement>('.peca');
+      expect(pecas.length, nome).toBe(DIAGRAMAS[nome].abas[0].etapas.length);
+      pecas[pecas.length - 1].click();
+      f.detectChanges();
+      const ultima = DIAGRAMAS[nome].abas[0].etapas.at(-1)!;
+      expect(el.querySelector('.descricao')?.textContent, nome).toContain(ultima.texto.slice(0, 20));
+      TestBed.resetTestingModule();
+    }
+  });
+
+  it('diagrama com abas troca o conteúdo', () => {
+    const f = TestBed.configureTestingModule({ providers: [provideRouter([])] }).createComponent(Diagrama);
+    f.componentRef.setInput('nome', 'container-vm');
+    f.detectChanges();
+    const el = f.nativeElement as HTMLElement;
+    botao(el, 'Contêiner').click();
+    f.detectChanges();
+    expect(el.textContent).toContain('Kernel do hospedeiro');
   });
 });

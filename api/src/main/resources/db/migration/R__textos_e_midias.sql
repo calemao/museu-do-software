@@ -5,6 +5,267 @@ DELETE FROM evento_fonte WHERE fonte_id IN (SELECT id FROM fonte WHERE origem = 
 DELETE FROM fonte WHERE origem = 'texto';
 UPDATE evento SET texto = NULL;
 
+-- amazonia-ia-widelabs
+UPDATE evento SET texto = '## Um modelo nativo do português
+
+Depois do [ChatGPT](/evento/lancamento-do-chatgpt), empresas e governos de vários países passaram a discutir modelos de linguagem próprios, treinados com dados locais e operados em infraestrutura nacional. No Brasil, uma das iniciativas foi a **Amazônia IA**, da **WideLabs**, empresa de Porto Alegre.
+
+## Apresentação e lançamento
+
+Em julho de 2024, a WideLabs anunciou o modelo, descrito pela empresa como um dos primeiros grandes modelos de linguagem nativos do português brasileiro, e o apresentou em Brasília, na Conferência Nacional de Ciência, Tecnologia e Inovação, na mesma semana em que o governo discutia um plano nacional de inteligência artificial. Segundo reportagens do TecMundo e do Canaltech, o lançamento ao público ocorreu em **abril de 2025**.
+
+O desenvolvimento foi feito em parceria com a **Nvidia** e a **Oracle**, e o modelo roda em dois centros de dados da Oracle no Brasil. A empresa informou ter usado grandes conjuntos de dados de fontes brasileiras, como institutos de pesquisa e universidades, seguindo a [LGPD](/evento/lgpd-lei-13-709), e planejava modelos menores especializados em áreas como direito, comunicação e medicina.
+
+[[interativo fluxo-llm]]
+
+> **O que não foi divulgado.** A WideLabs não publicou detalhes técnicos como o número de parâmetros do modelo. Afirmações sobre desempenho vêm da própria empresa e não puderam ser verificadas de forma independente nas fontes consultadas.
+
+## Dados e infraestrutura no país
+
+A proposta da Amazônia IA combina duas ideias: treinar com dados culturais e linguísticos brasileiros e manter o processamento em centros de dados no Brasil. Ambas fazem parte do debate sobre soberania digital, que no setor de software brasileiro tem raízes antigas, da reserva de mercado dos anos 1980 aos sistemas operacionais do [NCE/UFRJ](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj).
+
+## Contexto
+
+A Amazônia IA convive com outras iniciativas nacionais, como os modelos [Sabiá, da Maritaca AI](/evento/maritalk-e-sabia-maritaca-ai), e, como eles, se baseia na arquitetura [Transformer](/evento/transformer-attention-is-all-you-need).
+
+## Linha do tempo
+
+:: 2017 | Publicação da arquitetura Transformer.
+:: 11/2022 | Lançamento do ChatGPT.
+:: 07/2024 | A WideLabs apresenta a Amazônia IA em Brasília.
+:: 04/2025 | Lançamento ao público, segundo a imprensa especializada.' WHERE slug = 'amazonia-ia-widelabs';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('IAs brasileiras começam a nascer; capacidade de computação é o grande gargalo', 'Brazil Journal', 'Reportagem', 2024, 'https://braziljournal.com/ias-brasileiras-comecam-a-nascer-capacidade-de-computacao-e-o-grande-gargalo', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'amazonia-ia-widelabs' AND f.origem = 'texto' AND f.url = 'https://braziljournal.com/ias-brasileiras-comecam-a-nascer-capacidade-de-computacao-e-o-grande-gargalo' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('ChatGPT do Brasil: conheça algumas IAs nacionais e como elas funcionam', 'TecMundo', 'Reportagem', 2025, 'https://tecmundo.com.br/software/406610-chatgpt-do-brasil-conheca-algumas-ias-nacionais-e-como-elas-funcionam.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'amazonia-ia-widelabs' AND f.origem = 'texto' AND f.url = 'https://tecmundo.com.br/software/406610-chatgpt-do-brasil-conheca-algumas-ias-nacionais-e-como-elas-funcionam.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Gaia, Amazônia e mais 5 IAs generativas brasileiras', 'Canaltech', 'Reportagem', 2025, 'https://canaltech.com.br/inteligencia-artificial/gaia-amazonia-e-mais-5-ias-generativas-brasileiras/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'amazonia-ia-widelabs' AND f.origem = 'texto' AND f.url = 'https://canaltech.com.br/inteligencia-artificial/gaia-amazonia-e-mais-5-ias-generativas-brasileiras/' GROUP BY e.id;
+
+-- app-store
+UPDATE evento SET texto = '## Um telefone que não aceitava programas
+
+Quando a Apple lançou o primeiro iPhone, em 2007, ele não permitia que desenvolvedores de fora instalassem aplicativos nativos. A empresa sugeria que fossem criados aplicativos web, acessados pelo navegador. A pressão de desenvolvedores, e a existência de iPhones desbloqueados com programas não autorizados, mostraram que havia demanda por algo mais.
+
+Em março de 2008, a Apple anunciou um kit de desenvolvimento (SDK) para o iPhone e uma loja para distribuir os aplicativos.
+
+## 10 de julho de 2008
+
+A **App Store** foi aberta em **10 de julho de 2008**, por meio do iTunes 7.7. Nos aparelhos, ela chegou no dia seguinte, com a versão 2.0 do software do iPhone e o lançamento do **iPhone 3G**.
+
+[[imagem 1]]
+
+O modelo era simples para o usuário e novo para o mercado:
+
+- um único lugar, instalado no próprio telefone, para buscar, comprar e instalar aplicativos;
+- desenvolvedores de qualquer lugar podiam publicar, depois de uma revisão da Apple;
+- a Apple ficava com uma parte da receita das vendas, e o restante ia para o desenvolvedor;
+- as atualizações eram distribuídas pela própria loja.
+
+[[interativo loja-apps]]
+
+> **Software no bolso.** A App Store transformou o celular em plataforma: em vez de comprar um aparelho com funções fixas, o usuário passou a montar o seu conjunto de programas, de jogos a bancos.
+
+## Efeitos
+
+O modelo foi copiado rapidamente: o Google abriu o Android Market, mais tarde Google Play, no mesmo ano. Os aplicativos criaram novas profissões e empresas, mudaram setores inteiros, como transporte, comércio e bancos, e abriram debates sobre o controle das lojas e as taxas cobradas. No Brasil, bancos digitais como o [Nubank](/evento/fundacao-do-nubank) nasceram já pensados para o aplicativo.
+
+## Linha do tempo
+
+:: 06/2007 | Lançamento do primeiro iPhone, sem aplicativos de terceiros.
+:: 03/2008 | Anúncio do SDK do iPhone.
+:: 10/07/2008 | Abertura da App Store, pelo iTunes 7.7.
+:: 11/07/2008 | iPhone 3G e software 2.0 chegam com a loja.' WHERE slug = 'app-store';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('iPhone 3G on Sale Tomorrow', 'Apple Newsroom', 'Comunicado oficial', 2008, 'https://www.apple.com/newsroom/2008/07/10iPhone-3G-on-Sale-Tomorrow/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'app-store' AND f.origem = 'texto' AND f.url = 'https://www.apple.com/newsroom/2008/07/10iPhone-3G-on-Sale-Tomorrow/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('App Store (Apple)', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/App_Store_(Apple)', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'app-store' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/App_Store_(Apple)' GROUP BY e.id;
+
+-- b-205-na-puc-rio
+UPDATE evento SET texto = '## Um "cérebro eletrônico" no campus
+
+Em 1960, a Pontifícia Universidade Católica do Rio de Janeiro recebeu um **Burroughs Datatron B-205**. A máquina chegou por um consórcio formado pelo CNPq, pelo Instituto de Pesquisas da Marinha (IPqM) e pelo Ministério das Relações Exteriores (Itamaraty), articulado pelo professor Cardoso, da PUC-Rio, que presidia o CNPq. Foi instalada em um Centro de Processamento de Dados criado especialmente para ela e é apresentada pelas fontes como **o primeiro computador a operar em uma universidade brasileira**.
+
+[[imagem 1]]
+
+## Como era a máquina
+
+O B-205 era um computador **a válvulas**: cerca de 1.600 triodos duplos, além de milhares de diodos, resistores e capacitores, num conjunto de pouco mais de uma tonelada. Tinha memória de 4 mil palavras de 10 dígitos decimais e consumia cerca de 30 kVA. Para não superaquecer, o centro de processamento era o único lugar da universidade com ar-condicionado.
+
+Uma soma levava de 0,1 a 1 milissegundo. Os resultados saíam em uma máquina de escrever ou em uma tabuladora IBM programada por painel de conexões, a 60 linhas por minuto. O custo foi de cerca de um milhão de dólares da época.
+
+## Programar com hora marcada
+
+O B-205 executava um trabalho de cada vez. Quem queria usá-lo marcava horário, às vezes com dias de antecedência. Para encontrar erros, o programador executava as instruções uma a uma, observando as luzes do painel. Como os programas rodavam por horas, a equipe, formada em grande parte por estudantes, se revezava em turnos, e um alarme tocava quando uma válvula ou um resistor queimava.
+
+Entre os primeiros trabalhos estão simulações para a operação de reservatórios e para o fluxo de carga da Furnas, conduzidas por Jacques Cohen, um dos poucos pós-graduados em computação no país naquela época. Cohen e o padre Amaral organizaram o primeiro curso de programação do centro, que depois ficou a cargo do estudante de engenharia Sérgio Machado Rezende. O grupo também criou um [protótipo de compilador Algol e um simulador do B-205](/evento/puc-rio-prototipo-de-compilador-algol-e-simulador-do-b-205).
+
+> **"Primeiro computador do Brasil"?** A própria PUC-Rio às vezes chama o B-205 de primeiro computador instalado no país. Outras fontes dão esse título ao [Univac 120 do governo paulista](/evento/univac-120-em-sao-paulo-1957), de 1957, que tecnicamente era uma calculadora eletrônica programada por painel. A afirmação mais segura, aceita pelas fontes consultadas, é a de primeiro computador em uma universidade brasileira.
+
+## O que veio depois
+
+Em torno do centro de processamento cresceu a computação na PUC-Rio. No fim dos anos 1960, a universidade passou a ter um IBM 7044, cedido pela IBM, no recém-criado Rio Datacentro. O Departamento de Informática foi criado no fim de 1967, e a primeira turma regular de mestrado começou em março de 1968. Trabalhos como a [recursividade em FORTRAN no IBM 7044](/evento/recursividade-em-fortran-na-puc-rio-ibm-7044) e o [montador NAP para o IBM 1130](/evento/nap-montador-assembler-para-o-ibm-1130-puc-rio) saíram desse ambiente.
+
+## Linha do tempo
+
+:: 1960 | O B-205 é instalado na PUC-Rio.
+:: Anos 1960 | Primeiros cursos de programação, simulações para a Furnas, protótipo de compilador Algol.
+:: Fim dos anos 1960 | Chega o IBM 7044, no Rio Datacentro.
+:: 1967–1968 | Criação do Departamento de Informática e início do mestrado.' WHERE slug = 'b-205-na-puc-rio';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Burroughs Datatron B-205: o primeiro computador do Brasil', 'Departamento de Informática da PUC-Rio', 'Página institucional', NULL, 'https://www.inf.puc-rio.br/?p=7748', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'b-205-na-puc-rio' AND f.origem = 'texto' AND f.url = 'https://www.inf.puc-rio.br/?p=7748' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História do Departamento de Informática', 'Departamento de Informática da PUC-Rio', 'Página institucional', NULL, 'https://www.inf.puc-rio.br/en/?p=130', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'b-205-na-puc-rio' AND f.origem = 'texto' AND f.url = 'https://www.inf.puc-rio.br/en/?p=130' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The B-205 at PUC-Rio. History of the first computer to operate in a Brazilian university', 'M. Neves; S. Byington; A. von Staa', 'Artigo acadêmico (CLEI 2012)', 2012, 'https://nucleodememoria.vrac.puc-rio.br/node/19081', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'b-205-na-puc-rio' AND f.origem = 'texto' AND f.url = 'https://nucleodememoria.vrac.puc-rio.br/node/19081' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Une brève histoire du Département d''informatique de la PUC-Rio', 'Arndt von Staa', 'Artigo (Histoire de la recherche contemporaine)', 2018, 'https://hal.sorbonne-universite.fr/hal-01840931/document', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'b-205-na-puc-rio' AND f.origem = 'texto' AND f.url = 'https://hal.sorbonne-universite.fr/hal-01840931/document' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Sessenta anos de Tecnologia da Informação na USP', 'Universidade de São Paulo', 'Revista institucional', 2025, 'https://www.eesc.usp.br/informatica-admin/wp-content/uploads/2026/02/Revista_60_Anos_TI_USP.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'b-205-na-puc-rio' AND f.origem = 'texto' AND f.url = 'https://www.eesc.usp.br/informatica-admin/wp-content/uploads/2026/02/Revista_60_Anos_TI_USP.pdf' GROUP BY e.id;
+
+-- basic-para-o-ibm-1130-ita
+UPDATE evento SET texto = '## Uma linguagem feita para iniciantes
+
+O **BASIC** (*Beginner''s All-purpose Symbolic Instruction Code*) foi criado em 1964 por John Kemeny e Thomas Kurtz, no Dartmouth College, nos Estados Unidos, para que estudantes de qualquer curso, e não só de engenharia ou matemática, pudessem programar. Seus comandos eram poucos e próximos do inglês, e cada linha do programa era numerada.
+
+## Um trabalho de graduação no ITA
+
+No Instituto Tecnológico de Aeronáutica, em São José dos Campos, os estudantes Pedro Salenbauch e Orlandoski desenvolveram, como trabalho de conclusão de curso, um **compilador BASIC residente** para o **IBM 1130**, o computador de mesa que a IBM lançara em 1965 e que se espalhou pelas universidades brasileiras. O trabalho está registrado como publicação interna do ITA de 1969.
+
+[[imagem 1]]
+
+> **O que se sabe.** A principal fonte sobre esse compilador é a citação que o artigo sobre o [COPPEFOR](/evento/coppefor-compilador-fortran-residente-da-coppe-ufrj) faz a ele, como trabalho anterior de Salenbauch. O artigo não descreve o projeto nem os recursos do compilador, e a publicação interna do ITA não foi localizada em versão digital. Por isso este verbete não detalha seu funcionamento.
+
+## "Residente": o que isso significa
+
+Um compilador **residente** fica inteiro na memória do computador enquanto trabalha, em vez de ser carregado do disco em partes. Em máquinas pequenas como o 1130, com poucas milhares de palavras de memória, isso exigia um programa compacto, mas tornava a compilação de programas curtos, como os de estudantes, muito mais rápida. Foi exatamente a ideia que Salenbauch desenvolveu em escala maior no COPPEFOR, alguns anos depois.
+
+[[interativo compilacao]]
+
+## Por que importa
+
+O compilador BASIC do ITA é um dos registros mais antigos de software de sistema produzido por estudantes brasileiros. Ele marca o início da trajetória de um dos nomes centrais da computação acadêmica do país, que depois participaria do COPPEFOR, do [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj) e do [TROPIX](/evento/tropix-sistema-operacional-do-nce-ufrj-para-pcs).
+
+## Linha do tempo
+
+:: 1964 | Kemeny e Kurtz criam o BASIC, em Dartmouth.
+:: 1965 | A IBM lança o 1130.
+:: 1969 | Salenbauch e Orlandoski fazem um compilador BASIC para o IBM 1130, no ITA.
+:: 1972 | Salenbauch defende na COPPE/UFRJ a dissertação sobre o COPPEFOR.' WHERE slug = 'basic-para-o-ibm-1130-ita';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('COPPEFOR: o compilador FORTRAN residente da COPPE/UFRJ', 'José Fabio Marinho de Araújo; Márcia Soeiro; Pedro Salenbauch', 'Artigo acadêmico (CLEI/SHIALC 2014)', 2014, 'https://clei.org/site/wp-content/uploads/2022/11/proceedingsSHIALC2014.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'basic-para-o-ibm-1130-ita' AND f.origem = 'texto' AND f.url = 'https://clei.org/site/wp-content/uploads/2022/11/proceedingsSHIALC2014.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('BASIC', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/BASIC', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'basic-para-o-ibm-1130-ita' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/BASIC' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('IBM 1130', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/IBM_1130', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'basic-para-o-ibm-1130-ita' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/IBM_1130' GROUP BY e.id;
+
+-- booknet-primeira-loja-virtual-brasileira
+UPDATE evento SET texto = '## Comprar livros sem sair de casa
+
+Em 1995, a [internet comercial](/evento/inicio-da-internet-comercial-no-brasil) mal começava no Brasil, e pouca gente tinha acesso. Nos Estados Unidos, a Amazon, fundada em 1994, vendia livros pela web. Depois de visitar a sede da Amazon, o empreendedor **Jack London** fundou, ainda em **1995**, a **Booknet**, apontada como a **primeira loja virtual do Brasil**.
+
+## Como funcionava uma loja na web dos anos 1990
+
+Uma loja virtual reunia, em um site, o que antes estava espalhado entre catálogo impresso, telefone e balcão: o cliente procurava o produto, fazia o pedido por um formulário e escolhia como pagar e receber. Por trás, havia um banco de dados de produtos, um sistema de pedidos e a logística de entrega.
+
+[[interativo loja-virtual]]
+
+> **Uma ilustração, não um registro.** O diagrama acima mostra as etapas de uma compra on-line em geral. As fontes consultadas não descrevem o sistema específico da Booknet.
+
+## De Booknet a Submarino
+
+No fim dos anos 1990, os investidores Antonio Bonchristiano, Marcelo Ballona e Flávio Jansen, com apoio do fundo GP Investimentos, criaram a TBL, que comprou a Booknet. Ela serviu de base para o **Submarino.com**, lançado em **novembro de 1999**. Meses depois veio o estouro da bolha das empresas de internet, mas o Submarino sobreviveu e se tornou uma das principais marcas do comércio eletrônico brasileiro. Em 2006, Submarino, Americanas.com e Shoptime se uniram na B2W.
+
+## Por que importa
+
+A Booknet abriu um caminho que mudaria o varejo brasileiro. O comércio eletrônico depende de software em todas as etapas: vitrine, busca, carrinho, pagamento, estoque e entrega. Mais tarde, meios de pagamento digitais como o [Pix](/evento/pix) se tornariam parte essencial dessa cadeia.
+
+## Linha do tempo
+
+:: 1994 | Fundação da Amazon, nos Estados Unidos.
+:: 1995 | Jack London funda a Booknet.
+:: 11/1999 | A Booknet dá origem ao Submarino.com.
+:: 2006 | Fusão de Submarino, Americanas.com e Shoptime na B2W.' WHERE slug = 'booknet-primeira-loja-virtual-brasileira';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Os 25 momentos mais marcantes da internet brasileira', 'Fast Company Brasil', 'Reportagem', NULL, 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'booknet-primeira-loja-virtual-brasileira' AND f.origem = 'texto' AND f.url = 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ibase e RNP, pai e mãe da rede verde-e-amarela', 'Senado Federal', 'Notícia', NULL, 'https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'booknet-primeira-loja-virtual-brasileira' AND f.origem = 'texto' AND f.url = 'https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm' GROUP BY e.id;
+
+-- bradesco-adota-o-ibm-1401
+UPDATE evento SET texto = '## Um banco para a classe média urbana
+
+O Banco Brasileiro de Descontos, o Bradesco, foi fundado em Marília, no interior de São Paulo, em 10 de março de 1943, por Amador Aguiar. Ao contrário dos bancos voltados aos cafeicultores, mirava comerciantes, funcionários públicos e pequenos proprietários. Em 1951 já era o maior banco privado do país, e em 1953 transferiu a sede para a **Cidade de Deus**, em Osasco. Com milhões de lançamentos manuais, o crescimento esbarrava no limite do trabalho em papel.
+
+## O IBM 1401
+
+Em **1962**, o Bradesco comprou um **IBM 1401** com 4 K de memória e passou a automatizar suas operações. As fontes do próprio banco e de histórias empresariais o apresentam como o primeiro banco brasileiro a incorporar o computador ao dia a dia.
+
+[[imagem 1]]
+
+O 1401 foi anunciado pela IBM em 5 de outubro de 1959 e se tornou um dos computadores mais populares de sua época, porque era barato o bastante para substituir as máquinas de cartões perfurados que dominavam os escritórios. Trabalhava com caracteres e números decimais, ideal para contas, folhas de pagamento e extratos. No Brasil, a fábrica da IBM em Benfica, no Rio de Janeiro, começou a montar o 1401 em 1961, segundo a própria empresa.
+
+> **Afirmações de pioneirismo.** Várias fontes dizem que o Bradesco foi o primeiro banco do Brasil, ou mesmo a primeira empresa da América Latina, a comprar um computador. Essas afirmações vêm do próprio banco ou de textos baseados nele; outras empresas, como a Anderson Clayton e a Volkswagen do Brasil, já tinham computadores IBM desde 1959. O que as fontes sustentam com segurança é o pioneirismo do Bradesco na automação bancária no país.
+
+## Software para o dinheiro de todos os dias
+
+O computador transformou o trabalho bancário em processamento de dados: saldos, cheques e cobranças passaram a ser calculados por programas, em lote, a partir de cartões perfurados. Nas décadas seguintes, a automação bancária se tornou uma das áreas mais fortes do software brasileiro, com redes de agências interligadas, caixas eletrônicos e, mais tarde, o internet banking. Esse caminho chega ao [Sistema de Pagamentos Brasileiro](/evento/sistema-de-pagamentos-brasileiro-e-o-str) e ao [Pix](/evento/pix), já como infraestrutura nacional.
+
+## Linha do tempo
+
+:: 1943 | Fundação do Bradesco, em Marília.
+:: 1953 | Sede transferida para a Cidade de Deus, em Osasco.
+:: 05/10/1959 | A IBM anuncia o 1401.
+:: 1961 | A IBM começa a montar o 1401 no Rio de Janeiro.
+:: 1962 | O Bradesco compra um IBM 1401.' WHERE slug = 'bradesco-adota-o-ibm-1401';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nossa história', 'Banco Bradesco', 'Página institucional', NULL, 'https://banco.bradesco/html/classic/sobre/index.shtm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'bradesco-adota-o-ibm-1401' AND f.origem = 'texto' AND f.url = 'https://banco.bradesco/html/classic/sobre/index.shtm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Bradesco', 'Tecnoblog', 'Artigo de referência', NULL, 'https://tecnoblog.net/sobre/bradesco/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'bradesco-adota-o-ibm-1401' AND f.origem = 'texto' AND f.url = 'https://tecnoblog.net/sobre/bradesco/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Banco Bradesco S.A. History', 'Funding Universe', 'Histórico empresarial', NULL, 'https://www.fundinguniverse.com/company-histories/banco-bradesco-s-a-history/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'bradesco-adota-o-ibm-1401' AND f.origem = 'texto' AND f.url = 'https://www.fundinguniverse.com/company-histories/banco-bradesco-s-a-history/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('IBM Brasil 100 anos', 'IBM Brasil', 'Publicação institucional', 2017, 'https://www.ibm.com/downloads/cas/LZXKE5DD', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'bradesco-adota-o-ibm-1401' AND f.origem = 'texto' AND f.url = 'https://www.ibm.com/downloads/cas/LZXKE5DD' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The IBM 1401', 'IBM', 'Página histórica', NULL, 'https://www.ibm.com/history/1401', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'bradesco-adota-o-ibm-1401' AND f.origem = 'texto' AND f.url = 'https://www.ibm.com/history/1401' GROUP BY e.id;
+
+-- cade-buscador-brasileiro
+UPDATE evento SET texto = '## Como achar um site em 1995?
+
+Quando a web começou a se popularizar, não havia um jeito fácil de descobrir o que existia nela. Nos Estados Unidos, o Yahoo!, criado em 1994 e transformado em empresa em 1995, organizava os sites em um **catálogo por categorias**, montado por pessoas. Os brasileiros precisavam de algo parecido para o conteúdo em português.
+
+## Cadê? Achei!
+
+Em **1995**, **Gustavo Viberti** e **Fábio de Oliveira** criaram o **Cadê?**, o primeiro buscador brasileiro a se popularizar. Como o Yahoo!, o site catalogava páginas manualmente e as dividia em categorias, como uma lista telefônica de endereços da web. O slogan "Cadê? Achei!" ficou na memória de quem usou a internet discada.
+
+[[interativo catalogo-busca]]
+
+Segundo reportagem da *Folha de S.Paulo* citada pelo Diário do Pará, em abril de 1999 o site somava mais de 41 milhões de páginas vistas por mês. O Cadê? também passou a oferecer busca de imagens, notícias e produtos.
+
+> **Catálogo ou robô?** Os primeiros buscadores dependiam de pessoas para cadastrar e classificar sites. O Google, lançado em 1998, apostou em programas que percorrem a web sozinhos e ordenam os resultados pelos links entre as páginas. Com o crescimento da web, a classificação manual não conseguiu acompanhar.
+
+## Vendas sucessivas
+
+Em **1999**, o Cadê? foi comprado pela StarMedia, empresa voltada à internet latino-americana. Em **janeiro de 2002**, a StarMedia o vendeu ao **Yahoo!**. O endereço passou a redirecionar para o buscador da empresa norte-americana, e o Google acabou dominando o mercado brasileiro de buscas.
+
+## Por que importa
+
+O Cadê? mostra como a primeira geração da internet brasileira copiou e adaptou modelos estrangeiros, com sucesso local, e como a escala global das empresas de tecnologia acabou absorvendo essas iniciativas. Ele fez parte da mesma onda de 1995 e 1996 que trouxe a [Booknet](/evento/booknet-primeira-loja-virtual-brasileira), o [UOL e o BOL](/evento/lancamento-do-uol-e-do-bol).
+
+## Linha do tempo
+
+:: 1994–1995 | O Yahoo! surge nos Estados Unidos.
+:: 1995 | Viberti e Oliveira criam o Cadê?.
+:: 1998 | Lançamento do Google.
+:: 1999 | A StarMedia compra o Cadê?.
+:: 01/2002 | O Yahoo! compra o Cadê?.' WHERE slug = 'cade-buscador-brasileiro';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Conheça a história dos buscadores e veja como o Google alcançou o topo', 'Canaltech', 'Reportagem', NULL, 'https://canaltech.com.br/internet/conheca-a-historia-dos-buscadores-e-veja-como-o-google-alcancou-o-topo-47289/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cade-buscador-brasileiro' AND f.origem = 'texto' AND f.url = 'https://canaltech.com.br/internet/conheca-a-historia-dos-buscadores-e-veja-como-o-google-alcancou-o-topo-47289/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('23 anos do Google: como se buscava termos pela internet antes dele?', 'Rolling Stone Brasil', 'Reportagem', 2021, 'https://rollingstone.com.br/?p=124840', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cade-buscador-brasileiro' AND f.origem = 'texto' AND f.url = 'https://rollingstone.com.br/?p=124840' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('StarMedia Sells Search Engine to Yahoo! Brasil', 'Internet News', 'Reportagem', 2002, 'https://www.internetnews.com/it-management/starmedia-sells-search-engine-to-yahoo-brasil/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cade-buscador-brasileiro' AND f.origem = 'texto' AND f.url = 'https://www.internetnews.com/it-management/starmedia-sells-search-engine-to-yahoo-brasil/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('O que aconteceu com o Cadê?', 'Diário do Pará', 'Reportagem', NULL, 'https://diariodopara.com.br/noticias/curiosidades/o-que-aconteceu-com-o-cade/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cade-buscador-brasileiro' AND f.origem = 'texto' AND f.url = 'https://diariodopara.com.br/noticias/curiosidades/o-que-aconteceu-com-o-cade/' GROUP BY e.id;
+
 -- censo-brasileiro-com-cartoes-perfurados
 UPDATE evento SET texto = '## Contexto
 
@@ -49,6 +310,48 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'censo-brasileiro-com-cartoes-perfurados' AND f.origem = 'texto' AND f.url = 'https://www.si.edu/object/hollerith-tabulating-machine%3Anmah_694410' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Making Sense of the Census: Hollerith''s Punched Card Solution', 'Computer History Museum', 'Exposição on-line', NULL, 'https://www.computerhistory.org/revolution/punched-cards/2/2', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'censo-brasileiro-com-cartoes-perfurados' AND f.origem = 'texto' AND f.url = 'https://www.computerhistory.org/revolution/punched-cards/2/2' GROUP BY e.id;
+
+-- cescem-vestibular-processado-por-computador-na-usp
+UPDATE evento SET texto = '## Um vestibular para seis escolas
+
+Em 1964, seis escolas médicas e de ciências biológicas do estado de São Paulo decidiram unificar seus exames de ingresso. Para isso foi criado o **CESCEM** (Centro de Seleção de Candidatos às Escolas Médicas e Biológicas), que mais tarde daria origem à Fundação Carlos Chagas. Corrigir à mão milhares de provas iguais, no mesmo prazo, era um trabalho lento e sujeito a erros. O professor Walter Leser confiou a correção e o processamento das provas ao **Centro de Cálculo Numérico (CCN)** da USP.
+
+## O primeiro computador da USP
+
+O CCN tinha sido criado para abrigar o primeiro computador da universidade, um **IBM 1620** comprado em 1962 e instalado no prédio do Biênio da Escola Politécnica. Era uma máquina modesta mesmo para a época: 20 mil dígitos decimais de memória, sem discos e sem impressora ligada diretamente a ela. Os dados entravam e saíam em cartões perfurados.
+
+[[imagem 1]]
+
+## Como as provas viravam dados
+
+A primeira edição do CESCEM, em 1964 e 1965, foi processada nesse IBM 1620:
+
+- as folhas de resposta, marcadas a lápis pelos candidatos, passavam por uma leitora **IBM Mark Sense**, que perfurava cartões a partir das marcas;
+- os programas de correção e classificação foram escritos em **SPS** (Symbolic Programming System), a linguagem de montagem do IBM 1620, por Cláudio Lucchesi, Reinaldo Braga e Sílvio Ursic, sob orientação de Valdemar Setzer;
+- quando uma marca estava fraca demais e o cartão era rejeitado, os estagiários Routo Terada e Siang Wun Song reforçavam a lápis as marcações e o cartão era processado de novo.
+
+> **Linguagem de montagem.** Em SPS, cada linha do programa corresponde a uma instrução da máquina, escrita com abreviações em vez de números. É bem mais trabalhoso do que programar em [FORTRAN](/evento/fortran), mas dava controle total sobre a pouca memória disponível.
+
+O CESCEM doou discos de 2 milhões de dígitos ao centro, e a FAPESP financiou a ampliação da memória para 40 mil dígitos.
+
+## Depois do 1620
+
+A partir de 1968, o processamento passou para um **Burroughs B-3500**, máquina bem maior, sob coordenação do professor Isaías Raw; Tomasz Kowaltowski escreveu os programas de convocação dos candidatos. No mesmo ano, o CCN passou a se chamar Centro de Computação Eletrônica (CCE).
+
+## Por que importa
+
+O CESCEM é um dos primeiros exemplos no Brasil de um grande processo público, que afetava milhares de pessoas, resolvido com software escrito no país. Vários dos estudantes e professores envolvidos se tornaram nomes importantes da computação brasileira. O mesmo centro foi o ambiente da tese de Valdemar Setzer sobre o [compilador FUSP](/evento/fusp-compilador-fortran-de-valdemar-setzer-na-usp).
+
+## Linha do tempo
+
+:: 1962 | A USP compra o IBM 1620; criação do CCN.
+:: 1964 | Criação do CESCEM.
+:: 1964–1965 | Primeiro vestibular do CESCEM processado no IBM 1620.
+:: 1968 | Processamento passa ao Burroughs B-3500; o CCN vira CCE.' WHERE slug = 'cescem-vestibular-processado-por-computador-na-usp';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História do Centro de Cálculo Numérico (CCN) e suas Contribuições', 'Isu Fang; Paulo Feofiloff; Tomasz Kowaltowski; Cláudio L. Lucchesi; Valdemar W. Setzer; Siang Wun Song; Routo Terada', 'Relato histórico (IME-USP)', 2017, 'https://users.ime.usp.br/~song/ime/ccn-origem-comp.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cescem-vestibular-processado-por-computador-na-usp' AND f.origem = 'texto' AND f.url = 'https://users.ime.usp.br/~song/ime/ccn-origem-comp.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('IBM 1620', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/IBM_1620', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cescem-vestibular-processado-por-computador-na-usp' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/IBM_1620' GROUP BY e.id;
 
 -- cobol-codasyl
 UPDATE evento SET texto = '## Contexto: um computador, uma linguagem
@@ -112,6 +415,289 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cobol-codasyl' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/COBOL' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Commodore Grace M. Hopper, USN (covered)', 'National Defense University Press', 'Acervo institucional', 1984, 'https://ndupress.ndu.edu/Media/Images/igphoto/2002535236/', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'cobol-codasyl' AND f.origem = 'texto' AND f.url = 'https://ndupress.ndu.edu/Media/Images/igphoto/2002535236/' GROUP BY e.id;
+
+-- compilador-snobol-para-o-ibm-1130-coppe-ufrj
+UPDATE evento SET texto = '## Uma linguagem para manipular texto
+
+A maioria das linguagens dos anos 1960 nasceu para fazer contas, como o [FORTRAN](/evento/fortran), ou para processar registros comerciais, como o [COBOL](/evento/cobol-codasyl). O **SNOBOL** tinha outro foco: **manipular textos**. Criado nos Bell Labs entre 1962 e 1967 por David Farber, Ralph Griswold e Ivan Polonsky, ele trazia como recurso central a **busca de padrões** em cadeias de caracteres, algo como as expressões regulares usadas hoje, mas mais poderoso. Era usado em processamento de linguagem natural, em análise de textos literários e na construção de compiladores.
+
+## A dissertação de 1971
+
+Em 1971, **Guilherme Chagas Rodrigues** defendeu na COPPE/UFRJ, sob orientação de **Denis França Leite**, a dissertação **"Estudo e Implantação de Um Compilador Snobol"**, voltada a um compilador SNOBOL para o **IBM 1130**, o computador do centro de computação da universidade. O trabalho está catalogado no programa de Engenharia de Sistemas e Computação da COPPE e no repositório institucional da UFRJ.
+
+[[imagem 1]]
+
+> **Um desafio de memória.** O SNOBOL cria e descarta cadeias de texto o tempo todo durante a execução, o que exige gerenciar a memória dinamicamente. Implementar isso no IBM 1130, uma máquina com poucas milhares de palavras de memória, era um problema técnico considerável. A ficha da dissertação não detalha as soluções adotadas.
+
+[[interativo compilacao]]
+
+## Contexto
+
+A dissertação é parte de um conjunto de trabalhos feitos no fim dos anos 1960 e início dos 1970 em torno do IBM 1130, nas universidades brasileiras: o [COPPEFOR](/evento/coppefor-compilador-fortran-residente-da-coppe-ufrj), na própria COPPE, o [montador NAP](/evento/nap-montador-assembler-para-o-ibm-1130-puc-rio), na PUC-Rio, e o [BASIC do ITA](/evento/basic-para-o-ibm-1130-ita). Juntos, mostram a formação de uma comunidade local capaz de implementar linguagens de programação, e não apenas de usá-las.
+
+## Linha do tempo
+
+:: 1962–1967 | Farber, Griswold e Polonsky criam o SNOBOL nos Bell Labs.
+:: 1966 | A COPPE/UFRJ recebe seu IBM 1130.
+:: 1971 | Dissertação sobre a implantação de um compilador SNOBOL na COPPE/UFRJ.' WHERE slug = 'compilador-snobol-para-o-ibm-1130-coppe-ufrj';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Estudo e Implantação de Um Compilador Snobol (ficha da dissertação)', 'PESC/COPPE-UFRJ', 'Ficha de dissertação', 1971, 'https://cos.ufrj.br/index.php/en/publicacoes-pesquisa/details/20/2761', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'compilador-snobol-para-o-ibm-1130-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://cos.ufrj.br/index.php/en/publicacoes-pesquisa/details/20/2761' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Estudo e Implantação de Um Compilador Snobol (repositório institucional)', 'Guilherme Chagas Rodrigues, UFRJ', 'Dissertação de mestrado', 1971, 'https://hdl.handle.net/11422/3730', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'compilador-snobol-para-o-ibm-1130-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://hdl.handle.net/11422/3730' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('SNOBOL', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/SNOBOL', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'compilador-snobol-para-o-ibm-1130-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/SNOBOL' GROUP BY e.id;
+
+-- conectiva-linux
+UPDATE evento SET texto = '## O Linux em português
+
+Em meados dos anos 1990, o [Linux](/evento/linux) se espalhava entre estudantes e profissionais pela internet, mas instalá-lo exigia conhecimento técnico e quase toda a documentação estava em inglês. Para a maioria dos usuários brasileiros, essa era uma barreira real.
+
+## A Conectiva
+
+Em **28 de agosto de 1995**, um grupo liderado por **Arnaldo Carvalho de Melo** fundou a **Conectiva**, em **Curitiba**. A empresa traduziu para o português a distribuição Slackware e passou a produzir a sua própria distribuição, o **Conectiva Linux**, que se tornou uma das mais relevantes do país. Além do suporte completo ao português, a Conectiva desenvolveu ferramentas gráficas de instalação e configuração e melhorou o reconhecimento de hardware.
+
+[[interativo camadas-gnu-linux]]
+
+O modelo de negócio era típico das empresas de software livre: o sistema podia ser copiado, e a receita vinha da venda de caixas com manuais, de **consultoria, treinamento, desenvolvimento e manutenção**. No início dos anos 2000, a empresa ganhou espaço entre usuários domésticos e empresas.
+
+> **Distribuição, não sistema próprio.** A Conectiva não criou um novo sistema operacional: reuniu o kernel Linux, as ferramentas do [Projeto GNU](/evento/projeto-gnu) e outros programas livres, adaptou tudo para o público brasileiro e acrescentou suas próprias ferramentas. É exatamente o papel de uma distribuição.
+
+## O fim da marca
+
+Em **2005**, a francesa Mandrakesoft comprou a Conectiva por cerca de 2,23 milhões de dólares. Da fusão nasceram a empresa Mandriva e a distribuição **Mandriva Linux**, e a marca Conectiva deixou de existir. A versão brasileira foi descontinuada algum tempo depois.
+
+## Legado
+
+A Conectiva formou desenvolvedores que continuaram atuando no software livre e mostrou que uma empresa brasileira podia participar de um ecossistema internacional de software aberto. Ela é uma das pontes entre o [TROPIX](/evento/tropix-sistema-operacional-do-nce-ufrj-para-pcs), sistema livre acadêmico do NCE/UFRJ, e a adoção do Linux em governos e empresas brasileiras nos anos 2000.
+
+## Linha do tempo
+
+:: 1991 | Linus Torvalds anuncia o Linux.
+:: 28/08/1995 | Fundação da Conectiva, em Curitiba.
+:: Início dos anos 2000 | O Conectiva Linux ganha usuários domésticos e empresas.
+:: 2005 | Compra pela Mandrakesoft e criação da Mandriva.' WHERE slug = 'conectiva-linux';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Conectiva Linux: o sistema operacional do Paraná que quase venceu o Windows no Brasil dos anos 2000', 'Exame', 'Reportagem', NULL, 'https://exame.com/tecnologia/conectiva-linux-sistema-operacional-do-parana-que-quase-venceu-o-windows-no-brasil-dos-anos-2000/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'conectiva-linux' AND f.origem = 'texto' AND f.url = 'https://exame.com/tecnologia/conectiva-linux-sistema-operacional-do-parana-que-quase-venceu-o-windows-no-brasil-dos-anos-2000/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Conectiva: the birth of a Linux distribution', 'Linux.co.cr', 'Artigo', 2000, 'https://linux.co.cr/free-unix-os/review/2000/07-a.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'conectiva-linux' AND f.origem = 'texto' AND f.url = 'https://linux.co.cr/free-unix-os/review/2000/07-a.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Conectiva Linux 3, 4 e 5', 'Hardware.com.br', 'Artigo', NULL, 'https://hardware.com.br/?p=76058', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'conectiva-linux' AND f.origem = 'texto' AND f.url = 'https://hardware.com.br/?p=76058' GROUP BY e.id;
+
+-- conferencia-da-otan-sobre-engenharia-de-software
+UPDATE evento SET texto = '## Quando o software começou a atrasar
+
+Nos anos 1960, os computadores ficaram muito mais rápidos e baratos, e os sistemas encomendados a eles cresceram na mesma proporção: sistemas operacionais, controle de tráfego aéreo, reservas de passagens, defesa. Os projetos de software passaram a estourar prazos e orçamentos e a chegar cheios de erros. Muitos participantes da época descreveram essa situação como uma **"crise do software"**.
+
+## Garmisch, outubro de 1968
+
+O Comitê de Ciência da OTAN patrocinou uma conferência de trabalho sobre o tema em **Garmisch-Partenkirchen**, na Alemanha, de **7 a 11 de outubro de 1968**. Mais de **50 pessoas de 11 países** participaram: professores, fabricantes de computadores e usuários de grandes sistemas. O presidente da conferência foi o alemão **Friedrich L. Bauer**, a quem se atribui a escolha do nome.
+
+O nome era uma provocação. O relatório oficial explica que a expressão **"software engineering"** foi escolhida por sugerir que a produção de software precisava das bases teóricas e das disciplinas práticas das engenharias tradicionais, algo que ainda não existia.
+
+[[interativo otan-temas]]
+
+## O relatório
+
+O relatório, editado por **Peter Naur** e **Brian Randell** e publicado em janeiro de 1969, reúne muitas citações diretas das discussões, inclusive as divergências. Ele se organiza em torno das etapas da vida de um software: a relação com o hardware, o **projeto**, a **produção** (implementação), a distribuição e a **manutenção** (*service*). Entre os assuntos estavam como estimar prazos, como dividir sistemas grandes em módulos, como testar e como documentar.
+
+Uma segunda conferência foi realizada em Roma, em 1969, mas Randell contou mais tarde que saiu dela desiludido com os rumos do debate.
+
+> **Marco fundador ou mito?** A visão mais comum é a de que a crise do software levou à conferência, e a conferência criou a disciplina. Historiadores como Hans Dieter Hellige consideram essa narrativa simplificada: a expressão e o debate sobre a crise já circulavam antes, e a importância de Garmisch foi reforçada pelas comemorações de aniversário feitas pelos próprios participantes. As duas leituras concordam que 1968 virou o ponto de referência da área.
+
+## Legado
+
+A expressão "engenharia de software" se espalhou por cursos, livros e empresas. Métodos que vieram depois, do projeto estruturado ao [Manifesto Ágil](/evento/manifesto-agil), de 2001, são respostas diferentes à mesma pergunta levantada em Garmisch: como produzir software grande com qualidade, no prazo e no custo previstos. Randell observou em 2018 que grandes projetos de software sob encomenda ainda sofrem com problemas parecidos com os discutidos em 1968.
+
+## Linha do tempo
+
+:: 07–11/10/1968 | Conferência em Garmisch, presidida por F. L. Bauer.
+:: 01/1969 | Publicação do relatório editado por Naur e Randell.
+:: 10/1969 | Segunda conferência, em Roma.
+:: 2001 | O Manifesto Ágil propõe outra forma de organizar o desenvolvimento.
+:: 2018 | Randell revisita os 50 anos de Garmisch.' WHERE slug = 'conferencia-da-otan-sobre-engenharia-de-software';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Software Engineering: Report on a conference sponsored by the NATO Science Committee (Garmisch, 7–11 Oct. 1968)', 'Peter Naur; Brian Randell (eds.)', 'Relatório original', 1969, 'https://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'conferencia-da-otan-sobre-engenharia-de-software' AND f.origem = 'texto' AND f.url = 'https://homepages.cs.ncl.ac.uk/brian.randell/NATO/nato1968.PDF' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Fifty Years of Software Engineering, or The View from Garmisch', 'Brian Randell', 'Artigo (arXiv)', 2018, 'https://arxiv.org/abs/1805.02742', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'conferencia-da-otan-sobre-engenharia-de-software' AND f.origem = 'texto' AND f.url = 'https://arxiv.org/abs/1805.02742' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Cold War comfort on software engineering''s birthday', 'The Register', 'Reportagem', 2008, 'https://www.theregister.com/2008/10/07/software_engineering_birthday/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'conferencia-da-otan-sobre-engenharia-de-software' AND f.origem = 'texto' AND f.url = 'https://www.theregister.com/2008/10/07/software_engineering_birthday/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Software Engineering Approaches (sobre a recepção das conferências de 1968/69)', 'Hans Dieter Hellige, Universidade de Bremen', 'Artigo acadêmico', 2006, 'https://www.uni-bremen.de/fileadmin/user_upload/sites/artec/Publikationen/Mitglieder/Hellige_2006_Software_Engineering_Approaches.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'conferencia-da-otan-sobre-engenharia-de-software' AND f.origem = 'texto' AND f.url = 'https://www.uni-bremen.de/fileadmin/user_upload/sites/artec/Publikationen/Mitglieder/Hellige_2006_Software_Engineering_Approaches.pdf' GROUP BY e.id;
+
+-- coppefor-compilador-fortran-residente-da-coppe-ufrj
+UPDATE evento SET texto = '## Centenas de programas pequenos por dia
+
+No fim dos anos 1960, o centro de computação da COPPE/UFRJ percebeu que cerca de **80% dos programas** que processava vinham de estudantes. Eram programas curtos, com cerca de 40 cartões em média, cheios de erros e quase sempre executados uma única vez. Chegavam às centenas, às vezes aos milhares, por dia.
+
+O computador era um **IBM 1130**, que funcionava em lote: os alunos perfuravam os cartões, entregavam a uma recepcionista e voltavam depois para buscar a listagem impressa num escaninho. O sistema da IBM, porém, não fora pensado para esse tipo de uso: a cada programa, o compilador FORTRAN e o sistema operacional repetiam etapas lentas, e o tempo de espera crescia.
+
+[[imagem 1]]
+
+## Um compilador que ficava na memória
+
+A resposta foi o **COPPEFOR**, escrito por **Pedro Salenbauch** em linguagem de montagem do 1130 e descrito em sua dissertação de mestrado de 1972. Ideias parecidas existiam em universidades norte-americanas e canadenses, como o PUFFT, de Purdue (1965), e o WATFOR, de Waterloo (1967), mas para outras máquinas. O COPPEFOR:
+
+- assumia o controle da máquina enquanto um lote de programas de alunos era processado e só devolvia o controle ao sistema da IBM no fim do lote;
+- ficava **inteiramente na memória** e lia o programa-fonte **uma única vez**;
+- gerava o programa executável diretamente na memória, sem a etapa de ligação com bibliotecas;
+- fazia pouca otimização, já que a maioria dos programas teria erros e nem chegaria a rodar;
+- oferecia cerca de **500 mensagens de erro em português**, na compilação e na execução.
+
+O artigo de 2014 sobre o compilador informa que ele era, em média, **25 vezes mais rápido** que o compilador do fabricante para esse tipo de programa. Funcionava na configuração mínima do 1130, com 4 mil palavras de memória.
+
+[[interativo compilacao]]
+
+## Distribuído de graça
+
+O COPPEFOR foi distribuído gratuitamente a qualquer universidade que o pedisse. Além da UFRJ, o usaram a UFRGS, o ITA e o IME; universidades latino-americanas também pediram cópias. Segundo os autores, foi o início de uma prática que o Núcleo de Computação Eletrônica (NCE), nome que o centro recebeu em 1972, manteve com seus programas, como o [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj) e o [TROPIX](/evento/tropix-sistema-operacional-do-nce-ufrj-para-pcs).
+
+> **Mensagens em português.** Para um estudante dos anos 1970, receber o erro explicado na própria língua, e não um código numérico em inglês, encurtava muito o caminho entre o cartão perfurado e o programa funcionando.
+
+## O autor
+
+Antes do COPPEFOR, ainda como aluno do ITA, Salenbauch tinha feito com Orlandoski um [compilador BASIC para o IBM 1130](/evento/basic-para-o-ibm-1130-ita). Mais tarde, participou da liderança técnica do PLURIX e coordenou o TROPIX no NCE/UFRJ.
+
+## Linha do tempo
+
+:: 1965–1967 | PUFFT (Purdue) e WATFOR (Waterloo), compiladores rápidos para estudantes.
+:: 1966 | A COPPE/UFRJ recebe seu IBM 1130.
+:: 1969 | Salenbauch e Orlandoski fazem um compilador BASIC no ITA.
+:: 1972 | Dissertação de Salenbauch sobre o compilador; o centro passa a se chamar NCE.
+:: Anos 1970 | O COPPEFOR é distribuído a outras universidades.' WHERE slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('COPPEFOR: o compilador FORTRAN residente da COPPE/UFRJ', 'José Fabio Marinho de Araújo; Márcia Soeiro; Pedro Salenbauch', 'Artigo acadêmico (CLEI/SHIALC 2014)', 2014, 'https://clei.org/site/wp-content/uploads/2022/11/proceedingsSHIALC2014.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://clei.org/site/wp-content/uploads/2022/11/proceedingsSHIALC2014.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Sistema COPPE-FORTRAN (dissertação de mestrado)', 'PESC/COPPE-UFRJ', 'Ficha de dissertação', 1972, 'https://pesc.coppe.ufrj.br/index.php/en/publicacoes-pesquisa/details/20/994', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://pesc.coppe.ufrj.br/index.php/en/publicacoes-pesquisa/details/20/994' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Projeto Memória NCE/UFRJ: década de 1970', 'NCE/UFRJ', 'Página institucional', NULL, 'https://memoria.nce.ufrj.br/decadas/1970-2/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://memoria.nce.ufrj.br/decadas/1970-2/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ícones da Computação', 'NCE/UFRJ', 'Página institucional', NULL, 'https://memoria.nce.ufrj.br/icones-da-computacao/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://memoria.nce.ufrj.br/icones-da-computacao/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Memórias da história da computação brasileira (apresentação)', 'Jayme Luiz Szwarcfiter, PESC/COPPE-UFRJ', 'Apresentação acadêmica', 2015, 'https://pesc.coppe.ufrj.br/semana/2015/slides/slides_jayme.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj' AND f.origem = 'texto' AND f.url = 'https://pesc.coppe.ufrj.br/semana/2015/slides/slides_jayme.pdf' GROUP BY e.id;
+
+-- criacao-do-comite-gestor-da-internet-no-brasil-cgi-br
+UPDATE evento SET texto = '## Quem cuida da internet brasileira?
+
+Com a abertura da [internet comercial](/evento/inicio-da-internet-comercial-no-brasil), em 1995, surgiram perguntas novas: quem distribuiria os nomes terminados em .br e os endereços IP, quem recomendaria padrões técnicos, como coordenar governo, empresas, universidades e usuários? A resposta foi criar um comitê com representantes dos vários setores, e não entregar a internet a um único órgão.
+
+## A portaria de 1995
+
+A **Portaria Interministerial nº 147**, de **31 de maio de 1995**, dos ministérios das Comunicações e da Ciência e Tecnologia, criou o **Comitê Gestor Internet do Brasil**. Entre suas atribuições estavam:
+
+- acompanhar a oferta de serviços de internet no país;
+- estabelecer recomendações sobre padrões e procedimentos técnicos e operacionais;
+- coordenar a atribuição de endereços IP e o registro de nomes de domínio;
+- coletar, organizar e disseminar informações sobre os serviços de internet.
+
+Os primeiros membros foram nomeados por outra portaria interministerial, a nº 183, do mesmo ano.
+
+## Um modelo multissetorial
+
+Em 2003, o **Decreto nº 4.829** reorganizou o comitê, que passou a se chamar Comitê Gestor da Internet no Brasil (CGI.br), com membros do governo, do setor empresarial, do terceiro setor e da comunidade científica e tecnológica, 21 membros ao todo, parte deles eleitos pelos próprios setores.
+
+[[interativo cgi-composicao]]
+
+Para executar as decisões do comitê foi criado o **NIC.br**, entidade civil sem fins lucrativos que opera o Registro.br, responsável pelos [domínios .br](/evento/registro-do-dominio-br), e mantém centros de estudos, de tratamento de incidentes de segurança e de medição da qualidade da internet.
+
+> **Um decálogo para a rede.** Em 5 de junho de 2009, o CGI.br aprovou dez princípios para a governança e o uso da internet, como liberdade de expressão, privacidade, neutralidade da rede e governança democrática. Segundo o próprio CGI.br, esses princípios inspiraram o [Marco Civil da Internet](/evento/marco-civil-da-internet-lei-12-965), de 2014.
+
+## Legado
+
+O modelo brasileiro de governança, com participação de vários setores, é citado internacionalmente como exemplo. Em 2014, São Paulo sediou o NETmundial, encontro global sobre o futuro da governança da internet organizado com participação do CGI.br.
+
+## Linha do tempo
+
+:: 31/05/1995 | A Portaria Interministerial nº 147 cria o Comitê Gestor.
+:: 1995 | A Portaria nº 183 nomeia os primeiros membros.
+:: 2003 | O Decreto nº 4.829 reorganiza o CGI.br; criação do NIC.br.
+:: 2009 | Os dez princípios para a governança e uso da internet.
+:: 2014 | Marco Civil da Internet e NETmundial, em São Paulo.' WHERE slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Portaria Interministerial nº 147, de 31 de maio de 1995', 'Ministério das Comunicações; Ministério da Ciência e Tecnologia (acervo CGI.br)', 'Norma', 1995, 'https://cgi.br/portarias/numero/Portaria_147.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br' AND f.origem = 'texto' AND f.url = 'https://cgi.br/portarias/numero/Portaria_147.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Portaria Interministerial nº 183, de 1995', 'Ministério das Comunicações; Ministério da Ciência e Tecnologia (acervo CGI.br)', 'Norma', 1995, 'https://cgi.br/portarias/numero/Portaria_183.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br' AND f.origem = 'texto' AND f.url = 'https://cgi.br/portarias/numero/Portaria_183.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Decreto nº 4.829, de 3 de setembro de 2003 (composição do CGI.br)', 'Presidência da República', 'Decreto', 2003, 'https://www.planalto.gov.br/ccivil_03/decreto/2003/d4829.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/decreto/2003/d4829.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('O CGI.br e o Marco Civil da Internet', 'CGI.br', 'Publicação institucional', NULL, 'https://cg.org.br/media/docs/publicacoes/4/CGI-e-o-Marco-Civil.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br' AND f.origem = 'texto' AND f.url = 'https://cg.org.br/media/docs/publicacoes/4/CGI-e-o-Marco-Civil.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Uma breve história da internet e do Comitê Gestor da Internet no Brasil', 'Migalhas', 'Artigo', NULL, 'https://migalhas.com.br/coluna/direito-digital/227866/uma-breve-historia-da-internet-e-do-comite-gestor-da-internet-no-brasil', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br' AND f.origem = 'texto' AND f.url = 'https://migalhas.com.br/coluna/direito-digital/227866/uma-breve-historia-da-internet-e-do-comite-gestor-da-internet-no-brasil' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Princípios para a governança e uso da internet (Resolução CGI.br/RES/2009/003/P)', 'CGI.br', 'Resolução', 2009, 'https://www.cgi.br/resolucoes/documento/2009/003', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br' AND f.origem = 'texto' AND f.url = 'https://www.cgi.br/resolucoes/documento/2009/003' GROUP BY e.id;
+
+-- declaracao-do-irpf-pela-internet
+UPDATE evento SET texto = '## Do formulário de papel ao disquete
+
+Durante décadas, a declaração do Imposto de Renda era um formulário de papel, preenchido à mão, entregue em agências e depois digitado por operadores para entrar nos sistemas do [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf). Era um trabalho enorme, sujeito a erros de preenchimento e de digitação. Em **1991**, a Receita Federal passou a aceitar a declaração em **disquete**, gerada por um programa de computador, o **PGD** (Programa Gerador da Declaração), desenvolvido pelo Serpro.
+
+## A declaração pela internet
+
+Em **1997**, o Serpro criou o **ReceitaNet**, e a Receita Federal passou a receber declarações do Imposto de Renda **pela internet**. O contribuinte instalava o programa a partir de um CD ou baixando-o da rede, preenchia a declaração no próprio computador e a transmitia on-line, recebendo um recibo de entrega.
+
+[[interativo irpf-internet]]
+
+> **Erros evitados na origem.** O programa conferia contas e campos obrigatórios antes do envio. Com isso, boa parte dos erros que antes só apareciam depois da digitação passou a ser corrigida pelo próprio contribuinte.
+
+## Uma mudança de hábito
+
+A declaração pela internet foi um dos primeiros serviços públicos digitais usados em massa no Brasil, numa época em que poucas famílias tinham computador e acesso à rede, e muitos recorriam a contadores ou a computadores de terceiros. Com os anos, o papel e o disquete deixaram de ser aceitos, e hoje todos os tributos são declarados de forma eletrônica, assim como a escrituração das empresas, pelo sistema SPED.
+
+## Por que importa
+
+O caso mostra a continuidade de uma linha de software público que começou com o CPF e o IRPF, nos anos 1960, e chegou ao [gov.br](/evento/gov-br-portal-unico-do-governo-federal). É também um dos primeiros exemplos brasileiros de **governo eletrônico**: um serviço desenhado para ser usado diretamente pelo cidadão, sem intermediários.
+
+## Linha do tempo
+
+:: 1968–1969 | O Serpro implanta o CPF e o sistema do IRPF.
+:: 1991 | Declaração em disquete, com o PGD.
+:: 1997 | ReceitaNet: declaração pela internet.
+:: 2019 | O Serpro lança o gov.br.' WHERE slug = 'declaracao-do-irpf-pela-internet';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('PGD: trinta anos', 'Serpro', 'Notícia institucional', 2021, 'https://serpro.gov.br/menu/noticias/noticias-2021/pgd-trinta-anos', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'declaracao-do-irpf-pela-internet' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2021/pgd-trinta-anos' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('A Receita Federal na internet', 'ENAP', 'Estudo de caso', NULL, 'https://repositorio.enap.gov.br/handle/1/841', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'declaracao-do-irpf-pela-internet' AND f.origem = 'texto' AND f.url = 'https://repositorio.enap.gov.br/handle/1/841' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Seis décadas de muita inovação e muitas realizações', 'Serpro, Revista Tema 239', 'Publicação institucional', 2025, 'https://serpro.gov.br/menu/noticias/noticias-2025/seis-decadas-de-muita-inovacao-e-muitas-realizacoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'declaracao-do-irpf-pela-internet' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2025/seis-decadas-de-muita-inovacao-e-muitas-realizacoes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Os 25 momentos mais marcantes da internet brasileira', 'Fast Company Brasil', 'Reportagem', NULL, 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'declaracao-do-irpf-pela-internet' AND f.origem = 'texto' AND f.url = 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/' GROUP BY e.id;
+
+-- docker
+UPDATE evento SET texto = '## "Funciona na minha máquina"
+
+Um dos problemas mais antigos do desenvolvimento de software é o programa que funciona no computador de quem o escreveu e falha no servidor, porque a versão de uma biblioteca é diferente ou falta uma configuração. As **máquinas virtuais** resolviam parte disso, simulando um computador inteiro, com seu próprio sistema operacional, mas eram pesadas e lentas para iniciar.
+
+O [kernel Linux](/evento/linux) já tinha recursos para isolar processos, como *namespaces* e *cgroups*, mas usá-los diretamente era complicado.
+
+## A palestra de 2013
+
+Em **março de 2013**, na conferência PyCon, nos Estados Unidos, **Solomon Hykes**, da empresa dotCloud, apresentou em uma palestra curta o **Docker**, uma ferramenta que tornava fácil empacotar uma aplicação com tudo de que ela precisa em um **contêiner** e executá-lo em qualquer máquina com Linux. O projeto foi publicado como código aberto pouco depois, e a dotCloud passou a se chamar Docker.
+
+[[interativo container-vm]]
+
+## Como funciona
+
+- Uma **imagem** descreve o ambiente da aplicação, em camadas: o sistema base, as bibliotecas, o código. É gerada a partir de um arquivo de instruções, o Dockerfile.
+- Um **contêiner** é uma imagem em execução, isolada das outras, mas **compartilhando o kernel** do sistema hospedeiro. Por isso inicia em segundos e ocupa muito menos recursos que uma máquina virtual.
+- Imagens podem ser guardadas e distribuídas em **repositórios**, e a mesma imagem roda no notebook do desenvolvedor, no servidor de testes e na nuvem.
+
+> **Contêiner não é máquina virtual.** A máquina virtual simula o hardware e carrega um sistema operacional completo. O contêiner isola apenas os processos e reaproveita o kernel do hospedeiro.
+
+## Legado
+
+O Docker popularizou os contêineres e mudou a forma de entregar software: ajudou a difundir as arquiteturas de microsserviços e as práticas de DevOps, e deu origem a orquestradores como o Kubernetes, que administram milhares de contêineres. O formato de imagem foi padronizado por uma iniciativa aberta, e hoje existem outras ferramentas compatíveis.
+
+## Linha do tempo
+
+:: 2008 | Recursos de isolamento do kernel Linux, como cgroups, chegam à versão principal.
+:: 03/2013 | Solomon Hykes apresenta o Docker na PyCon.
+:: 2013 | O Docker é aberto como código livre; a dotCloud vira Docker.
+:: 2014 | O Google anuncia o Kubernetes, orquestrador de contêineres.' WHERE slug = 'docker';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The future of Linux containers (PyCon US 2013)', 'Solomon Hykes, PyVideo', 'Palestra (registro em vídeo)', 2013, 'https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'docker' AND f.origem = 'texto' AND f.url = 'https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Docker', 'Changelog', 'Notícia', 2013, 'https://changelog.com/news/qjj', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'docker' AND f.origem = 'texto' AND f.url = 'https://changelog.com/news/qjj' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Docker (software)', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/Docker_(software)', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'docker' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Docker_(software)' GROUP BY e.id;
 
 -- first-draft-of-a-report-on-the-edvac
 UPDATE evento SET texto = '## Antes: programar era religar a máquina
@@ -230,6 +816,310 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fortran' AND f.origem = 'texto' AND f.url = 'https://softwarepreservation.computerhistory.org/FORTRAN/' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Punch cards', 'University of Washington, Applied Mathematics', 'Material didático', NULL, 'https://staff.washington.edu/rjl/uwhpsc-coursera/punchcard.html', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fortran' AND f.origem = 'texto' AND f.url = 'https://staff.washington.edu/rjl/uwhpsc-coursera/punchcard.html' GROUP BY e.id;
+
+-- fundacao-da-abes
+UPDATE evento SET texto = '## Quem falava pelo software?
+
+Nos anos 1980, o debate público sobre informática no Brasil girava em torno do hardware: a [reserva de mercado](/evento/lei-7-232-politica-nacional-de-informatica) protegia os fabricantes nacionais de computadores, e as discussões tratavam de quem podia fabricar e importar máquinas. As empresas de software, que cresciam com os microcomputadores, não tinham uma representação própria.
+
+## A fundação
+
+Em **setembro de 1986**, **dezesseis empresários** assinaram em São Paulo a ata de fundação da **Associação Brasileira das Empresas de Software (ABES)**. Segundo a própria associação, o objetivo era abrir o mercado de software e serviços técnicos, para que o Brasil pudesse competir internacionalmente e reduzir seu atraso tecnológico.
+
+[[interativo leis-software]]
+
+## As primeiras batalhas
+
+A atuação da ABES nos primeiros anos se concentrou em dois temas:
+
+- **a lei do software**: em 1987 foi aprovada a [Lei nº 7.646](/evento/lei-7-646-lei-do-software-de-1987), a primeira a proteger programas de computador no país;
+- **a pirataria**: em 1988 a associação lançou uma campanha educativa contra o uso de software ilegal, e em 1989 começaram ações judiciais contra empresas e uma campanha contra violações de direitos autorais.
+
+Em 1990, a ABES e outros grupos participaram, junto ao CONIN, da revisão da política setorial, para atenuar os efeitos da reserva de mercado. Em 1998, a [Lei nº 9.609](/evento/lei-9-609-lei-do-software) substituiu a lei de 1987.
+
+> **Por que a pirataria importava.** Programas são fáceis de copiar. Sem proteção legal e sem fiscalização, uma empresa de software dificilmente consegue cobrar pelo seu produto, e o mercado deixa de existir.
+
+## Hoje
+
+A ABES continua representando empresas do setor e publica, com a consultoria IDC, estudos periódicos sobre o mercado brasileiro de software e serviços. A [Microsiga](/evento/fundacao-da-microsiga-futura-totvs), fundada em 1983, é um exemplo das empresas de software que cresciam naquela década.
+
+## Linha do tempo
+
+:: 09/1986 | Dezesseis empresários fundam a ABES, em São Paulo.
+:: 1987 | Aprovada a Lei nº 7.646.
+:: 1988 | Campanha contra o uso de software ilegal.
+:: 1989 | Primeiras ações judiciais contra a pirataria.
+:: 1998 | A Lei nº 9.609 substitui a lei de 1987.' WHERE slug = 'fundacao-da-abes';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História', 'ABES', 'Página institucional', NULL, 'https://abes.org.br/a-abes/historia', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-abes' AND f.origem = 'texto' AND f.url = 'https://abes.org.br/a-abes/historia' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Pioneirismo, lutas e bastidores', 'ABES', 'Publicação institucional', NULL, 'https://abes.org.br/?p=105911', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-abes' AND f.origem = 'texto' AND f.url = 'https://abes.org.br/?p=105911' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Folheto institucional da ABES', 'ABES', 'Publicação institucional', 2021, 'https://abes.org.br/wp-content/uploads/2021/03/ABES_FOLDER-INSTITUCIONAL_PORTUGUES_FINAL_MARCO_2021.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-abes' AND f.origem = 'texto' AND f.url = 'https://abes.org.br/wp-content/uploads/2021/03/ABES_FOLDER-INSTITUCIONAL_PORTUGUES_FINAL_MARCO_2021.pdf' GROUP BY e.id;
+
+-- fundacao-da-microsiga-futura-totvs
+UPDATE evento SET texto = '## Software de gestão para quem não tinha mainframe
+
+No começo dos anos 1980, os grandes sistemas de gestão rodavam em computadores caros, ao alcance de bancos, governos e grandes empresas. Com a chegada dos microcomputadores e minicomputadores nacionais, pequenas e médias empresas passaram a poder informatizar suas contas, estoques e folhas de pagamento, desde que houvesse software adequado e em português, preparado para as regras fiscais brasileiras.
+
+## A Microsiga
+
+Em **1983**, **Laércio Cosentino** e **Ernesto Haberkorn** fundaram em São Paulo a **Microsiga**, uma *software house* para oferecer sistemas de gestão a pequenas e médias empresas. Segundo a Wikipédia, a empresa se fundiu com a Siga em 1989.
+
+O tipo de produto que a empresa desenvolveu ficou conhecido como **ERP** (*Enterprise Resource Planning*): um conjunto de módulos integrados, que compartilham os mesmos dados, para as várias áreas de uma empresa.
+
+[[interativo erp-modulos]]
+
+> **Por que integrar?** Sem integração, a venda registrada no faturamento precisava ser digitada de novo no estoque e na contabilidade. Num ERP, o mesmo lançamento atualiza todas as áreas, o que reduz erros e retrabalho.
+
+## De Microsiga a TOTVS
+
+Nos anos 1990 e 2000, a empresa cresceu e passou a disputar o mercado com fornecedores estrangeiros. Em **2005**, a fusão com a **Logocenter**, outra empresa brasileira de software de gestão, deu origem à holding **TOTVS**. A partir daí a empresa abriu capital e incorporou outras desenvolvedoras brasileiras de sistemas.
+
+## Por que está no museu
+
+A trajetória da Microsiga mostra o outro lado da história do software brasileiro: além das universidades e das estatais, uma indústria privada de aplicativos de gestão, adaptada à legislação e ao mercado do país. Seu crescimento coincide com o fim da reserva de mercado e com a [Lei do Software de 1998](/evento/lei-9-609-lei-do-software), que deu segurança jurídica à venda de programas. A [ABES](/evento/fundacao-da-abes), associação das empresas do setor, foi fundada três anos depois da Microsiga.
+
+## Linha do tempo
+
+:: 1983 | Laércio Cosentino e Ernesto Haberkorn fundam a Microsiga.
+:: 1986 | Fundação da ABES.
+:: 1989 | Fusão com a Siga, segundo a Wikipédia.
+:: 2005 | A união com a Logocenter dá origem à TOTVS.' WHERE slug = 'fundacao-da-microsiga-futura-totvs';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('History and Profile', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/en/the-company/history-and-profile', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/en/the-company/history-and-profile' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('TOTVS', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/TOTVS', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/TOTVS' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Garoto do programa', 'IstoÉ Dinheiro', 'Reportagem', 2000, 'https://istoedinheiro.com.br/garoto-do-programa/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://istoedinheiro.com.br/garoto-do-programa/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Microsiga e Logocenter confirmam fusão de R$ 380 milhões', 'Baguete', 'Reportagem', 2005, 'https://baguete.com.br/noticias/microsiga-e-logocenter-confirmam-fusao-de-r380-milhoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://baguete.com.br/noticias/microsiga-e-logocenter-confirmam-fusao-de-r380-milhoes' GROUP BY e.id;
+
+-- fundacao-da-sociedade-brasileira-de-computacao-sbc
+UPDATE evento SET texto = '## Uma comunidade que se reunia em seminários
+
+No início dos anos 1970, os professores dos poucos centros de computação do país começaram a se encontrar regularmente em dois eventos: o **SECOMU** (Seminário sobre Computação na Universidade), criado em 1971, de caráter mais político, voltado ao papel da computação nas universidades, e o **SEMISH** (Seminário Integrado de Software e Hardware), de 1974, de caráter técnico-científico. Era a época dos grandes computadores importados, da busca por autonomia tecnológica e das primeiras políticas públicas para a informática.
+
+## 27 de julho de 1978
+
+Desses encontros nasceu a **Sociedade Brasileira de Computação (SBC)**, criada em **27 de julho de 1978**, no Rio de Janeiro, durante o V Seminário Integrado de Software e Hardware, por iniciativa da comunidade acadêmica. A ata de constituição a define como sociedade civil sem fins lucrativos, com sede no Rio de Janeiro e diretoria eleita a cada dois anos.
+
+[[imagem 1]]
+
+A SBC funcionou durante duas décadas em uma casa dos fundos do antigo campus da Universidade do Brasil, na avenida Venceslau Brás, em Botafogo, ao lado da Praia Vermelha. No segundo semestre de 1998, a sede foi transferida para Porto Alegre.
+
+> **Onde surgiu a ideia?** As memórias oficiais da SBC situam a fundação no seminário realizado no Rio de Janeiro. Um texto da PUCRS sobre a pós-graduação em computação afirma que a ideia de criar a sociedade surgiu em um SEMISH e SECOMU realizados em Porto Alegre. As duas versões podem descrever etapas diferentes do mesmo processo.
+
+## O que a SBC faz
+
+Desde a fundação, a SBC reúne professores, pesquisadores, estudantes e profissionais. Organiza congressos, como o próprio SEMISH, publica revistas e anais, mantém comissões especiais por área de pesquisa e participa dos debates sobre os currículos de computação e as políticas de ciência e tecnologia. Em 2022, contava com 27 comissões especiais e 25 secretarias regionais, representando todos os estados e o Distrito Federal.
+
+## Contexto
+
+A fundação coincide com a fase de maior ambição da política de informática brasileira, entre o [Patinho Feio](/evento/patinho-feio), a criação da Cobra e a futura [Lei 7.232](/evento/lei-7-232-politica-nacional-de-informatica). Vários dos pesquisadores citados neste museu, como os do [NCE/UFRJ](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj), participaram da construção da sociedade.
+
+## Linha do tempo
+
+:: 1971 | Primeiro SECOMU.
+:: 1974 | Primeiro SEMISH.
+:: 27/07/1978 | Fundação da SBC, no Rio de Janeiro.
+:: 1998 | A sede é transferida para Porto Alegre.
+:: 2008 | Painel "Memória de Presidentes" nos 30 anos da SBC.' WHERE slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Memórias da Sociedade Brasileira de Computação 1978–2023', 'Roberto da Silva Bigonha et al. (org.), SBC', 'Livro institucional', 2024, 'https://books-sol.sbc.org.br/index.php/sbc/catalog/download/146/642/1124?inline=1', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc' AND f.origem = 'texto' AND f.url = 'https://books-sol.sbc.org.br/index.php/sbc/catalog/download/146/642/1124?inline=1' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ata da Assembleia de constituição da SBC (1978)', 'Sociedade Brasileira de Computação', 'Documento original', 1978, 'https://www.sbc.org.br/wp-content/uploads/2024/07/Assembleia-Constitui-o-SBC_1978.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc' AND f.origem = 'texto' AND f.url = 'https://www.sbc.org.br/wp-content/uploads/2024/07/Assembleia-Constitui-o-SBC_1978.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Sociedade Brasileira de Computação: Gestão 1989-1991 (SECOMU 2008, SBC 30 anos)', 'Clesio Saraiva dos Santos', 'Artigo-depoimento', 2008, 'https://sol.sbc.org.br/index.php/secomu/article/view/31015', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/secomu/article/view/31015' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Apresentação da SBC ao CGI.br', 'Raimundo J. de A. Macêdo, SBC', 'Apresentação institucional', 2022, 'https://cgi.br/media/atas/pdf/20220722-apresentacao-SBC-2022.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc' AND f.origem = 'texto' AND f.url = 'https://cgi.br/media/atas/pdf/20220722-apresentacao-SBC-2022.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('A evolução da formação do profissional em computação na pós-graduação', 'PUCRS', 'Capítulo de livro', NULL, 'https://repositorio.pucrs.br/dspace/bitstream/10923/17596/2/A_evolucao_da_formacao_do_profissional_em_computacao_na_pos_graduacao.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc' AND f.origem = 'texto' AND f.url = 'https://repositorio.pucrs.br/dspace/bitstream/10923/17596/2/A_evolucao_da_formacao_do_profissional_em_computacao_na_pos_graduacao.pdf' GROUP BY e.id;
+
+-- fundacao-do-nubank
+UPDATE evento SET texto = '## Um banco sem agências
+
+No início dos anos 2010, abrir uma conta ou conseguir um cartão de crédito no Brasil costumava envolver filas, papelada e tarifas altas. Ao mesmo tempo, o smartphone e as [lojas de aplicativos](/evento/app-store) tinham se espalhado, e a computação em nuvem barateava a infraestrutura de software. Abria-se espaço para instituições financeiras que operassem inteiramente pelo celular.
+
+## A fundação
+
+O **Nubank** foi fundado em **maio de 2013**, em São Paulo, por **David Vélez**, colombiano que relatava ter enfrentado dificuldades para abrir uma conta ao chegar ao Brasil, **Cristina Junqueira** e **Edward Wible**. O primeiro produto veio em **2014**: um **cartão de crédito sem anuidade**, de cor roxa, administrado por um **aplicativo**. A meta inicial era chegar a 1 milhão de clientes em cinco anos.
+
+[[interativo banco-app]]
+
+> **Uma empresa de software que é banco.** Sem agências, todo o relacionamento com o cliente passa pelo aplicativo: pedido do cartão, limite, faturas, atendimento. O banco depende de software para análise de crédito, prevenção de fraudes e operação, e se apresenta como empresa de tecnologia.
+
+## Crescimento
+
+A empresa ampliou a oferta para conta digital, empréstimos e investimentos e se expandiu para o México e a Colômbia. Em dezembro de 2021, abriu capital na Bolsa de Nova York. Em maio de 2024, chegou a **100 milhões de clientes**, 92 milhões deles no Brasil. Em 2026, ao completar 13 anos, informou ter cerca de **135 milhões de clientes**, 115 milhões no Brasil.
+
+> **Números da empresa.** As quantidades de clientes são divulgadas pelo próprio Nubank e se referem a pessoas com ao menos um produto contratado. Valores de maio de 2024 e de maio de 2026.
+
+## Contexto
+
+O Nubank faz parte de uma onda de bancos digitais e *fintechs* que se beneficiou de mudanças no sistema financeiro brasileiro, como o [Pix](/evento/pix), lançado em 2020, e o [Open Finance](/evento/open-banking-e-open-finance-no-brasil), que permite ao cliente compartilhar seus dados entre instituições. A trajetória vem de longe: a automação bancária começou no país com computadores como o [IBM 1401 do Bradesco](/evento/bradesco-adota-o-ibm-1401), em 1962.
+
+## Linha do tempo
+
+:: 05/2013 | Fundação do Nubank, em São Paulo.
+:: 2014 | Lançamento do cartão de crédito sem anuidade, gerido por aplicativo.
+:: 12/2021 | Abertura de capital na Bolsa de Nova York.
+:: 05/2024 | 100 milhões de clientes no Brasil, México e Colômbia.
+:: 05/2026 | 135 milhões de clientes, segundo a empresa.' WHERE slug = 'fundacao-do-nubank';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nubank', 'Tecnoblog', 'Artigo de referência', NULL, 'https://tecnoblog.net/sobre/nubank/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-do-nubank' AND f.origem = 'texto' AND f.url = 'https://tecnoblog.net/sobre/nubank/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nubank celebra marca de 100 milhões de clientes em 11 anos de operação', 'Tecnoblog', 'Reportagem', 2024, 'https://tecnoblog.net/noticias/nubank-celebra-marca-de-100-milhoes-de-clientes-em-11-anos-de-operacao/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-do-nubank' AND f.origem = 'texto' AND f.url = 'https://tecnoblog.net/noticias/nubank-celebra-marca-de-100-milhoes-de-clientes-em-11-anos-de-operacao/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nubank chega aos 13 anos como uma das instituições financeiras mais influentes do mundo', 'Nubank', 'Comunicado institucional', 2026, 'https://international.nubank.com.br/pt-br/companhia/nubank-chega-aos-13-anos-como-uma-das-instituicoes-financeiras-mais-influentes-do-mundo/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-do-nubank' AND f.origem = 'texto' AND f.url = 'https://international.nubank.com.br/pt-br/companhia/nubank-chega-aos-13-anos-como-uma-das-instituicoes-financeiras-mais-influentes-do-mundo/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nubank', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/Nubank', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-do-nubank' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Nubank' GROUP BY e.id;
+
+-- fusp-compilador-fortran-de-valdemar-setzer-na-usp
+UPDATE evento SET texto = '## Uma tese de computação quando ainda não havia cursos de computação
+
+Nos anos 1960, a computação no Brasil se aprendia na prática, dentro dos centros que abrigavam os poucos computadores das universidades. Na USP, esse lugar era o **Centro de Cálculo Numérico (CCN)**, criado em torno de um IBM 1620 comprado em 1962. Valdemar Setzer foi um dos dirigentes do centro entre 1964 e 1969.
+
+Em 1967, Setzer defendeu na Escola Politécnica da USP a tese **"FUSP: um compilador para FORTRAN com programa-objeto codificado"**. O relato histórico escrito por professores que viveram aquele período afirma que ela foi **provavelmente a primeira tese de doutorado sobre um tema de computação no Brasil**. Os próprios autores usam o "provavelmente": não há levantamento que confirme isso de forma definitiva.
+
+## O que faz um compilador
+
+O [FORTRAN](/evento/fortran) permitia escrever fórmulas matemáticas quase como no papel. Para o computador executar o programa, um **compilador** precisa traduzir esse texto para as instruções da máquina, o chamado **programa-objeto**.
+
+[[interativo compilacao]]
+
+O título da tese indica a escolha de Setzer: em vez de gerar diretamente as instruções do processador, o FUSP produzia um programa-objeto **codificado**, uma representação intermediária que era então executada. A tese não está digitalizada nas fontes consultadas, por isso não é possível detalhar aqui o funcionamento interno do compilador.
+
+> **O que se sabe com segurança.** O título, o ano (1967), o autor e a instituição. A afirmação de pioneirismo vem de um relato de colegas e é apresentada por eles com cautela.
+
+## Contexto e legado
+
+O FUSP faz parte de um conjunto de trabalhos que mostram como as universidades brasileiras passaram, em poucos anos, de usuárias de computadores importados a produtoras de software de sistema. Na mesma época, a USP processava por computador o [vestibular do CESCEM](/evento/cescem-vestibular-processado-por-computador-na-usp), e outros grupos criavam compiladores e montadores para suas máquinas, como o [COPPEFOR](/evento/coppefor-compilador-fortran-residente-da-coppe-ufrj), na COPPE/UFRJ, e o trabalho de [recursividade em FORTRAN](/evento/recursividade-em-fortran-na-puc-rio-ibm-7044), na PUC-Rio.
+
+## Linha do tempo
+
+:: 1957 | A IBM entrega o FORTRAN aos primeiros clientes, nos Estados Unidos.
+:: 1962 | A USP compra seu primeiro computador, um IBM 1620.
+:: 1967 | Setzer defende a tese sobre o compilador FUSP.
+:: 1968 | O CCN passa a se chamar Centro de Computação Eletrônica, nome sugerido por Setzer.' WHERE slug = 'fusp-compilador-fortran-de-valdemar-setzer-na-usp';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História do Centro de Cálculo Numérico (CCN) e suas Contribuições', 'Isu Fang; Paulo Feofiloff; Tomasz Kowaltowski; Cláudio L. Lucchesi; Valdemar W. Setzer; Siang Wun Song; Routo Terada', 'Relato histórico (IME-USP)', 2017, 'https://users.ime.usp.br/~song/ime/ccn-origem-comp.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fusp-compilador-fortran-de-valdemar-setzer-na-usp' AND f.origem = 'texto' AND f.url = 'https://users.ime.usp.br/~song/ime/ccn-origem-comp.pdf' GROUP BY e.id;
+
+-- gov-br-portal-unico-do-governo-federal
+UPDATE evento SET texto = '## Um site para cada órgão
+
+Até o fim dos anos 2010, o governo federal tinha centenas de sites, cada órgão com seu endereço, seu visual e, muitas vezes, seu próprio cadastro e senha. Para pedir um serviço, o cidadão precisava descobrir qual órgão era responsável e criar mais uma conta.
+
+## O decreto de 2019
+
+O **Decreto nº 9.756**, de **11 de abril de 2019**, instituiu o portal único **gov.br** e determinou a unificação dos canais digitais do governo federal. Serviços antes dispersos passaram a ser reunidos em um só endereço, com padrão visual comum. O [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf) participou do lançamento e da operação da plataforma.
+
+O elemento central é a **conta gov.br**, um acesso digital único, identificado pelo [CPF](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf), que vale para os serviços federais e para muitos serviços de estados e municípios.
+
+[[interativo gov-br-login]]
+
+> **Níveis de confiança.** Nem todo serviço exige a mesma segurança. A conta gov.br tem níveis, conhecidos como bronze, prata e ouro, conforme a forma de validação da identidade: dados cadastrais, banco credenciado ou biometria, por exemplo. Serviços mais sensíveis exigem níveis mais altos.
+
+## Crescimento
+
+Em 2021, o Serpro informou que a plataforma tinha chegado a 100 milhões de usuários. A conta passou a dar acesso a carteiras digitais de documentos, à assinatura eletrônica de documentos, a benefícios sociais e a declarações como a do Imposto de Renda. A Lei nº 14.534, de 2023, consolidou o CPF como número único de identificação do cidadão nos registros públicos.
+
+## Por que importa
+
+O gov.br é o ponto de chegada de uma longa linha de software público brasileiro: do CPF e do IRPF dos anos 1960 ao [Siafi](/evento/siafi-sistema-da-execucao-financeira-do-governo-federal), à [declaração pela internet](/evento/declaracao-do-irpf-pela-internet) e à [certificação digital](/evento/icp-brasil-infraestrutura-de-chaves-publicas). Ao concentrar a identidade digital, ele também aumenta a responsabilidade com a segurança e com a proteção dos dados, regulada pela [LGPD](/evento/lgpd-lei-13-709).
+
+## Linha do tempo
+
+:: 1968 | Criação do CPF.
+:: 11/04/2019 | O Decreto nº 9.756 institui o portal único gov.br.
+:: 2021 | A plataforma chega a 100 milhões de usuários, segundo o Serpro.
+:: 2023 | Lei nº 14.534: CPF como número único de identificação.' WHERE slug = 'gov-br-portal-unico-do-governo-federal';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Decreto nº 9.756, de 11 de abril de 2019 (portal único gov.br)', 'Senado Federal', 'Decreto', 2019, 'https://legis.senado.leg.br/norma/30901792/publicacao/30905430', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'gov-br-portal-unico-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://legis.senado.leg.br/norma/30901792/publicacao/30905430' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Anuário: do balcão ao digital, gov.br muda serviços públicos', 'Consultor Jurídico', 'Reportagem', 2026, 'https://conjur.com.br/2026-abr-01/anuario-do-balcao-ao-digital-gov-br-muda-servicos-publicos/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'gov-br-portal-unico-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://conjur.com.br/2026-abr-01/anuario-do-balcao-ao-digital-gov-br-muda-servicos-publicos/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('gov.br chega a 100 milhões de usuários', 'Serpro', 'Notícia institucional', 2021, 'https://serpro.gov.br/menu/noticias/noticias-2021/gov-br-100-milhoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'gov-br-portal-unico-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2021/gov-br-100-milhoes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Como o CPF virou a chave de acesso aos serviços públicos digitais', 'Serpro', 'Notícia institucional', 2026, 'https://serpro.gov.br/menu/noticias/noticias-2026/cpf-servico-ao-cidadao', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'gov-br-portal-unico-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2026/cpf-servico-ao-cidadao' GROUP BY e.id;
+
+-- icp-brasil-infraestrutura-de-chaves-publicas
+UPDATE evento SET texto = '## Como confiar em um documento digital?
+
+Um documento em papel tem assinatura, carimbo e reconhecimento de firma. Um arquivo digital pode ser copiado e alterado sem deixar marcas. No fim dos anos 1990, com contratos, declarações e transações migrando para a internet, era preciso uma forma de garantir **quem** assinou um documento eletrônico e de que ele **não foi modificado** depois, com valor perante a lei.
+
+## A medida provisória de 2001
+
+A **Medida Provisória nº 2.200**, de **28 de junho de 2001**, instituiu a **Infraestrutura de Chaves Públicas Brasileira (ICP-Brasil)**, para garantir a autenticidade, a integridade e a validade jurídica de documentos eletrônicos e a realização de transações eletrônicas seguras. Ela foi reeditada e consolidada como **MP nº 2.200-2**, de **24 de agosto de 2001**, que continua em vigor.
+
+A MP criou uma estrutura hierárquica de confiança:
+
+- no topo, a **Autoridade Certificadora Raiz**, papel exercido pelo Instituto Nacional de Tecnologia da Informação (ITI);
+- abaixo dela, **autoridades certificadoras** credenciadas, que emitem certificados digitais;
+- **autoridades de registro**, que conferem presencialmente ou por meios autorizados a identidade de quem pede um certificado.
+
+[[interativo cadeia-certificados]]
+
+> **Chave pública, chave privada.** A assinatura digital usa criptografia assimétrica: o titular assina com uma chave privada, que só ele tem, e qualquer pessoa confere a assinatura com a chave pública correspondente, publicada no certificado. A ICP-Brasil garante que aquela chave pública pertence mesmo àquela pessoa ou empresa.
+
+## Validade jurídica
+
+O ponto central da MP é jurídico: documentos assinados com certificados da ICP-Brasil têm presunção de veracidade em relação aos signatários, como os assinados à mão. Em 2001, o [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf) foi credenciado pelo ITI como autoridade certificadora.
+
+## Onde está hoje
+
+Certificados da ICP-Brasil são usados na nota fiscal eletrônica, no processo judicial eletrônico, na escrituração contábil e fiscal das empresas e em sistemas como o [Sistema de Pagamentos Brasileiro](/evento/sistema-de-pagamentos-brasileiro-e-o-str). Para os cidadãos, formas mais simples de assinatura passaram a ser oferecidas pelo [gov.br](/evento/gov-br-portal-unico-do-governo-federal).
+
+## Linha do tempo
+
+:: 28/06/2001 | MP nº 2.200 institui a ICP-Brasil.
+:: 24/08/2001 | Reedição como MP nº 2.200-2.
+:: 2001 | O Serpro é credenciado como autoridade certificadora.' WHERE slug = 'icp-brasil-infraestrutura-de-chaves-publicas';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Medida Provisória nº 2.200, de 28 de junho de 2001', 'Presidência da República', 'Medida provisória', 2001, 'https://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'icp-brasil-infraestrutura-de-chaves-publicas' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Medida Provisória nº 2.200-2, de 24 de agosto de 2001', 'Câmara dos Deputados', 'Medida provisória', 2001, 'https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2200-2-24-agosto-2001-391394-normaatualizada-pe.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'icp-brasil-infraestrutura-de-chaves-publicas' AND f.origem = 'texto' AND f.url = 'https://www2.camara.leg.br/legin/fed/medpro/2001/medidaprovisoria-2200-2-24-agosto-2001-391394-normaatualizada-pe.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Seis décadas de muita inovação e muitas realizações', 'Serpro, Revista Tema 239', 'Publicação institucional', 2025, 'https://serpro.gov.br/menu/noticias/noticias-2025/seis-decadas-de-muita-inovacao-e-muitas-realizacoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'icp-brasil-infraestrutura-de-chaves-publicas' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2025/seis-decadas-de-muita-inovacao-e-muitas-realizacoes' GROUP BY e.id;
+
+-- inicio-da-internet-comercial-no-brasil
+UPDATE evento SET texto = '## Uma rede só para universidades
+
+Até meados dos anos 1990, a internet no Brasil era uma rede acadêmica. A [conexão de 1991](/evento/primeira-conexao-do-brasil-a-internet), pela FAPESP, e a Rede Nacional de Pesquisas (RNP) atendiam universidades e institutos de pesquisa. Empresas e pessoas comuns não tinham como contratar acesso.
+
+## Quem venderia o acesso?
+
+A dúvida, em 1994 e 1995, era se a internet seria um serviço de telecomunicações, monopólio da estatal **Embratel**, ou um serviço aberto à concorrência. A decisão do governo foi separar as camadas:
+
+- a Embratel e as operadoras ofereciam a **conexão por atacado**, a infraestrutura de longa distância;
+- **provedores de acesso** privados compravam essa conexão e a revendiam;
+- os **usuários finais** contratavam os provedores e se conectavam, em geral por linha telefônica discada.
+
+[[interativo cadeia-acesso]]
+
+Com isso, a internet acadêmica e a comercial passaram a seguir caminhos separados. Entre 1995 e 1998, a própria RNP transportou tráfego comercial no seu backbone, como alternativa à Embratel.
+
+> **1994 ou 1995?** As fontes divergem sobre a data de início. Algumas citam o serviço oferecido pela Embratel em 1994; a RNP e o Senado situam o começo da era comercial em 1995, ano em que foi criado o [Comitê Gestor da Internet no Brasil](/evento/criacao-do-comite-gestor-da-internet-no-brasil-cgi-br) e em que o acesso discado se abriu ao público em geral.
+
+## O começo de uma indústria
+
+A abertura deu origem a provedores, portais e lojas virtuais. Em 1995 surgiram o buscador [Cadê?](/evento/cade-buscador-brasileiro) e a livraria virtual [Booknet](/evento/booknet-primeira-loja-virtual-brasileira); em 1996 foram lançados o [UOL e o BOL](/evento/lancamento-do-uol-e-do-bol). Em 1998, a privatização do sistema Telebrás encerrou o monopólio da telefonia, e o acesso em banda larga começou a se espalhar no fim da década.
+
+## Linha do tempo
+
+:: 1994 | A Embratel oferece acesso comercial à internet.
+:: 1995 | O governo define o modelo de provedores privados e cria o CGI.br.
+:: 1995–1998 | A RNP também transporta tráfego comercial.
+:: 06/1998 | Privatização do sistema Telebrás.
+:: 11/1999 | Lançamento do Speedy, serviço de banda larga ADSL da Telefônica.' WHERE slug = 'inicio-da-internet-comercial-no-brasil';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ibase e RNP, pai e mãe da rede verde-e-amarela', 'Senado Federal', 'Notícia', NULL, 'https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'inicio-da-internet-comercial-no-brasil' AND f.origem = 'texto' AND f.url = 'https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('History behind the 20 years of commercial internet in Brazil', 'RNP', 'Notícia institucional', 2015, 'https://rnp.br/en/news/history-behind-20-years-commercial-internet-brazil', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'inicio-da-internet-comercial-no-brasil' AND f.origem = 'texto' AND f.url = 'https://rnp.br/en/news/history-behind-20-years-commercial-internet-brazil' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Os 25 momentos mais marcantes da internet brasileira', 'Fast Company Brasil', 'Reportagem', NULL, 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'inicio-da-internet-comercial-no-brasil' AND f.origem = 'texto' AND f.url = 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Primórdios da rede', 'Revista Pesquisa FAPESP', 'Reportagem', NULL, 'https://revistapesquisa.fapesp.br/primórdios-da-rede_/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'inicio-da-internet-comercial-no-brasil' AND f.origem = 'texto' AND f.url = 'https://revistapesquisa.fapesp.br/primórdios-da-rede_/' GROUP BY e.id;
 
 -- java
 UPDATE evento SET texto = '## Contexto: um projeto que não era para a Web
@@ -368,6 +1258,194 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('ChatGPT chega a um bilhão de usuários mensais em três anos, apontam dados', 'Olhar Digital', 'Reportagem', 2026, 'https://olhardigital.com.br/2026/06/02/inteligencia-artificial/chatgpt-chega-a-1-bilhao-de-usuarios-mensais-em-tres-anos-apontam-dados/', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-chatgpt' AND f.origem = 'texto' AND f.url = 'https://olhardigital.com.br/2026/06/02/inteligencia-artificial/chatgpt-chega-a-1-bilhao-de-usuarios-mensais-em-tres-anos-apontam-dados/' GROUP BY e.id;
 
+-- lancamento-do-uol-e-do-bol
+UPDATE evento SET texto = '## A era dos portais
+
+Em meados dos anos 1990, entrar na internet era, para muita gente, entrar em um **portal**: uma página de abertura que reunia notícias, bate-papo, e-mail, busca e, muitas vezes, o próprio serviço de acesso discado. Para os grandes grupos de comunicação, a internet era ao mesmo tempo uma ameaça e uma oportunidade de levar seu conteúdo para um novo meio.
+
+## Três dias em abril de 1996
+
+No fim de **abril de 1996**, com apenas três dias de diferença, foram lançados dois portais brasileiros:
+
+- o **BOL** (Brasil Online), braço da internet do **Grupo Abril**, editor de revistas;
+- o **UOL** (Universo Online), criado pelos donos do jornal **Folha de S.Paulo**.
+
+Os dois ofereciam notícias diárias, conteúdo de revistas, salas de bate-papo, e-mail e recursos multimídia.
+
+[[interativo portal-1996]]
+
+## Fusão
+
+Em **setembro de 1996**, os dois projetos se uniram sob a marca **UOL**, que se tornou líder em serviços de acesso, enfrentando concorrentes como AOL, El Sitio e Terra. O BOL continuou existindo como serviço de e-mail. O UOL abriu capital, depois saiu da bolsa e diversificou seus negócios, como a compra da empresa de infraestrutura Diveo.
+
+> **Conteúdo e acesso juntos.** Naquela época, o mesmo provedor muitas vezes vendia a conexão discada e oferecia o conteúdo. Com a banda larga e a busca na web, essa combinação perdeu força, e os portais passaram a disputar audiência com sites especializados e, depois, com as redes sociais.
+
+## Por que importa
+
+O lançamento do UOL e do BOL marca a entrada dos grandes grupos de mídia brasileiros na internet, um ano depois da abertura da [internet comercial](/evento/inicio-da-internet-comercial-no-brasil). As salas de bate-papo e o e-mail desses portais foram, para milhões de brasileiros, a primeira experiência com a rede.
+
+## Linha do tempo
+
+:: 1995 | Abertura da internet comercial no Brasil.
+:: 04/1996 | Lançamentos do BOL e do UOL, com três dias de diferença.
+:: 09/1996 | Fusão sob a marca UOL.
+:: 1999 | Compras de portais, como Zip.Net e ZAZ, movimentam o mercado.' WHERE slug = 'lancamento-do-uol-e-do-bol';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Os 25 momentos mais marcantes da internet brasileira', 'Fast Company Brasil', 'Reportagem', NULL, 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-uol-e-do-bol' AND f.origem = 'texto' AND f.url = 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ibase e RNP, pai e mãe da rede verde-e-amarela', 'Senado Federal', 'Notícia', NULL, 'https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-uol-e-do-bol' AND f.origem = 'texto' AND f.url = 'https://www2.senado.leg.br/jspui/bitstream/id/390130/1/noticia.htm' GROUP BY e.id;
+
+-- lei-7-232-politica-nacional-de-informatica
+UPDATE evento SET texto = '## A informática como questão de Estado
+
+Nos anos 1970, o governo brasileiro passou a tratar a informática como setor estratégico. Órgãos como a CAPRE e, depois, a Secretaria Especial de Informática (SEI) controlavam a importação de equipamentos para estimular a fabricação nacional de minicomputadores e microcomputadores, em um regime conhecido como **reserva de mercado**. Foi nesse ambiente que surgiram a Cobra e o [Cobra 530](/evento/sod-sistema-operacional-da-cobra-para-o-cobra-530). Em 1984, essas regras foram transformadas em lei.
+
+## A lei
+
+A **Lei nº 7.232**, de **29 de outubro de 1984**, assinada pelo presidente João Figueiredo, instituiu a **Política Nacional de Informática**. Seu objetivo, segundo o artigo 2º, era desenvolver a capacidade nacional em informática para o desenvolvimento social, cultural, político, tecnológico e econômico do país. Entre os princípios estavam a orientação e o estímulo do Estado ao setor, a proteção à produção nacional e a proteção da privacidade dos dados.
+
+O artigo 3º definiu o que contava como atividade de informática, e o software aparecia ali, ao lado do hardware:
+
+[[interativo atividades-informatica]]
+
+A lei também criou o **Conselho Nacional de Informática e Automação (CONIN)**, deu base legal à SEI, previu um **Plano Nacional de Informática e Automação**, proposto a cada três anos e aprovado pelo Congresso, e um **Fundo Especial de Informática e Automação**. O controle de importações tinha prazo: oito anos a partir da publicação.
+
+> **Proteção de dados em 1984.** Entre os princípios da lei já aparecia a proteção do sigilo dos dados armazenados e da privacidade. O tema voltaria, com outra escala, no [Marco Civil da Internet](/evento/marco-civil-da-internet-lei-12-965) e na [LGPD](/evento/lgpd-lei-13-709).
+
+## Efeitos e controvérsias
+
+A reserva de mercado formou empresas e equipes técnicas no país e motivou projetos de software de sistema como o [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj) e o [SOX](/evento/sox-sistema-operacional-da-cobra-compativel-com-unix). Ao mesmo tempo, encareceu equipamentos e atrasou o acesso a tecnologias estrangeiras, e as empresas de software reclamavam de que o debate se concentrava no hardware, um dos motivos da criação da [ABES](/evento/fundacao-da-abes). Parte dos artigos da lei foi revogada pela Lei nº 8.248, de 1991, que encerrou a reserva.
+
+## Linha do tempo
+
+:: 1984 | Lei nº 7.232 institui a Política Nacional de Informática.
+:: 1986 | Fundação da ABES.
+:: 1987 | Lei nº 7.646, a primeira Lei do Software.
+:: 1991 | Lei nº 8.248 revoga as restrições da reserva de mercado.' WHERE slug = 'lei-7-232-politica-nacional-de-informatica';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 7.232, de 29 de outubro de 1984 (Política Nacional de Informática)', 'Presidência da República', 'Lei', 1984, 'https://www.planalto.gov.br/ccivil_03/leis/l7232.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-7-232-politica-nacional-de-informatica' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/leis/l7232.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-7-232-politica-nacional-de-informatica' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/wics/article/view/43201' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Pioneirismo, lutas e bastidores', 'ABES', 'Publicação institucional', NULL, 'https://abes.org.br/?p=105911', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-7-232-politica-nacional-de-informatica' AND f.origem = 'texto' AND f.url = 'https://abes.org.br/?p=105911' GROUP BY e.id;
+
+-- lei-7-646-lei-do-software-de-1987
+UPDATE evento SET texto = '## Como proteger algo que não se toca?
+
+Nos anos 1980, discutia-se no mundo todo como proteger juridicamente os programas de computador. Seriam invenções, protegidas por patente, ou obras, protegidas por direito autoral? No Brasil, a questão se misturava com a [reserva de mercado](/evento/lei-7-232-politica-nacional-de-informatica): além de proteger os autores, o governo queria favorecer as empresas nacionais.
+
+## A lei de 1987
+
+A **Lei nº 7.646**, de **18 de dezembro de 1987**, assinada pelo presidente José Sarney, foi a primeira lei brasileira específica sobre software. Ela combinava duas lógicas.
+
+A primeira era a do **direito autoral**:
+
+- o software era protegido pela lei geral de direitos autorais, com adaptações (art. 2º);
+- a proteção durava **25 anos** a partir do lançamento e não dependia de registro (art. 3º);
+- cópias de segurança e citações para fins didáticos eram permitidas (art. 7º);
+- copiar ilegalmente era crime, com pena de detenção de seis meses a dois anos (art. 35).
+
+A segunda era a da **política industrial**:
+
+- para ser vendido no país, todo programa precisava de **cadastramento** prévio na Secretaria Especial de Informática (arts. 8º e 9º);
+- programas de empresas estrangeiras só podiam ser cadastrados se não houvesse um **"similar nacional"**, um programa brasileiro funcionalmente equivalente (art. 8º);
+- só empresas nacionais podiam comercializar software estrangeiro, com contratos aprovados pelo governo e remuneração fixa por cópia (arts. 27 a 29).
+
+[[interativo leis-software]]
+
+> **O "similar nacional".** A regra tentava garantir espaço para os desenvolvedores brasileiros, mas era difícil de aplicar a software: decidir se dois programas eram "funcionalmente equivalentes" abria espaço para disputas e atrasos.
+
+## Revogação
+
+As regras de cadastramento e similaridade perderam sentido com o fim da reserva de mercado, no início dos anos 1990. A lei foi **revogada pela [Lei nº 9.609](/evento/lei-9-609-lei-do-software)**, de 1998, que manteve a lógica do direito autoral e abandonou a de política industrial. A [ABES](/evento/fundacao-da-abes), fundada no ano anterior, acompanhou a aprovação da lei e passou a combater a pirataria com base nela.
+
+## Linha do tempo
+
+:: 1984 | Lei nº 7.232, Política Nacional de Informática.
+:: 1986 | Fundação da ABES.
+:: 18/12/1987 | Lei nº 7.646, primeira Lei do Software.
+:: 1991 | Lei nº 8.248 encerra a reserva de mercado.
+:: 19/02/1998 | Lei nº 9.609 revoga a lei de 1987.' WHERE slug = 'lei-7-646-lei-do-software-de-1987';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 7.646, de 18 de dezembro de 1987 (revogada)', 'Presidência da República', 'Lei', 1987, 'https://www.planalto.gov.br/ccivil_03/leis/l7646.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-7-646-lei-do-software-de-1987' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/leis/l7646.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Pioneirismo, lutas e bastidores', 'ABES', 'Publicação institucional', NULL, 'https://abes.org.br/?p=105911', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-7-646-lei-do-software-de-1987' AND f.origem = 'texto' AND f.url = 'https://abes.org.br/?p=105911' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História', 'ABES', 'Página institucional', NULL, 'https://abes.org.br/a-abes/historia', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-7-646-lei-do-software-de-1987' AND f.origem = 'texto' AND f.url = 'https://abes.org.br/a-abes/historia' GROUP BY e.id;
+
+-- lei-9-609-lei-do-software
+UPDATE evento SET texto = '## Uma lei para o mercado aberto
+
+Nos anos 1990, o Brasil abriu o mercado de informática: a Lei nº 8.248, de 1991, encerrou a reserva de mercado. As regras da [Lei do Software de 1987](/evento/lei-7-646-lei-do-software-de-1987), com cadastramento obrigatório e exigência de "similar nacional", não faziam mais sentido. Ao mesmo tempo, acordos internacionais de propriedade intelectual pediam que os países protegessem os programas de computador como obras literárias.
+
+## A lei de 1998
+
+A **Lei nº 9.609**, de **19 de fevereiro de 1998**, sancionada no mesmo dia que a nova Lei de Direitos Autorais (Lei nº 9.610), trata da proteção da propriedade intelectual de programas de computador e de sua comercialização. Seus pontos centrais:
+
+- o software é protegido pelo **regime de direito autoral**, o mesmo das obras literárias;
+- a proteção dura **50 anos**, contados a partir de 1º de janeiro do ano seguinte à publicação ou à criação;
+- o **registro é facultativo**, e hoje é feito no INPI, mas ajuda a provar a autoria;
+- o programa criado por um empregado, no exercício das funções para que foi contratado, pertence ao **empregador**, salvo acordo em contrário;
+- copiar ou vender cópias sem autorização é crime, com penas maiores quando há finalidade de lucro.
+
+[[interativo leis-software]]
+
+> **O que mudou em relação a 1987.** Saíram o cadastramento obrigatório e o "similar nacional". O prazo de proteção dobrou de 25 para 50 anos. Ficou a ideia central: programa de computador é obra protegida por direito autoral.
+
+## Efeitos
+
+A lei deu segurança jurídica para empresas venderem e licenciarem programas no país e serviu de base para as ações contra a pirataria, bandeira da [ABES](/evento/fundacao-da-abes) desde os anos 1980. É também a lei que permite, por meio de licenças, a distribuição de software livre, como o [Linux](/evento/linux) e as ferramentas do [Projeto GNU](/evento/projeto-gnu): a licença é justamente o instrumento pelo qual o autor define o que outros podem fazer com o programa.
+
+## Linha do tempo
+
+:: 1987 | Lei nº 7.646, a primeira Lei do Software.
+:: 1991 | Lei nº 8.248 encerra a reserva de mercado.
+:: 19/02/1998 | Leis nº 9.609 (software) e nº 9.610 (direitos autorais).' WHERE slug = 'lei-9-609-lei-do-software';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 9.609, de 19 de fevereiro de 1998 (Lei do Software)', 'Presidência da República', 'Lei', 1998, 'https://www.planalto.gov.br/ccivil_03/leis/l9609.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-9-609-lei-do-software' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/leis/l9609.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 9.610, de 19 de fevereiro de 1998 (Lei de Direitos Autorais)', 'Presidência da República', 'Lei', 1998, 'https://www.planalto.gov.br/ccivil_03/leis/l9610.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-9-609-lei-do-software' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/leis/l9610.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Programa de computador (registro)', 'Instituto Nacional da Propriedade Industrial (INPI)', 'Página oficial', NULL, 'https://www.gov.br/inpi/pt-br/servicos/programas-de-computador', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-9-609-lei-do-software' AND f.origem = 'texto' AND f.url = 'https://www.gov.br/inpi/pt-br/servicos/programas-de-computador' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História', 'ABES', 'Página institucional', NULL, 'https://abes.org.br/a-abes/historia', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lei-9-609-lei-do-software' AND f.origem = 'texto' AND f.url = 'https://abes.org.br/a-abes/historia' GROUP BY e.id;
+
+-- lgpd-lei-13-709
+UPDATE evento SET texto = '## Dados como matéria-prima
+
+Nos anos 2010, empresas e governos passaram a coletar e cruzar dados pessoais em escala inédita: cadastros, compras, localização, histórico de navegação. Esses dados movem serviços úteis, mas também podem ser vazados, vendidos ou usados para discriminar. A Europa aprovou em 2016 o seu regulamento geral de proteção de dados, o GDPR, e o Brasil, que já tinha regras dispersas e o [Marco Civil da Internet](/evento/marco-civil-da-internet-lei-12-965), discutia uma lei geral.
+
+## A lei
+
+A **Lei Geral de Proteção de Dados Pessoais (LGPD)**, Lei nº 13.709, foi sancionada em **14 de agosto de 2018**. Depois de adiamentos, entrou em vigor em **18 de setembro de 2020**, e as sanções administrativas passaram a valer em **1º de agosto de 2021**. Ela se aplica a empresas e órgãos públicos que tratam dados de pessoas no Brasil, na internet ou fora dela.
+
+Para tratar dados pessoais, é preciso ter uma **base legal**, como o consentimento do titular, o cumprimento de uma obrigação legal ou a execução de um contrato:
+
+[[interativo lgpd-bases]]
+
+A lei também garante **direitos ao titular**, como saber quais dados uma organização tem sobre ele, corrigi-los, pedir sua eliminação em certos casos e a portabilidade para outro fornecedor. Dados **sensíveis**, como os de saúde, origem racial ou religião, têm proteção reforçada. As multas podem chegar a 2% do faturamento da empresa no Brasil, limitadas a 50 milhões de reais por infração.
+
+> **Software que respeita a lei.** A LGPD mudou a forma de projetar sistemas: registrar a base legal de cada tratamento, coletar só o necessário, proteger os dados por padrão e permitir que o titular exerça seus direitos passaram a ser requisitos de software.
+
+## A autoridade nacional
+
+A fiscalização cabe à **Autoridade Nacional de Proteção de Dados (ANPD)**, criada depois da sanção da lei e transformada em autarquia em 2022. Também em 2022, a proteção de dados pessoais foi incluída na Constituição como direito fundamental.
+
+## Linha do tempo
+
+:: 1984 | A Política Nacional de Informática já cita a proteção do sigilo dos dados.
+:: 2014 | O Marco Civil da Internet traz regras sobre privacidade.
+:: 14/08/2018 | Sanção da LGPD.
+:: 18/09/2020 | A LGPD entra em vigor.
+:: 01/08/2021 | Começam a valer as sanções administrativas.
+:: 2022 | A proteção de dados entra na Constituição; a ANPD vira autarquia.' WHERE slug = 'lgpd-lei-13-709';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 13.709, de 14 de agosto de 2018 (Lei Geral de Proteção de Dados Pessoais)', 'Presidência da República', 'Lei', 2018, 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lgpd-lei-13-709' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei Geral de Proteção de Dados entra em vigor', 'Agência Senado', 'Notícia', 2020, 'https://www12.senado.leg.br/noticias/materias/2020/09/18/lei-geral-de-protecao-de-dados-entra-em-vigor', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lgpd-lei-13-709' AND f.origem = 'texto' AND f.url = 'https://www12.senado.leg.br/noticias/materias/2020/09/18/lei-geral-de-protecao-de-dados-entra-em-vigor' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Punições pelo uso indevido de dados pessoais começam a valer no domingo', 'Agência Senado', 'Notícia', 2021, 'https://www12.senado.leg.br/noticias/materias/2021/07/29/punicoes-pelo-uso-indevido-de-dados-pessoais-comecam-a-valer-no-domingo', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lgpd-lei-13-709' AND f.origem = 'texto' AND f.url = 'https://www12.senado.leg.br/noticias/materias/2021/07/29/punicoes-pelo-uso-indevido-de-dados-pessoais-comecam-a-valer-no-domingo' GROUP BY e.id;
+
 -- linguagem-c
 UPDATE evento SET texto = '## Uma linguagem nascida para escrever o Unix
 
@@ -484,6 +1562,207 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The GNU Project (Richard Stallman)', 'GNU Project', 'Texto do autor', NULL, 'https://www.gnu.org/gnu/thegnuproject.html', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'linux' AND f.origem = 'texto' AND f.url = 'https://www.gnu.org/gnu/thegnuproject.html' GROUP BY e.id;
 
+-- manifesto-agil
+UPDATE evento SET texto = '## Processos pesados, software atrasado
+
+Desde a [conferência da OTAN de 1968](/evento/conferencia-da-otan-sobre-engenharia-de-software), a engenharia de software buscava formas de controlar projetos grandes. Nos anos 1980 e 1990, muitas empresas adotaram processos detalhados, com longas fases de especificação e documentação antes de qualquer programação. Para vários desenvolvedores, esses métodos tinham se tornado lentos demais para um mundo em que os requisitos mudavam durante o projeto.
+
+Ao longo dos anos 1990 surgiram alternativas mais leves, como o Scrum, a Programação Extrema (XP), o DSDM, o Crystal e o desenvolvimento orientado a funcionalidades.
+
+## Snowbird, fevereiro de 2001
+
+De **11 a 13 de fevereiro de 2001**, dezessete desenvolvedores e consultores ligados a esses métodos se reuniram em uma estação de esqui em **Snowbird**, Utah, nos Estados Unidos. Entre eles estavam Kent Beck, Martin Fowler, Ken Schwaber, Jeff Sutherland, Ward Cunningham e Jim Highsmith. Eles não chegaram a um método único, mas concordaram em um conjunto de valores, publicado como **Manifesto para o Desenvolvimento Ágil de Software**, e depois em doze princípios.
+
+Os valores comparam pares de coisas. O manifesto afirma que os itens à esquerda são mais valorizados, mas reconhece que os da direita também têm valor:
+
+[[interativo valores-ageis]]
+
+> **"Mais que", não "em vez de".** Uma leitura comum do manifesto é que ele rejeita documentação e planejamento. O texto diz outra coisa: que pessoas, software funcionando, colaboração e resposta a mudanças valem mais, sem dizer que o resto não vale.
+
+## Depois do manifesto
+
+O termo "ágil" se espalhou rapidamente. Scrum e XP se tornaram práticas comuns, com iterações curtas, entregas frequentes e equipes multidisciplinares, e influenciaram práticas posteriores como a integração e a entrega contínuas. O próprio sucesso trouxe críticas: certificações, pacotes de ferramentas e processos rígidos vendidos com o rótulo "ágil", que alguns signatários consideram contrários ao espírito original.
+
+O manifesto é um ponto de chegada de uma discussão iniciada décadas antes: como produzir software com qualidade quando o problema muda enquanto ele está sendo resolvido.
+
+## Linha do tempo
+
+:: 1968 | Conferência da OTAN sobre engenharia de software.
+:: Anos 1990 | Surgem Scrum, XP, DSDM e outros métodos leves.
+:: 11–13/02/2001 | Reunião em Snowbird e redação do manifesto.
+:: 2001 | Publicação dos doze princípios e criação da Agile Alliance.' WHERE slug = 'manifesto-agil';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('History: The Agile Manifesto', 'Jim Highsmith, agilemanifesto.org', 'Relato histórico', 2001, 'https://agilemanifesto.org/history.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'manifesto-agil' AND f.origem = 'texto' AND f.url = 'https://agilemanifesto.org/history.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Manifesto para o Desenvolvimento Ágil de Software', 'agilemanifesto.org', 'Documento original', 2001, 'https://agilemanifesto.org/iso/ptbr/manifesto.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'manifesto-agil' AND f.origem = 'texto' AND f.url = 'https://agilemanifesto.org/iso/ptbr/manifesto.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Writing The Agile Manifesto', 'Martin Fowler', 'Artigo', 2006, 'https://martinfowler.com/articles/agileStory.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'manifesto-agil' AND f.origem = 'texto' AND f.url = 'https://martinfowler.com/articles/agileStory.html' GROUP BY e.id;
+
+-- marco-civil-da-internet-lei-12-965
+UPDATE evento SET texto = '## Uma constituição para a internet
+
+No fim dos anos 2000, o Brasil discutia projetos de lei que tratavam a internet principalmente pelo ângulo criminal. Em reação, governo, pesquisadores e organizações da sociedade civil propuseram começar pelo outro lado: definir primeiro os **direitos** de quem usa a rede. A principal inspiração foram os [princípios aprovados pelo CGI.br em 2009](/evento/criacao-do-comite-gestor-da-internet-no-brasil-cgi-br).
+
+## Uma lei escrita em público
+
+O texto foi construído em um processo aberto, com consultas públicas pela internet, nas quais qualquer pessoa podia comentar cada artigo. Depois, tramitou no Congresso entre 2011 e 2014. A **Lei nº 12.965** foi sancionada em **23 de abril de 2014**, durante o NETmundial, encontro internacional sobre governança da internet realizado em São Paulo, e entrou em vigor 60 dias depois de publicada.
+
+## O que a lei garante
+
+[[interativo marco-civil]]
+
+Entre seus pontos centrais:
+
+- **neutralidade da rede**: quem transmite os dados deve tratar de forma igual todos os pacotes, sem distinção por conteúdo, origem, destino ou aplicação (art. 9º);
+- **privacidade**: inviolabilidade da intimidade e do sigilo das comunicações, e regras para a guarda de registros de conexão e de acesso a aplicações, que só podem ser entregues mediante ordem judicial;
+- **liberdade de expressão**: em regra, um provedor de aplicações só pode ser responsabilizado por conteúdo de terceiros se descumprir uma ordem judicial para removê-lo (art. 19).
+
+> **O artigo 19 no Supremo.** Em 26 de junho de 2025, o Supremo Tribunal Federal declarou o artigo 19 parcialmente inconstitucional, por 8 votos a 3. Para crimes e atos ilícitos em geral, as plataformas passaram a poder ser responsabilizadas a partir de notificação, sem ordem judicial prévia; para crimes contra a honra e serviços como mensagens privadas e e-mail, continua valendo a regra original. Em junho de 2026, a Corte concluiu o julgamento dos recursos e definiu que a nova interpretação vale para fatos posteriores à decisão de 2025, até que o Congresso atualize a lei.
+
+## Legado
+
+O Marco Civil se tornou referência internacional de legislação sobre direitos na internet. Ele já previa a proteção de dados pessoais, tema que ganhou lei própria quatro anos depois, com a [LGPD](/evento/lgpd-lei-13-709). A preocupação com a privacidade dos dados aparecia, em outra escala, até na [Política Nacional de Informática de 1984](/evento/lei-7-232-politica-nacional-de-informatica).
+
+## Linha do tempo
+
+:: 2009 | O CGI.br aprova os princípios para a governança e uso da internet.
+:: 2009–2010 | Consultas públicas on-line sobre o texto.
+:: 2011–2014 | Tramitação no Congresso.
+:: 23/04/2014 | Sanção da Lei nº 12.965, durante o NETmundial.
+:: 2018 | Aprovação da LGPD.
+:: 26/06/2025 | O STF declara o artigo 19 parcialmente inconstitucional.
+:: 06/2026 | O STF conclui o julgamento dos recursos sobre o tema.' WHERE slug = 'marco-civil-da-internet-lei-12-965';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 12.965, de 23 de abril de 2014 (Marco Civil da Internet)', 'Presidência da República', 'Lei', 2014, 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'marco-civil-da-internet-lei-12-965' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2014/lei/l12965.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('O CGI.br e o Marco Civil da Internet', 'CGI.br', 'Publicação institucional', NULL, 'https://cg.org.br/media/docs/publicacoes/4/CGI-e-o-Marco-Civil.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'marco-civil-da-internet-lei-12-965' AND f.origem = 'texto' AND f.url = 'https://cg.org.br/media/docs/publicacoes/4/CGI-e-o-Marco-Civil.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Princípios para a governança e uso da internet (Resolução CGI.br/RES/2009/003/P)', 'CGI.br', 'Resolução', 2009, 'https://www.cgi.br/resolucoes/documento/2009/003', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'marco-civil-da-internet-lei-12-965' AND f.origem = 'texto' AND f.url = 'https://www.cgi.br/resolucoes/documento/2009/003' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('STF define parâmetros para responsabilização de plataformas por conteúdos de terceiros', 'Supremo Tribunal Federal', 'Notícia oficial', 2025, 'https://noticias.stf.jus.br/postsnoticias/stf-define-parametros-para-responsabilizacao-de-plataformas-por-conteudos-de-terceiros', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'marco-civil-da-internet-lei-12-965' AND f.origem = 'texto' AND f.url = 'https://noticias.stf.jus.br/postsnoticias/stf-define-parametros-para-responsabilizacao-de-plataformas-por-conteudos-de-terceiros' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('STF decide que redes devem ser responsabilizadas por conteúdos ilegais', 'Agência Brasil', 'Reportagem', 2025, 'https://agenciabrasil.ebc.com.br/justica/noticia/2025-06/stf-decide-que-redes-devem-ser-responsabilizadas-por-conteudos-ilegais', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'marco-civil-da-internet-lei-12-965' AND f.origem = 'texto' AND f.url = 'https://agenciabrasil.ebc.com.br/justica/noticia/2025-06/stf-decide-que-redes-devem-ser-responsabilizadas-por-conteudos-ilegais' GROUP BY e.id;
+
+-- maritalk-e-sabia-maritaca-ai
+UPDATE evento SET texto = '## Modelos que pensam em inglês
+
+Os grandes modelos de linguagem que se popularizaram depois do [ChatGPT](/evento/lancamento-do-chatgpt) foram treinados com textos majoritariamente em inglês. Eles respondem em português, mas conhecem menos a cultura, as leis e o jeito de escrever do Brasil. Pesquisadores brasileiros passaram a defender modelos treinados com mais dados do país, mais úteis para tarefas locais, como reclamações de consumidores, declarações de imposto ou produtos bancários.
+
+## A Maritaca AI
+
+A **Maritaca AI** foi fundada em **2022** pelo engenheiro e cientista da computação **Rodrigo Nogueira**, com colegas do grupo de estudos em inteligência artificial da **Unicamp**, em Campinas. A empresa desenvolveu a família de modelos de linguagem **Sabiá**, voltados ao português brasileiro, e lançou em 2023 o **MariTalk**, um assistente de conversa apresentado na imprensa como um "ChatGPT brasileiro".
+
+[[interativo llm-treinamento]]
+
+> **"100% brasileiro"?** Segundo o Brazil Journal, os modelos Sabiá são proprietários e treinados em português, mas foram desenvolvidos a partir de um modelo-base de código aberto. Por isso, a própria reportagem evita chamá-los de inteiramente brasileiros: o que é nacional é o treinamento adicional e o foco no português.
+
+## O gargalo da computação
+
+Treinar modelos de linguagem exige enorme capacidade de processamento, concentrada em poucas empresas e países. Em 2024, Nogueira apontou dois obstáculos ao desenvolvimento de IA no Brasil: a falta de especialistas e, principalmente, a capacidade de computação, que chamou de "o grande gargalo". A empresa seguiu lançando novas versões, como o Sabiá-4 Thinking, voltado a tarefas de raciocínio.
+
+## Contexto
+
+A Maritaca faz parte de um movimento de modelos de linguagem brasileiros, ao lado da [Amazônia IA](/evento/amazonia-ia-widelabs). Todos se apoiam na arquitetura [Transformer](/evento/transformer-attention-is-all-you-need), de 2017. A discussão sobre soberania tecnológica que eles levantam lembra, em outro contexto, os debates da época da [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica).
+
+## Linha do tempo
+
+:: 2017 | Publicação da arquitetura Transformer.
+:: 2022 | Fundação da Maritaca AI.
+:: 11/2022 | Lançamento do ChatGPT.
+:: 2023 | Lançamento do MariTalk.
+:: 2024 | Debate sobre capacidade de computação para IA no Brasil.' WHERE slug = 'maritalk-e-sabia-maritaca-ai';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('IAs brasileiras começam a nascer; capacidade de computação é o grande gargalo', 'Brazil Journal', 'Reportagem', 2024, 'https://braziljournal.com/ias-brasileiras-comecam-a-nascer-capacidade-de-computacao-e-o-grande-gargalo', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'maritalk-e-sabia-maritaca-ai' AND f.origem = 'texto' AND f.url = 'https://braziljournal.com/ias-brasileiras-comecam-a-nascer-capacidade-de-computacao-e-o-grande-gargalo' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Mirando a OpenAI, pesquisadores da Unicamp desenvolvem ChatGPT e DALL-E brasileiros', 'SBT News', 'Reportagem', 2023, 'https://sbtnews.sbt.com.br/noticia/tecnologia/mirando-a-open-ai-pesquisadores-da-unicamp-desenvolvem-chat-gpt-e-dall-e-brasileiros', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'maritalk-e-sabia-maritaca-ai' AND f.origem = 'texto' AND f.url = 'https://sbtnews.sbt.com.br/noticia/tecnologia/mirando-a-open-ai-pesquisadores-da-unicamp-desenvolvem-chat-gpt-e-dall-e-brasileiros' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Maritaca AI lança Sabiá-4 Thinking, modelo de raciocínio brasileiro', 'Alura', 'Notícia', NULL, 'https://alura.com.br/noticias/maritaca-ai-lanca-sabia-4-thinking-modelo-raciocinio-brasileiro', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'maritalk-e-sabia-maritaca-ai' AND f.origem = 'texto' AND f.url = 'https://alura.com.br/noticias/maritaca-ai-lanca-sabia-4-thinking-modelo-raciocinio-brasileiro' GROUP BY e.id;
+
+-- ms-dos-e-ibm-pc
+UPDATE evento SET texto = '## A IBM entra no computador pessoal
+
+No fim dos anos 1970, o computador pessoal já existia, com máquinas como o Apple II, mas a IBM, maior fabricante de computadores do mundo, ainda não estava nesse mercado. Para lançar um produto rapidamente, a empresa montou o **IBM PC** com peças disponíveis no mercado, como o processador Intel 8088, e comprou de terceiros o software básico. O modelo 5150 foi apresentado em **12 de agosto de 1981**.
+
+[[imagem 1]]
+
+## Um sistema comprado e licenciado
+
+O sistema operacional veio da **Microsoft**. A empresa não tinha um sistema pronto: comprou da Seattle Computer Products o **86-DOS**, escrito por Tim Paterson, e o adaptou para o IBM PC. A IBM o vendeu como **PC DOS 1.0**, uma das três opções de sistema para a máquina. O ponto decisivo foi contratual: a Microsoft manteve o direito de licenciar o mesmo sistema, com o nome **MS-DOS**, para outros fabricantes.
+
+## Como era usar o DOS
+
+O DOS era um sistema de **linha de comando**: o usuário digitava comandos como `DIR`, para listar arquivos, ou `COPY`, para copiá-los, e o interpretador `COMMAND.COM` os executava. Era **monotarefa**, rodava um programa por vez e dava aos aplicativos acesso quase direto ao hardware. A primeira versão gravava disquetes de 160 KB; a versão 1.1 passou a usar os dois lados do disquete.
+
+[[interativo camadas-so]]
+
+## O padrão PC
+
+Como o projeto do IBM PC usava peças comuns, outras empresas começaram a fabricar computadores compatíveis. Todos precisavam do mesmo sistema operacional, e a Microsoft o licenciava a todos. Com isso, o MS-DOS se tornou o padrão dos computadores pessoais nos anos 1980, e um enorme mercado de programas para PC se formou em torno dele: planilhas, editores de texto, jogos, bancos de dados. As primeiras versões do Windows funcionavam por cima do DOS.
+
+> **Hardware aberto, software licenciado.** A lição do IBM PC marcou a indústria: quem controlou o padrão de software, e não o fabricante da máquina, ficou com a maior parte do valor.
+
+## E no Brasil?
+
+Na década de 1980, a reserva de mercado da [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica) restringia a importação de computadores. Fabricantes brasileiros produziram máquinas compatíveis com o IBM PC, e o DOS e seus programas circularam amplamente no país. A proteção desses programas foi um dos temas da [Lei do Software de 1987](/evento/lei-7-646-lei-do-software-de-1987).
+
+## Linha do tempo
+
+:: 1980 | Tim Paterson escreve o 86-DOS, na Seattle Computer Products.
+:: 12/08/1981 | Lançamento do IBM PC 5150, com o PC DOS 1.0.
+:: 1982 | DOS 1.1, com suporte a disquetes de dupla face.
+:: Anos 1980 | Fabricantes de compatíveis licenciam o MS-DOS.
+:: 2014 | A Microsoft publica o código-fonte de versões antigas do MS-DOS.' WHERE slug = 'ms-dos-e-ibm-pc';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('MS-DOS turns 30', 'The Register', 'Reportagem', 2011, 'https://theregister.com/2011/07/27/ms_dos_turns_30', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'ms-dos-e-ibm-pc' AND f.origem = 'texto' AND f.url = 'https://theregister.com/2011/07/27/ms_dos_turns_30' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('DOS 1.0 and 1.1', 'OS/2 Museum', 'Artigo de referência', NULL, 'https://www.os2museum.com/wp/dos/dos-1-0-and-1-1/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'ms-dos-e-ibm-pc' AND f.origem = 'texto' AND f.url = 'https://www.os2museum.com/wp/dos/dos-1-0-and-1-1/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('MS-DOS', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/MS-DOS', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'ms-dos-e-ibm-pc' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/MS-DOS' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('IBM Personal Computer', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/IBM_Personal_Computer', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'ms-dos-e-ibm-pc' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/IBM_Personal_Computer' GROUP BY e.id;
+
+-- nap-montador-assembler-para-o-ibm-1130-puc-rio
+UPDATE evento SET texto = '## O computador das universidades
+
+Lançado pela IBM em fevereiro de 1965, o **IBM 1130** era o computador mais barato da empresa naquele momento. Cabia em uma mesa, tinha disco removível e vinha com um sistema operacional simples e um compilador FORTRAN. Por isso se espalhou por universidades do mundo todo, inclusive do Brasil: a PUC-Rio, a COPPE/UFRJ, o ITA e a USP de São Carlos, entre outras, tiveram o seu.
+
+[[imagem 1]]
+
+## O que faz um montador
+
+Um **montador** (*assembler*) traduz a linguagem de montagem, em que cada linha corresponde a uma instrução da máquina escrita com abreviações, para os códigos numéricos que o processador executa. É a ferramenta mais próxima do hardware em um sistema de programação.
+
+[[interativo compilacao]]
+
+## A dissertação
+
+Em dezembro de 1970, Frederico Guilherme de Carvalho apresentou na PUC-Rio a dissertação **"NAP: um montador de linguagem Assembler para o computador IBM 1130"**, orientada por Mario Aloysio Telles Ribeiro. Segundo o resumo do Departamento de Informática, o NAP tinha quatro objetivos:
+
+- montar programas **mais rapidamente** que o montador original da IBM;
+- oferecer recursos que **reduzissem o esforço de programação**, como literais e algumas macros predefinidas;
+- ser **fácil de ampliar**, graças a um projeto modular em fases;
+- servir de **linguagem intermediária** para novos compiladores do IBM 1130.
+
+O resumo informa que o NAP montava os programas **cerca de 15% mais rápido** que o montador da IBM e que o código-fonte estava disponível para ser ligado a novos compiladores.
+
+> **Competindo com o fabricante.** Escrever uma ferramenta mais rápida do que a fornecida pela própria IBM, para a mesma máquina, era uma demonstração do domínio técnico que os mestrados brasileiros já tinham no início dos anos 1970.
+
+## No mesmo computador
+
+O IBM 1130 foi o ponto de partida de vários outros trabalhos brasileiros de software de sistema, como o [COPPEFOR](/evento/coppefor-compilador-fortran-residente-da-coppe-ufrj) e o [compilador SNOBOL](/evento/compilador-snobol-para-o-ibm-1130-coppe-ufrj), na COPPE/UFRJ, e o [BASIC do ITA](/evento/basic-para-o-ibm-1130-ita).
+
+## Linha do tempo
+
+:: 02/1965 | A IBM lança o 1130.
+:: 03/1968 | Começa o mestrado em Informática da PUC-Rio.
+:: 12/1970 | Apresentação da dissertação sobre o montador NAP.' WHERE slug = 'nap-montador-assembler-para-o-ibm-1130-puc-rio';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Resumos de dissertações 1969–1973', 'Departamento de Informática da PUC-Rio', 'Documento institucional', NULL, 'https://bib-di.inf.puc-rio.br/ftp/pub/docs/theses/ABSTRACTS69-73', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'nap-montador-assembler-para-o-ibm-1130-puc-rio' AND f.origem = 'texto' AND f.url = 'https://bib-di.inf.puc-rio.br/ftp/pub/docs/theses/ABSTRACTS69-73' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História do Departamento de Informática', 'Departamento de Informática da PUC-Rio', 'Página institucional', NULL, 'https://www.inf.puc-rio.br/en/?p=130', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'nap-montador-assembler-para-o-ibm-1130-puc-rio' AND f.origem = 'texto' AND f.url = 'https://www.inf.puc-rio.br/en/?p=130' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('IBM 1130', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/IBM_1130', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'nap-montador-assembler-para-o-ibm-1130-puc-rio' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/IBM_1130' GROUP BY e.id;
+
 -- note-g-de-ada-lovelace
 UPDATE evento SET texto = '## Contexto
 
@@ -532,6 +1811,92 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'note-g-de-ada-lovelace' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Analytical_engine' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Babbage''s Analytical Engine, 1834-1871 (Trial model)', 'Science Museum Group', 'Acervo de museu', NULL, 'https://collection.sciencemuseumgroup.org.uk/objects/co62245/', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'note-g-de-ada-lovelace' AND f.origem = 'texto' AND f.url = 'https://collection.sciencemuseumgroup.org.uk/objects/co62245/' GROUP BY e.id;
+
+-- open-banking-e-open-finance-no-brasil
+UPDATE evento SET texto = '## De quem são os dados bancários?
+
+Tradicionalmente, o histórico de um cliente, como movimentações, salário, pagamentos em dia, ficava preso ao banco onde ele tinha conta. Para conseguir uma oferta melhor em outra instituição, era preciso começar do zero. A ideia do **open banking** é inverter essa lógica: os dados pertencem ao cliente, que pode autorizar seu compartilhamento com outras instituições.
+
+## As fases
+
+O **Banco Central** iniciou a implementação do **Open Banking** em **1º de fevereiro de 2021**, em quatro fases:
+
+- na primeira, as instituições publicaram, de forma padronizada, informações sobre si mesmas, como canais de atendimento, produtos e tarifas, ainda sem dados de clientes;
+- nas fases seguintes, passou a ser possível compartilhar dados cadastrais e de transações dos clientes, com autorização, e iniciar pagamentos a partir de outras instituições;
+- a quarta fase, em **15 de dezembro de 2021**, ampliou o escopo para outros serviços financeiros, como investimentos, seguros e previdência, marcando a migração para o **Open Finance**.
+
+[[interativo open-finance]]
+
+> **Consentimento é a chave.** Nenhum dado é compartilhado sem autorização do cliente, dada pelo aplicativo da instituição, com finalidade e prazo definidos, e que pode ser revogada a qualquer momento.
+
+## Como funciona
+
+Por trás do Open Finance há **APIs** padronizadas: interfaces de programação pelas quais os sistemas de uma instituição pedem e recebem dados de outra, de forma segura, depois do consentimento do cliente. É um exemplo de infraestrutura definida por regras e padrões técnicos comuns, como o [Pix](/evento/pix), também coordenado pelo Banco Central.
+
+## Por que importa
+
+O Open Finance faz parte de uma agenda do Banco Central para aumentar a concorrência no sistema financeiro e reduzir custos, que inclui o Pix e favoreceu o crescimento de bancos digitais como o [Nubank](/evento/fundacao-do-nubank). Ele também mostra a importância da proteção de dados prevista na [LGPD](/evento/lgpd-lei-13-709).
+
+## Linha do tempo
+
+:: 11/2020 | Lançamento do Pix.
+:: 01/02/2021 | Começa a primeira fase do Open Banking.
+:: 2021 | Fases de compartilhamento de dados de clientes e de iniciação de pagamentos.
+:: 15/12/2021 | Quarta fase: início da migração para o Open Finance.' WHERE slug = 'open-banking-e-open-finance-no-brasil';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('BC lança 1ª fase do Open Banking e projeta funcionamento pleno até o fim do ano', 'IstoÉ', 'Reportagem', 2021, 'https://istoe.com.br/bc-lanca-1a-fase-do-open-banking-e-projeta-funcionamento-pleno-ate-o-fim-do-ano/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'open-banking-e-open-finance-no-brasil' AND f.origem = 'texto' AND f.url = 'https://istoe.com.br/bc-lanca-1a-fase-do-open-banking-e-projeta-funcionamento-pleno-ate-o-fim-do-ano/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Open banking: 1ª fase começa nesta segunda, sem compartilhamento de dados', 'Olhar Digital', 'Reportagem', 2021, 'https://olhardigital.com.br/2021/02/01/noticias/open-banking-1a-fase-comeca-nesta-segunda-sem-compartilhamento-de-dados/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'open-banking-e-open-finance-no-brasil' AND f.origem = 'texto' AND f.url = 'https://olhardigital.com.br/2021/02/01/noticias/open-banking-1a-fase-comeca-nesta-segunda-sem-compartilhamento-de-dados/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Começa hoje quarta fase do open banking', 'Agência Brasil', 'Reportagem', 2021, 'https://agenciabrasil.ebc.com.br/economia/noticia/2021-12/comeca-hoje-quarta-fase-do-open-banking', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'open-banking-e-open-finance-no-brasil' AND f.origem = 'texto' AND f.url = 'https://agenciabrasil.ebc.com.br/economia/noticia/2021-12/comeca-hoje-quarta-fase-do-open-banking' GROUP BY e.id;
+
+-- patinho-feio
+UPDATE evento SET texto = '## Uma turma de pós-graduação e um desafio
+
+Em 1971, o norte-americano **Glen Langdon Jr.**, que havia trabalhado na IBM Brasil, propôs um desafio à primeira turma da disciplina **Arquitetura de Computadores** da pós-graduação em Engenharia Elétrica da Escola Politécnica da USP: projetar e construir um computador. Eram 18 alunos. Como quase nada era fabricado no país, eles tiveram de projetar o hardware, o software e as interfaces com os periféricos, e até montar uma oficina de circuitos impressos.
+
+O trabalho aproveitava a experiência do **Laboratório de Sistemas Digitais (LSD)**, criado em 1968 para abrigar um IBM 1620 cedido pela própria USP, que os pesquisadores desmontaram e remontaram para entender seu funcionamento.
+
+## O nome
+
+A Unicamp tinha anunciado um convênio com a Marinha para construir um computador chamado **Cisne Branco**. O mestrando Paulo Wanderlei Patullo brincou que, na USP, estavam fazendo o **Patinho Feio**, que um dia viraria cisne. O apelido ficou.
+
+[[imagem 1]]
+
+## 24 de julho de 1972
+
+O computador foi inaugurado em 24 de julho de 1972, com a presença do governador Laudo Natel, do reitor Miguel Reale e de um bispo, que abençoou a máquina. A demonstração não aconteceu como planejado: um fotógrafo pisou num cabo, desligou o computador, e foi preciso um bom tempo para religá-lo.
+
+O Patinho Feio era um **minicomputador de 8 bits**, com cerca de 100 kg e 1 metro de altura, cerca de 450 circuitos integrados distribuídos em 45 placas e **memória de núcleos de ferrite** de 4.096 palavras de 8 bits. Era programado em linguagem de montagem.
+
+[[interativo programa-armazenado]]
+
+> **"Primeiro computador brasileiro".** O título se refere ao primeiro computador projetado e construído no país. Máquinas importadas, como o [Univac 120](/evento/univac-120-em-sao-paulo-1957) e o [B-205](/evento/b-205-na-puc-rio), funcionavam aqui desde os anos 1950. Sobre a Marinha, as fontes divergem: o governo federal associa o projeto à vontade da Marinha de substituir os computadores ingleses Ferranti de suas fragatas; a revista da FAPESP liga a encomenda da Marinha ao projeto seguinte, o G-10.
+
+## O que veio depois
+
+O Patinho Feio serviu de base para o **G-10**, construído pela Poli-USP com a PUC-Rio sob encomenda da Marinha, que por sua vez foi o protótipo do **MC 500**, o primeiro computador comercial lançado pela estatal Cobra, criada em 1974. Dessa linhagem saiu o [Cobra 530](/evento/sod-sistema-operacional-da-cobra-para-o-cobra-530). Ex-alunos fundaram a Scopus Tecnologia, em 1975, e outros foram trabalhar na Itautec.
+
+O maior legado, segundo os próprios participantes, foi formar uma geração de professores que ensinava o que tinha construído, e não apenas o que tinha lido.
+
+## Linha do tempo
+
+:: 1968 | Criação do Laboratório de Sistemas Digitais da Poli-USP.
+:: 1971 | Glen Langdon propõe o projeto à turma de Arquitetura de Computadores.
+:: 24/07/1972 | Inauguração do Patinho Feio.
+:: Anos 1970 | G-10, em parceria com a PUC-Rio e sob encomenda da Marinha.
+:: 1974 | Criação da Cobra.
+:: 2022 | A Poli-USP comemora os 50 anos do computador.' WHERE slug = 'patinho-feio';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('O legado do Patinho Feio', 'Domingos Zaparolli, Revista Pesquisa FAPESP, ed. 322', 'Reportagem', 2022, 'https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'patinho-feio' AND f.origem = 'texto' AND f.url = 'https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Patinho Feio completa 30 anos', 'Revista Pesquisa FAPESP', 'Reportagem', 2002, 'https://revistapesquisa.fapesp.br/patinho-feio-completa-30-anos', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'patinho-feio' AND f.origem = 'texto' AND f.url = 'https://revistapesquisa.fapesp.br/patinho-feio-completa-30-anos' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Poli-USP comemora os 50 anos do Patinho Feio, primeiro computador brasileiro', 'PCS, Escola Politécnica da USP', 'Notícia institucional', 2022, 'https://pcs.usp.br/blog/2022/09/26/poli-usp-comemora-os-50-anos-do-patinho-feio-primeiro-computador-brasileiro', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'patinho-feio' AND f.origem = 'texto' AND f.url = 'https://pcs.usp.br/blog/2022/09/26/poli-usp-comemora-os-50-anos-do-patinho-feio-primeiro-computador-brasileiro' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Fifty years ago, the first computer designed and built in Brazil was presented', 'Governo do Brasil (gov.br)', 'Notícia oficial', 2022, 'https://www.gov.br/en/government-of-brazil/latest-news/2022/fifty-years-ago-the-first-computer-designed-and-built-in-brazil-was-presented', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'patinho-feio' AND f.origem = 'texto' AND f.url = 'https://www.gov.br/en/government-of-brazil/latest-news/2022/fifty-years-ago-the-first-computer-designed-and-built-in-brazil-was-presented' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('O Patinho Feio como construção sociotécnica', 'Marcia de Oliveira Cardoso, ANPUH', 'Artigo acadêmico', 2003, 'https://anpuh.org.br/uploads/anais-simposios/pdf/2019-01/1548177543_5d2764576adba02b844ecacc36596a39.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'patinho-feio' AND f.origem = 'texto' AND f.url = 'https://anpuh.org.br/uploads/anais-simposios/pdf/2019-01/1548177543_5d2764576adba02b844ecacc36596a39.pdf' GROUP BY e.id;
 
 -- pix
 UPDATE evento SET texto = '## Antes do Pix
@@ -589,6 +1954,210 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://metropoles.com/brasil/pix-bate-recorde-em-2025-e-movimenta-r-354-trilhoes' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Pix completa 6 anos e supera 1 bilhão de chaves cadastradas', 'SBT News', 'Reportagem', 2026, 'https://sbtnews.sbt.com.br/noticia/economia/pix-completa-6-anos-e-supera-1-bilhao-de-chaves-cadastradas', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://sbtnews.sbt.com.br/noticia/economia/pix-completa-6-anos-e-supera-1-bilhao-de-chaves-cadastradas' GROUP BY e.id;
+
+-- plankalkul-konrad-zuse
+UPDATE evento SET texto = '## Um engenheiro isolado em Berlim
+
+Konrad Zuse era engenheiro civil e trabalhava fazendo cálculos de estruturas, uma tarefa longa e repetitiva. Para se livrar dela, passou a construir máquinas de calcular no apartamento dos pais, em Berlim. Em 12 de maio de 1941 ficou pronta a **Z3**, uma máquina eletromecânica com cerca de 2.400 relés, controlada por programa. Entre 1936 e 1945, Zuse trabalhou quase sem contato com os pesquisadores de outros países, em plena guerra.
+
+[[imagem 1]]
+
+As máquinas de Zuse liam as instruções em fita perfurada, uma depois da outra. Faltava uma forma de escrever programas em um nível mais próximo do problema do que das operações da máquina. É dessa necessidade que nasce o Plankalkül.
+
+## O "cálculo de planos"
+
+Entre 1942 e 1945, Zuse projetou o **Plankalkül** (algo como "cálculo de planos"), considerado a primeira linguagem de programação de alto nível concebida para um computador. Em 1945, descreveu a linguagem em um manuscrito que não chegou a ser publicado; com o fim da guerra e a destruição da maior parte de suas máquinas, o trabalho ficou sem continuidade. Um artigo curto saiu em 1948, sem grande repercussão.
+
+Em Plankalkül, um programa é formado por **planos**: blocos que recebem valores de entrada, fazem operações e devolvem resultados, como as funções das linguagens atuais. A linguagem já tinha:
+
+- **atribuição** de valores a variáveis;
+- **condições** e **laços de repetição**;
+- **tipos de dados compostos**, montados a partir de um único tipo primitivo, o bit (o "valor sim ou não");
+- **vetores e estruturas**, além de números em ponto flutuante.
+
+Como exemplo de uso, Zuse começou em 1942 a escrever em Plankalkül um programa para jogar xadrez.
+
+> **Uma notação no papel.** Zuse nunca implementou o Plankalkül em nenhuma de suas máquinas da série Z. A linguagem existiu por décadas apenas como notação escrita, com uma grafia bidimensional, em que índices e tipos ficavam em linhas abaixo das variáveis.
+
+## Redescoberta
+
+O texto completo foi publicado com comentários em 1972. No mesmo ano, Friedrich L. Bauer e Hans Wössner analisaram a linguagem na revista *Communications of the ACM* e se disseram surpresos com o quanto ela já continha recursos comuns às linguagens de programação da época. O primeiro compilador foi feito por Joachim Hohmann, em sua tese de 1975. Outras implementações independentes vieram em 1998 e em 2000, esta na Universidade Livre de Berlim.
+
+## Lugar na história
+
+O Plankalkül não influenciou diretamente as linguagens que se espalharam nos anos 1950: quando foi conhecido de forma ampla, o [FORTRAN](/evento/fortran) e o [COBOL](/evento/cobol-codasyl) já eram usados no mundo todo. Seu valor histórico está em mostrar que, ainda nos anos 1940, a ideia de uma linguagem independente das instruções da máquina já tinha sido formulada. Ele divide esse período de fundamentos com a [Nota G de Ada Lovelace](/evento/note-g-de-ada-lovelace), com o artigo de [Turing sobre computabilidade](/evento/turing-on-computable-numbers) e com o [relatório do EDVAC](/evento/first-draft-of-a-report-on-the-edvac), trabalhos feitos de forma independente uns dos outros.
+
+## Linha do tempo
+
+:: 1941 | Zuse conclui a Z3, em Berlim.
+:: 1942–1945 | Projeto do Plankalkül; começa um programa de xadrez na linguagem.
+:: 1945 | Descrição completa em manuscrito não publicado.
+:: 1948 | Artigo curto sobre a linguagem.
+:: 1972 | Publicação comentada e análise de Bauer e Wössner.
+:: 1975 | Primeiro compilador, na tese de Joachim Hohmann.
+:: 2000 | Implementação na Universidade Livre de Berlim.' WHERE slug = 'plankalkul-konrad-zuse';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The "Plankalkül" of Konrad Zuse: A Forerunner of Today''s Programming Languages', 'F. L. Bauer; H. Wössner', 'Artigo acadêmico (Communications of the ACM)', 1972, 'https://web.njit.edu/~evank/download/plankalkul.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plankalkul-konrad-zuse' AND f.origem = 'texto' AND f.url = 'https://web.njit.edu/~evank/download/plankalkul.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Plankalkül', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/Plankalk%C3%BCl', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plankalkul-konrad-zuse' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Plankalk%C3%BCl' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Plankalkül (trabalho de conclusão sobre a linguagem e sua implementação de 2000)', 'Bram Bruines, Radboud Universiteit', 'Trabalho acadêmico', 2010, 'https://www.cs.ru.nl/bachelors-theses/2010/Bram_Bruines___0213837___Plankalkul.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plankalkul-konrad-zuse' AND f.origem = 'texto' AND f.url = 'https://www.cs.ru.nl/bachelors-theses/2010/Bram_Bruines___0213837___Plankalkul.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Key Contributions of Konrad Zuse to the History of Computer Design and Software', 'HistoryofInformation.com', 'Artigo de referência', NULL, 'https://www.historyofinformation.com/detail.php?id=613', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plankalkul-konrad-zuse' AND f.origem = 'texto' AND f.url = 'https://www.historyofinformation.com/detail.php?id=613' GROUP BY e.id;
+
+-- plataforma-lattes-curriculo-lattes
+UPDATE evento SET texto = '## Um currículo para cada agência
+
+Até o fim dos anos 1990, pesquisadores brasileiros preenchiam currículos diferentes para cada agência de fomento, universidade ou programa de pós-graduação. Os dados não conversavam entre si, e avaliar a produção científica do país exigia reunir informações espalhadas.
+
+## O Currículo Lattes
+
+Em **agosto de 1999**, o **CNPq** lançou o **Currículo Lattes**, um formulário padronizado de currículo que integrava os modelos existentes. O sistema foi desenvolvido por grupos da UFSC (Stela) e da UFPE (C.E.S.A.R.), com a empresa Multisoft e técnicos do CNPq. Ele deu origem à **Plataforma Lattes**, que reúne também diretórios de grupos de pesquisa e de instituições.
+
+O nome homenageia o físico brasileiro **César Lattes**, um dos descobridores do méson pi.
+
+[[interativo lattes-base]]
+
+> **Um banco de dados nacional.** Ao concentrar os currículos em um só sistema, a plataforma passou a ser usada em seleções, concessão de bolsas, avaliação de programas de pós-graduação e estudos sobre a ciência brasileira.
+
+## Crescimento e exportação
+
+Em 2007, a plataforma já tinha superado **1 milhão de currículos**, com cerca de 4 mil instituições cadastradas. O CNPq passou a licenciar o software gratuitamente para países da América Latina, com consultoria técnica; Colômbia, Equador, Chile, Peru, Argentina, Portugal e Moçambique tiveram integrações com o sistema.
+
+## Fragilidade e importância
+
+Em 2021, uma pane nos servidores do CNPq deixou a plataforma fora do ar por vários dias e acendeu um debate sobre a manutenção de infraestruturas digitais públicas. O episódio, noticiado pela imprensa como um "apagão de dados", mostrou quanto a pesquisa brasileira passou a depender desse sistema.
+
+## Linha do tempo
+
+:: 08/1999 | O CNPq lança o Currículo Lattes.
+:: 2007 | A plataforma passa de 1 milhão de currículos.
+:: 2021 | Pane deixa a plataforma fora do ar por vários dias.' WHERE slug = 'plataforma-lattes-curriculo-lattes';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lattes ultrapassa 1 milhão de currículos', 'Agência FAPESP', 'Notícia', 2007, 'https://agencia.fapesp.br/lattes-ultrapassa-1-milhao-de-curriculos/7650', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plataforma-lattes-curriculo-lattes' AND f.origem = 'texto' AND f.url = 'https://agencia.fapesp.br/lattes-ultrapassa-1-milhao-de-curriculos/7650' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Mudanças na Plataforma Lattes (com base em Santos, 2018)', 'UECE', 'Documento acadêmico', 2019, 'https://uece.br/ppsacwp/wp-content/uploads/sites/37/2019/05/UECE_Mudanças-na-Plataforma-Lattes.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plataforma-lattes-curriculo-lattes' AND f.origem = 'texto' AND f.url = 'https://uece.br/ppsacwp/wp-content/uploads/sites/37/2019/05/UECE_Mudanças-na-Plataforma-Lattes.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Em meio a apagão de dados, entenda o que é o Currículo Lattes', 'Exame', 'Reportagem', NULL, 'https://exame.com/bussola/em-meio-a-apagao-de-dados-entenda-o-que-e-o-curriculo-lattes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plataforma-lattes-curriculo-lattes' AND f.origem = 'texto' AND f.url = 'https://exame.com/bussola/em-meio-a-apagao-de-dados-entenda-o-que-e-o-curriculo-lattes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Plataforma Lattes (LAWCC 2015)', 'CLEI', 'Artigo acadêmico', 2015, 'https://clei.org/LAWCC/lawcc2015/145849.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plataforma-lattes-curriculo-lattes' AND f.origem = 'texto' AND f.url = 'https://clei.org/LAWCC/lawcc2015/145849.pdf' GROUP BY e.id;
+
+-- plurix-sistema-operacional-tipo-unix-do-nce-ufrj
+UPDATE evento SET texto = '## O UNIX que não se podia licenciar
+
+Desde meados dos anos 1970, pesquisadores brasileiros que faziam doutorado no exterior voltavam acostumados ao [Unix](/evento/unix). Queriam o mesmo ambiente no Brasil, mas o licenciamento junto à AT&T, dona do sistema, não foi possível. Ao mesmo tempo, a [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica) incentivava o desenvolvimento de tecnologia no país.
+
+## O PLURIX
+
+Em **1982**, o NCE/UFRJ decidiu construir uma alternativa nacional: o **PLURIX**, um sistema operacional compatível com o UNIX no nível do usuário, feito sem o código da AT&T. O projeto foi coordenado por **Newton Faller**, com liderança técnica de **Pedro Salenbauch**, e desenvolvido junto com o **PEGASUS-32X**, um supermicrocomputador projetado para processamento paralelo, com processadores da família Motorola 68000. O primeiro protótipo funcional ficou pronto em **1984**.
+
+[[interativo linhagem-unix]]
+
+Duas características chamam atenção:
+
+- o PLURIX partiu do comportamento do **UNIX versão 7** e depois foi adaptado em direção à compatibilidade com o **System V**;
+- foi projetado para **multiprocessamento simétrico**, com vários processadores trabalhando em pé de igualdade, algo pouco comum naquela época.
+
+O sistema foi licenciado a empresas brasileiras, entre elas a Embracomp.
+
+> **Compatível, mas não copiado.** Ser "compatível no nível do usuário" significa que os comandos e programas se comportam como no UNIX, mesmo com o código interno escrito do zero.
+
+## Descendentes
+
+O PLURIX deu origem a dois sistemas. O **MULPLIX**, adaptado ao multiprocessador científico MULTIPLUS, do próprio NCE, teve a primeira versão operacional em novembro de 1991. O [TROPIX](/evento/tropix-sistema-operacional-do-nce-ufrj-para-pcs) levou a mesma base aos computadores pessoais. Na indústria, a Cobra seguiu um caminho paralelo com o [SOX](/evento/sox-sistema-operacional-da-cobra-compativel-com-unix).
+
+## Linha do tempo
+
+:: Meados dos anos 1970 | Pesquisadores brasileiros conhecem o UNIX no exterior.
+:: 1982 | O NCE inicia o PLURIX, com o PEGASUS-32X.
+:: 1984 | Primeiro protótipo funcional.
+:: 1989 | Faller e Salenbauch publicam artigo sobre o sistema.
+:: 11/1991 | Primeira versão do MULPLIX.' WHERE slug = 'plurix-sistema-operacional-tipo-unix-do-nce-ufrj';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plurix-sistema-operacional-tipo-unix-do-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/wics/article/view/43201' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Projeto Memória NCE/UFRJ: década de 1980', 'NCE/UFRJ', 'Página institucional', NULL, 'https://memoria.nce.ufrj.br/decadas/1980-2/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plurix-sistema-operacional-tipo-unix-do-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://memoria.nce.ufrj.br/decadas/1980-2/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ícones da Computação', 'NCE/UFRJ', 'Página institucional', NULL, 'https://memoria.nce.ufrj.br/icones-da-computacao/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plurix-sistema-operacional-tipo-unix-do-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://memoria.nce.ufrj.br/icones-da-computacao/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('PLURIX: a multiprocessing Unix-like operating system', 'N. Faller; P. Salenbauch', 'Artigo acadêmico', 1989, 'https://semanticscholar.org/topic/Plurix/536060', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'plurix-sistema-operacional-tipo-unix-do-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://semanticscholar.org/topic/Plurix/536060' GROUP BY e.id;
+
+-- primeira-conexao-do-brasil-a-internet
+UPDATE evento SET texto = '## Antes da internet, a Bitnet
+
+No fim dos anos 1980, cientistas brasileiros precisavam trocar mensagens e arquivos com colegas do exterior. Em agosto de 1988, a **FAPESP** estabeleceu sua primeira ligação internacional, com o **Fermilab**, laboratório de física de altas energias em Illinois, nos Estados Unidos. Em outubro do mesmo ano, a rede acadêmica paulista **ANSP** se tornou a primeira da América do Sul a entrar na **Bitnet**, uma rede de universidades que já permitia correio eletrônico, mas ainda não usava os protocolos da internet. O Laboratório Nacional de Computação Científica (LNCC), no Rio, também se conectou à Bitnet em 1988.
+
+Em 1989, o CNPq criou a **Rede Nacional de Pesquisas (RNP)** para interligar as redes acadêmicas dos estados.
+
+## Os primeiros pacotes
+
+Em **janeiro de 1991**, os primeiros sinais da internet, com o protocolo **TCP/IP**, chegaram a um computador da FAPESP, durante o recesso de fim de ano da fundação. A ligação usava a mesma linha dedicada até o Fermilab, a uma velocidade de **9.600 bits por segundo**. Em fevereiro, a ANSP foi registrada como a primeira rede brasileira conectada à internet.
+
+[[interativo rede-1991]]
+
+O software que tornou isso possível foi o **Multinet**, comprado da empresa norte-americana TGV e instalado em um computador VAX, da Digital. Ele fazia o papel de um roteador. Quem o instalou e testou os primeiros pacotes foi **Joseph Moussa**, especialista em software da rede ANSP. **Demi Getschko**, então superintendente de processamento de dados da FAPESP, que já tinha cuidado do [registro do domínio .br](/evento/registro-do-dominio-br), comandava a área.
+
+> **Toda a internet do país em uma linha.** Até 1994, a linha da FAPESP com o Fermilab levou todo o tráfego da internet brasileira com o exterior. A 9.600 bits por segundo, uma foto de celular atual levaria vários minutos para passar.
+
+## Da rede acadêmica à rede de todos
+
+Durante a Rio-92, a conferência das Nações Unidas sobre meio ambiente, foram montadas duas ligações internacionais de 64 kbps, na UFRJ e na FAPESP, e o Ibase operou um serviço de mensagens para as organizações da sociedade civil. Em 1995 começou a [internet comercial no Brasil](/evento/inicio-da-internet-comercial-no-brasil), e a rede deixou de ser exclusiva das universidades. A [World Wide Web](/evento/world-wide-web), anunciada no CERN no mesmo ano da conexão da FAPESP, foi a aplicação que levou essa rede ao grande público.
+
+## Linha do tempo
+
+:: 08/1988 | Primeira ligação internacional da FAPESP, com o Fermilab.
+:: 10/1988 | A ANSP entra na Bitnet.
+:: 1989 | O CNPq cria a RNP.
+:: 01/1991 | Os primeiros pacotes da internet chegam à FAPESP.
+:: 1992 | Ligações especiais para a Rio-92.
+:: 1994 | Fim da exclusividade da linha com o Fermilab no tráfego internacional.
+:: 1995 | Início da internet comercial.' WHERE slug = 'primeira-conexao-do-brasil-a-internet';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Primórdios da rede', 'Revista Pesquisa FAPESP', 'Reportagem', NULL, 'https://revistapesquisa.fapesp.br/primórdios-da-rede_/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'primeira-conexao-do-brasil-a-internet' AND f.origem = 'texto' AND f.url = 'https://revistapesquisa.fapesp.br/primórdios-da-rede_/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Um caminho para o mundo', 'Revista Pesquisa FAPESP', 'Reportagem', NULL, 'https://revistapesquisa.fapesp.br/um-caminho-para-o-mundo/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'primeira-conexao-do-brasil-a-internet' AND f.origem = 'texto' AND f.url = 'https://revistapesquisa.fapesp.br/um-caminho-para-o-mundo/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Um brasileiro no Hall da Fama da Internet', 'Agência FAPESP', 'Notícia', 2014, 'https://agencia.fapesp.br/um-brasileiro-no-hall-da-fama-da-internet/18915', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'primeira-conexao-do-brasil-a-internet' AND f.origem = 'texto' AND f.url = 'https://agencia.fapesp.br/um-brasileiro-no-hall-da-fama-da-internet/18915' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Internet: conceitos, histórico, impactos', 'Demi Getschko, CGI.br', 'Apresentação institucional', 2021, 'https://cgi.br/media/atas/pdf/2021-03-19-Historico-NIC-Demi.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'primeira-conexao-do-brasil-a-internet' AND f.origem = 'texto' AND f.url = 'https://cgi.br/media/atas/pdf/2021-03-19-Historico-NIC-Demi.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('History behind the 20 years of commercial internet in Brazil', 'RNP', 'Notícia institucional', 2015, 'https://rnp.br/en/news/history-behind-20-years-commercial-internet-brazil', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'primeira-conexao-do-brasil-a-internet' AND f.origem = 'texto' AND f.url = 'https://rnp.br/en/news/history-behind-20-years-commercial-internet-brazil' GROUP BY e.id;
+
+-- programa-em-fortran-publicado-como-apendice-de-artigo-cientifico
+UPDATE evento SET texto = '## O computador entra no laboratório
+
+No começo dos anos 1960, poucos cientistas brasileiros tinham acesso a um computador. Em São Paulo, a principal máquina para uso científico era o **IBM 1620** da USP, instalado em 1962 no Centro de Cálculo Numérico da Escola Politécnica. Pesquisadores de outras cidades viajavam até lá para sessões de cerca de duas horas, e a procura cresceu rapidamente.
+
+## Um programa como parte do artigo
+
+Em 1965, a revista ***Ciência e Cultura***, da Sociedade Brasileira para o Progresso da Ciência (SBPC), publicou no volume 17, número 4, o artigo **"Estimativa do efeito genético dos casamentos consanguíneos"**. O estudo era de Ademar Freire-Maia e Newton Freire-Maia, da Faculdade de Ciências Médicas e Biológicas de Botucatu e do Laboratório de Genética Humana da Universidade do Paraná.
+
+O artigo trazia um **apêndice** assinado por **Ivan Jelinek Kantor**: um **programa em FORTRAN**, executado em um computador IBM 1620, que estimava a **carga genética** revelada pelos casamentos entre parentes. Ao publicar o código, os autores permitiam que outros pesquisadores o reutilizassem em seus próprios trabalhos.
+
+[[imagem 1]]
+
+> **Código como resultado científico.** Hoje, publicar o código junto com o artigo é uma prática recomendada para que outros possam conferir e repetir os resultados. Em 1965, ver um programa impresso como parte de um artigo em revista brasileira era raro, e por isso o episódio é lembrado.
+
+## Qual computador?
+
+O artigo de 2024 que resgatou o caso não informa qual IBM 1620 foi usado. O da USP é o único descrito nas fontes consultadas, mas não há confirmação de que tenha sido ele.
+
+## O FORTRAN fora da computação
+
+O episódio mostra o [FORTRAN](/evento/fortran) cumprindo o papel para o qual foi criado: permitir que cientistas de outras áreas, como a genética, escrevessem seus próprios cálculos sem programar em linguagem de máquina. Na mesma época, a USP usava o mesmo modelo de computador para processar o [vestibular do CESCEM](/evento/cescem-vestibular-processado-por-computador-na-usp).
+
+## Linha do tempo
+
+:: 1956 | Primeira menção a um "computador eletrônico" na Ciência e Cultura, por físicos da USP.
+:: 1962 | A USP instala o IBM 1620.
+:: 1965 | Ciência e Cultura publica o programa em FORTRAN como apêndice do artigo dos Freire-Maia.
+:: 1968 | Inauguração do "Computador Científico da USP", no Departamento de Física.' WHERE slug = 'programa-em-fortran-publicado-como-apendice-de-artigo-cientifico';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Os primeiros computadores nos laboratórios brasileiros', 'Heitor Shimizu, Ciência e Cultura (SBPC), v. 76, n. 2', 'Artigo de divulgação científica', 2024, 'https://revistacienciaecultura.org.br/?p=6077', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'programa-em-fortran-publicado-como-apendice-de-artigo-cientifico' AND f.origem = 'texto' AND f.url = 'https://revistacienciaecultura.org.br/?p=6077' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Estimativa do efeito genético dos casamentos consanguíneos (referência citada em Acta Geneticae Medicae et Gemellologiae)', 'A. Freire-Maia; N. Freire-Maia', 'Artigo científico', 1965, 'https://doi.org/10.1017/S1120962300014542', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'programa-em-fortran-publicado-como-apendice-de-artigo-cientifico' AND f.origem = 'texto' AND f.url = 'https://doi.org/10.1017/S1120962300014542' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História do Centro de Cálculo Numérico (CCN) e suas Contribuições', 'Isu Fang et al.', 'Relato histórico (IME-USP)', 2017, 'https://users.ime.usp.br/~song/ime/ccn-origem-comp.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'programa-em-fortran-publicado-como-apendice-de-artigo-cientifico' AND f.origem = 'texto' AND f.url = 'https://users.ime.usp.br/~song/ime/ccn-origem-comp.pdf' GROUP BY e.id;
 
 -- projeto-gnu
 UPDATE evento SET texto = '## Contexto: o fim de uma comunidade
@@ -659,6 +2228,449 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Free software', 'Encyclopaedia Britannica', 'Enciclopédia', NULL, 'https://www.britannica.com/science/free-software', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'projeto-gnu' AND f.origem = 'texto' AND f.url = 'https://www.britannica.com/science/free-software' GROUP BY e.id;
 
+-- puc-rio-prototipo-de-compilador-algol-e-simulador-do-b-205
+UPDATE evento SET texto = '## Uma máquina que só lia números
+
+O [B-205 da PUC-Rio](/evento/b-205-na-puc-rio), instalado em 1960, tinha uma limitação séria para quem queria programar em uma linguagem de alto nível: sua leitora **não lia cartões alfanuméricos**, só números. Programar significava escrever diretamente os códigos numéricos das instruções da máquina.
+
+Naquela época, a comunidade internacional discutia o **ALGOL**, uma linguagem criada por um comitê de cientistas europeus e norte-americanos e publicada como ALGOL 60. Ela introduziu ideias que se tornaram padrão, como a descrição formal da sintaxe e os blocos de código com variáveis locais, e influenciou muitas linguagens posteriores.
+
+## O protótipo de compilador
+
+No Departamento de Pesquisa Operacional da PUC-Rio, um grupo do qual faziam parte Carlos José Lucena, Carlos Valdesuso e Raphael Chrisóstomo Barbosa da Silva criou um **protótipo de compilador Algol** para o B-205. Para contornar a leitora numérica, a equipe lia **cada cartão duas vezes**, uma a partir de cima e outra a partir de baixo, e reconstruía os caracteres combinando as duas leituras. As fontes institucionais registram a solução, mas não detalham como o compilador traduzia o programa.
+
+[[interativo compilacao]]
+
+## O simulador PUC-007
+
+O mesmo grupo criou um **simulador do B-205**, chamado PUC-007. Com ele, os alunos escreviam programas em **linguagem absoluta**, isto é, nos códigos numéricos da própria máquina, e os testavam num B-205 simulado, sem disputar o horário do computador real. O simulador foi usado por alguns anos nas aulas de introdução à computação, e os alunos escreviam nele rotinas de conversão.
+
+> **Por que simular uma máquina que já existe?** Porque havia um só B-205 para toda a universidade, executando um trabalho de cada vez. Um simulador multiplica as oportunidades de praticar, ideia que continua viva hoje nos emuladores usados no ensino de arquitetura de computadores.
+
+## Legado
+
+Os dois trabalhos mostram uma marca da computação brasileira dos anos 1960: adaptar e criar software para extrair o máximo de máquinas raras e limitadas. Vários integrantes do grupo seguiram carreira na área; Carlos José Lucena foi um dos primeiros diretores do Departamento de Informática da PUC-Rio, criado no fim de 1967.
+
+## Linha do tempo
+
+:: 1960 | Publicação do ALGOL 60; o B-205 chega à PUC-Rio.
+:: Anos 1960 | Protótipo de compilador Algol e simulador PUC-007.
+:: 1967–1968 | Criação do Departamento de Informática da PUC-Rio.' WHERE slug = 'puc-rio-prototipo-de-compilador-algol-e-simulador-do-b-205';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História do Departamento de Informática', 'Departamento de Informática da PUC-Rio', 'Página institucional', NULL, 'https://www.inf.puc-rio.br/en/?p=130', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'puc-rio-prototipo-de-compilador-algol-e-simulador-do-b-205' AND f.origem = 'texto' AND f.url = 'https://www.inf.puc-rio.br/en/?p=130' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The B-205 at PUC-Rio. History of the first computer to operate in a Brazilian university', 'M. Neves; S. Byington; A. von Staa', 'Artigo acadêmico (CLEI 2012)', 2012, 'https://dblp.org/rec/conf/clei/NevesBS12', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'puc-rio-prototipo-de-compilador-algol-e-simulador-do-b-205' AND f.origem = 'texto' AND f.url = 'https://dblp.org/rec/conf/clei/NevesBS12' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('ALGOL 60', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/ALGOL_60', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'puc-rio-prototipo-de-compilador-algol-e-simulador-do-b-205' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/ALGOL_60' GROUP BY e.id;
+
+-- recursividade-em-fortran-na-puc-rio-ibm-7044
+UPDATE evento SET texto = '## Um FORTRAN que não podia chamar a si mesmo
+
+O [FORTRAN](/evento/fortran) dos anos 1960 não permitia **recursividade**: um subprograma não podia chamar a si mesmo, direta ou indiretamente. A razão era técnica. Os compiladores reservavam um único lugar fixo na memória para as variáveis e o endereço de retorno de cada subprograma. Se ele chamasse a si mesmo, a nova chamada apagaria os dados da anterior.
+
+Linguagens como o ALGOL 60 já admitiam recursão, usando uma **pilha**: a cada chamada, um novo espaço é empilhado, e ele é removido quando a chamada termina.
+
+[[interativo recursao]]
+
+## A dissertação de 1969
+
+Em novembro de 1969, Simão Sirineo Toscani apresentou no Departamento de Informática da PUC-Rio a dissertação de mestrado **"Recursividade em FORTRAN"**, orientada por Raphael Chrisóstomo Barbosa da Silva. Segundo o resumo registrado pelo departamento, Toscani:
+
+- **modificou o compilador FORTRAN IV** do IBM 7044 da universidade, para aceitar subprogramas recursivos;
+- **acrescentou uma sub-rotina auxiliar** à biblioteca do sistema operacional, encarregada das operações de pilha que a recursão exige.
+
+O trabalho tem 48 páginas e está entre as primeiras dissertações do mestrado da PUC-Rio, cuja primeira turma regular começou em março de 1968.
+
+## A máquina
+
+O IBM 7044 tinha sido cedido pela IBM à PUC-Rio no fim dos anos 1960 e ficava no Rio Datacentro. Tinha 32 mil palavras de 36 bits, cerca de 180 mil bytes, e era, segundo a universidade, o maior centro de computação científica do país naquele momento.
+
+> **Mexer no compilador.** Mais do que usar o FORTRAN, o trabalho alterou a ferramenta que traduz a linguagem. É um exemplo do domínio de software de sistema que os grupos brasileiros já tinham no fim dos anos 1960.
+
+## Depois
+
+A recursão chegou oficialmente ao FORTRAN apenas na norma Fortran 90. Ela hoje é recurso básico de praticamente todas as linguagens de programação. A dissertação de Toscani é um registro de como pesquisadores brasileiros adaptavam as ferramentas importadas para conceitos que a linguagem original ainda não oferecia.
+
+## Linha do tempo
+
+:: 1957 | Primeiro compilador FORTRAN, sem recursão.
+:: 1960 | O ALGOL 60 admite procedimentos recursivos.
+:: 03/1968 | Começa o mestrado em Informática da PUC-Rio.
+:: 11/1969 | Toscani apresenta "Recursividade em FORTRAN".
+:: 1991 | A norma Fortran 90 passa a admitir recursão.' WHERE slug = 'recursividade-em-fortran-na-puc-rio-ibm-7044';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Resumos de dissertações 1969–1973', 'Departamento de Informática da PUC-Rio', 'Documento institucional', NULL, 'https://bib-di.inf.puc-rio.br/ftp/pub/docs/theses/ABSTRACTS69-73', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'recursividade-em-fortran-na-puc-rio-ibm-7044' AND f.origem = 'texto' AND f.url = 'https://bib-di.inf.puc-rio.br/ftp/pub/docs/theses/ABSTRACTS69-73' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História do Departamento de Informática', 'Departamento de Informática da PUC-Rio', 'Página institucional', NULL, 'https://www.inf.puc-rio.br/en/?p=130', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'recursividade-em-fortran-na-puc-rio-ibm-7044' AND f.origem = 'texto' AND f.url = 'https://www.inf.puc-rio.br/en/?p=130' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Recursion (computer science)', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/Recursion_(computer_science)', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'recursividade-em-fortran-na-puc-rio-ibm-7044' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Recursion_(computer_science)' GROUP BY e.id;
+
+-- registro-do-dominio-br
+UPDATE evento SET texto = '## Nomes em vez de números
+
+Na internet, cada computador é identificado por um número, o endereço IP. Para facilitar a vida das pessoas, o **DNS** (*Domain Name System*) traduz nomes em números, organizando-os em uma hierarquia: no topo ficam os domínios de primeiro nível, como `.com`, `.org` e os códigos de país, como `.br`, `.pt` e `.ar`. Cada país tem um domínio próprio, administrado por uma entidade local.
+
+[[interativo dns-br]]
+
+## 18 de abril de 1989
+
+No fim dos anos 1980, o Brasil ainda não estava ligado à internet, mas instituições acadêmicas já trocavam mensagens com redes do exterior. A equipe de **Demi Getschko**, no centro de processamento de dados da **FAPESP**, em São Paulo, negociava com as redes acadêmicas norte-americanas. Fruto desses acordos, o domínio **.br** foi registrado na IANA, a entidade que coordena os nomes e números da internet, em **18 de abril de 1989**.
+
+Por alguns anos, a própria FAPESP administrou o registro dos nomes terminados em .br. A [primeira conexão do país à internet](/evento/primeira-conexao-do-brasil-a-internet), também pela FAPESP, viria em 1991.
+
+> **Antes da conexão, o nome.** O .br foi reservado antes de o Brasil ter uma conexão plena à internet. Ter o domínio garantia que, quando a rede chegasse, os endereços brasileiros já teriam seu espaço na hierarquia mundial.
+
+## Do registro da FAPESP ao Registro.br
+
+Com a [criação do Comitê Gestor da Internet no Brasil](/evento/criacao-do-comite-gestor-da-internet-no-brasil-cgi-br), em 1995, a coordenação do .br passou a ser responsabilidade do CGI.br, e o serviço de registro ganhou o nome de Registro.br, hoje operado pelo NIC.br. Demi Getschko, que esteve no início dessa história, entrou para o Hall da Fama da Internet em 2014.
+
+## Linha do tempo
+
+:: 18/04/1989 | O domínio .br é registrado na IANA.
+:: 1991 | Primeira conexão do Brasil à internet, pela FAPESP.
+:: 1995 | Criação do CGI.br, que passa a coordenar o .br.
+:: 2014 | Demi Getschko entra para o Hall da Fama da Internet.' WHERE slug = 'registro-do-dominio-br';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Internet: conceitos, histórico, impactos', 'Demi Getschko, CGI.br', 'Apresentação institucional', 2021, 'https://cgi.br/media/atas/pdf/2021-03-19-Historico-NIC-Demi.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'registro-do-dominio-br' AND f.origem = 'texto' AND f.url = 'https://cgi.br/media/atas/pdf/2021-03-19-Historico-NIC-Demi.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Demi Getschko: um construtor da internet', 'Revista Pesquisa FAPESP', 'Entrevista', NULL, 'https://revistapesquisa.fapesp.br/demi-getschko-um-construtor-da-internet/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'registro-do-dominio-br' AND f.origem = 'texto' AND f.url = 'https://revistapesquisa.fapesp.br/demi-getschko-um-construtor-da-internet/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Um brasileiro no Hall da Fama da Internet', 'Agência FAPESP', 'Notícia', 2014, 'https://agencia.fapesp.br/um-brasileiro-no-hall-da-fama-da-internet/18915', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'registro-do-dominio-br' AND f.origem = 'texto' AND f.url = 'https://agencia.fapesp.br/um-brasileiro-no-hall-da-fama-da-internet/18915' GROUP BY e.id;
+
+-- serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf
+UPDATE evento SET texto = '## Uma empresa pública para processar dados
+
+Em **1º de dezembro de 1964**, a Lei nº 4.516 criou o **Serviço Federal de Processamento de Dados (Serpro)**, ligado ao Ministério da Fazenda, para modernizar o processamento de informações do governo federal. Entre 1966 e 1967, o Serpro instalou unidades regionais nas dez regiões fiscais da Receita Federal. O desafio era nacional: cadastrar e processar dados de milhões de contribuintes em um país grande, com comunicações precárias.
+
+## O CPF
+
+A Lei nº 4.862, de 29 de novembro de 1965, previu um **Registro de Pessoas Físicas** para o imposto de renda. O Decreto-Lei nº 401, de 30 de dezembro de 1968, o transformou no **Cadastro de Pessoas Físicas (CPF)**. Entre 1968 e 1969, o Serpro implantou o CPF e o sistema do **Imposto de Renda Pessoa Física**, que a própria empresa descreve como os primeiros grandes sistemas nacionais.
+
+Um cadastro desse tamanho precisava se proteger contra erros de digitação. Por isso, os dois últimos algarismos do CPF são **dígitos verificadores**, calculados a partir dos nove primeiros. Se alguém troca um número, a conta não fecha e o erro é detectado na hora. Experimente:
+
+[[interativo cpf-digitos]]
+
+> **Matemática a serviço do cadastro.** O cálculo usa pesos e o resto da divisão por 11, uma técnica de aritmética modular. Ela não impede fraudes, mas pega a maioria dos erros de digitação, o que era essencial quando os dados eram perfurados à mão em cartões.
+
+## Pioneirismo no setor público
+
+Nas décadas seguintes, o Serpro registrou uma série de primeiros passos no setor público brasileiro: o sistema de veículos Polvo (1970), a primeira experiência de teleprocessamento (1971–1972), a primeira rede de computação do país (1975) e o primeiro microcomputador em um órgão público (1982). Também desenvolveu o [Siafi](/evento/siafi-sistema-da-execucao-financeira-do-governo-federal), em 1987, e o ReceitaNet, que permitiu a [declaração do IRPF pela internet](/evento/declaracao-do-irpf-pela-internet), em 1997.
+
+## De número fiscal a identidade digital
+
+Criado para o imposto de renda, o CPF se tornou o principal identificador do cidadão brasileiro. Em 2023, a Lei nº 14.534 estabeleceu o CPF como número único de identificação nos registros públicos, e ele é hoje a chave de acesso ao [gov.br](/evento/gov-br-portal-unico-do-governo-federal), que o próprio Serpro lançou em 2019.
+
+## Linha do tempo
+
+:: 01/12/1964 | A Lei nº 4.516 cria o Serpro.
+:: 29/11/1965 | A Lei nº 4.862 prevê o Registro de Pessoas Físicas.
+:: 30/12/1968 | O Decreto-Lei nº 401 cria o CPF.
+:: 1968–1969 | Implantação do CPF e do IRPF pelo Serpro.
+:: 1987 | Entra no ar o Siafi.
+:: 1997 | ReceitaNet: declaração do IRPF pela internet.
+:: 2023 | Lei nº 14.534: CPF como número único de identificação.' WHERE slug = 'serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 4.516, de 1º de dezembro de 1964 (cria o Serpro)', 'Presidência da República', 'Lei', 1964, 'https://www.planalto.gov.br/ccivil_03/leis/l4516.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/leis/l4516.htm' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Seis décadas de muita inovação e muitas realizações', 'Serpro, Revista Tema 239', 'Publicação institucional', 2025, 'https://serpro.gov.br/menu/noticias/noticias-2025/seis-decadas-de-muita-inovacao-e-muitas-realizacoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2025/seis-decadas-de-muita-inovacao-e-muitas-realizacoes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Decreto-Lei nº 401, de 30 de dezembro de 1968 (cria o Cadastro de Pessoas Físicas)', 'Câmara dos Deputados', 'Norma', 1968, 'https://www2.camara.leg.br/legin/fed/declei/1960-1969/decreto-lei-401-30-dezembro-1968-376454-normaatualizada-pe.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf' AND f.origem = 'texto' AND f.url = 'https://www2.camara.leg.br/legin/fed/declei/1960-1969/decreto-lei-401-30-dezembro-1968-376454-normaatualizada-pe.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Breve histórico do Cadastro de Pessoa Física e sua relação com a teoria dos números', 'Bruno Alves Reis Nascimento', 'Artigo acadêmico (Caderno de Graduação, v. 2, n. 3)', 2015, 'https://periodicos.set.edu.br/cadernoexatas/article/download/2027/1200/6679', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf' AND f.origem = 'texto' AND f.url = 'https://periodicos.set.edu.br/cadernoexatas/article/download/2027/1200/6679' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Como o CPF virou a chave de acesso aos serviços públicos digitais', 'Serpro', 'Notícia institucional', 2026, 'https://serpro.gov.br/menu/noticias/noticias-2026/cpf-servico-ao-cidadao', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2026/cpf-servico-ao-cidadao' GROUP BY e.id;
+
+-- siafi-sistema-da-execucao-financeira-do-governo-federal
+UPDATE evento SET texto = '## O dinheiro público em papel
+
+Até meados dos anos 1980, a contabilidade do governo federal era feita de forma dispersa: cada órgão mantinha seus registros, muitos em papel, e consolidar as contas da União levava meses. Era difícil saber, em um dado dia, quanto o governo tinha gasto e quanto ainda podia gastar.
+
+## 2 de janeiro de 1987
+
+O **Sistema Integrado de Administração Financeira do Governo Federal (Siafi)** entrou oficialmente no ar em **2 de janeiro de 1987**. Foi desenvolvido pelo [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf) para a **Secretaria do Tesouro Nacional** e funcionava, como sistema contábil, em computadores de grande porte (*mainframes*), acessados por terminais nos órgãos de todo o país.
+
+Com o Siafi, os gastos de todos os órgãos passaram a ser registrados em um único sistema, em tempo real. Cada despesa percorre as etapas definidas pela Lei nº 4.320, de 1964:
+
+[[interativo despesa-publica]]
+
+> **Transparência e controle.** Por concentrar o registro da execução orçamentária, o Siafi se tornou fonte de dados para os órgãos de controle, como o Tribunal de Contas da União, e para os portais de transparência que permitem a qualquer cidadão consultar os gastos públicos.
+
+## Do terminal à web
+
+O sistema foi modernizado ao longo das décadas e ganhou uma versão acessível pelo navegador, o Siafi Web. Por movimentar o dinheiro da União, também é alvo de ataques: em 2024, a Agência Brasil noticiou invasões em que criminosos usaram credenciais de servidores para tentar desviar pagamentos.
+
+## Por que importa
+
+O Siafi é um dos maiores sistemas de informação do Estado brasileiro e um exemplo de software que mudou a forma de governar: tornou possível acompanhar o orçamento federal dia a dia. Ele integra a mesma linhagem de grandes sistemas públicos do Serpro que inclui o CPF, o Imposto de Renda e, mais tarde, a [declaração pela internet](/evento/declaracao-do-irpf-pela-internet).
+
+## Linha do tempo
+
+:: 1964 | Lei nº 4.320 define as normas de execução da despesa pública; criação do Serpro.
+:: 02/01/1987 | O Siafi entra oficialmente no ar.
+:: 2021 | Atualização do Siafi Web.
+:: 2024 | Invasões com credenciais de servidores são noticiadas.' WHERE slug = 'siafi-sistema-da-execucao-financeira-do-governo-federal';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Seis décadas de muita inovação e muitas realizações', 'Serpro, Revista Tema 239', 'Publicação institucional', 2025, 'https://serpro.gov.br/menu/noticias/Tema-edicao-239/seis-decadas-de-muita-inovacao-e-muitas-realizacoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'siafi-sistema-da-execucao-financeira-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/Tema-edicao-239/seis-decadas-de-muita-inovacao-e-muitas-realizacoes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Siafi Web recebe atualização', 'Serpro', 'Notícia institucional', 2021, 'https://serpro.gov.br/menu/noticias/noticias-2021/siafi-web-recebe-atualizacao', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'siafi-sistema-da-execucao-financeira-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://serpro.gov.br/menu/noticias/noticias-2021/siafi-web-recebe-atualizacao' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Entenda o que é o Siafi, sistema do governo alvo de invasões', 'Agência Brasil', 'Reportagem', 2024, 'https://agenciabrasil.ebc.com.br/geral/noticia/2024-04/entenda-o-que-e-o-siafi-sistema-do-governo-alvo-de-invasoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'siafi-sistema-da-execucao-financeira-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://agenciabrasil.ebc.com.br/geral/noticia/2024-04/entenda-o-que-e-o-siafi-sistema-do-governo-alvo-de-invasoes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Lei nº 4.320, de 17 de março de 1964 (normas de direito financeiro)', 'Presidência da República', 'Lei', 1964, 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'siafi-sistema-da-execucao-financeira-do-governo-federal' AND f.origem = 'texto' AND f.url = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm' GROUP BY e.id;
+
+-- sistema-de-pagamentos-brasileiro-e-o-str
+UPDATE evento SET texto = '## O risco escondido nas transferências
+
+Todos os dias, os bancos transferem entre si valores enormes, resultado de pagamentos, aplicações e operações com títulos. Até o início dos anos 2000, no Brasil, boa parte dessas transferências era compensada em lote, no fim do dia, e o Banco Central muitas vezes acabava garantindo operações que só seriam liquidadas depois. Se um banco quebrasse no meio do caminho, o problema podia se espalhar para os outros: é o chamado **risco sistêmico**.
+
+## A reestruturação do SPB
+
+O Banco Central conduziu então a reestruturação do **Sistema de Pagamentos Brasileiro (SPB)**, o conjunto de regras, sistemas e instituições que movimentam o dinheiro no país. O marco foi a entrada em funcionamento, em **22 de abril de 2002**, do **Sistema de Transferência de Reservas (STR)**.
+
+O STR liquida as transferências entre os bancos **em tempo real**, uma a uma, de forma **irrevogável e incondicional**, debitando e creditando as contas que as instituições mantêm no Banco Central, as chamadas contas de reservas. Um pagamento só é feito se houver saldo, e, uma vez feito, não pode ser desfeito.
+
+[[interativo str-liquidacao]]
+
+> **LBTR.** O modelo do STR é chamado de liquidação bruta em tempo real (LBTR): bruta porque cada operação é liquidada pelo valor integral, sem compensar umas com as outras; em tempo real porque acontece no momento em que a ordem chega.
+
+## Infraestrutura de software
+
+Por trás do STR há uma rede de comunicação dedicada entre o Banco Central e as instituições, a Rede do Sistema Financeiro Nacional (RSFN), e mensagens padronizadas, trocadas automaticamente entre os sistemas. Foi essa base, construída ao longo dos anos 2000, que permitiu ao Brasil criar, em 2020, o [Pix](/evento/pix), um sistema de pagamentos instantâneos para todas as pessoas, operado pelo mesmo Banco Central e conectado pela mesma RSFN.
+
+## Linha do tempo
+
+:: 2001–2002 | Reestruturação do Sistema de Pagamentos Brasileiro.
+:: 22/04/2002 | Entra em funcionamento o STR.
+:: 2003 | O Relatório de Estabilidade Financeira avalia o novo SPB.
+:: 2020 | Lançamento do Pix.' WHERE slug = 'sistema-de-pagamentos-brasileiro-e-o-str';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Relatório de Estabilidade Financeira, maio de 2003 (capítulo sobre o SPB)', 'Banco Central do Brasil', 'Relatório oficial', 2003, 'https://bcb.gov.br/content/publicacoes/ref/200305/RELESTAB2003-PortuguesCapitulo3.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sistema-de-pagamentos-brasileiro-e-o-str' AND f.origem = 'texto' AND f.url = 'https://bcb.gov.br/content/publicacoes/ref/200305/RELESTAB2003-PortuguesCapitulo3.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Overview of the Brazilian Payments System', 'Banco Central do Brasil', 'Página oficial', NULL, 'https://bcb.gov.br/Pom/Spb/Ing/Introduction.asp?frame=1', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sistema-de-pagamentos-brasileiro-e-o-str' AND f.origem = 'texto' AND f.url = 'https://bcb.gov.br/Pom/Spb/Ing/Introduction.asp?frame=1' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Relatório de Inflação, junho de 2002 (box sobre o novo SPB)', 'Banco Central do Brasil', 'Relatório oficial', 2002, 'https://bcb.gov.br/htms/relinf/port/2002/06/ri200206b4p.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sistema-de-pagamentos-brasileiro-e-o-str' AND f.origem = 'texto' AND f.url = 'https://bcb.gov.br/htms/relinf/port/2002/06/ri200206b4p.pdf' GROUP BY e.id;
+
+-- sistemas-dre-e-pape-no-nce-ufrj
+UPDATE evento SET texto = '## O computador também era da administração
+
+No início dos anos 1970, os computadores das universidades brasileiras serviam a três públicos ao mesmo tempo: a pesquisa, o ensino e a administração. No Departamento de Cálculo Científico (DCC) da UFRJ, que em 1972 deu origem ao **Núcleo de Computação Eletrônica (NCE)**, as máquinas passaram a funcionar quase 24 horas por dia, porque além dos programas de estudantes e pesquisadores processavam serviços da própria universidade, como a **folha de pagamento** e as **matrículas**.
+
+## DRE e PAPE
+
+Segundo as memórias do NCE escritas por Paulo Bianchi, logo após a criação do núcleo, Amauri Marques da Cunha e a equipe de desenvolvimento coordenada por Jayme criaram dois sistemas administrativos, apresentados como os primeiros sistemas feitos para a universidade:
+
+- o **DRE**, de **registro acadêmico**, que guardava os dados dos alunos, suas inscrições em disciplinas e resultados;
+- o **PAPE**, de **pagamento**, que calculava a folha do pessoal da universidade.
+
+[[imagem 1]]
+
+> **O que as fontes permitem dizer.** As memórias registram os nomes dos sistemas, seus responsáveis e sua finalidade, mas não descrevem os programas em detalhe, a linguagem usada nem a data exata de entrada em operação. Este verbete se limita ao que está documentado.
+
+## Sistemas de lote
+
+Sistemas como esses funcionavam **em lote**: os dados chegavam em formulários, eram perfurados em cartões, processados de uma vez e devolvidos como listagens impressas, como boletins e contracheques. Experiências parecidas aconteciam em outras universidades no mesmo período; na Universidade de Brasília, por exemplo, os sistemas acadêmicos rodaram primeiro em um IBM 1130 e, a partir de 1973, em um Burroughs 6700.
+
+## Por que importa
+
+Registro acadêmico e folha de pagamento estão entre os sistemas de informação mais antigos e mais duradouros de qualquer organização. Feitos dentro da própria universidade, DRE e PAPE mostram que o NCE já nasceu desenvolvendo software para uso real, antes de projetos maiores como o [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj). No mesmo ambiente surgiram ferramentas para o ensino, como o [COPPEFOR](/evento/coppefor-compilador-fortran-residente-da-coppe-ufrj).
+
+## Linha do tempo
+
+:: 1966 | A COPPE/UFRJ recebe um IBM 1130.
+:: 1970–1971 | DRE e PAPE, primeiros sistemas administrativos da UFRJ, segundo as memórias do NCE.
+:: 1972 | O DCC passa a se chamar Núcleo de Computação Eletrônica.' WHERE slug = 'sistemas-dre-e-pape-no-nce-ufrj';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('E assim se passaram vinte anos (memórias do NCE/UFRJ)', 'Paulo Bianchi, NCE/UFRJ', 'Livro de memórias', NULL, 'https://nce.ufrj.br/downloads/AssimSePassaram20Anos.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sistemas-dre-e-pape-no-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://nce.ufrj.br/downloads/AssimSePassaram20Anos.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Políticas de informática nas universidades brasileiras (artigo citando as memórias de Bianchi sobre o DCC/UFRJ)', 'JAIIO, Universidad Nacional de La Plata', 'Artigo acadêmico', NULL, 'https://revistas.unlp.edu.ar/JAIIO/article/download/17797/17375/80220', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sistemas-dre-e-pape-no-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://revistas.unlp.edu.ar/JAIIO/article/download/17797/17375/80220' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Aplicação de sistemas de informação na área acadêmica', 'Luiz Mário Marques Couto, Revista Brasileira de Biblioteconomia e Documentação', 'Artigo acadêmico', NULL, 'https://periodicos.unb.br/index.php/rbbsb/article/download/30242/26643/78001', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sistemas-dre-e-pape-no-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://periodicos.unb.br/index.php/rbbsb/article/download/30242/26643/78001' GROUP BY e.id;
+
+-- soco-primeiro-sistema-operacional-do-nce-ufrj
+UPDATE evento SET texto = '## Do terminal ao microcomputador
+
+Nos anos 1970, o NCE/UFRJ desenvolveu o **Terminal Inteligente (TI)**, um equipamento baseado no microprocessador Intel 8008, hoje guardado no Museu da Computação da UFRJ. Do TI derivaram microcomputadores como o **POTI**, protótipo de 1977 com processador Intel 8080 ou Z80, que ganhou uma versão industrial, o SDE-40, fabricado pela Embracomp. Um microcomputador precisava de um sistema operacional, e importar um não era simples.
+
+[[imagem 1]]
+
+## O SOCO
+
+Entre 1976 e 1979, o NCE criou o **SOCO**, seu primeiro sistema operacional, para os microcomputadores derivados do TI, com processadores compatíveis com o Intel 8080. Era **monoprogramado**: executava um programa de cada vez.
+
+Os programas de sistema, como compiladores, utilitários e rotinas de entrada e saída, foram escritos em **PLTI**, uma linguagem de programação criada no próprio NCE. Como os microcomputadores ainda não tinham ferramentas próprias, a construção inicial do SOCO e de seu compilador foi feita por **desenvolvimento cruzado** em um mainframe Burroughs B-6700: os programas eram escritos e traduzidos no computador grande e depois levados para o pequeno.
+
+O sistema vinha com editor de texto, programa de ordenação e intercalação (*sort-merge*), emulador de terminal e transferência de arquivos. Um complemento, o **Sistema Multi-Terminal (SMT)**, permitia o uso por vários usuários ao mesmo tempo.
+
+> **Desenvolvimento cruzado.** Usar um computador para produzir programas que vão rodar em outro é prática comum até hoje: aplicativos de celular, por exemplo, são escritos e compilados em computadores de mesa.
+
+## Legado
+
+O SOCO abriu o caminho para os sistemas operacionais seguintes do NCE: o [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj), a partir de 1982, e o [TROPIX](/evento/tropix-sistema-operacional-do-nce-ufrj-para-pcs), nos anos 1990. Junto com o [SOD](/evento/sod-sistema-operacional-da-cobra-para-o-cobra-530), da Cobra, ele forma o primeiro capítulo dos sistemas operacionais feitos no Brasil.
+
+## Linha do tempo
+
+:: Anos 1970 | O NCE desenvolve o Terminal Inteligente, com Intel 8008.
+:: 1976–1979 | Desenvolvimento do SOCO, em PLTI, com apoio de um Burroughs B-6700.
+:: 1977 | Protótipo do microcomputador POTI, com Intel 8080/Z80.
+:: 1982 | O NCE começa o PLURIX.' WHERE slug = 'soco-primeiro-sistema-operacional-do-nce-ufrj';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'soco-primeiro-sistema-operacional-do-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/wics/article/view/43201' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('História dos Sistemas Operacionais', 'José Antonio S. Borges', 'Texto acadêmico (ResearchGate)', NULL, 'https://researchgate.net/publication/390836794_Historia_dos_Sistemas_Operacionais', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'soco-primeiro-sistema-operacional-do-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://researchgate.net/publication/390836794_Historia_dos_Sistemas_Operacionais' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Intel 8080', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/Intel_8080', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'soco-primeiro-sistema-operacional-do-nce-ufrj' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Intel_8080' GROUP BY e.id;
+
+-- sod-sistema-operacional-da-cobra-para-o-cobra-530
+UPDATE evento SET texto = '## Um minicomputador projetado no Brasil
+
+A **Cobra Computadores e Sistemas Brasileiros** foi criada nos anos 1970, com participação do Estado, para desenvolver computadores no país. Em 1980, lançou o **Cobra 530**, um minicomputador de 16 bits construído com o processador *bit-slice* AMD 2901 e derivado de pesquisas da USP, que começaram com o [Patinho Feio](/evento/patinho-feio). A Cobra instalou entre 5 e 6 mil unidades da linha, e no início dos anos 1980 os sistemas nacionais chegaram a atender mais da metade do mercado brasileiro, segundo o artigo de Silva, Bastos e Borges.
+
+## O SOD
+
+O Cobra 530 precisava de um sistema operacional próprio. A empresa desenvolveu o **SOD**, baseado no protótipo G-11, da USP:
+
+- **proprietário**, **multiusuário** e **multitarefa**;
+- escrito em **linguagem de montagem**, com cerca de **12 mil linhas** de código;
+- com suporte às linguagens LPS, LTD, COBOL e FORTRAN;
+- com **Firmo Freire** como analista responsável.
+
+[[interativo camadas-so]]
+
+> **Multiusuário em 1980.** Num minicomputador, vários terminais eram ligados à mesma máquina, e o sistema operacional precisava repartir o processador e a memória entre todos, protegendo os dados de cada um. O SOD fazia isso em um equipamento inteiramente projetado no país.
+
+## Contexto
+
+O Cobra 530 e o SOD foram resultado da reserva de mercado para minicomputadores, que depois seria consolidada pela [Lei 7.232](/evento/lei-7-232-politica-nacional-de-informatica). A linha 500 foi muito usada por bancos. A experiência da Cobra com software de sistema levaria, poucos anos depois, ao [SOX](/evento/sox-sistema-operacional-da-cobra-compativel-com-unix), seu sistema compatível com o UNIX.
+
+## Linha do tempo
+
+:: 1972 | O Patinho Feio é apresentado na USP.
+:: Anos 1970 | Protótipos G-10 e G-11 na USP.
+:: 1980 | A Cobra lança o Cobra 530, com o sistema SOD.
+:: Anos 1980 | Linha 500 se espalha, sobretudo em bancos.' WHERE slug = 'sod-sistema-operacional-da-cobra-para-o-cobra-530';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sod-sistema-operacional-da-cobra-para-o-cobra-530' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/wics/article/view/43201' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('"Yes, o Brasil tem Cobra": uma narrativa não linear da tecnociência em um computador brasileiro', 'Silvia Vaisburd, PESC/COPPE-UFRJ', 'Dissertação de mestrado', NULL, 'https://www.pesc.coppe.ufrj.br/uploadfile/publicacao/750.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sod-sistema-operacional-da-cobra-para-o-cobra-530' AND f.origem = 'texto' AND f.url = 'https://www.pesc.coppe.ufrj.br/uploadfile/publicacao/750.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('O legado do Patinho Feio', 'Revista Pesquisa FAPESP', 'Reportagem', 2022, 'https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sod-sistema-operacional-da-cobra-para-o-cobra-530' AND f.origem = 'texto' AND f.url = 'https://revistapesquisa.fapesp.br/o-legado-do-patinho-feio/' GROUP BY e.id;
+
+-- sox-sistema-operacional-da-cobra-compativel-com-unix
+UPDATE evento SET texto = '## Uma nova linha de computadores
+
+Em meados dos anos 1980, a Cobra projetava uma nova linha de computadores, a **linha X**, e precisava de um sistema operacional para ela. O mercado mundial convergia para o [Unix](/evento/unix), mas licenciar o sistema da AT&T esbarrava nas regras da [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica) e no discurso de autonomia tecnológica da época. A empresa decidiu criar um sistema próprio, compatível com o UNIX: o **SOX**.
+
+## Como foi feito
+
+O SOX foi desenvolvido sob a liderança de **Ivan da Costa Marques**, que assumiu a presidência da Cobra em 1986. Em vez de partir do código da AT&T, a equipe usou como referência a **SVID** (*System V Interface Definition*), a especificação pública de como o UNIX System V deveria se comportar. Segundo o artigo de 2026 sobre os sistemas brasileiros:
+
+- o projeto envolveu cerca de **80 profissionais** e um investimento estimado em **20 milhões de dólares**;
+- o sistema tinha cerca de **49 mil linhas** de código, 80% em C e 20% em linguagem de montagem dos processadores Motorola 68000;
+- foi lançado como SOX 1 em **1988**.
+
+[[interativo linhagem-unix]]
+
+## A certificação
+
+Em **março de 1989**, o SOX obteve a certificação **X/Open**, por meio da empresa Unisoft. Os autores do artigo o apresentam como o único sistema certificado como UNIX desenvolvido fora dos Estados Unidos naquele momento. O sistema foi licenciado para outras empresas brasileiras, como Itautec, Scopus e Labo.
+
+> **Uma vitória que não durou.** Pouco depois da certificação, ainda em 1989, o governo autorizou a importação do UNIX System V versão 4 da AT&T, e o desenvolvimento do SOX parou. Newton Faller, coordenador do [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj), considerou a decisão um erro. As pesquisas de Marcia Cardoso mostram como o SOX também serviu de argumento no debate político sobre autonomia tecnológica.
+
+## Legado
+
+O SOX mostrou que uma equipe brasileira era capaz de escrever, a partir de especificações, um sistema operacional aceito por um certificador internacional. Seu fim ilustra os dilemas da reserva de mercado: capacidade técnica real, mas dependência de decisões políticas e de escala comercial.
+
+## Linha do tempo
+
+:: 1984 | Começa o projeto de um sistema compatível com UNIX na Cobra.
+:: 1986 | Ivan da Costa Marques assume a presidência da Cobra.
+:: 1988 | Lançamento do SOX 1.
+:: 03/1989 | Certificação X/Open.
+:: 1989 | Governo autoriza a importação do UNIX System V R4; o SOX é descontinuado.' WHERE slug = 'sox-sistema-operacional-da-cobra-compativel-com-unix';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sox-sistema-operacional-da-cobra-compativel-com-unix' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/wics/article/view/43201' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Uma batalha de Unix-compatíveis brasileiros', 'Marcia de Oliveira Cardoso, Interdisciplinaridade em Revista', 'Artigo acadêmico', NULL, 'https://revistas.hcte.ufrj.br/index.php/interdisciplinaridadeemrevista/article/download/4/11', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sox-sistema-operacional-da-cobra-compativel-com-unix' AND f.origem = 'texto' AND f.url = 'https://revistas.hcte.ufrj.br/index.php/interdisciplinaridadeemrevista/article/download/4/11' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('A construção de um sistema UNIX-compatível no Brasil: o SOX (1984-1991)', 'Marcia de Oliveira Cardoso, ESOCITE 2008', 'Artigo acadêmico', 2008, 'https://necso.ufrj.br/esocite2008/trabalhos/36033.doc', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sox-sistema-operacional-da-cobra-compativel-com-unix' AND f.origem = 'texto' AND f.url = 'https://necso.ufrj.br/esocite2008/trabalhos/36033.doc' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('SOX (sistema operacional)', 'Wikipédia', 'Enciclopédia', NULL, 'https://pt.wikipedia.org/wiki/SOX_(sistema_operacional)', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sox-sistema-operacional-da-cobra-compativel-com-unix' AND f.origem = 'texto' AND f.url = 'https://pt.wikipedia.org/wiki/SOX_(sistema_operacional)' GROUP BY e.id;
+
+-- transformer-attention-is-all-you-need
+UPDATE evento SET texto = '## Ler uma frase palavra por palavra
+
+Até meados dos anos 2010, as redes neurais que processavam linguagem, como as usadas em tradução automática, liam o texto **em sequência**, uma palavra depois da outra, com arquiteturas chamadas recorrentes. Isso tinha dois problemas: era difícil relacionar palavras distantes na frase, e o processamento não podia ser dividido entre muitos processadores ao mesmo tempo, o que tornava o treinamento lento.
+
+## O artigo de 2017
+
+Em **12 de junho de 2017**, oito pesquisadores, a maioria do Google, publicaram o artigo **"Attention Is All You Need"** ("atenção é tudo de que você precisa"), apresentado no mesmo ano na conferência NeurIPS. Ele propôs uma arquitetura chamada **Transformer**, que dispensava a leitura sequencial e se baseava inteiramente em um mecanismo de **atenção**.
+
+[[imagem 1]]
+
+## O que é atenção
+
+No mecanismo de **autoatenção**, cada palavra da frase "olha" para todas as outras ao mesmo tempo e calcula o quanto cada uma é relevante para entendê-la. Na frase "o robô pegou a caixa porque ela era leve", é a atenção que ajuda o modelo a relacionar "ela" a "caixa". Como todas as palavras são processadas em paralelo, o treinamento aproveita melhor as placas gráficas.
+
+[[interativo atencao]]
+
+O artigo testou o Transformer em tradução do inglês para o alemão e para o francês e obteve resultados melhores que os de sistemas anteriores, com um custo de treinamento menor.
+
+> **Uma ideia de tradução que foi muito além.** O artigo tratava de tradução automática. Os próprios autores sugeriam aplicar a arquitetura a outros problemas, mas dificilmente previam que ela se tornaria a base de quase todos os grandes modelos de linguagem.
+
+## Legado
+
+O Transformer foi adotado rapidamente. Em 2018 surgiram o BERT, do Google, e o primeiro GPT, da OpenAI, ambos baseados nele. A arquitetura passou a ser usada também para imagens, áudio e código. Os grandes modelos de linguagem atuais, como os do [ChatGPT](/evento/lancamento-do-chatgpt), e os modelos brasileiros [Sabiá, da Maritaca AI](/evento/maritalk-e-sabia-maritaca-ai), e [Amazônia IA](/evento/amazonia-ia-widelabs), descendem dessa proposta.
+
+## Linha do tempo
+
+:: 12/06/2017 | Publicação de "Attention Is All You Need" no arXiv.
+:: 12/2017 | Apresentação na conferência NeurIPS.
+:: 2018 | BERT e GPT, primeiros modelos de grande impacto baseados no Transformer.
+:: 30/11/2022 | Lançamento do ChatGPT.' WHERE slug = 'transformer-attention-is-all-you-need';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Attention Is All You Need', 'Ashish Vaswani; Noam Shazeer; Niki Parmar; Jakob Uszkoreit; Llion Jones; Aidan N. Gomez; Łukasz Kaiser; Illia Polosukhin', 'Artigo científico (arXiv; NeurIPS 2017)', 2017, 'https://arxiv.org/abs/1706.03762', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'transformer-attention-is-all-you-need' AND f.origem = 'texto' AND f.url = 'https://arxiv.org/abs/1706.03762' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Transformer (deep learning architecture)', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'transformer-attention-is-all-you-need' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Transformer_(deep_learning_architecture)' GROUP BY e.id;
+
+-- tropix-sistema-operacional-do-nce-ufrj-para-pcs
+UPDATE evento SET texto = '## Do supermicro ao PC
+
+Nos anos 1990, o computador pessoal com processador Intel x86 se tornou a máquina mais comum do mundo, inclusive nas universidades brasileiras. O NCE/UFRJ levou para ela a experiência acumulada com o [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj): o resultado foi o **TROPIX**.
+
+## O sistema
+
+O TROPIX é um desdobramento direto do PLURIX. Funcionou primeiro no supermicrocomputador PEGASUS-32X e depois foi **portado para a arquitetura Intel x86**. Segue a filosofia do [Unix](/evento/unix): é **multiusuário** e **multitarefa**. A coordenação foi de **Pedro Salenbauch** e **Oswaldo Vernet**.
+
+Ao longo de sua evolução, o sistema ganhou:
+
+- suporte à interface gráfica X Window;
+- *threads*, memória compartilhada e semáforos para os programas dos usuários;
+- suporte à internet.
+
+[[interativo linhagem-unix]]
+
+## Software livre
+
+O TROPIX foi distribuído sob a **licença GNU GPL**, a mesma criada pelo [Projeto GNU](/evento/projeto-gnu), e usava o compilador C do GNU na versão para PC. Seu código-fonte continua disponível, inclusive em um repositório público de história do Unix no GitHub.
+
+> **Contemporâneo do Linux.** O TROPIX chegou aos PCs na mesma década do [Linux](/evento/linux), que acabou se tornando o sistema livre dominante. O TROPIX ficou restrito ao meio acadêmico, mas é um registro de que o Brasil tinha seu próprio sistema do tipo Unix para PC.
+
+## Legado
+
+Com o TROPIX termina a linhagem de sistemas operacionais do NCE iniciada com o [SOCO](/evento/soco-primeiro-sistema-operacional-do-nce-ufrj), nos anos 1970. A preservação do código permite que ele seja estudado hoje, como documento histórico e como exemplo de projeto de sistema operacional.
+
+## Linha do tempo
+
+:: 1982–1984 | PLURIX, base do TROPIX.
+:: Anos 1990 | O TROPIX é portado para PCs com processador Intel x86.
+:: Anos 1990 | Distribuição sob a licença GNU GPL.' WHERE slug = 'tropix-sistema-operacional-do-nce-ufrj-para-pcs';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tropix-sistema-operacional-do-nce-ufrj-para-pcs' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/wics/article/view/43201' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ícones da Computação', 'NCE/UFRJ', 'Página institucional', NULL, 'https://memoria.nce.ufrj.br/icones-da-computacao/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tropix-sistema-operacional-do-nce-ufrj-para-pcs' AND f.origem = 'texto' AND f.url = 'https://memoria.nce.ufrj.br/icones-da-computacao/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('tropix-kernel (código-fonte)', 'Unix History, GitHub', 'Repositório de código', NULL, 'https://github.com/unix-history/tropix-kernel', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tropix-sistema-operacional-do-nce-ufrj-para-pcs' AND f.origem = 'texto' AND f.url = 'https://github.com/unix-history/tropix-kernel' GROUP BY e.id;
+
 -- turing-on-computable-numbers
 UPDATE evento SET texto = '## Uma pergunta sobre os limites da matemática
 
@@ -712,6 +2724,46 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'turing-on-computable-numbers' AND f.origem = 'texto' AND f.url = 'https://plato.stanford.edu/entries/turing/' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Turing Machines (Liesbeth De Mol)', 'Stanford Encyclopedia of Philosophy', 'Enciclopédia acadêmica', NULL, 'https://plato.stanford.edu/entries/turing-machine/', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'turing-on-computable-numbers' AND f.origem = 'texto' AND f.url = 'https://plato.stanford.edu/entries/turing-machine/' GROUP BY e.id;
+
+-- univac-120-em-sao-paulo-1957
+UPDATE evento SET texto = '## Contas de água em cartões perfurados
+
+Nos anos 1950, a cidade de São Paulo crescia rapidamente, e com ela o número de contas de água a calcular e emitir todo mês. Em 1957, o **Departamento de Águas e Esgotos (DAE)** colocou em operação um **Univac 120**, da Remington Rand, para modernizar esse serviço de cobrança. Uma reportagem de *O Estado de S. Paulo* de 27 de julho de 1957 registrou o início do funcionamento da máquina.
+
+[[imagem 1]]
+
+## Calculadora ou computador?
+
+O Univac 120 pertencia à família **Remington Rand 409**, projetada em 1949 e vendida em dois modelos, o Univac 60 (1952) e o Univac 120 (1953). Era uma máquina eletrônica, com válvulas, mas o "programa" não ficava guardado na memória: era montado fisicamente, ligando fios em um **painel de conexões** (*plugboard*), como nas máquinas de cartões perfurados que os clientes da Remington já conheciam. Os dados entravam e saíam em cartões.
+
+Por isso, embora as fontes brasileiras costumem chamá-lo de "primeiro computador do Brasil", tecnicamente ele está mais perto de uma **calculadora eletrônica de cartões perfurados** do que de um computador de programa armazenado, como o descrito no [relatório do EDVAC](/evento/first-draft-of-a-report-on-the-edvac).
+
+> **Divergências nas fontes.** A revista da USP diz que a máquina foi comprada pelo governo do estado de São Paulo; o artigo de Pereira e Marinho fala em prefeitura. O mesmo artigo informa que o exemplar importado tinha apenas 40 das 120 posições de memória do modelo completo e que o preço subiu de 100 mil para 240 mil dólares.
+
+## O começo de uma lista
+
+O Univac 120 abre a lista das primeiras máquinas eletrônicas de processamento de dados no país. Em 1959, a Anderson Clayton instalou um IBM RAMAC 305 no setor privado; em 1960, a PUC-Rio recebeu o [B-205](/evento/b-205-na-puc-rio), o primeiro computador em uma universidade brasileira; no mesmo ano, o IBGE trouxe um Univac 1105 para o Censo de 1960. Poucos anos depois, bancos como o [Bradesco](/evento/bradesco-adota-o-ibm-1401) também passaram a automatizar suas operações.
+
+## Por que importa
+
+O caso mostra que a informática chegou ao Brasil primeiro pela administração pública e pelos serviços de massa, como a cobrança de água, antes de chegar às universidades. Mostra também como o título de "primeiro computador" depende da definição usada, uma discussão que vale para a história da computação no mundo todo.
+
+## Linha do tempo
+
+:: 1949 | A Remington Rand projeta a família 409.
+:: 1953 | Lançamento do modelo Univac 120.
+:: 27/07/1957 | Reportagem registra o início da operação no DAE, em São Paulo.
+:: 1960 | Chega o B-205 à PUC-Rio, primeiro computador em uma universidade brasileira.' WHERE slug = 'univac-120-em-sao-paulo-1957';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Sessenta anos de Tecnologia da Informação na USP', 'Universidade de São Paulo', 'Revista institucional', 2025, 'https://www.eesc.usp.br/informatica-admin/wp-content/uploads/2026/02/Revista_60_Anos_TI_USP.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'univac-120-em-sao-paulo-1957' AND f.origem = 'texto' AND f.url = 'https://www.eesc.usp.br/informatica-admin/wp-content/uploads/2026/02/Revista_60_Anos_TI_USP.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('O Cérebro eletrônico do IBGE: análise sobre os impactos da importação de um computador eletrônico para a realização do Censo de 1960', 'Lucas de Almeida Pereira; Maria Gabriela S. M. C. Marinho', 'Artigo acadêmico (CLEI/SHIALC 2014)', 2014, 'https://clei.org/site/wp-content/uploads/2022/11/proceedingsSHIALC2014.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'univac-120-em-sao-paulo-1957' AND f.origem = 'texto' AND f.url = 'https://clei.org/site/wp-content/uploads/2022/11/proceedingsSHIALC2014.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('How to Harness the Profit-Power of Electronics: The Remington Rand Univac 120 Punched Card Computer', 'Sperry Rand Corporation', 'Folheto comercial (acervo do Computer History Museum)', 1956, 'https://archive.computerhistory.org/resources/text/Remington_Rand/UNIVAC.120.1956.102646210.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'univac-120-em-sao-paulo-1957' AND f.origem = 'texto' AND f.url = 'https://archive.computerhistory.org/resources/text/Remington_Rand/UNIVAC.120.1956.102646210.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Remington Rand UNIVAC 120 advertisement', 'Computer History Museum', 'Acervo de museu', NULL, 'https://www.computerhistory.org/revolution/early-computer-companies/5/107/459', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'univac-120-em-sao-paulo-1957' AND f.origem = 'texto' AND f.url = 'https://www.computerhistory.org/revolution/early-computer-companies/5/107/459' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Memórias da história da computação brasileira (apresentação)', 'Jayme Luiz Szwarcfiter, PESC/COPPE-UFRJ', 'Apresentação acadêmica', 2015, 'https://pesc.coppe.ufrj.br/semana/2015/slides/slides_jayme.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'univac-120-em-sao-paulo-1957' AND f.origem = 'texto' AND f.url = 'https://pesc.coppe.ufrj.br/semana/2015/slides/slides_jayme.pdf' GROUP BY e.id;
 
 -- unix
 UPDATE evento SET texto = '## Contexto
@@ -845,21 +2897,38 @@ Em outubro de 1994, Berners-Lee fundou o **World Wide Web Consortium (W3C)**, no
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('WorldWideWeb (navegador)', 'Wikipédia (en)', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/WorldWideWeb', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'world-wide-web' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/WorldWideWeb' GROUP BY e.id;
 
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Line_at_Apple_Store_in_NYC.jpg?width=1200', 'Fila em frente a uma loja da Apple na Quinta Avenida, em Nova York, para comprar o iPhone 3G, que chegou junto com a App Store em julho de 2008.', 'Longa fila de pessoas na calçada em frente a uma loja', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:Line_at_Apple_Store_in_NYC.jpg', 1, TRUE, id FROM evento WHERE slug = 'app-store';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Datatron_205_computer.jpg?width=1200', 'Um Datatron 205, o mesmo modelo instalado na PUC-Rio em 1960, em uso no Serviço Geológico dos Estados Unidos.', 'Sala com armários de um computador antigo, console com painel de luzes e uma máquina de escrever', 'U.S. Geological Survey', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Datatron_205_computer.jpg', 1, FALSE, id FROM evento WHERE slug = 'b-205-na-puc-rio';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1130_in_Bletchley_Park.jpg?width=1200', 'Um IBM 1130 exposto em Bletchley Park, na Inglaterra. Era um computador deste modelo que o ITA usava no fim dos anos 1960.', 'Computador de mesa com painel, teclado e periféricos em uma sala de museu', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:IBM_1130_in_Bletchley_Park.jpg', 1, TRUE, id FROM evento WHERE slug = 'basic-para-o-ibm-1130-ita';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/BRL61-IBM_1401.jpg?width=1000', 'Um IBM 1401, o modelo que o Bradesco comprou em 1962, em foto do levantamento de computadores do Exército dos EUA de 1961.', 'Sala com unidades de um computador IBM: console, leitora de cartões e impressora', 'U.S. Army / Ballistic Research Laboratory', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:BRL61-IBM_1401.jpg', 1, FALSE, id FROM evento WHERE slug = 'bradesco-adota-o-ibm-1401';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Hollerith_Punched_Card.jpg?width=1200', 'Cartão no formato criado por Herman Hollerith: cada posição perfurada registra uma característica da pessoa recenseada.', 'Cartão de papel retangular com fileiras de furos redondos', 'Autor desconhecido / Library of Congress', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Hollerith_Punched_Card.jpg', 1, FALSE, id FROM evento WHERE slug = 'censo-brasileiro-com-cartoes-perfurados';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1620_Model_1.jpg', 'Um IBM 1620 Model 1 em funcionamento no Computer History Museum. Foi um computador deste modelo que a USP comprou em 1962.', 'Console de computador com painel de luzes e uma máquina de escrever acoplada', 'RTC (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:IBM_1620_Model_1.jpg', 1, FALSE, id FROM evento WHERE slug = 'cescem-vestibular-processado-por-computador-na-usp';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Commodore_Grace_M._Hopper,_USN_(covered).jpg?width=900', 'Grace Hopper em 1984. Consultora técnica do comitê do COBOL, ela criou antes o FLOW-MATIC, que influenciou a linguagem.', 'Retrato oficial de uma mulher idosa em uniforme da Marinha dos EUA', 'U.S. Navy / James S. Davis', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg', 1, FALSE, id FROM evento WHERE slug = 'cobol-codasyl';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1130_TNMOC-CP.jpg?width=1200', 'Um IBM 1130 em funcionamento no National Museum of Computing, na Inglaterra. A dissertação de 1971 tratava de um compilador SNOBOL para esse modelo de computador.', 'Computador de mesa com console de luzes, máquina de escrever e leitora de cartões', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:IBM_1130_TNMOC-CP.jpg', 1, TRUE, id FROM evento WHERE slug = 'compilador-snobol-para-o-ibm-1130-coppe-ufrj';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1130_at_CHM.agr.JPG?width=1200', 'Um IBM 1130 preservado no Computer History Museum. Foi em uma máquina deste modelo que o COPPEFOR rodava na COPPE/UFRJ.', 'Computador de mesa com console, máquina de escrever e unidade de disco', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM.agr.JPG', 1, TRUE, id FROM evento WHERE slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Two_women_operating_ENIAC.gif?width=1200', 'Betty Jennings (à esquerda) e Frances Bilas no painel de controle do ENIAC: o programa era montado em cabos e chaves.', 'Duas mulheres diante de painéis com chaves e cabos do ENIAC', 'U.S. Army Photo', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC.gif', 1, FALSE, id FROM evento WHERE slug = 'first-draft-of-a-report-on-the-edvac';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Edvac.jpg?width=1200', 'O EDVAC instalado no Ballistic Research Laboratory: o programa passava a ficar na memória, junto com os dados.', 'Armários de um computador antigo enfileirados numa sala, com um operador', 'U.S. Army Photo', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Edvac.jpg', 2, FALSE, id FROM evento WHERE slug = 'first-draft-of-a-report-on-the-edvac';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/FortranCardPROJ039.agr.jpg?width=1400', 'Cartão perfurado com uma linha de um programa FORTRAN: cada linha do programa ocupava um cartão.', 'Cartão retangular com texto impresso no topo e colunas de furos retangulares', 'Arnold Reinhold (Wikimedia Commons)', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:FortranCardPROJ039.agr.jpg', 1, FALSE, id FROM evento WHERE slug = 'fortran';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/UFRJ-Praia_Vermelha.jpg?width=1200', 'O antigo campus da Universidade do Brasil, hoje UFRJ, na Praia Vermelha. A SBC funcionou por duas décadas em uma casa desse campus, na avenida Venceslau Brás.', 'Prédio histórico de uma universidade com fachada clássica', 'Fulviusbsas (Wikimedia Commons)', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:UFRJ-Praia_Vermelha.jpg', 1, TRUE, id FROM evento WHERE slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/James_Gosling_2008.jpg?width=900', 'James Gosling, que liderou a criação do Java na Sun Microsystems, em 2008.', 'Retrato de um homem de barba e óculos sorrindo', 'Peter Campbell (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:James_Gosling_2008.jpg', 1, FALSE, id FROM evento WHERE slug = 'java';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Transformer,_full_architecture.png?width=1000', 'Diagrama da arquitetura Transformer, com codificador e decodificador formados por camadas de atenção. É a base dos modelos GPT.', 'Diagrama de blocos coloridos empilhados, ligados por setas, mostrando codificador e decodificador', 'dvgodoy (Wikimedia Commons), CC BY 4.0', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png', 1, FALSE, id FROM evento WHERE slug = 'lancamento-do-chatgpt';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pdp-11-40.jpg?width=1000', 'Um PDP-11/40 exposto em Viena. Foi na família PDP-11 que o C nasceu e que o Unix foi reescrito em C, em 1973.', 'Gabinete alto de minicomputador com painéis, unidades de disco e chaves', 'Stefan Kögl (Wikimedia Commons)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pdp-11-40.jpg', 1, FALSE, id FROM evento WHERE slug = 'linguagem-c';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/LinuxCon_Europe_Linus_Torvalds_03.jpg?width=900', 'Linus Torvalds, criador do kernel Linux, na LinuxCon Europe de 2014, em Düsseldorf.', 'Homem de óculos falando em um palco', 'Krd (Wikimedia Commons)', 'Licença não confirmada. Uso acadêmico provisório', 'https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03.jpg', 1, TRUE, id FROM evento WHERE slug = 'linux';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Tux.svg?width=500', 'Tux, o pinguim desenhado por Larry Ewing em 1996 e adotado como mascote do Linux.', 'Desenho de um pinguim sentado, preto e branco com bico e pés amarelos', 'lewing@isc.tamu.edu e The GIMP', 'Uso livre com atribuição (permissão de Larry Ewing)', 'https://commons.wikimedia.org/wiki/File:Tux.svg', 2, FALSE, id FROM evento WHERE slug = 'linux';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_PC_5150.jpg?width=1000', 'Um IBM PC 5150, lançado em 1981, com teclado e monitor monocromático verde, executando o MS-DOS.', 'Computador pessoal bege com duas unidades de disquete, teclado e monitor de tela verde', 'Boffy b (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:IBM_PC_5150.jpg', 1, FALSE, id FROM evento WHERE slug = 'ms-dos-e-ibm-pc';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1130_console_lights_and_typewriter_at_CHM.agr.jpg?width=1200', 'Painel de luzes e máquina de escrever do console de um IBM 1130, preservado no Computer History Museum.', 'Painel com fileiras de lâmpadas indicadoras e uma máquina de escrever elétrica embutida em uma mesa', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:IBM_1130_console_lights_and_typewriter_at_CHM.agr.jpg', 1, TRUE, id FROM evento WHERE slug = 'nap-montador-assembler-para-o-ibm-1130-puc-rio';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Diagram_for_the_computation_of_Bernoulli_numbers.jpg?width=1400', 'A tabela da Nota G: cada linha é uma operação da Máquina Analítica, com as variáveis usadas e o resultado.', 'Tabela impressa em colunas com números de operação, variáveis e fórmulas', 'Ada Lovelace, em Sketch of the Analytical Engine (1843)', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg', 1, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg?width=900', 'Ada Lovelace em aquarela atribuída a Alfred Edward Chalon, por volta de 1840.', 'Retrato em aquarela de uma jovem com vestido de noite e leque', 'Alfred Edward Chalon (atribuído) / Science Museum Group', 'Domínio público (reprodução de obra bidimensional)', 'https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg', 2, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg?width=1200', 'Modelo experimental de uma parte da Máquina Analítica, em construção quando Babbage morreu, em 1871 (Science Museum, Londres).', 'Mecanismo de metal com colunas de engrenagens sobre uma base', 'Science Museum London / Science and Society Picture Library', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg', 3, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://www.gov.br/en/government-of-brazil/latest-news/2022/fifty-years-ago-the-first-computer-designed-and-built-in-brazil-was-presented/fydwdrbx0aue5kz.jpg/@@images/7e780e66-2935-44a6-b738-c345880235ee.jpeg', 'O Patinho Feio, primeiro computador projetado e construído no Brasil, apresentado na Escola Politécnica da USP em 1972.', 'Gabinete de computador com painel frontal de chaves e lâmpadas', 'Governo do Brasil (gov.br)', 'Site gov.br sob CC BY-ND 3.0; autoria da foto não informada. Uso acadêmico provisório', 'https://www.gov.br/en/government-of-brazil/latest-news/2022/fifty-years-ago-the-first-computer-designed-and-built-in-brazil-was-presented', 1, TRUE, id FROM evento WHERE slug = 'patinho-feio';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Z3_Deutsches_Museum.JPG?width=1200', 'Réplica da Z3 no Deutsches Museum, em Munique. A máquina original de 1941 foi destruída em um bombardeio em 1943.', 'Armários de relés e uma mesa de comando de uma máquina de calcular antiga, em exposição', 'Venusianer (Wikimedia Commons), GFDL', 'GFDL', 'https://commons.wikimedia.org/wiki/File:Z3_Deutsches_Museum.JPG', 1, FALSE, id FROM evento WHERE slug = 'plankalkul-konrad-zuse';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/PunchCardDecks.agr.jpg?width=900', 'Programas em cartões perfurados, uma linha de código por cartão. Era assim que programas em FORTRAN como o do apêndice de 1965 eram entregues ao computador.', 'Caixa de papelão com maços de cartões perfurados separados por marcações', 'Arnold Reinhold (Wikimedia Commons), CC BY-SA 2.5', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:PunchCardDecks.agr.jpg', 1, FALSE, id FROM evento WHERE slug = 'programa-em-fortran-publicado-como-apendice-de-artigo-cientifico';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg?width=900', 'Richard Stallman, fundador do Projeto GNU e da Free Software Foundation, em palestra em Saint-Étienne (França), em 2008.', 'Homem de cabelos e barba longos falando ao microfone', 'NicoBZH (Wikimedia Commons), CC BY-SA 2.0', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg', 1, FALSE, id FROM evento WHERE slug = 'projeto-gnu';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Punched_card_program_deck.agr.jpg?width=1000', 'Um programa inteiro em cartões perfurados, de cerca de 1969. Os sistemas administrativos das universidades dessa época recebiam programas e dados nesse formato.', 'Maço grosso de cartões perfurados presos por um elástico', 'Arnold Reinhold (Wikimedia Commons)', 'GFDL / CC BY-SA (à escolha)', 'https://commons.wikimedia.org/wiki/File:Punched_card_program_deck.agr.jpg', 1, FALSE, id FROM evento WHERE slug = 'sistemas-dre-e-pape-no-nce-ufrj';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/KL_Intel_i8080_Black_Background.jpg?width=1000', 'Um Intel 8080, lançado em 1974. O SOCO foi feito para microcomputadores com processadores compatíveis com este chip.', 'Circuito integrado retangular de cerâmica com duas fileiras de pinos dourados, sobre fundo preto', 'Konstantin Lanzet (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:KL_Intel_i8080_Black_Background.jpg', 1, FALSE, id FROM evento WHERE slug = 'soco-primeiro-sistema-operacional-do-nce-ufrj';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Transformer,_full_architecture.png?width=1000', 'A arquitetura Transformer: à esquerda, o codificador; à direita, o decodificador, ambos formados por camadas de atenção e de redes neurais simples.', 'Diagrama de blocos coloridos empilhados, ligados por setas, mostrando codificador e decodificador', 'dvgodoy (Wikimedia Commons), CC BY 4.0', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png', 1, FALSE, id FROM evento WHERE slug = 'transformer-attention-is-all-you-need';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_Aged_16.jpg?width=900', 'Alan Turing aos 16 anos, cerca de oito anos antes de escrever On Computable Numbers.', 'Retrato em preto e branco de um adolescente de terno e gravata', 'Possivelmente Arthur Reginald Chaffin (Wikimedia Commons)', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg', 1, FALSE, id FROM evento WHERE slug = 'turing-on-computable-numbers';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/UNIVAC-120_BRL61-0890.jpg?width=1000', 'Um Univac 120, o mesmo modelo que começou a operar no DAE de São Paulo em 1957, em foto do levantamento de computadores do Exército dos EUA de 1961.', 'Máquina eletrônica de cartões perfurados com gabinetes e leitora de cartões', 'U.S. Army / Ballistic Research Laboratory', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:UNIVAC-120_BRL61-0890.jpg', 1, FALSE, id FROM evento WHERE slug = 'univac-120-em-sao-paulo-1957';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ken_n_dennis.jpg?width=900', 'Ken Thompson (à esquerda) e Dennis Ritchie, os principais criadores do Unix.', 'Dois homens lado a lado, um de barba e óculos', 'Autor desconhecido, via The Jargon File', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Ken_n_dennis.jpg', 1, FALSE, id FROM evento WHERE slug = 'unix';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pdp-7-oslo-2004.jpeg?width=1200', 'Um PDP-7, minicomputador da DEC lançado em 1964, em restauração em Oslo. Foi numa máquina deste modelo que o Unix nasceu.', 'Armários metálicos de um minicomputador com painel de luzes e chaves', 'Matias Fjeld (Wikimedia Commons)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pdp-7-oslo-2004.jpeg', 2, FALSE, id FROM evento WHERE slug = 'unix';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://www.tse.jus.br/imagens/fotos/foto-antonio-augusto-secom-tse-modelos-de-urna-eletronica-ue-1996/@@images/image-400-e5120ae44354a70479e0de168625f15f.jpeg', 'A UE96, primeiro modelo de urna eletrônica, usado nas eleições municipais de 1996.', 'Urna eletrônica bege com teclado numérico e pequena tela', 'Antonio Augusto / Secom / TSE', '© TSE. Uso acadêmico provisório', 'https://www.tse.jus.br/comunicacao/noticias/2025/Janeiro/conheca-a-evolucao-da-urna-eletronica-de-1996-a-2024', 1, TRUE, id FROM evento WHERE slug = 'urna-eletronica-brasileira';

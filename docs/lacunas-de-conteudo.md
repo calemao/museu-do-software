@@ -1,6 +1,6 @@
 # Lacunas de conteúdo e pendências
 
-Análise da planilha (68 eventos) depois dos Lotes A, B e C. Nada aqui entrou no banco: são recomendações para decidir junto com a orientação.
+Análise da planilha (68 eventos). Desde a rodada de complementação de 27/11/2026, todos os 68 verbetes têm texto ampliado; veja `docs/auditoria-verbetes.md`. Nada aqui entrou no banco: são recomendações para decidir junto com a orientação.
 
 ## Por que nenhum evento novo foi adicionado agora
 
@@ -19,12 +19,15 @@ Cada evento novo precisa seguir as regras do projeto: datas e fatos conferidos e
 
 ## Pendências das imagens
 
-- **Pix:** não foi encontrada imagem com licença clara. A marca do Pix é do Banco Central e tem regras próprias de uso. O verbete usa o fluxo interativo no lugar de imagem.
-- **Linus Torvalds (linux, imagem 1):** a licença da foto não foi confirmada. Está marcada como provisória; confirme na página do Commons ou troque antes de publicar.
-- **Urna eletrônica (2 imagens do TSE):** provisórias, com direitos do TSE.
+- **37 verbetes sem fotografia.** Usam apenas uma ilustração explicativa do app (diagrama interativo). A lista está em `docs/auditoria-verbetes.md` (coluna "Imagens" igual a 0). Boas candidatas a foto: Agência Brasil e gov.br (licenças abertas) para leis e serviços públicos; acervos do NCE/UFRJ, da Poli-USP e da PUC-Rio, pedindo autorização.
+- **Licença não conferida (7 imagens do Wikimedia Commons).** O arquivo existe, mas o tipo de licença e o autor não puderam ser conferidos daqui. Estão marcadas como provisórias, com "tipo não conferido". Basta abrir a página de origem, copiar autor e licença para a aba Mídias e trocar Provisória para "Não".
+- **Patinho Feio:** foto do gov.br sem crédito do fotógrafo. Provisória.
+- **Linus Torvalds:** licença não confirmada. Provisória.
+- **Urna eletrônica (2 imagens do TSE):** direitos do TSE. Provisórias.
+- **Pix:** sem imagem com licença clara; usa o fluxo interativo.
 
 Para listar as provisórias: `SELECT url, fonte_url FROM midia WHERE provisoria = TRUE`.
 
 ## Números que envelhecem
 
-Os verbetes do Pix e do ChatGPT trazem estatísticas datadas (novembro de 2026). Revise antes da apresentação se houver números novos do Banco Central ou da OpenAI.
+Os verbetes do Pix, do ChatGPT e do Nubank trazem estatísticas datadas (2024 a 2026). Revise antes da apresentação se houver números novos do Banco Central ou da OpenAI.

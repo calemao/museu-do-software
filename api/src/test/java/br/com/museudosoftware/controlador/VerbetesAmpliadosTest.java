@@ -34,9 +34,14 @@ class VerbetesAmpliadosTest {
     private static final Pattern LINK_INTERNO = Pattern.compile("\\]\\(/evento/([a-z0-9-]+)\\)");
     private static final Pattern IMAGEM = Pattern.compile("\\[\\[imagem (\\d+)\\]\\]");
     private static final Pattern INTERATIVO = Pattern.compile("\\[\\[interativo ([a-z0-9-]+)\\]\\]");
-    /** Os mesmos nomes registrados em app/src/app/shared/texto-rico.ts. */
+    /** Os nomes registrados em app/src/app/shared/texto-rico.ts e diagramas.ts (o gerador confere o mesmo). */
     private static final Set<String> INTERATIVOS = Set.of(
-            "maquina-turing", "programa-armazenado", "camadas-gnu-linux", "jvm", "fluxo-pix", "fluxo-llm");
+            "maquina-turing", "programa-armazenado", "camadas-gnu-linux", "jvm", "fluxo-pix", "fluxo-llm",
+            "cpf-digitos", "recursao", "atencao", "compilacao", "otan-temas", "linhagem-unix", "camadas-so",
+            "atividades-informatica", "leis-software", "erp-modulos", "despesa-publica", "dns-br", "rede-1991",
+            "cadeia-acesso", "cgi-composicao", "loja-virtual", "catalogo-busca", "portal-1996", "irpf-internet",
+            "lattes-base", "valores-ageis", "cadeia-certificados", "str-liquidacao", "loja-apps", "container-vm",
+            "banco-app", "marco-civil", "lgpd-bases", "gov-br-login", "open-finance", "llm-treinamento");
 
     @Autowired
     private MockMvc mvc;
@@ -55,9 +60,23 @@ class VerbetesAmpliadosTest {
     }
 
     @Test
-    void quinzeVerbetesTemTextoAmpliado() {
+    void todosOsSessentaEOitoVerbetesTemTextoAmpliadoEFontes() {
         Integer comTexto = jdbc.queryForObject("SELECT COUNT(*) FROM evento WHERE texto IS NOT NULL", Integer.class);
-        assertThat(comTexto).isEqualTo(15);
+        assertThat(comTexto).isEqualTo(68);
+        Integer semFonteDoTexto = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM evento e WHERE NOT EXISTS (SELECT 1 FROM evento_fonte ef JOIN fonte f ON f.id = ef.fonte_id "
+                        + "WHERE ef.evento_id = e.id AND f.origem = 'texto')", Integer.class);
+        assertThat(semFonteDoTexto).as("verbetes sem fonte do texto ampliado").isZero();
+    }
+
+    @Test
+    void todoVerbeteTemImagemOuRecursoVisual() {
+        List<String> semImagem = jdbc.queryForList(
+                "SELECT slug FROM evento e WHERE NOT EXISTS (SELECT 1 FROM midia m WHERE m.evento_id = e.id)", String.class);
+        for (String slug : semImagem) {
+            String texto = jdbc.queryForObject("SELECT texto FROM evento WHERE slug = ?", String.class, slug);
+            assertThat(INTERATIVO.matcher(texto).find()).as(slug + " sem imagem precisa de um recurso visual").isTrue();
+        }
     }
 
     @Test
@@ -97,8 +116,14 @@ class VerbetesAmpliadosTest {
         JsonNode linux = evento("linux");
         assertThat(linux.path("midias").get(0).path("provisoria").asBoolean()).isTrue();
         assertThat(linux.path("midias").get(1).path("provisoria").asBoolean()).isFalse();
+        // provisoria = TRUE: material protegido em uso academico ou licenca ainda nao conferida
         List<String> licencas = jdbc.queryForList("SELECT licenca FROM midia WHERE provisoria = TRUE", String.class);
-        assertThat(licencas).hasSize(3).allSatisfy(l -> assertThat(l).containsIgnoringCase("provisório"));
+        assertThat(licencas).hasSize(10).allSatisfy(l -> assertThat(l.toLowerCase())
+                .satisfiesAnyOf(t -> assertThat(t).contains("provisório"), t -> assertThat(t).contains("não conferido")));
+        Integer semCredito = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM midia WHERE credito IS NULL OR licenca IS NULL OR fonte_url IS NULL OR texto_alternativo IS NULL",
+                Integer.class);
+        assertThat(semCredito).isZero();
     }
 
     @Test

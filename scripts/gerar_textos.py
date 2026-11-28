@@ -19,8 +19,18 @@ V3 = RAIZ / "api/src/main/resources/db/migration/V3__conteudo_inicial.sql"
 SAIDA = RAIZ / "api/src/main/resources/db/migration/R__textos_e_midias.sql"
 SEP = " || "
 ACESSO = "2026-11-27"
-# Componentes registrados em app/src/app/shared/texto-rico.ts (@switch do bloco "interativo").
-INTERATIVOS = {"maquina-turing", "programa-armazenado", "camadas-gnu-linux", "jvm", "fluxo-pix", "fluxo-llm"}
+# Interativos que o front sabe exibir: componentes do @switch de texto-rico.ts e ilustracoes de diagramas.ts.
+APP_SHARED = RAIZ / "app/src/app/shared"
+
+
+def interativos_disponiveis():
+    texto_rico = (APP_SHARED / "texto-rico.ts").read_text(encoding="utf-8")
+    nomes = set(re.findall(r"@case \('([a-z0-9-]+)'\) \{ <app-", texto_rico))
+    diagramas = (APP_SHARED / "diagramas.ts").read_text(encoding="utf-8")
+    nomes |= set(re.findall(r"^  '?([a-z0-9-]+)'?: \{$", diagramas, flags=re.M))
+    return nomes
+
+
 # Tamanho maximo das colunas (V1 e V4): o gerador falha antes de o Flyway falhar.
 LIMITES_MIDIA = {"legenda": 500, "alt": 500, "credito": 300, "licenca": 200, "url": 1000, "origem": 1000}
 LIMITES_FONTE = (("titulo", 500), ("autores", 500), ("tipo", 60), ("ano", 4), ("url", 1000))
@@ -94,6 +104,7 @@ def ler_texto(caminho):
 def main():
     slugs = slugs_existentes()
     midias = ler_midias(slugs)
+    interativos = interativos_disponiveis()
     saida = [
         "-- GERADO por scripts/gerar_textos.py a partir de conteudo/textos/*.md e conteudo/midias.txt.",
         "-- Nao edite a mao. Migracao repetivel: o Flyway a reaplica quando o conteudo muda.",
@@ -119,8 +130,10 @@ def main():
             if ref not in slugs:
                 sys.exit(f"{arq.name}: link para verbete inexistente '/evento/{ref}'")
         for ref in re.findall(r"^\[\[interativo ([a-z0-9-]+)\]\]$", texto, flags=re.M):
-            if ref not in INTERATIVOS:
-                sys.exit(f"{arq.name}: interativo desconhecido '{ref}' (registre-o em texto-rico.ts e em INTERATIVOS)")
+            if ref not in interativos:
+                sys.exit(f"{arq.name}: interativo desconhecido '{ref}' (registre-o em texto-rico.ts ou em diagramas.ts)")
+        if not re.search(r"^\[\[(imagem|comparar|interativo) ", texto, flags=re.M):
+            sys.exit(f"{arq.name}: o verbete precisa de ao menos uma imagem ou um recurso visual")
         for ref in re.findall(r"\]\((https?://[^)\s]+)\)", texto):
             if not ref.startswith("https://"):
                 sys.exit(f"{arq.name}: link externo deve ser https: {ref}")
