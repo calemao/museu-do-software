@@ -79,6 +79,8 @@ cloudflared tunnel --url http://localhost:4300
 
 O túnel mostra um endereço `https://...`. Abra esse endereço no celular.
 
+**Atenção:** enquanto o túnel estiver aberto, o museu fica acessível pela internet a quem tiver o endereço. Abra só durante o teste e feche com Ctrl+C ao terminar. O passo a passo completo, com a ficha de registro, está em [entrega.md](entrega.md), seção 3.
+
 `scripts/servir-pwa.py` entrega os arquivos do build com o fallback da SPA, encaminha `/api`, `/v3` e o Swagger para a API e desliga o cache HTTP de `index.html`, `ngsw-worker.js`, `ngsw.json` e do manifesto, para que versões novas sejam percebidas.
 
 Para produção, o mesmo papel seria de um servidor com certificado (por exemplo, Nginx com Let's Encrypt), servindo `app/dist/app/browser` e encaminhando `/api` para a API.

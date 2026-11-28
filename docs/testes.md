@@ -6,21 +6,25 @@ Este documento registra o que foi testado, como e com qual resultado. Ele separa
 - **verificações por emulação**: Playwright com Chromium simulando tamanhos de tela, toque e falta de rede;
 - **testes em aparelhos físicos**: celulares e tablets reais.
 
-> **Situação em 28/11/2026:** nenhum teste foi feito ainda em aparelho físico. Tudo o que se refere a celular e tablet foi verificado por emulação no Chromium. A seção 6 traz o roteiro para fazer esse teste antes da apresentação.
+> **Situação em 28/11/2026:** a instalação do PWA, o uso sem internet e o aviso de nova versão **ainda não foram testados em aparelho físico**. Tudo isso foi verificado por emulação no Chromium. O aluno abriu o museu em celulares pela rede local (`http://`, sem HTTPS), o que permite ver o layout, mas não ativa o service worker; esse acesso não foi registrado com modelo e versão. A seção 6 traz o procedimento e a ficha de registro.
 
-Não usamos ferramenta de cobertura de código (JaCoCo ou similar), então este documento não informa porcentagem de cobertura.
+**Cobertura de código:** o projeto tem um perfil JaCoCo (`scripts\verificar.ps1 -Cobertura`), mas a cobertura **ainda não foi medida**, porque o Maven não roda no ambiente de desenvolvimento usado nesta rodada. Quando for medida no Windows, registre o percentual aqui.
 
 ## 1. Resumo
 
 | Conjunto | Ferramenta | Onde rodou | Resultado |
 | --- | --- | --- | --- |
-| API: unidade e integração | JUnit 5, Mockito, Spring Boot Test, MockMvc | Windows 11 (computador do aluno), `scripts/verificar.ps1` | 41 testes, 0 falhas (BUILD SUCCESS) |
+| API: unidade e integração | JUnit 5, Mockito, Spring Boot Test, MockMvc | Windows 11 (computador do aluno), `scripts/verificar.ps1`, 28/11/2026 às 15h13 | 41 testes, 0 falhas (BUILD SUCCESS). **Atenção:** essa execução é anterior à troca de lista por `HashSet` na busca (commit `a10f02e`); a API precisa ser testada de novo |
 | Front-end: unidade | Vitest (builder `@angular/build:unit-test`, jsdom) | Ambiente Linux de desenvolvimento | 24 testes em 4 arquivos, 0 falhas |
 | Integração ponta a ponta | PowerShell, `scripts/verificar-integracao.ps1` | Windows 11, com API e app rodando | 41 verificações OK |
 | Auditoria das páginas | Playwright, `scripts/auditoria-paginas.py` | Windows 11 (imagens reais) e Linux (imagens substituídas) | 71 verbetes × 4 contextos + páginas gerais, 0 falhas |
 | Responsividade | Playwright, `scripts/testar-responsividade.py` | Linux, Chromium emulando toque | 7 larguras × 86 páginas, 0 falhas |
 | PWA | Playwright, `scripts/testar-pwa.py` | Linux, Chromium | 11 verificações OK; atualização de versão OK com `--atualizacao` |
-| Aparelhos físicos | — | — | **Não realizado** |
+| Acessibilidade | axe-core 4.14 com Playwright, `scripts/auditar-acessibilidade.py` | Linux, Chromium | 13 telas × 2 aparelhos × 2 temas: 2 regras violadas antes, 0 depois das correções |
+| Migrações em PostgreSQL | PGlite (PostgreSQL embutido), `scripts/validar-migracoes-postgres.mjs` | Linux | V1–V5 e repetíveis aplicadas (repetíveis duas vezes), contagens conferidas, restrição de tipo de evento ativa |
+| API com o perfil PostgreSQL | Spring Boot + PostgreSQL real | — | **Não realizado** (roteiro em [entrega.md](entrega.md)) |
+| Cobertura de código | JaCoCo | — | **Não medida** |
+| Aparelhos físicos (PWA) | — | — | **Não realizado** |
 
 ## 2. API (JUnit 5)
 
@@ -156,6 +160,22 @@ Roda contra o build de produção servido por `scripts/servir-pwa.py`. Confere:
 
 Resultado em 28/11/2026: todos OK, no Chromium (emulação de rede desligada pelo próprio Playwright).
 
+### 4.4 Acessibilidade (`scripts/auditar-acessibilidade.py`)
+
+Roda o axe-core com as regras WCAG 2.0, 2.1 e 2.2 (níveis A e AA) em 13 telas, no computador e no celular, nos temas claro e escuro, e percorre cada tela com a tecla Tab conferindo se o foco fica visível. Resultado e correções em [ihc.md](ihc.md), seção 6. Requer `npm i axe-core` e o caminho do `axe.min.js` como argumento.
+
+### 4.5 Migrações em PostgreSQL (`scripts/validar-migracoes-postgres.mjs`)
+
+Aplica todas as migrações do Flyway num PostgreSQL embutido (PGlite 0.6.1, que executa o PostgreSQL compilado para WebAssembly), reaplica as repetíveis e confere as contagens: 5 períodos, 71 eventos com texto, 84 imagens, nenhuma provisória. Também confere que a restrição `CHECK` de `tipo_evento` aceita um valor válido e recusa um inválido. Isso valida o SQL no PostgreSQL, mas **não** substitui subir a API com `--spring.profiles.active=postgres`, que testa o mapeamento do JPA e a conexão.
+
+### 4.6 Experimento de desempenho
+
+O experimento de ordenação do relatório de Análise e Projeto de Algoritmos está em `entregas/analise-algoritmos/experimento/` (código, dados medidos e gráfico). Não é um teste do sistema.
+
+### 4.7 Compatibilidade com Windows
+
+Os scripts Python e Node usam caminhos com `pathlib`/`path` e gravam arquivos com quebra de linha LF, e funcionam no Windows com Python 3 e Node instalados. Os resultados das seções 3 e 4 foram obtidos no ambiente Linux de desenvolvimento; a sequência para repeti-los no Windows está em [entrega.md](entrega.md).
+
 ## 5. Verificações manuais
 
 | Verificação | Como | Resultado |
@@ -168,15 +188,34 @@ Resultado em 28/11/2026: todos OK, no Chromium (emulação de rede desligada pel
 
 ## 6. Pendente: teste em aparelhos físicos
 
-Antes da apresentação, recomenda-se repetir em ao menos um Android e, se possível, um iPhone:
+Validar no navegador do computador **não** conta como validação no celular. O procedimento completo, com comandos, está em [entrega.md](entrega.md), seção "Teste do PWA no celular", e em [mobile-pwa.md](mobile-pwa.md), seção 4. Resumo:
 
-1. Rodar a API e `python scripts\servir-pwa.py`, abrir um túnel HTTPS (ver [mobile-pwa.md](mobile-pwa.md)) e acessar o endereço do túnel no celular.
-2. Android/Chrome: conferir o convite "Instalar o aplicativo" no menu, instalar, abrir pelo ícone e ver se abre em tela cheia.
-3. iPhone/Safari: Compartilhar → Adicionar à Tela de Início; abrir pelo ícone.
-4. Navegar por três verbetes, ativar o modo avião, reabrir os três (devem abrir) e um quarto não visitado (deve mostrar a mensagem de sem conexão).
-5. Conferir toque nos botões da barra inferior, no menu Mais, no sumário do verbete e nas galerias.
-6. Registrar aqui o modelo do aparelho, a versão do sistema e o resultado.
+1. Gerar o build de produção e subir a API e `scripts/servir-pwa.py`.
+2. Abrir um túnel HTTPS temporário até a porta 4300 (só com autorização do dono do computador; o túnel expõe o museu na internet enquanto estiver aberto).
+3. Abrir o endereço `https://` do túnel no celular e navegar por três verbetes.
+4. Instalar: Android (menu Mais → "Instalar o aplicativo") ou iPhone (Safari → Compartilhar → "Adicionar à Tela de Início").
+5. Ligar o modo avião, abrir o app pelo ícone, reabrir os três verbetes (devem abrir) e um quarto nunca visitado (deve mostrar a mensagem de sem conexão).
+6. Desligar o modo avião (deve aparecer "Conexão restabelecida").
+7. Para o aviso de nova versão: no computador, rodar `python scripts\testar-pwa.py http://localhost:4300 --atualizacao` (gera uma versão de teste), reabrir o app no celular e conferir o aviso "Há uma versão nova do museu"; depois rodar `cd app; npx ng build` para voltar à versão normal.
+8. Preencher a ficha abaixo, um bloco por aparelho.
 
-| Aparelho | Sistema | Navegador | Resultado |
-| --- | --- | --- | --- |
-| *(a preencher)* | | | |
+### Ficha de registro
+
+Campos marcados com *(preencher)* dependem do teste real. Não preencha com dados presumidos.
+
+| Campo | Aparelho 1 | Aparelho 2 |
+| --- | --- | --- |
+| Data e hora | *(preencher)* | *(preencher)* |
+| Modelo do aparelho | *(preencher)* | *(preencher)* |
+| Sistema operacional e versão | *(preencher)* | *(preencher)* |
+| Navegador e versão | *(preencher)* | *(preencher)* |
+| Tipo de conexão (Wi-Fi, 4G, 5G) | *(preencher)* | *(preencher)* |
+| Endereço usado (túnel HTTPS ou outro) | *(preencher)* | *(preencher)* |
+| Instalação: convite apareceu? instalou? abre em tela cheia pelo ícone? | *(preencher)* | *(preencher)* |
+| Sem internet: verbetes visitados abriram? | *(preencher)* | *(preencher)* |
+| Sem internet: página não visitada mostrou a mensagem certa? | *(preencher)* | *(preencher)* |
+| Aviso de conexão restabelecida apareceu? | *(preencher)* | *(preencher)* |
+| Aviso de nova versão apareceu e o botão Atualizar funcionou? | *(preencher)* | *(preencher)* |
+| Toque: barra inferior, menu Mais, sumário, galerias e interativos sem erro de toque? | *(preencher)* | *(preencher)* |
+| Legibilidade na tela pequena e com fonte grande do sistema | *(preencher)* | *(preencher)* |
+| Resultado geral e observações | *(preencher)* | *(preencher)* |

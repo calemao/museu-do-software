@@ -1,6 +1,29 @@
 # Personas
 
-> **Atenção:** as personas abaixo são **hipóteses de projeto**. Não foram feitas entrevistas nem pesquisas com usuários do museu. Os nomes e as histórias são fictícios. Os dados de mercado citados na seção 1 são reais e servem só de contexto; eles não descrevem o público do museu diretamente. Antes de tratar as personas como validadas, elas precisam ser confirmadas com usuários reais (roteiro em [ihc.md](ihc.md), seção 1).
+> **Atenção:** as personas abaixo são **hipóteses de projeto**. Não foram feitas entrevistas nem pesquisas com usuários do museu. Os nomes e as histórias são fictícios. Os dados de mercado citados na seção 1 são reais e servem só de contexto; eles não descrevem o público do museu diretamente. Antes de tratar as personas como validadas, elas precisam ser confirmadas com usuários reais (roteiro de entrevistas e ficha em [pesquisa/entrevistas-personas.md](pesquisa/entrevistas-personas.md)).
+
+## Metodologia
+
+As personas foram construídas como **personas provisórias** (*proto-personas*), a partir de três insumos:
+
+1. o público-alvo definido no escopo do Projeto Integrador (estudantes, professores e visitantes);
+2. dados públicos de pesquisas nacionais sobre acesso à internet e ensino superior (seção 1), usados como contexto;
+3. a experiência do autor como estudante de Engenharia de Software.
+
+Não houve entrevistas, questionários nem observação de usuários. Por isso, cada característica abaixo é uma hipótese a confirmar. A tabela mostra o que tem apoio em dado público e o que é suposição.
+
+| Característica atribuída | Persona | Apoio |
+| --- | --- | --- |
+| Acessa a internet principalmente pelo celular | Larissa, Seu Antônio | Dado público (TIC Domicílios 2024), em nível nacional; não medido no público do museu |
+| Estuda fora da sala de aula, em horários variados | Larissa | Indício indireto (49% das matrículas a distância, Censo da Educação Superior 2023); não medido |
+| Tem conexão instável ou plano de dados limitado | Larissa | Suposição |
+| Precisa de fontes aceitas pelos professores | Larissa | Suposição (baseada na experiência do autor) |
+| Projeta conteúdo em aula e usaria percursos prontos | Prof. Marcos | Suposição |
+| Tem dificuldade com alvos de toque pequenos | Seu Antônio | Suposição; critério de acessibilidade (WCAG 2.5.5), não pesquisa |
+| Interessa-se pelas contribuições brasileiras | Seu Antônio | Suposição |
+| Idade, profissão e histórias | Todas | Fictícias |
+
+Para validar, aplique o roteiro de [pesquisa/entrevistas-personas.md](pesquisa/entrevistas-personas.md), que já traz a tabela de características a confirmar. Personas sem confirmação não devem ser apresentadas como resultado de pesquisa.
 
 ## 1. Dados públicos que sustentam as hipóteses
 

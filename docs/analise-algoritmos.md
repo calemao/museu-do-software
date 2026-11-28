@@ -109,19 +109,15 @@ Os interativos dos verbetes mostram, de forma visual, algoritmos clássicos:
 - **Contagens das estatísticas** (`InteracaoRepository`): `GROUP BY` no banco. O banco percorre a tabela de interações uma vez, O(i) para *i* interações; o Java só converte as linhas agregadas em mapa.
 - **Cache do service worker:** a estratégia *freshness* tenta a rede por até 6 s e, se falhar, usa a última resposta guardada. O custo de uma consulta ao cache não depende do número de páginas guardadas na prática (limite de 400 respostas).
 
-## 7. Roteiro do relatório técnico (APA)
+## 7. Relatório técnico (APA)
 
-O PDF pede um relatório técnico em PDF, nas normas ABNT, com o tema "A Evolução da Computação e seus Impactos na Complexidade de Algoritmos". O relatório é um entregável separado. Este roteiro liga a estrutura pedida ao conteúdo do museu e aos exemplos acima.
+O relatório pedido no PDF, "A Evolução da Computação e seus Impactos na Complexidade de Algoritmos", está pronto em `entregas/analise-algoritmos/`:
 
-1. **Introdução.** Problema: computadores ficaram milhões de vezes mais rápidos; isso tornou a análise de algoritmos menos importante? Objetivo do relatório e método (revisão histórica mais exemplos medidos no próprio sistema).
-2. **Contextualização histórica.** Use os verbetes do museu como linha do tempo: Nota G de Ada Lovelace (1843), máquina de Turing (1936), programa armazenado do EDVAC (1945), FORTRAN (1957) e a busca por compiladores eficientes, Unix e C (anos 1970), internet e a escala de dados (anos 1990), Transformer e o custo quadrático da atenção (2017). Cada verbete do museu já traz fontes que podem ir para as referências.
-3. **Relação com a complexidade de algoritmos.**
-   - Diferença entre **desempenho** (tempo medido, que depende do hardware) e **complexidade assintótica** (taxa de crescimento, que não depende).
-   - Exemplo do museu: ordenar 71 eventos leva microssegundos tanto em O(n log n) quanto em O(n²); com 10 milhões de registros, O(n²) é inviável em qualquer hardware.
-   - Exemplo da busca: a troca de `List.contains` por `HashSet` (seção 2), de O(n · k) para O(n).
-   - Hardware mais rápido aumenta o tamanho de problema que cabe no mesmo tempo, mas o ganho é proporcional ao hardware, enquanto a diferença entre classes de complexidade cresce com *n*.
-   - Novos limites: memória e cache, paralelismo, e o custo quadrático da atenção nos modelos de linguagem.
-4. **Conclusão.** A evolução do hardware não eliminou a análise de complexidade: ela continua sendo o que decide se um problema escala.
-5. **Referências (ABNT).** Ver as fontes dos verbetes em `/referencias`. Clássicos sugeridos: CORMEN, T. H. et al. *Algoritmos: teoria e prática*; KNUTH, D. E. *The Art of Computer Programming*; TURING, A. M. On computable numbers... (1936); VASWANI, A. et al. Attention is all you need (2017).
+- `relatorio-tecnico.pdf`: versão para entrega (18 páginas, formatação baseada na ABNT NBR 10719:2015, citações pela NBR 10520:2023 e referências pela NBR 6023:2025);
+- `relatorio-tecnico.docx`: versão editável (o sumário se atualiza ao abrir no Word);
+- `relatorio-tecnico.md`: texto-fonte, convertido pelo script `entregas/gerar_documentos.py`;
+- `experimento/`: código do experimento (`Ordenacao.java`), tempos medidos (`resultados.csv`), razões calculadas e gráfico.
 
-Sugestão de medição para o relatório: rodar uma ordenação O(n²) (inserção) e uma O(n log n) (a da biblioteca) com *n* = 71, 10³, 10⁴ e 10⁵ e montar uma tabela de tempos. Os números devem ser medidos, não estimados.
+O experimento comparou a ordenação por inserção, O(n²), com a ordenação por intercalação, O(n log n), em Java 21, de 1.000 a 128.000 elementos, com 7 execuções medidas por tamanho e mediana como critério. A partir de 8.000 elementos, dobrar a entrada multiplicou o tempo da inserção por 3,7 a 4,4 e o da intercalação por 2,0 a 2,2; com 128.000 elementos, a inserção foi 69,5 vezes mais lenta. As medições foram feitas no ambiente Linux de desenvolvimento (Intel Xeon 2,10 GHz, 2 núcleos), não no computador do aluno; para repetir, rode `java Ordenacao.java 7 > resultados.csv` na pasta `experimento` e depois `python grafico.py`.
+
+Antes de entregar, preencha o nome do professor na folha de rosto (campo marcado como "[preencher]").

@@ -102,8 +102,37 @@ Hipóteses, em ordem de viabilidade:
 - Manutenção do software e atualização de dependências.
 - Revisão periódica de licenças de imagem.
 
+## Situação de validação de cada bloco
+
+Revisão de 28/11/2026. "Validado" exige evidência externa (entrevista, contrato, resposta de edital); nenhum bloco atende a esse critério.
+
+| Bloco | Situação | O que existe | O que falta para validar |
+| --- | --- | --- | --- |
+| 1. Segmentos de clientes | Hipótese | Público definido no escopo do PI; dados nacionais de contexto ([personas.md](personas.md)) | Entrevistas com estudantes, professores e visitantes |
+| 2. Proposta de valor | Hipótese, com produto pronto | O museu implementado entrega o que a proposta descreve (71 verbetes com fontes, interativos, PWA) | Confirmar com usuários se isso resolve um problema real |
+| 3. Canais | Hipótese | Site instalável; nenhuma divulgação feita | Testar adoção em uma turma |
+| 4. Relacionamento | Hipótese parcial | Registro anônimo de uso funcionando (`/api/estatisticas`); canal de sugestões não implementado | Medir uso real na apresentação; implementar canal de contribuições |
+| 5. Fontes de receita | Hipótese | Nenhuma receita; nenhuma oportunidade aberta encontrada (ver abaixo) | Conversa com instituições; edital em 2027 |
+| 6. Recursos principais | Existente | Acervo, plataforma e scripts no repositório | — (recursos próprios; não dependem de validação externa) |
+| 7. Atividades principais | Existente | Curadoria e desenvolvimento feitos no PI | Definir quem mantém o acervo depois da entrega |
+| 8. Parcerias | Hipótese | Nenhuma parceria firmada | Contato com SBC, ABES, faculdades |
+| 9. Estrutura de custos | Estimativa qualitativa | Custos listados, sem valores | Orçamento de hospedagem e horas de curadoria |
+
+## Levantamento de oportunidades de apoio
+
+Consulta feita em 28/11/2026, em fontes oficiais e na imprensa. **Nenhuma oportunidade aberta e compatível com o projeto foi encontrada nessa data.** As encontradas estão encerradas e servem de referência para o próximo ciclo.
+
+| Oportunidade | Instituição | Objetivo | Requisitos relevantes | Situação em 28/11/2026 | Fonte |
+| --- | --- | --- | --- | --- | --- |
+| Lei Rouanet (incentivo a projetos culturais) | Ministério da Cultura | Captar patrocínio com incentivo fiscal para projetos culturais | Proposta no Salic por pessoa física ou jurídica, conforme a Instrução Normativa MinC nº 29/2026; aprovação não garante recursos | **Encerrada** para 2026 (prazo terminou em 31/10/2026, sem prorrogação); novo período em 2027 | gov.br/leirouanet; Agência Gov, 04/11/2026 |
+| Programa Centelha 3 Goiás | FAPEG, com Finep e CNPq | Transformar ideias inovadoras em empresas, com subvenção e bolsas | Proponente com 18 anos ou mais; empresa sediada em Goiás na contratação | **Encerrada** (resultado final já divulgado, 47 projetos selecionados) | goias.gov.br/fapeg |
+| Política Nacional Aldir Blanc (PNAB) 2026, Goiás | Secretaria de Estado da Cultura de Goiás | Fomento a projetos culturais | Proponente do estado de Goiás; inscrição no Sistema Baru | **Encerrada** (inscrições de março a abril de 2026) | goias.gov.br/cultura |
+| Chamadas do Ibram | Instituto Brasileiro de Museus | Fomento a museus e memória | Em geral, voltadas a museus cadastrados e instituições | Nenhuma chamada de fomento aberta compatível encontrada | gov.br/museus |
+
+Como o museu é um projeto acadêmico individual, sem CNPJ nem cadastro como museu, a maioria das linhas de fomento exigiria antes formalizar um proponente (pessoa jurídica, grupo de pesquisa ou extensão da faculdade). Recomenda-se acompanhar a abertura da Lei Rouanet de 2027, uma eventual quarta edição do Centelha em Goiás e editais internos de extensão da própria faculdade.
+
 ## Próximos passos para validar
 
-1. Entrevistar três professores sobre o uso em aula (bloco 1 e 2).
-2. Medir uso real pelo `/api/estatisticas` durante a apresentação (bloco 4).
-3. Levantar editais culturais e educacionais aplicáveis (bloco 5).
+1. Aplicar o roteiro de [pesquisa/entrevistas-bmc.md](pesquisa/entrevistas-bmc.md) com ao menos três professores ou coordenadores (blocos 1, 2 e 5) e registrar na tabela de validação.
+2. Medir o uso real pelo `/api/estatisticas` durante a apresentação (bloco 4).
+3. Em 2027, verificar as oportunidades da tabela acima e os editais internos da faculdade (bloco 5).

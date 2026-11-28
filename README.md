@@ -59,8 +59,9 @@ museu-do-software/
 ├── api/          API REST Spring Boot (porta 8080); banco H2 em api/data
 ├── app/          Front-end Angular e PWA (porta 4200 em desenvolvimento)
 ├── conteudo/     Exportações da planilha (*.txt) e textos ampliados (textos/<slug>.md)
-├── scripts/      Geradores de migração, verificações e testes com Playwright
-└── docs/         Documentação técnica e acadêmica (índice em docs/README.md)
+├── scripts/      Geradores de migração, verificações, testes com Playwright e backup do banco
+├── docs/         Documentação técnica e acadêmica (índice em docs/README.md)
+└── entregas/     PDFs das disciplinas e apresentação de 07/12 (índice em entregas/README.md)
 ```
 
 > **Não apague `api/data`.** É o banco local. O Flyway atualiza o conteúdo sozinho quando as migrações repetíveis mudam.
@@ -179,12 +180,19 @@ Regras de conteúdo: apenas história do software (hardware só como contexto); 
 | `python scripts\gerar_auditoria.py auditoria-paginas.json` | Atualiza `docs/auditoria-verbetes.md` |
 | `python scripts\testar-responsividade.py http://localhost:4300` | 7 larguras, 86 páginas: rolagem horizontal e alvos de toque |
 | `python scripts\testar-pwa.py http://localhost:4300` | Instalação, service worker e comportamento sem internet |
+| `python scripts\auditar-acessibilidade.py http://localhost:4300 <axe.min.js>` | Regras WCAG A e AA com axe-core em 13 telas, temas e aparelhos, e foco do teclado |
+| `node scripts\validar-migracoes-postgres.mjs` | Aplica as migrações num PostgreSQL embutido (PGlite) e confere o acervo |
+| `scripts\verificar.ps1 -Cobertura` | Testes da API com relatório de cobertura (JaCoCo) |
+| `scripts\backup-banco.ps1` | Backup conferido de `api/data` (com a API parada); `-Restaurar <pasta>` restaura |
+| `python scripts\auditar_licencas.py` | Gera `docs/licencas-imagens.md` com as condições de cada licença |
 
 Os scripts Python precisam de `pip install playwright` e `python -m playwright install chromium`. Resultados, e o que foi testado por emulação ou em aparelho físico, em [docs/testes.md](docs/testes.md).
 
 ## Documentação
 
-Índice completo em [docs/README.md](docs/README.md): arquitetura, modelo de dados, testes, IHC, análise de algoritmos, paradigmas, Business Model Canvas, identidade visual, personas, mobile/PWA e decisões.
+Índice completo em [docs/README.md](docs/README.md): arquitetura, modelo de dados, testes, IHC, análise de algoritmos, paradigmas, Business Model Canvas, identidade visual, personas, mobile/PWA, decisões, licenças das imagens e materiais de pesquisa.
+
+O que falta até a apresentação, com comandos e mensagens prontas: [docs/entrega.md](docs/entrega.md). Documentos de entrega das disciplinas (PDF e DOCX) e slides: [entregas/](entregas/).
 
 ## Prazos
 

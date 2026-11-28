@@ -17,7 +17,7 @@ A ISO 9241-11 define usabilidade como o quanto um produto pode ser usado por usu
 
 > **Limite honesto:** até 28/11/2026 não foi feito teste com usuários. As medidas acima são o plano de medição. Os registros de interação da API (`/api/estatisticas`) mostram o uso real do museu, mas não substituem um teste de usabilidade com tarefas definidas.
 
-Roteiro sugerido para um teste rápido com 3 a 5 colegas (cerca de 10 minutos cada): (1) encontrar o verbete do Pix; (2) descobrir qual linguagem brasileira aparece no período Expansão; (3) abrir um percurso guiado e chegar ao terceiro item; (4) no celular, instalar o app e abrir um verbete já visitado sem internet. Anotar conclusão, tempo e comentários.
+O roteiro completo do teste, com nove tarefas reais do museu, ficha por participante, questionário SUS e tabela de consolidação, está em [pesquisa/teste-usabilidade.md](pesquisa/teste-usabilidade.md). Quando o teste for aplicado, o resumo dos resultados deve ser registrado aqui.
 
 ## 2. Público-alvo
 
@@ -31,7 +31,19 @@ As personas que detalham esses grupos estão em [personas.md](personas.md). Elas
 
 ## 3. Protótipo
 
-O PDF pede um protótipo antes da implementação. **Não há protótipo registrado neste repositório.** A estrutura de telas foi definida no escopo ([escopo.md](escopo.md), seção "Museu web") e evoluiu direto no código. Se houver esboços em papel ou em ferramenta de design, eles devem ser anexados aqui antes da entrega.
+O PDF pede um protótipo antes da implementação. **Não há protótipo anterior à implementação registrado.** Em 28/11/2026, o repositório e a pasta de projetos foram revistos em busca de esboços, wireframes ou arquivos de ferramentas de design, e nada foi encontrado. A estrutura de telas foi definida no escopo ([escopo.md](escopo.md), seção "Museu web") e evoluiu direto no código. Se houver esboços em papel, eles devem ser fotografados e anexados aqui antes da entrega.
+
+### Documentação retrospectiva das telas
+
+Para registrar a solução, foram feitas capturas das telas **atuais**, em 28/11/2026. Elas **não são um protótipo** e não foram produzidas antes da implementação: documentam o resultado final. As fotos dos verbetes aparecem como blocos cinza porque as imagens externas foram substituídas por um marcador nas capturas.
+
+| Tela | Computador | Celular |
+| --- | --- | --- |
+| Início | [escuro](img/telas/desktop-inicio-escuro.png), [claro](img/telas/desktop-inicio-claro.png) | [escuro](img/telas/celular-inicio-escuro.png), [menu aberto](img/telas/celular-menu-escuro.png) |
+| Linha do tempo | [escuro](img/telas/desktop-linha-do-tempo-escuro.png) | [claro](img/telas/celular-linha-do-tempo-claro.png) |
+| Período | [escuro](img/telas/desktop-periodo-escuro.png) | — |
+| Verbete com interativo | [máquina de Turing](img/telas/desktop-verbete-interativo-escuro.png), [Pix, claro](img/telas/desktop-verbete-pix-claro.png) | [Unix](img/telas/celular-verbete-escuro.png) |
+| Busca, percursos, uso | [busca](img/telas/desktop-busca-escuro.png), [percursos](img/telas/desktop-percursos-escuro.png), [uso](img/telas/desktop-uso-escuro.png) | [instalação](img/telas/celular-instalar-escuro.png) |
 
 Mapa de telas implementado (equivale à arquitetura de informação do protótipo):
 
@@ -81,14 +93,38 @@ Avaliação feita em 28/11/2026 pelo desenvolvedor, percorrendo o museu em emula
 | 7 | Uma versão nova publicada só aparecia se o visitante recarregasse por conta própria | H1 | 1 | Aviso "Há uma versão nova do museu" com botão Atualizar |
 | 8 | No iPhone não existe convite automático de instalação, e o visitante não teria como descobrir que o museu pode virar app | H10 | 2 | Item "Instalar no iPhone" no menu e passo a passo na página Sobre |
 | 9 | Efeitos de passar o mouse (hover) não têm equivalente no toque | H4 | 1 | Estados de foco e de toque visíveis; nada depende só de hover |
+| 10 | No tema claro, o ano do período Primórdios, na régua da página inicial, tinha contraste abaixo de 4,5:1 (WCAG 1.4.3), encontrado pelo axe-core | H8 (legibilidade) | 2 | Cor do período escurecida para `#7f5f33` no tema claro (4,7:1 ou mais sobre os fundos claros) |
+| 11 | O nome acessível do botão de busca ("Buscar no museu") e dos botões das etapas do Pix não continha o texto visível (WCAG 2.5.3): quem usa comando de voz diz o que vê e o comando falha | H4 | 2 | Nome acessível passou a começar pelo texto visível; atalho anunciado com `aria-keyshortcuts` |
+| 12 | Links para uma seção (`#instalar`, por exemplo) paravam com o título escondido atrás do cabeçalho fixo | H1 | 1 | Deslocamento de 88 px na rolagem para âncoras |
 
 Problemas 1 a 9 foram verificados novamente depois das correções pelo script de responsividade (0 falhas) e por capturas de tela. Uma nova rodada, idealmente com usuários reais (seção 1), deve confirmar se as correções resolveram os problemas na prática.
 
 ## 6. Acessibilidade
 
-- Contraste: os dois temas foram desenhados para leitura longa; o tema claro também serve para projetor.
-- Navegação por teclado: foco visível em todos os controles (`:focus-visible` com contorno de 3 px); menu e busca operáveis só com teclado.
-- Leitores de tela: imagens com texto alternativo vindo da planilha; avisos com `role="status"` e `aria-live="polite"`; botões só com ícone têm `aria-label`.
+### Revisão automática (28/11/2026)
+
+O script `scripts/auditar-acessibilidade.py` roda o axe-core 4.14 com as regras WCAG 2.0, 2.1 e 2.2, níveis A e AA, em 13 telas (início, linha do tempo, período, dois verbetes, personagens, tecnologias, percursos, busca, referências, uso, sobre e página inexistente), no computador e no celular, nos temas claro e escuro: 52 combinações.
+
+| Rodada | Resultado |
+| --- | --- |
+| Antes das correções | 2 regras violadas: contraste do ano de Primórdios no tema claro (página inicial) e nome acessível diferente do texto visível no botão de busca e nas etapas do Pix (problemas 10 e 11 da seção 5) |
+| Depois das correções | **0 violações** nas 52 combinações |
+
+O mesmo script percorre os 12 primeiros elementos com a tecla Tab em cada tela e confere se o foco tem destaque visível: nenhum problema encontrado. Uma rodada extra com as regras de boas práticas do axe-core, em seis telas, também não apontou problemas.
+
+Ferramentas automáticas encontram só parte das barreiras. O resultado acima **não substitui** teste com pessoas nem verificação com leitor de tela real.
+
+### O que está implementado
+
+- Idioma da página declarado (`lang="pt-BR"`), título próprio em cada tela e um único título principal (`h1`) por página.
+- Link "Pular para o conteúdo" como primeiro item da página.
+- Contraste: os dois temas atendem ao mínimo de 4,5:1 para texto (conferido pelo axe-core); o tema claro também serve para projetor.
+- Navegação por teclado: foco visível em todos os controles (`:focus-visible` com contorno de 3 px); menu e busca operáveis só com teclado; Esc fecha o menu.
+- Leitores de tela: imagens com texto alternativo vindo da planilha; ícones decorativos ocultos (`aria-hidden`); avisos com `role="status"` e `aria-live="polite"`; botão do menu com `aria-expanded`; links externos avisam que abrem em nova aba.
 - Movimento: animações respeitam `prefers-reduced-motion`.
-- Toque: alvos de pelo menos 44 × 44 px em telas de toque (WCAG 2.5.5), conferidos por script.
-- Limitação: não houve auditoria com leitor de tela real (NVDA, TalkBack ou VoiceOver).
+- Toque: alvos de pelo menos 44 × 44 px em telas de toque (WCAG 2.5.5), conferidos por `scripts/testar-responsividade.py`.
+
+### Pendente (depende de execução externa)
+
+- **Verificação com leitor de tela real** (NVDA, TalkBack ou VoiceOver): não realizada. Checklist pronto em [pesquisa/leitor-de-tela.md](pesquisa/leitor-de-tela.md).
+- **Teste com zoom de 200%** e com fonte grande do sistema no celular: incluído no mesmo checklist (item 17).

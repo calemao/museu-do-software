@@ -22,3 +22,7 @@
 | 28/11/2026 | Seção 3.4 do PDF (integração e padronização entre grupos) fora do escopo: o projeto é individual, e a documentação cobre só este produto. |
 | 28/11/2026 | Documentação técnica e acadêmica em `docs/` (arquitetura, testes, IHC, análise de algoritmos, paradigmas, BMC, identidade visual, personas, mobile/PWA), com índice em `docs/README.md`. |
 | 28/11/2026 | Busca: a verificação "já encontrado" passou de lista para conjunto (`HashSet`), de O(n·k) para O(n). Detalhes em `docs/analise-algoritmos.md`. |
+| 28/11/2026 | Entregas acadêmicas em `entregas/`, com texto-fonte em Markdown, DOCX editável e PDF gerados por `entregas/gerar_documentos.py` (formatação baseada na ABNT). |
+| 28/11/2026 | Revisão de acessibilidade com axe-core: contraste do período Primórdios no tema claro corrigido (`#7f5f33`) e nomes acessíveis alinhados ao texto visível (WCAG 2.5.3). |
+| 28/11/2026 | Personas e BMC mantidos como hipóteses; materiais de pesquisa em `docs/pesquisa/` para validar depois. Nenhuma oportunidade de fomento aberta e compatível encontrada na consulta de 28/11/2026. |
+| 28/11/2026 | Perfil Maven `cobertura` (JaCoCo 0.8.14) e validação das migrações em PostgreSQL embutido (`scripts/validar-migracoes-postgres.mjs`). |

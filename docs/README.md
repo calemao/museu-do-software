@@ -20,6 +20,10 @@
 | [mobile-pwa.md](mobile-pwa.md) | Decisão pelo PWA, recursos, limites sem internet, HTTPS, iOS |
 | [auditoria-verbetes.md](auditoria-verbetes.md) | Auditoria gerada dos 71 verbetes (texto, fontes, imagens, licenças) |
 | [lacunas-de-conteudo.md](lacunas-de-conteudo.md) | O que falta no acervo e por quê |
+| [licencas-imagens.md](licencas-imagens.md) | Condições de uso de cada licença das 84 imagens (gerado) |
+| [entrega.md](entrega.md) | Guia de entrega: comandos no Windows, backup, teste no celular, PostgreSQL, acesso do professor, hospedagem, mensagens aos professores e checklist por prazo |
+| [pesquisa/](pesquisa/) | Roteiros e fichas para teste de usabilidade, leitor de tela e entrevistas (ainda não aplicados) |
+| [../entregas/](../entregas/) | PDFs e DOCX de Teste de Software e do relatório de APA; slides e roteiro da apresentação |
 
 ## Requisitos do PDF por disciplina
 
@@ -30,12 +34,13 @@
 | | App em React Native + TypeScript com hooks | App em Angular + PWA; equivalência em [paradigmas.md](paradigmas.md) | **Alternativa; confirmar com o professor** |
 | | Design responsivo | [mobile-pwa.md](mobile-pwa.md), [testes.md](testes.md) seção 4.2 | Feito (testado por emulação) |
 | | Versionamento | Histórico do Git | Feito |
-| Teste de Software | 2 testes de unidade, entregues em PDF com código e explicação | [testes.md](testes.md) seção 2.1 | Conteúdo pronto; **falta gerar o PDF** |
+| Teste de Software | 2 testes de unidade, entregues em PDF com código e explicação | `entregas/teste-de-software/testes-de-unidade.pdf` | Pronto; **falta preencher o nome do professor** |
 | IHC | Público-alvo | [ihc.md](ihc.md) seção 2 | Feito |
-| | Protótipo antes da implementação | [ihc.md](ihc.md) seção 3 | **Não registrado** |
+| | Protótipo antes da implementação | [ihc.md](ihc.md) seção 3 | **Não existe registro anterior à implementação**; há documentação retrospectiva das telas |
 | | Heurísticas de Nielsen e avaliação heurística com melhorias | [ihc.md](ihc.md) seções 4 e 5 | Feito |
-| Análise e Projeto de Algoritmos | Relatório técnico em PDF (ABNT) sobre a evolução da computação e a complexidade | Roteiro em [analise-algoritmos.md](analise-algoritmos.md) seção 7 | **Falta escrever e gerar o PDF** |
+| Análise e Projeto de Algoritmos | Relatório técnico em PDF (ABNT) sobre a evolução da computação e a complexidade | `entregas/analise-algoritmos/relatorio-tecnico.pdf` | Pronto, com experimento medido; **falta preencher o nome do professor** |
 | Paradigmas de Programação | Onde cada paradigma é aplicado | [paradigmas.md](paradigmas.md) | Feito |
 | Empreendedorismo | Business Model Canvas | [business-model-canvas.md](business-model-canvas.md) | Feito (hipóteses) |
 | | Marca (nome e logotipo) | [identidade-visual.md](identidade-visual.md) | Feito |
-| | Persona baseada em estudos de mercado | [personas.md](personas.md) | Hipóteses com dados públicos; **sem pesquisa própria** |
+| | Persona baseada em estudos de mercado | [personas.md](personas.md) | Hipóteses com dados públicos e metodologia descrita; **sem pesquisa própria** (roteiro pronto) |
+| Todas | Apresentação | `entregas/apresentacao/` | Slides (PPTX e PDF) e roteiro prontos |
