@@ -29,26 +29,35 @@ function Obter([string]$rota) {
 }
 
 if ($Banco) {
-    $jar = Get-ChildItem -Path (Join-Path $env:USERPROFILE '.m2\repository\com\h2database\h2') -Recurse -Filter 'h2-*.jar' -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -notmatch 'sources|javadoc' } | Sort-Object FullName | Select-Object -Last 1
-    if (-not $jar) { Write-Host 'Nao encontrei o h2-*.jar em .m2. Rode antes .\scripts\verificar.ps1.'; exit 1 }
+    # Usa a mesma versao do H2 que o projeto usa (a do Spring Boot), se estiver no .m2; senao, a mais nova.
+    $pastaH2 = Join-Path $env:USERPROFILE '.m2\repository\com\h2database\h2'
+    $jars = @(Get-ChildItem -Path $pastaH2 -Recurse -Filter 'h2-*.jar' -ErrorAction SilentlyContinue |
+        Where-Object { $_.Name -notmatch 'sources|javadoc' } | Sort-Object { [version]($_.Directory.Name -replace '[^0-9.]', '') })
+    if ($jars.Count -eq 0) { Write-Host 'Nao encontrei o h2-*.jar em .m2. Rode antes .\scripts\verificar.ps1.'; exit 1 }
+    $jar = $jars | Where-Object { $_.Directory.Name -eq '2.3.232' } | Select-Object -First 1
+    if (-not $jar) { $jar = $jars[-1] }
     $arquivo = Join-Path $raiz 'api\data\museu'
     if (-not (Test-Path ($arquivo + '.mv.db'))) { Write-Host "Banco nao encontrado em $arquivo.mv.db (a API ainda nao rodou?)"; exit 1 }
-    $url = "jdbc:h2:file:$arquivo;MODE=PostgreSQL;ACCESS_MODE_DATA=r"
+    $url = "jdbc:h2:file:$($arquivo -replace '\\', '/');MODE=PostgreSQL;ACCESS_MODE_DATA=r"
+    # As consultas vao num arquivo: o PowerShell 5.1 remove as aspas duplas e descarta argumentos vazios
+    # quando chama programas externos, o que quebrava o -sql e o -password ''. O RunScript le o arquivo.
     $consultas = @(
-        'SELECT "version", "description", "type", "success" FROM "flyway_schema_history" ORDER BY "installed_rank"',
-        'SELECT COUNT(*) AS eventos, SUM(CASE WHEN texto IS NOT NULL THEN 1 ELSE 0 END) AS com_texto FROM evento',
-        'SELECT COUNT(*) AS imagens, SUM(CASE WHEN provisoria THEN 1 ELSE 0 END) AS provisorias FROM midia',
-        'SELECT e.slug, m.ordem, m.provisoria, m.licenca FROM midia m JOIN evento e ON e.id = m.evento_id ORDER BY e.slug, m.ordem',
-        'SELECT tipo_evento, COUNT(*) AS total FROM interacao GROUP BY tipo_evento ORDER BY total DESC'
+        'SELECT "version", "description", "type", "success" FROM "flyway_schema_history" ORDER BY "installed_rank";',
+        'SELECT COUNT(*) AS eventos, SUM(CASE WHEN texto IS NOT NULL THEN 1 ELSE 0 END) AS com_texto FROM evento;',
+        'SELECT COUNT(*) AS imagens, SUM(CASE WHEN provisoria THEN 1 ELSE 0 END) AS provisorias FROM midia;',
+        'SELECT COUNT(DISTINCT evento_id) AS eventos_com_imagem FROM midia;',
+        'SELECT e.slug FROM evento e WHERE e.texto IS NULL OR NOT EXISTS (SELECT 1 FROM midia m WHERE m.evento_id = e.id) ORDER BY e.slug;',
+        'SELECT COUNT(*) AS fontes_dos_textos FROM fonte WHERE origem = ''texto'';',
+        'SELECT tipo_evento, COUNT(*) AS total FROM interacao GROUP BY tipo_evento ORDER BY total DESC;'
     )
+    $script = Join-Path $env:TEMP 'museu-consultas.sql'
+    [System.IO.File]::WriteAllText($script, ($consultas -join "`r`n"), (New-Object System.Text.UTF8Encoding $false))
     Write-Host "Banco: $arquivo (somente leitura)  |  H2: $($jar.Name)"
-    foreach ($sql in $consultas) {
-        Write-Host ''
-        Write-Host "> $sql" -ForegroundColor Cyan
-        & java -cp $jar.FullName org.h2.tools.Shell -url $url -user sa -password '' -sql $sql
-    }
-    exit 0
+    Write-Host '(a ultima consulta lista os verbetes sem texto ou sem imagem; vazia = todos completos)'
+    & java -cp $jar.FullName org.h2.tools.RunScript -url $url -user sa -script $script -showResults
+    $codigo = $LASTEXITCODE
+    Remove-Item $script -ErrorAction SilentlyContinue
+    exit $codigo
 }
 
 Write-Host "API: $Api"
@@ -97,8 +106,15 @@ $est = Obter '/api/estatisticas'
 Conferir ($est.totalInteracoes -ge 1) "estatisticas: $($est.totalSessoes) sessoes, $($est.totalInteracoes) interacoes"
 
 Write-Host '== Documentacao e front-end'
-try { $sw = Invoke-WebRequest -UseBasicParsing -Uri "$Api/swagger-ui.html" -TimeoutSec 10; Conferir ($sw.StatusCode -eq 200) 'Swagger em /swagger-ui.html' }
-catch { Conferir $false 'Swagger em /swagger-ui.html' }
+foreach ($rota in @('/swagger-ui.html', '/swagger-claro', '/v3/api-docs')) {
+    try {
+        $r = Invoke-WebRequest -UseBasicParsing -Uri ($Api + $rota) -TimeoutSec 10
+        Conferir ($r.StatusCode -eq 200) "documentacao em $rota (HTTP $($r.StatusCode))"
+    } catch {
+        $st = if ($_.Exception.Response) { [int]$_.Exception.Response.StatusCode } else { $_.Exception.Message }
+        Conferir $false "documentacao em $rota (HTTP $st)"
+    }
+}
 try {
     $front = Invoke-WebRequest -UseBasicParsing -Uri $App -TimeoutSec 10
     Conferir ($front.StatusCode -eq 200) "Angular respondendo em $App"

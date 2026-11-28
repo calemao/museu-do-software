@@ -17,5 +17,6 @@ server:
 
 springdoc:
   swagger-ui:
-    # a pagina escura fica em static/swagger-ui.html; a original continua em /swagger-claro
+    # a pagina escura (static/swagger-ui.html) e servida em /swagger-ui.html pelo DocumentacaoController;
+    # a interface original continua em /swagger-claro
     path: /swagger-claro
