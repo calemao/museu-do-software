@@ -1,0 +1,198 @@
+:host {
+  display: block;
+  font-size: 1.06rem;
+  line-height: 1.75;
+
+  /* figuras flutuantes nao vazam para fora do artigo */
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+}
+
+p {
+  max-width: 68ch;
+  margin: 0 0 1.1rem;
+}
+
+.secao {
+  clear: both;
+  font-size: clamp(1.4rem, 3vw, 1.75rem);
+  margin: 2.5rem 0 0.9rem;
+  scroll-margin-top: 5.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+
+  &::before {
+    content: '';
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 2px;
+    background: var(--cor-periodo, var(--cor-acento));
+    transform: translateY(-0.15em);
+  }
+}
+
+:host > .secao:first-child {
+  margin-top: 0;
+}
+
+strong {
+  font-weight: 650;
+  color: var(--cor-texto);
+}
+
+code {
+  font-family: var(--fonte-codigo);
+  font-size: 0.88em;
+  padding: 0.1em 0.4em;
+  border-radius: 0.35rem;
+  background: var(--cor-superficie-2);
+  border: 1px solid var(--cor-borda);
+}
+
+.lista-texto {
+  max-width: 66ch;
+  margin: 0 0 1.25rem;
+  padding-left: 1.2rem;
+
+  li {
+    margin-bottom: 0.45rem;
+
+    &::marker {
+      color: var(--cor-periodo, var(--cor-acento));
+    }
+  }
+}
+
+/* ---- bloco de curiosidade ---- */
+.curiosidade {
+  clear: both;
+  display: flex;
+  gap: 0.9rem;
+  max-width: 68ch;
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--cor-historia) 35%, var(--cor-borda));
+  border-radius: var(--raio-grande);
+  background: color-mix(in srgb, var(--cor-historia) 7%, var(--cor-superficie));
+
+  p {
+    margin: 0;
+    font-size: 0.98rem;
+  }
+
+  strong {
+    color: var(--cor-historia);
+  }
+}
+
+.icone-curiosidade {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--cor-historia);
+  color: var(--cor-fundo);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: 700;
+}
+
+/* ---- marcos (linha do tempo do verbete) ---- */
+.marcos {
+  clear: both;
+  list-style: none;
+  max-width: 66ch;
+  margin: 1rem 0 1.75rem;
+  padding: 0;
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 1rem;
+    padding: 0.55rem 0 0.55rem 1.25rem;
+
+    /* trilho */
+    &::before {
+      content: '';
+      position: absolute;
+      left: 0.3rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--cor-borda-forte);
+    }
+
+    /* marco */
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 1.05rem;
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      background: var(--cor-fundo);
+      border: 2px solid var(--cor-periodo, var(--cor-acento));
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    &:first-child::before {
+      top: 1.1rem;
+    }
+
+    &:last-child::before {
+      bottom: auto;
+      height: 1.1rem;
+    }
+
+    &:hover::after {
+      background: var(--cor-periodo, var(--cor-acento));
+      transform: scale(1.25);
+    }
+  }
+}
+
+.marco-data {
+  font-family: var(--fonte-codigo);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-historia);
+  padding-top: 0.15rem;
+}
+
+@media (max-width: 30rem) {
+  .marcos li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* ---- comparacao lado a lado ---- */
+.comparacao {
+  clear: both;
+  display: grid;
+  gap: 1.25rem;
+  margin: 1.75rem 0;
+
+  app-figura {
+    margin: 0;
+    float: none;
+    width: auto;
+  }
+}
+
+@media (min-width: 40rem) {
+  .comparacao {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -76,6 +76,19 @@ export interface EventoDetalhe extends EventoResumo {
   personagens: Ref[];
   tecnologias: Ref[];
   relacionados: EventoResumo[];
+  midias: Midia[];
+}
+
+/** Imagem de um verbete. `provisoria`: material protegido, uso academico interno (trocar antes de publicar). */
+export interface Midia {
+  tipo: string;
+  url: string;
+  legenda: string | null;
+  textoAlternativo: string | null;
+  credito: string | null;
+  licenca: string | null;
+  fonteUrl: string | null;
+  provisoria: boolean;
 }
 
 export interface PersonagemResumo {

@@ -1,30 +1,41 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { switchMap, tap } from 'rxjs';
+import { catchError, of, switchMap, tap } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { ESTADO_VAZIO, comEstado } from '../core/estado';
 import { InteracaoService } from '../core/interacao.service';
-import { paragrafos, rotuloCategoria } from '../core/rotulos';
+import { EventoResumo, Periodo } from '../core/models';
+import { faixaDoPeriodo, rotuloCategoria } from '../core/rotulos';
 import { Carga } from '../shared/carga';
 import { EventoCard } from '../shared/evento-card';
 import { FontesLista } from '../shared/fontes-lista';
+import { PeriodoIcone } from '../shared/periodo-icone';
+import { analisar } from '../shared/texto-rico.parser';
+import { TextoRico } from '../shared/texto-rico';
+import { Visor } from '../shared/visor';
 
 @Component({
   selector: 'app-evento',
-  imports: [RouterLink, Carga, EventoCard, FontesLista],
+  imports: [RouterLink, Carga, EventoCard, FontesLista, PeriodoIcone, TextoRico, Visor],
+  styleUrl: './evento.scss',
   template: `
     @let estado = evento();
     <app-carga [estado]="estado">
       @if (estado.dados; as e) {
         <nav aria-label="Trilha de navegação" class="trilha">
-          <a routerLink="/linha-do-tempo">Linha do tempo</a> /
-          <a [routerLink]="['/periodo', e.periodoSlug]">Período</a>
+          <a routerLink="/linha-do-tempo">Linha do tempo</a>
+          <span aria-hidden="true"> / </span>
+          <a [routerLink]="['/periodo', e.periodoSlug]">{{ periodo()?.nome ?? 'Período' }}</a>
         </nav>
-        <article [attr.data-periodo]="e.periodoSlug">
-          <p class="data">{{ e.dataExibicao }}</p>
+
+        <header class="cabeca-periodo verbete-cabeca" [attr.data-periodo]="e.periodoSlug">
+          <p class="faixa">{{ e.dataExibicao }}</p>
           <h1>{{ e.titulo }}</h1>
+          @if (e.resumo) {
+            <p class="lead">{{ e.resumo }}</p>
+          }
           <ul class="etiquetas" aria-label="Classificação">
             <li class="etiqueta">{{ rotulo(e.categoria) }}</li>
             @if (e.brasil) {
@@ -34,34 +45,105 @@ import { FontesLista } from '../shared/fontes-lista';
               <li class="etiqueta suave">Complementar</li>
             }
           </ul>
-          @if (e.resumo) {
-            <p class="lead">{{ e.resumo }}</p>
-          }
-          @for (p of paragrafos(e.texto); track $index) {
-            <p>{{ p }}</p>
-          }
-        </article>
+          <app-periodo-icone class="icone-grande" [slug]="e.periodoSlug" />
+        </header>
 
-        @if (e.personagens.length > 0) {
-          <section class="bloco" aria-labelledby="t-pessoas">
-            <h2 id="t-pessoas">Pessoas e organizações</h2>
-            <ul class="chips">
-              @for (p of e.personagens; track p.slug) {
-                <li><a class="chip" [routerLink]="['/personagem', p.slug]">{{ p.nome }}</a></li>
-              }
-            </ul>
-          </section>
-        }
+        <div class="verbete-corpo" [attr.data-periodo]="e.periodoSlug">
+          <article class="verbete-texto" aria-label="Texto do verbete">
+            @if (e.texto) {
+              <app-texto-rico [texto]="e.texto" [midias]="e.midias" (abrir)="visor.set($event)" />
+            } @else {
+              <p class="msg">
+                Este verbete ainda apresenta apenas o resumo acima. Consulte as fontes abaixo para se aprofundar.
+              </p>
+            }
 
-        @if (e.tecnologias.length > 0) {
-          <section class="bloco" aria-labelledby="t-tec">
-            <h2 id="t-tec">Tecnologias</h2>
-            <ul class="chips">
-              @for (t of e.tecnologias; track t.slug) {
-                <li><a class="chip" [routerLink]="['/tecnologia', t.slug]">{{ t.nome }}</a></li>
-              }
-            </ul>
-          </section>
+            @if (galeria().length > 0) {
+              <section class="galeria" aria-labelledby="t-galeria">
+                <h2 id="t-galeria">Galeria</h2>
+                <ul>
+                  @for (g of galeria(); track g.indice) {
+                    <li>
+                      <button type="button" (click)="visor.set(g.indice)"
+                              [attr.aria-label]="'Ampliar: ' + (g.m.textoAlternativo ?? g.m.legenda ?? '')">
+                        <img [src]="g.m.url" [alt]="g.m.textoAlternativo ?? ''" loading="lazy" decoding="async"
+                             referrerpolicy="no-referrer" />
+                      </button>
+                    </li>
+                  }
+                </ul>
+              </section>
+            }
+          </article>
+
+          <aside class="ficha" aria-label="Ficha do verbete">
+            @if (secoes().length > 1) {
+              <nav class="sumario" aria-label="Nesta página">
+                <p class="rotulo">Nesta página</p>
+                <ol>
+                  @for (s of secoes(); track s.id) {
+                    <li><a [href]="'#' + s.id" (click)="irPara($event, s.id)">{{ s.texto }}</a></li>
+                  }
+                </ol>
+              </nav>
+            }
+            <dl class="dados">
+              <div>
+                <dt>Data</dt>
+                <dd>{{ e.dataExibicao }}</dd>
+              </div>
+              <div>
+                <dt>Período</dt>
+                <dd>
+                  <a [routerLink]="['/periodo', e.periodoSlug]">{{ periodo()?.nome ?? e.periodoSlug }}</a>
+                  @if (periodo(); as p) {
+                    <small>{{ faixa(p) }}</small>
+                  }
+                </dd>
+              </div>
+              <div>
+                <dt>Categoria</dt>
+                <dd>{{ rotulo(e.categoria) }}</dd>
+              </div>
+            </dl>
+            @if (e.personagens.length > 0) {
+              <p class="rotulo">Pessoas e organizações</p>
+              <ul class="chips">
+                @for (p of e.personagens; track p.slug) {
+                  <li><a class="chip" [routerLink]="['/personagem', p.slug]">{{ p.nome }}</a></li>
+                }
+              </ul>
+            }
+            @if (e.tecnologias.length > 0) {
+              <p class="rotulo">Tecnologias</p>
+              <ul class="chips">
+                @for (t of e.tecnologias; track t.slug) {
+                  <li><a class="chip" [routerLink]="['/tecnologia', t.slug]">{{ t.nome }}</a></li>
+                }
+              </ul>
+            }
+          </aside>
+        </div>
+
+        @if (vizinhos(); as v) {
+          <nav class="no-periodo" aria-label="Outros verbetes do período">
+            @if (v.anterior; as a) {
+              <a class="cartao vizinho" [routerLink]="['/evento', a.slug]" rel="prev" [attr.data-periodo]="a.periodoSlug">
+                <span class="rotulo">← Anterior no período</span>
+                <span class="data">{{ a.dataExibicao }}</span>
+                <span class="nome-vizinho">{{ a.titulo }}</span>
+              </a>
+            } @else {
+              <span></span>
+            }
+            @if (v.proximo; as n) {
+              <a class="cartao vizinho direita" [routerLink]="['/evento', n.slug]" rel="next" [attr.data-periodo]="n.periodoSlug">
+                <span class="rotulo">Próximo no período →</span>
+                <span class="data">{{ n.dataExibicao }}</span>
+                <span class="nome-vizinho">{{ n.titulo }}</span>
+              </a>
+            }
+          </nav>
         }
 
         @if (e.relacionados.length > 0) {
@@ -76,6 +158,27 @@ import { FontesLista } from '../shared/fontes-lista';
         }
 
         <app-fontes-lista [fontes]="e.fontes" tela="evento" />
+
+        @if (e.midias.length > 0) {
+          <section class="creditos" aria-labelledby="t-creditos">
+            <h2 id="t-creditos">Créditos das imagens</h2>
+            <ol>
+              @for (m of e.midias; track $index) {
+                <li>
+                  {{ m.legenda ?? m.textoAlternativo }} {{ m.credito }}@if (m.licenca) { · {{ m.licenca }} }
+                  @if (m.fonteUrl) {
+                    · <a [href]="m.fonteUrl" target="_blank" rel="noopener noreferrer">origem</a>
+                  }
+                  @if (m.provisoria) {
+                    <strong class="aviso-provisorio"> (uso acadêmico provisório: substituir antes de publicar)</strong>
+                  }
+                </li>
+              }
+            </ol>
+          </section>
+        }
+
+        <app-visor [midias]="e.midias" [(indice)]="visor" />
       }
     </app-carga>
   `,
@@ -87,11 +190,13 @@ export class EventoPagina {
 
   readonly slug = input.required<string>();
   protected readonly rotulo = rotuloCategoria;
-  protected readonly paragrafos = paragrafos;
+  protected readonly faixa = faixaDoPeriodo;
+  protected readonly visor = signal(-1);
 
   protected readonly evento = toSignal(
     toObservable(this.slug).pipe(
       tap((s) => this.interacoes.registrar('ABRIR_EVENTO', 'evento', 'EVENTO', s)),
+      tap(() => this.visor.set(-1)),
       switchMap((s) => comEstado(this.api.evento(s))),
       tap((e) => {
         if (e.dados) {
@@ -101,4 +206,54 @@ export class EventoPagina {
     ),
     { initialValue: ESTADO_VAZIO },
   );
+
+  private readonly periodos = toSignal(this.api.periodos().pipe(catchError(() => of([] as Periodo[]))), {
+    initialValue: [] as Periodo[],
+  });
+
+  protected readonly periodo = computed(() =>
+    this.periodos().find((p) => p.slug === this.evento().dados?.periodoSlug),
+  );
+
+  private readonly doPeriodo = toSignal(
+    toObservable(computed(() => this.evento().dados?.periodoSlug)).pipe(
+      switchMap((slug) => (slug ? this.api.eventosDoPeriodo(slug).pipe(catchError(() => of([]))) : of([]))),
+    ),
+    { initialValue: [] as EventoResumo[] },
+  );
+
+  protected readonly vizinhos = computed(() => {
+    const lista = this.doPeriodo();
+    const i = lista.findIndex((x) => x.slug === this.evento().dados?.slug);
+    if (i < 0) {
+      return null;
+    }
+    return { anterior: lista[i - 1], proximo: lista[i + 1] };
+  });
+
+  private readonly blocos = computed(() => analisar(this.evento().dados?.texto ?? null));
+
+  protected readonly secoes = computed(() =>
+    this.blocos().flatMap((b) => (b.tipo === 'titulo' ? [{ id: b.id, texto: b.texto }] : [])),
+  );
+
+  /** Imagens que nao foram posicionadas no texto aparecem na galeria. */
+  protected readonly galeria = computed(() => {
+    const usadas = new Set(
+      this.blocos().flatMap((b) => (b.tipo === 'imagem' ? [b.indice] : b.tipo === 'comparar' ? [b.a, b.b] : [])),
+    );
+    return (this.evento().dados?.midias ?? []).map((m, indice) => ({ m, indice })).filter((g) => !usadas.has(g.indice));
+  });
+
+  /** Rolagem suave ate a secao sem trocar a rota (a pagina usa roteamento por caminho, nao por ancora). */
+  protected irPara(e: Event, id: string): void {
+    e.preventDefault();
+    const alvo = document.getElementById(id);
+    if (alvo) {
+      const reduzido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      alvo.scrollIntoView({ behavior: reduzido ? 'auto' : 'smooth', block: 'start' });
+      alvo.setAttribute('tabindex', '-1');
+      alvo.focus({ preventScroll: true });
+    }
+  }
 }

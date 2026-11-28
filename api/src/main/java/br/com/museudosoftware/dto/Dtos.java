@@ -5,6 +5,7 @@ import br.com.museudosoftware.dominio.Eixo;
 import br.com.museudosoftware.dominio.Evento;
 import br.com.museudosoftware.dominio.Fonte;
 import br.com.museudosoftware.dominio.Interacao;
+import br.com.museudosoftware.dominio.Midia;
 import br.com.museudosoftware.dominio.Periodo;
 import br.com.museudosoftware.dominio.Prioridade;
 import br.com.museudosoftware.dominio.Precisao;
@@ -68,7 +69,8 @@ public final class Dtos {
                                    Precisao precisao, boolean brasil, String categoria,
                                    Prioridade prioridade, String periodoSlug, String eixoSlug,
                                    List<FonteDto> fontes, List<RefDto> personagens,
-                                   List<RefDto> tecnologias, List<EventoResumoDto> relacionados) {
+                                   List<RefDto> tecnologias, List<EventoResumoDto> relacionados,
+                                   List<MidiaDto> midias) {
         public static EventoDetalheDto de(Evento e) {
             return new EventoDetalheDto(e.getSlug(), e.getTitulo(), e.getResumo(), e.getTexto(),
                     e.getDataExibicao(), e.getAno(), e.getMes(), e.getDia(), e.getPrecisao(),
@@ -77,7 +79,17 @@ public final class Dtos {
                     e.getFontes().stream().map(FonteDto::de).toList(),
                     e.getPersonagens().stream().map(p -> new RefDto(p.getSlug(), p.getNome())).toList(),
                     e.getTecnologias().stream().map(t -> new RefDto(t.getSlug(), t.getNome())).toList(),
-                    e.getRelacionados().stream().map(EventoResumoDto::de).toList());
+                    e.getRelacionados().stream().map(EventoResumoDto::de).toList(),
+                    e.getMidias().stream().map(MidiaDto::de).toList());
+        }
+    }
+
+    /** Imagem de um verbete. {@code provisoria = true}: material protegido em uso academico interno. */
+    public record MidiaDto(String tipo, String url, String legenda, String textoAlternativo,
+                           String credito, String licenca, String fonteUrl, boolean provisoria) {
+        public static MidiaDto de(Midia m) {
+            return new MidiaDto(m.getTipo(), m.getUrl(), m.getLegenda(), m.getTextoAlternativo(),
+                    m.getCredito(), m.getLicenca(), m.getFonteUrl(), m.isProvisoria());
         }
     }
 

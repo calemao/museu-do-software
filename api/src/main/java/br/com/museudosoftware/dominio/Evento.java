@@ -12,8 +12,12 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Set;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
@@ -92,6 +96,10 @@ public class Evento {
             inverseJoinColumns = @JoinColumn(name = "relacionado_id"))
     private Set<Evento> relacionados = new LinkedHashSet<>();
 
+    @OneToMany(mappedBy = "evento")
+    @OrderBy("ordem ASC")
+    private List<Midia> midias = new ArrayList<>();
+
     protected Evento() {
     }
 
@@ -115,4 +123,5 @@ public class Evento {
     public Set<Personagem> getPersonagens() { return personagens; }
     public Set<Tecnologia> getTecnologias() { return tecnologias; }
     public Set<Evento> getRelacionados() { return relacionados; }
+    public List<Midia> getMidias() { return midias; }
 }

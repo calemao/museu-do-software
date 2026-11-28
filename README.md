@@ -30,3 +30,11 @@ Fase de pesquisa e definição de escopo. Ainda não há código.
 - Apenas história do software; hardware entra só como contexto.
 - Cada item tem ao menos uma fonte consultável; divergências entre fontes ficam registradas.
 - Referências em ABNT.
+
+## Textos ampliados e imagens dos verbetes
+
+- `conteudo/textos/<slug>.md`: texto ampliado do verbete (seções `@@ fontes` e `@@ texto`). No texto: `## Seção`, `> **Rótulo.** destaque`, `:: data | marco`, `[[imagem N]]`, `[[comparar N M]]`.
+- `conteudo/midias.txt`: aba "Mídias" da planilha (imagem, legenda, texto alternativo, crédito, licença, página de origem e se é **provisória**).
+- `python3 scripts/gerar_textos.py` gera `R__textos_e_midias.sql`, migração repetível: o Flyway a reaplica quando muda, sem apagar `api\data`.
+
+Imagens com `provisoria = Sim` são materiais protegidos usados apenas no ambiente acadêmico. Antes de qualquer publicação, troque-as: `SELECT url, fonte_url FROM midia WHERE provisoria = TRUE`.

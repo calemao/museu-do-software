@@ -39,6 +39,19 @@ class ConteudoSeedTest {
     }
 
     @Test
+    void verbeteAmpliadoTemTextoImagensComCreditoEFontesExtras() throws Exception {
+        mvc.perform(get("/api/eventos/note-g-de-ada-lovelace"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.texto").value(org.hamcrest.Matchers.containsString("## O que é a Nota G")))
+                .andExpect(jsonPath("$.midias", hasSize(3)))
+                .andExpect(jsonPath("$.midias[0].licenca").value("Domínio público"))
+                .andExpect(jsonPath("$.midias[0].provisoria").value(false))
+                .andExpect(jsonPath("$.fontes[*].url", hasItem("https://twobithistory.org/2018/08/18/ada-lovelace-note-g.html")));
+        mvc.perform(get("/api/eventos/urna-eletronica-brasileira"))
+                .andExpect(jsonPath("$.midias[0].provisoria").value(true));
+    }
+
+    @Test
     void exposicaoMantemAOrdemDosEventos() throws Exception {
         mvc.perform(get("/api/exposicoes/da-ideia-ao-algoritmo"))
                 .andExpect(status().isOk())

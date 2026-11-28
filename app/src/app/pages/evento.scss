@@ -1,0 +1,248 @@
+:host {
+  display: block;
+}
+
+.verbete-cabeca {
+  h1 {
+    max-width: 22ch;
+  }
+
+  .etiquetas {
+    margin-top: 0.25rem;
+  }
+
+  .lead {
+    margin: 0.25rem 0;
+  }
+}
+
+/* ---- corpo: texto + ficha lateral ---- */
+.verbete-corpo {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 62rem) {
+  .verbete-corpo {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 3rem;
+  }
+
+  .ficha {
+    position: sticky;
+    top: 5.5rem;
+    order: 2;
+  }
+}
+
+.ficha {
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-repouso);
+  font-size: 0.92rem;
+
+  .rotulo {
+    margin: 1rem 0 0.4rem;
+  }
+
+  .chips {
+    gap: 0.35rem;
+  }
+
+  .chip {
+    min-height: 2.4rem;
+    font-size: 0.85rem;
+    padding: 0.25rem 0.75rem;
+  }
+}
+
+.sumario {
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--cor-borda);
+
+  .rotulo {
+    margin-top: 0;
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: sec;
+  }
+
+  li {
+    counter-increment: sec;
+  }
+
+  a {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.3rem 0.4rem;
+    border-radius: 0.4rem;
+    color: var(--cor-texto);
+    text-decoration: none;
+    line-height: 1.35;
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
+
+    &::before {
+      content: counter(sec, decimal-leading-zero);
+      font-family: var(--fonte-codigo);
+      font-size: 0.75rem;
+      color: var(--cor-suave);
+      padding-top: 0.12rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 12%, transparent);
+      color: var(--cor-acento);
+    }
+  }
+}
+
+.dados {
+  margin: 0.5rem 0 0;
+
+  div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.5rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--cor-borda);
+  }
+
+  dt {
+    color: var(--cor-suave);
+  }
+
+  dd {
+    margin: 0;
+
+    small {
+      display: block;
+      font-family: var(--fonte-codigo);
+      font-size: 0.72rem;
+      color: var(--cor-historia);
+    }
+  }
+}
+
+/* ---- galeria ---- */
+.galeria {
+  clear: both;
+  margin-top: 2.5rem;
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  }
+
+  button {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio);
+    background: var(--cor-superficie-2);
+    cursor: zoom-in;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--cor-acento);
+      box-shadow: var(--cor-sombra);
+
+      img {
+        transform: scale(1.06);
+      }
+    }
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+}
+
+/* ---- anterior / proximo no periodo ---- */
+.no-periodo {
+  display: grid;
+  gap: 1rem;
+  margin: 3rem 0 1rem;
+}
+
+@media (min-width: 40rem) {
+  .no-periodo {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.vizinho {
+  min-height: 0;
+  gap: 0.25rem;
+  text-decoration: none;
+  color: var(--cor-texto);
+
+  &.direita {
+    text-align: right;
+    align-items: flex-end;
+  }
+
+  .rotulo {
+    margin: 0;
+  }
+
+  .data {
+    margin: 0;
+  }
+
+  &:hover .nome-vizinho,
+  &:focus-visible .nome-vizinho {
+    color: var(--cor-acento);
+  }
+}
+
+.nome-vizinho {
+  font-family: var(--fonte-titulo);
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: color 0.2s ease;
+}
+
+/* ---- creditos ---- */
+.creditos {
+  margin: 2rem 0;
+  font-size: 0.85rem;
+  color: var(--cor-suave);
+
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  li {
+    margin-bottom: 0.4rem;
+  }
+}
+
+.aviso-provisorio {
+  color: var(--cor-historia);
+  font-weight: 600;
+}

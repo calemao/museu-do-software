@@ -436,33 +436,49 @@
 }
 
 /* ---- refinos do tema claro ---- */
+/* ---- refinos do tema claro ----
+   Mesmos comportamentos do escuro (elevacao, luz do ponteiro, borda acesa, seta), com a linguagem do papel:
+   a "luz" vira um veu na cor do periodo e a sombra fica quente e em camadas. */
 :root[data-tema='claro'] {
+  --cor-brilho: color-mix(in srgb, var(--cor-acento) 10%, transparent);
+
   .cartao::before {
-    /* luz do ponteiro mais discreta sobre papel */
-    background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 0%), rgb(255 255 255 / 90%), transparent 70%);
+    background: radial-gradient(
+      16rem circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 13%, transparent),
+      transparent 70%
+    );
   }
 
   .cartao:hover,
   .cartao:focus-within {
-    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 60%, var(--cor-borda));
+    box-shadow:
+      0 1px 2px rgb(60 45 25 / 6%),
+      0 18px 32px -16px rgb(60 45 25 / 30%),
+      0 0 0 3px color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 10%, transparent);
   }
 
   .cartao.destaque {
-    background-image: none;
+    background-image: linear-gradient(160deg, color-mix(in srgb, var(--cor-acento) 5%, transparent), transparent 55%);
   }
 
   .botao {
     &:hover {
-      box-shadow: 0 6px 16px -6px rgb(36 48 47 / 45%);
+      box-shadow: 0 8px 18px -8px rgb(36 48 47 / 55%);
     }
 
     &.secundario {
       background: var(--cor-superficie);
 
       &:hover {
-        box-shadow: none;
+        box-shadow: 0 6px 14px -8px rgb(47 106 98 / 45%);
       }
     }
+  }
+
+  .chip:hover {
+    background: color-mix(in srgb, var(--cor-acento) 7%, var(--cor-superficie));
   }
 
   .chip[aria-pressed='true'] {
@@ -476,9 +492,57 @@
       linear-gradient(
         100deg,
         transparent 40%,
-        color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 9%, transparent)
+        color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 10%, transparent)
       ),
       var(--ambiente, none);
+  }
+}
+
+/* ---- telas de toque: sem hover "grudado" depois do toque; o retorno vem no :active ---- */
+@media (hover: none) {
+  .cartao:hover {
+    transform: none;
+    box-shadow: var(--sombra-repouso);
+    border-color: var(--cor-borda);
+
+    &::before {
+      opacity: 0;
+    }
+
+    &::after {
+      width: 3px;
+    }
+
+    .seta {
+      transform: none;
+      color: var(--cor-suave);
+    }
+
+    h3 a {
+      color: var(--cor-texto);
+    }
+  }
+
+  .cartao:active {
+    transform: scale(0.985);
+    border-color: color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 55%, var(--cor-borda));
+    transition-duration: 0.08s;
+
+    .seta {
+      color: var(--cor-acento);
+      transform: translateX(4px);
+    }
+  }
+
+  .botao:hover,
+  .chip:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .botao:active,
+  .chip:active {
+    transform: scale(0.96);
   }
 }
 
