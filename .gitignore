@@ -25,3 +25,12 @@ api/data/
 
 # Resultado da auditoria com Playwright
 auditoria-paginas.json
+
+# Resultado da revisao de acessibilidade com axe-core
+auditoria-acessibilidade.json
+
+# PostgreSQL embutido usado por scripts/validar-migracoes-postgres.mjs
+scripts/.pglite/
+
+# axe-core usado por scripts/auditar-acessibilidade.py
+scripts/.axe/

@@ -1,11 +1,13 @@
 # Verifica o projeto: instala o Maven se faltar e roda os testes da API.
 # Uso (na raiz do repositorio):
 #   powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1
+#   powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1 -Cobertura   (mede a cobertura com JaCoCo)
 # O resultado completo fica em .verificacao\resultado.log
 
 param(
     [string]$Alvo = 'api',
-    [string]$Comando = 'test'
+    [string]$Comando = 'test',
+    [switch]$Cobertura
 )
 
 $ErrorActionPreference = 'Continue'
@@ -60,8 +62,26 @@ $projeto = Join-Path $raiz $Alvo
 if ($Alvo -eq 'api') {
     $pom = Join-Path $projeto 'pom.xml'
     if (-not (Test-Path $pom)) { Registrar "Ainda nao existe api\pom.xml"; exit 1 }
-    Registrar "== mvn $Comando"
-    $codigo = Executar $mvn @('-B', '-f', $pom, $Comando)
+    $argumentos = @('-B', '-f', $pom)
+    if ($Cobertura) { $argumentos += '-Pcobertura' }
+    $argumentos += $Comando
+    Registrar ("== mvn " + ($argumentos -join ' '))
+    $codigo = Executar $mvn $argumentos
+    $csv = Join-Path $projeto 'target\site\jacoco\jacoco.csv'
+    if ($Cobertura -and (Test-Path $csv)) {
+        $linhas = Import-Csv $csv
+        $cob = ($linhas | Measure-Object LINE_COVERED -Sum).Sum
+        $falta = ($linhas | Measure-Object LINE_MISSED -Sum).Sum
+        $ramCob = ($linhas | Measure-Object BRANCH_COVERED -Sum).Sum
+        $ramFalta = ($linhas | Measure-Object BRANCH_MISSED -Sum).Sum
+        if (($cob + $falta) -gt 0) {
+            Registrar ("== Cobertura de linhas: {0:N1}% ({1} de {2})" -f (100 * $cob / ($cob + $falta)), $cob, ($cob + $falta))
+        }
+        if (($ramCob + $ramFalta) -gt 0) {
+            Registrar ("== Cobertura de desvios (if/else): {0:N1}% ({1} de {2})" -f (100 * $ramCob / ($ramCob + $ramFalta)), $ramCob, ($ramCob + $ramFalta))
+        }
+        Registrar ("== Relatorio: " + (Join-Path $projeto 'target\site\jacoco\index.html'))
+    }
 } elseif ($Alvo -eq 'app') {
     Push-Location $projeto
     Registrar "== npm test"
