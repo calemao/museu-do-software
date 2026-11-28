@@ -2,7 +2,9 @@
 
 Museu web responsivo sobre a história do software, do século XIX à inteligência artificial, com destaque para as contribuições brasileiras. Funciona no computador, no tablet e no celular, e pode ser instalado como aplicativo (PWA).
 
-Projeto Integrador 2026/2 · Engenharia de Software, 6º período · SENAI FATESG · Abordagem 1 (Museu Web Responsivo), eixo Software.
+Projeto Integrador 2026/2 · Engenharia de Software, 6º período · Faculdade SENAI FATESG · Abordagem 1 (Museu Web Responsivo), eixo Software.
+
+**Equipe:** Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares. Professora líder do PI: Carmen Cecilia Centeno.
 
 ## Sumário
 

@@ -49,7 +49,7 @@ Museu do Software, Abordagem 1 (Museu Web Responsivo), eixo Software, cinco per�
 - Painel administrativo, autenticação de visitantes, jogos e desafios (Abordagem 2).
 
 ## Fora do escopo (decisão de 28/11/2026)
-- Seção 3.4 do PDF (integração e padronização entre grupos): o projeto é individual.
+- Seção 3.4 do PDF (integração e padronização entre grupos): a equipe documenta só o próprio produto.
 
 ## Pendências
 - Perguntar ao professor sobre "respostas e progresso nos desafios" no museu web.

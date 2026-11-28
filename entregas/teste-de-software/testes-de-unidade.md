@@ -11,9 +11,9 @@
 
 CHRISTIAN AMSBERG JANNER
 
-&nbsp;
+LUCCA LOPES ARAÚJO
 
-&nbsp;
+LUCAS VALADARES
 
 &nbsp;
 
@@ -45,9 +45,9 @@ Goiânia
 ::: {custom-style="Capa"}
 CHRISTIAN AMSBERG JANNER
 
-&nbsp;
+LUCCA LOPES ARAÚJO
 
-&nbsp;
+LUCAS VALADARES
 
 &nbsp;
 
@@ -61,7 +61,9 @@ Registro de interações da API: dois testes com JUnit 5 e Mockito
 ::: {custom-style="Natureza"}
 Trabalho apresentado à disciplina de Teste de Software do curso de Engenharia de Software da Faculdade SENAI FATESG, como parte do Projeto Integrador 2026/2.
 
-Professor(a): [preencher]
+Professor(a) da disciplina: [preencher]
+
+Professora líder do Projeto Integrador: Carmen Cecilia Centeno
 :::
 
 ::: {custom-style="Capa"}
@@ -230,10 +232,12 @@ class InteracaoServiceTest {
 **Funcionamento:**
 
 1. *Preparar:* o mock de sessões responde que `fantasma` não existe.
-2. *Agir e verificar:* `assertThrows` confere que a chamada a `registrar` lança `RecursoNaoEncontradoException`. Na API, essa exceção vira a resposta HTTP 404.
+2. *Agir e verificar:* `assertThrows` confere que a chamada a `registrar` lança `RecursoNaoEncontradoException`.
 3. *Verificar o efeito colateral:* `verify(interacoes, never()).save(...)` prova que o repositório de interações nunca foi chamado.
 
 **Resultado esperado:** o teste passa. Ele falharia se o serviço passasse a aceitar interações órfãs, o que distorceria as estatísticas de uso do museu.
+
+**Alcance deste teste:** ele comprova que o serviço lança a exceção e não grava nada. A conversão dessa exceção na resposta HTTP 404 é feita por outra classe, `ApiExceptionHandler` (método anotado com `@ExceptionHandler(RecursoNaoEncontradoException.class)`, que devolve `HttpStatus.NOT_FOUND`), e por isso não é coberta por um teste de unidade do serviço. Para verificar a resposta HTTP, a equipe incluiu em 28/11/2026 o teste de integração `retorna404ParaInteracaoDeSessaoInexistente`, em `ApiIntegracaoTest`, que envia a requisição pelo MockMvc e espera o status 404. **Esse teste ainda não foi executado** (ver seção "Evidência de execução").
 
 # Evidência de execução
 
@@ -255,7 +259,13 @@ Relatório do Surefire (`api/target/surefire-reports/TEST-br.com.museudosoftware
 | `registraInteracaoComDataEHoraDoRelogio` | 0,013 s | Aprovado |
 | `rejeitaInteracaoDeSessaoInexistente` | 0,459 s | Aprovado |
 
-Ambiente da execução: Windows 11, Java 21.0.11 (OpenJDK), Apache Maven 3.9.11, em 28/11/2026. Os dois testes fazem parte de um conjunto de 41 testes da API, todos aprovados nessa execução. O tempo maior do segundo teste inclui a inicialização do Mockito, que ocorre no primeiro teste executado da classe.
+Ambiente da execução: Windows 11, Java 21.0.11 (OpenJDK), Apache Maven 3.9.11, no computador de Christian Amsberg Janner, em 28/11/2026 às 15h13. Os dois testes fizeram parte de um conjunto de 41 testes da API, todos aprovados nessa execução. O tempo maior do segundo teste inclui a inicialização do Mockito, que ocorre no primeiro teste executado da classe.
+
+**Validade da evidência para a versão atual:**
+
+- A classe testada (`InteracaoService`) e o arquivo de testes (`InteracaoServiceTest`) não foram alterados desde 27/11/2026. O código mostrado neste documento é o mesmo que foi executado às 15h13.
+- Depois dessa execução, duas mudanças foram feitas em outras partes da API: a busca passou a usar `HashSet` (classe `CatalogoService`, às 17h21) e foi incluído o teste de integração do status 404. **O conjunto completo ainda não foi executado depois dessas mudanças.** O resultado "41 testes, 0 falhas" vale para a versão anterior.
+- A nova execução deve ser feita com `scripts\verificar.ps1`. Quando houver resultado, ele deve substituir ou complementar esta seção, com data, hora e o número de testes (42 esperados).
 
 # Como executar
 
@@ -274,4 +284,4 @@ mvn test -Dtest=InteracaoServiceTest
 
 # Considerações finais
 
-Os dois testes cobrem o caminho de sucesso e o principal caminho de erro da regra mais importante da API. Eles rodam em menos de meio segundo, não dependem de banco nem de rede e dão o mesmo resultado em qualquer máquina, graças aos mocks e ao relógio fixo. O projeto tem ainda outros 39 testes, de unidade e de integração, descritos em `docs/testes.md`.
+Os dois testes cobrem o caminho de sucesso e o principal caminho de erro da regra mais importante da API. Eles rodam em menos de meio segundo, não dependem de banco nem de rede e dão o mesmo resultado em qualquer máquina, graças aos mocks e ao relógio fixo. O projeto tem ainda outros testes, de unidade e de integração (39 na execução de 28/11/2026, mais o teste de integração do status 404 incluído depois), descritos em `docs/testes.md`.

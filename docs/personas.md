@@ -8,7 +8,7 @@ As personas foram construídas como **personas provisórias** (*proto-personas*)
 
 1. o público-alvo definido no escopo do Projeto Integrador (estudantes, professores e visitantes);
 2. dados públicos de pesquisas nacionais sobre acesso à internet e ensino superior (seção 1), usados como contexto;
-3. a experiência do autor como estudante de Engenharia de Software.
+3. a experiência dos integrantes da equipe como estudantes de Engenharia de Software.
 
 Não houve entrevistas, questionários nem observação de usuários. Por isso, cada característica abaixo é uma hipótese a confirmar. A tabela mostra o que tem apoio em dado público e o que é suposição.
 
@@ -17,7 +17,7 @@ Não houve entrevistas, questionários nem observação de usuários. Por isso, 
 | Acessa a internet principalmente pelo celular | Larissa, Seu Antônio | Dado público (TIC Domicílios 2024), em nível nacional; não medido no público do museu |
 | Estuda fora da sala de aula, em horários variados | Larissa | Indício indireto (49% das matrículas a distância, Censo da Educação Superior 2023); não medido |
 | Tem conexão instável ou plano de dados limitado | Larissa | Suposição |
-| Precisa de fontes aceitas pelos professores | Larissa | Suposição (baseada na experiência do autor) |
+| Precisa de fontes aceitas pelos professores | Larissa | Suposição (baseada na experiência da equipe) |
 | Projeta conteúdo em aula e usaria percursos prontos | Prof. Marcos | Suposição |
 | Tem dificuldade com alvos de toque pequenos | Seu Antônio | Suposição; critério de acessibilidade (WCAG 2.5.5), não pesquisa |
 | Interessa-se pelas contribuições brasileiras | Seu Antônio | Suposição |

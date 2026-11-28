@@ -11,9 +11,9 @@
 
 CHRISTIAN AMSBERG JANNER
 
-&nbsp;
+LUCCA LOPES ARAÚJO
 
-&nbsp;
+LUCAS VALADARES
 
 &nbsp;
 
@@ -45,9 +45,9 @@ Goiânia
 ::: {custom-style="Capa"}
 CHRISTIAN AMSBERG JANNER
 
-&nbsp;
+LUCCA LOPES ARAÚJO
 
-&nbsp;
+LUCAS VALADARES
 
 &nbsp;
 
@@ -61,7 +61,9 @@ Relatório técnico
 ::: {custom-style="Natureza"}
 Relatório técnico apresentado à disciplina de Análise e Projeto de Algoritmos do curso de Engenharia de Software da Faculdade SENAI FATESG, como parte do Projeto Integrador 2026/2 (Museu do Software).
 
-Professor(a): [preencher]
+Professor(a) da disciplina: [preencher]
+
+Professora líder do Projeto Integrador: Carmen Cecilia Centeno
 :::
 
 ::: {custom-style="Capa"}
@@ -84,7 +86,7 @@ Goiânia
 **RESUMO**
 :::
 
-Este relatório discute como a evolução do hardware, desde as primeiras máquinas de programa armazenado até os processadores com vários núcleos e aceleradores especializados, se relaciona com a análise da complexidade de algoritmos. Parte-se da contextualização histórica, que vai da Nota G de Ada Lovelace (1843) e da máquina de Turing (1936) à Lei de Moore e ao fim do ganho automático de desempenho por aumento de frequência, em meados dos anos 2000, e pelos avanços do próprio software, eixo temático do projeto: linguagens de alto nível, programação estruturada, sistemas e bibliotecas. Em seguida, apresentam-se os conceitos de complexidade temporal e espacial e a notação assintótica (O, Ω e Θ), com atenção à diferença entre desempenho medido, que depende da máquina, e taxa de crescimento, que depende do algoritmo. Para tornar a discussão concreta, foi realizado um experimento reproduzível em Java 21 que compara a ordenação por inserção, O(n²), com a ordenação por intercalação (*merge sort*), O(n log n), em vetores de 1.000 a 128.000 inteiros. Os tempos medianos confirmam as previsões teóricas: ao dobrar a entrada, o tempo da inserção cresceu entre 3,7 e 4,4 vezes e o da intercalação entre 2,0 e 2,2 vezes a partir de 8.000 elementos; com 128.000 elementos, a inserção foi cerca de 70 vezes mais lenta. Conclui-se que o hardware mais rápido amplia o tamanho dos problemas tratáveis, mas não altera a classe de complexidade de um algoritmo, e que a escolha do algoritmo continua determinando se uma solução escala.
+Este relatório discute como a evolução do hardware, desde as primeiras máquinas de programa armazenado até os processadores com vários núcleos e aceleradores especializados, se relaciona com a análise da complexidade de algoritmos. Parte-se da contextualização histórica, que vai da Nota G de Ada Lovelace (1843) e da máquina de Turing (1936) à Lei de Moore e ao fim do ganho automático de desempenho por aumento de frequência, em meados dos anos 2000, e pelos avanços do próprio software, eixo temático do projeto: linguagens de alto nível, programação estruturada, sistemas e bibliotecas. Em seguida, apresentam-se os conceitos de complexidade temporal e espacial e a notação assintótica (O, Ω e Θ), com atenção à diferença entre desempenho medido, que depende da máquina, e taxa de crescimento, que depende do algoritmo. Como estudo de caso, foi realizado um experimento reproduzível em Java 21 que compara a ordenação por inserção, O(n²), com a ordenação por intercalação (*merge sort*), O(n log n), em vetores de 1.000 a 128.000 inteiros. Os tempos medianos confirmam as previsões teóricas: ao dobrar a entrada, o tempo da inserção cresceu entre 3,7 e 4,4 vezes e o da intercalação entre 2,0 e 2,2 vezes a partir de 8.000 elementos; com 128.000 elementos, a inserção foi cerca de 70 vezes mais lenta. Conclui-se que o hardware mais rápido amplia o tamanho dos problemas tratáveis, mas não altera a classe de complexidade de um algoritmo, e que a escolha do algoritmo continua determinando se uma solução escala.
 
 **Palavras-chave:** complexidade de algoritmos; notação assintótica; ordenação; história da computação; Lei de Moore.
 
@@ -103,13 +105,15 @@ Este relatório discute como a evolução do hardware, desde as primeiras máqui
 
 # Introdução
 
-Entre 1971 e o início dos anos 2010, o número de transistores em um chip dobrou aproximadamente a cada dois anos, e a velocidade dos processadores cresceu em proporção semelhante durante boa parte desse período. Diante de um ganho tão expressivo, é natural perguntar se a preocupação com a eficiência dos algoritmos perdeu importância: se o computador fica mil vezes mais rápido, por que gastar esforço escolhendo entre dois métodos de ordenação?
+Durante várias décadas, o número de componentes em um circuito integrado cresceu em ritmo exponencial, como Moore (1965) havia previsto, e a velocidade dos processadores acompanhou esse crescimento durante boa parte do período. Diante de um ganho tão expressivo, é natural perguntar se a preocupação com a eficiência dos algoritmos perdeu importância: se o computador fica mil vezes mais rápido, por que gastar esforço escolhendo entre dois métodos de ordenação?
 
-Este relatório responde a essa pergunta em três etapas. A primeira reconstrói a evolução da computação, com foco no hardware (processamento, memória e armazenamento) e em como cada fase mudou os problemas que os algoritmos precisavam resolver. A segunda apresenta os fundamentos da análise de complexidade, em especial a notação assintótica. A terceira traz um experimento próprio, medido em Java, que compara um algoritmo O(n²) com um algoritmo O(n log n) e mostra, com números reais, por que a classe de complexidade importa mais que a velocidade da máquina quando a entrada cresce.
+Este relatório responde a essa pergunta em três etapas. A primeira reconstrói a evolução da computação, com foco no hardware (processamento, memória e armazenamento) e em como cada fase mudou os problemas que os algoritmos precisavam resolver. A segunda apresenta os fundamentos da análise de complexidade, em especial a notação assintótica. A terceira traz um estudo de caso: um experimento medido em Java, que compara um algoritmo O(n²) com um algoritmo O(n log n) e mostra, com números reais, por que a classe de complexidade importa mais que a velocidade da máquina quando a entrada cresce.
 
 O tema dialoga com o projeto integrador do semestre, o Museu do Software, desenvolvido no eixo temático Software. Por isso, além da evolução do hardware, o relatório dá atenção especial aos avanços do próprio software (linguagens, compiladores, sistemas e bibliotecas) e à forma como eles mudaram a maneira de projetar e analisar algoritmos. O acervo do museu percorre a mesma história, da Nota G de Ada Lovelace aos modelos de linguagem, e alguns exemplos vêm do próprio código do museu.
 
 O objetivo geral é analisar a relação entre a evolução do hardware e a complexidade de algoritmos. Os objetivos específicos são: (a) descrever as principais fases da evolução da computação; (b) explicar complexidade temporal e espacial e a notação assintótica; (c) comparar, em teoria e por experimento, algoritmos de ordenação O(n²) e O(n log n); e (d) discutir por que hardware mais rápido melhora o desempenho real sem eliminar os limites impostos pela complexidade assintótica.
+
+A apresentação do relatório segue a ABNT NBR 10719 (ABNT, 2015); as citações seguem a NBR 10520 (ABNT, 2023) e as referências, a NBR 6023 (ABNT, 2025).
 
 # Contextualização histórica
 
@@ -117,13 +121,13 @@ O objetivo geral é analisar a relação entre a evolução do hardware e a comp
 
 A ideia de descrever um cálculo como uma sequência de passos executável por uma máquina antecede o computador eletrônico. Em 1843, Ada Lovelace publicou, como notas à tradução de um artigo de Luigi Menabrea sobre a Máquina Analítica de Charles Babbage, a chamada Nota G: um procedimento detalhado para calcular os números de Bernoulli, considerado um dos primeiros programas da história (Menabrea; Lovelace, 1843). A máquina nunca foi construída, mas a nota já trata de repetição de operações e de reaproveitamento de resultados intermediários, preocupações que hoje associamos à eficiência.
 
-Em 1936, Alan Turing propôs um modelo abstrato de computação, a máquina que leva seu nome, para responder ao problema da decisão formulado por Hilbert (Turing, 1937). O modelo define o que significa um procedimento ser computável e, por consequência, oferece a base para medir quantos passos uma computação exige. Quase trinta anos depois, Hartmanis e Stearns (1965) usaram justamente máquinas de Turing para formalizar a ideia de classes de complexidade, classificando problemas pelo tempo necessário em função do tamanho da entrada. Esse trabalho é considerado o marco fundador da teoria da complexidade computacional.
+Em 1936, Alan Turing propôs um modelo abstrato de computação, a máquina que leva seu nome, para responder ao problema da decisão formulado por Hilbert (Turing, 1937); o artigo foi publicado em partes no fim de 1936, no volume do periódico datado de 1937. O modelo define o que significa um procedimento ser computável e, por consequência, oferece a base para medir quantos passos uma computação exige. Quase trinta anos depois, Hartmanis e Stearns (1965) usaram justamente máquinas de Turing para formalizar a ideia de classes de complexidade, classificando problemas pelo tempo necessário em função do tamanho da entrada. Esse trabalho é considerado o marco fundador da teoria da complexidade computacional.
 
 Em 1945, o relatório de John von Neumann sobre o EDVAC descreveu a arquitetura de programa armazenado, em que instruções e dados ficam na mesma memória (Von Neumann, 1945). Essa organização, adotada até hoje, tornou possível tratar programas como dados e, mais tarde, criar compiladores e sistemas operacionais. As máquinas dessa geração, porém, tinham memórias de poucos milhares de palavras e executavam milhares de operações por segundo. Nessas condições, um algoritmo que precisasse de memória extra proporcional à entrada simplesmente não cabia, e a economia de espaço era tão importante quanto a de tempo.
 
 ## Transistor, circuito integrado e a Lei de Moore
 
-A substituição das válvulas por transistores, nos anos 1950, e depois a integração de vários transistores em um único chip mudaram a escala do problema. Em 1965, Gordon Moore observou que o número de componentes por circuito integrado com custo mínimo vinha dobrando a cada ano e previu que a tendência continuaria (Moore, 1965). A previsão, revista em 1975 para uma duplicação a cada dois anos aproximadamente, ficou conhecida como Lei de Moore e orientou a indústria por décadas.
+A substituição das válvulas por transistores, nos anos 1950, e depois a integração de vários transistores em um único chip mudaram a escala do problema. Em 1965, Gordon Moore observou que o número de componentes por circuito integrado com custo mínimo vinha dobrando a cada ano e previu que a tendência continuaria (Moore, 1965). A tendência ficou conhecida como Lei de Moore e orientou a indústria por décadas.
 
 Um segundo fenômeno, menos conhecido, foi tão importante quanto: o escalonamento descrito por Dennard *et al.* (1974). Ao reduzir as dimensões de um transistor por um fator *k*, também se reduzem a tensão e a corrente, de modo que a densidade de potência permanece constante. Na prática, cada nova geração de chips trazia mais transistores, mais rápidos, sem aumentar o consumo por área. Foi esse efeito que permitiu elevar a frequência dos processadores de alguns megahertz, no fim dos anos 1970, para alguns gigahertz no início dos anos 2000.
 
@@ -145,7 +149,7 @@ A evolução do software acompanhou a do hardware e, em vários momentos, determ
 
 No fim dos anos 1960, a chamada crise do software levou à programação estruturada. Dijkstra (1968) argumentou que o uso indiscriminado de desvios incondicionais (*go to*) tornava os programas difíceis de entender e de provar corretos. Programas organizados em sequência, decisão e repetição são justamente os que se prestam à contagem de operações usada na análise de complexidade: um laço dentro de outro sugere um custo quadrático; um laço que divide o problema ao meio sugere um custo logarítmico. No mesmo período, Knuth começou a publicar *The Art of Computer Programming*, que tratou a análise matemática de algoritmos como disciplina própria, com a ordenação e a busca no centro do terceiro volume (Knuth, 1998).
 
-Os anos 1970 trouxeram sistemas que dependiam diretamente de algoritmos eficientes. O Unix, escrito em C a partir de 1973, popularizou ferramentas pequenas que processam texto em fluxo, como `sort` e `grep` (Ritchie; Thompson, 1974). O modelo relacional de Codd (1970) separou a descrição dos dados da forma de acessá-los e deixou para o sistema gerenciador de banco de dados a escolha do algoritmo de consulta, com índices em árvore que reduzem buscas de tempo linear para tempo logarítmico.
+Os anos 1970 trouxeram sistemas que dependiam diretamente de algoritmos eficientes. O Unix, reescrito em C em 1973 (Ritchie; Thompson, 1974), tornou-se conhecido por ferramentas pequenas que processam texto em fluxo, como `sort` e `grep`. O modelo relacional de Codd (1970) separou a descrição lógica dos dados da forma como eles são armazenados; com isso, a escolha do algoritmo de consulta passou a caber ao sistema gerenciador de banco de dados, que pode usar estruturas de índice para não percorrer todos os registros.
 
 Por fim, a consolidação de bibliotecas padrão mudou a prática cotidiana: em vez de implementar cada ordenação ou estrutura de dados, o programador passou a escolher entre implementações prontas, cuja complexidade é documentada. Essa mudança não eliminou a necessidade de entender complexidade; ela a deslocou para a escolha da estrutura certa, como mostram o exemplo da busca do Museu do Software (seção 7) e o uso de algoritmos híbridos na biblioteca do Java (seção 3).
 
@@ -193,7 +197,7 @@ Tabela 1 — Número de operações por classe de complexidade
 | 10⁹ | 30 | 10⁹ | ≈ 3 × 10¹⁰ | 10¹⁸ | — |
 
 ::: {custom-style="Fonte"}
-Fonte: elaborado pelo autor (2026).
+Fonte: elaborado pela equipe (2026).
 :::
 
 Com *n* = 10⁹, a diferença entre *n* log *n* e *n*² é de cerca de 30 milhões de vezes. Nenhum avanço de hardware dentro de uma geração humana compensa uma diferença dessa ordem.
@@ -214,19 +218,20 @@ Esse é um exemplo do compromisso entre tempo e espaço: a intercalação gasta 
 
 Qualquer algoritmo que ordena apenas comparando pares de elementos precisa de Ω(*n* log *n*) comparações no pior caso, porque precisa distinguir entre as *n*! ordens possíveis da entrada, e log₂(*n*!) cresce como *n* log₂ *n* (Knuth, 1998; Cormen *et al.*, 2012). Portanto, a intercalação é assintoticamente ótima entre os algoritmos baseados em comparação: nenhum avanço de hardware ou de técnica permite ordenar por comparação em tempo menor que essa classe.
 
-# Experimento de desempenho
+# Estudo de caso: experimento de desempenho
 
 ## Objetivo e método
 
 O experimento mede o tempo real das duas ordenações para verificar se o crescimento observado segue as previsões teóricas: ao dobrar *n*, o tempo da inserção deveria multiplicar-se por cerca de 4, e o da intercalação por pouco mais de 2.
 
-- **Algoritmos:** ordenação por inserção e ordenação por intercalação de cima para baixo, implementadas pelo autor em Java (arquivo `experimento/Ordenacao.java`).
+- **Algoritmos:** ordenação por inserção e ordenação por intercalação de cima para baixo, implementadas em Java (arquivo `experimento/Ordenacao.java`).
 - **Dados:** vetores de inteiros aleatórios gerados por `java.util.Random` com semente fixa, de modo que os dois algoritmos recebem exatamente os mesmos dados e o experimento pode ser repetido.
 - **Tamanhos:** 1.000, 2.000, 4.000, 8.000, 16.000, 32.000, 64.000 e 128.000 elementos.
 - **Execuções:** antes de qualquer medição, os dois algoritmos são executados 30 vezes sobre um vetor de 8.000 elementos, para que o compilador *just-in-time* da máquina virtual Java otimize o código. Depois, para cada tamanho e algoritmo, há 3 execuções descartadas e 7 execuções medidas.
 - **Critério:** é apresentada a **mediana** das 7 execuções, menos sensível a interrupções do sistema que a média. O mínimo e o máximo ficam registrados no arquivo `resultados.csv`.
 - **Medição:** `System.nanoTime()` antes e depois da ordenação de uma cópia do vetor. Ao fim de cada execução, o programa confere se o vetor ficou ordenado.
-- **Ambiente:** OpenJDK 21.0.13, Linux de 64 bits, processador Intel Xeon a 2,10 GHz com 2 núcleos disponíveis, 8 GB de memória, em um ambiente de nuvem usado para desenvolvimento, em 28/11/2026. O programa usa uma única *thread*.
+- **Ambiente:** OpenJDK 21.0.13, Linux de 64 bits, processador Intel Xeon a 2,10 GHz com 2 núcleos disponíveis e cerca de 8 GB de memória, em 28/11/2026. O programa usa uma única *thread*.
+- **Onde foi executado:** em um ambiente Linux em nuvem disponibilizado pela ferramenta de inteligência artificial Claude (Anthropic), usada pela equipe como assistente no desenvolvimento do projeto. A execução **não** ocorreu em computador dos integrantes. Os arquivos `Ordenacao.java`, `resultados.csv` e `ambiente.txt` permitem repetir a medição em qualquer computador com Java 21; novas medições devem ser registradas à parte, sem substituir estas.
 
 Comando para repetir o experimento: `java Ordenacao.java 7 > resultados.csv`, na pasta `experimento`.
 
@@ -250,7 +255,7 @@ Tabela 2 — Tempos medianos de ordenação (milissegundos)
 | 128.000 | 952,165 | 13,699 | 69,5 | 4,19 | 2,03 |
 
 ::: {custom-style="Fonte"}
-Fonte: dados medidos pelo autor (2026).
+Fonte: dados do experimento descrito na seção 6.1 (2026).
 :::
 
 O Gráfico 1 mostra os mesmos dados em escalas logarítmicas. Nesse tipo de gráfico, uma função potência aparece como reta, e a inclinação indica o expoente: a reta da inserção é aproximadamente duas vezes mais inclinada que a da intercalação.
@@ -262,7 +267,7 @@ Gráfico 1 — Tempo de ordenação em função do tamanho da entrada
 ![](grafico-tempos.png){width=15cm}
 
 ::: {custom-style="Fonte"}
-Fonte: dados medidos pelo autor (2026).
+Fonte: dados do experimento descrito na seção 6.1 (2026).
 :::
 
 ## Análise
@@ -317,11 +322,11 @@ DENNARD, Robert H. *et al*. Design of ion-implanted MOSFET's with very small phy
 
 DIJKSTRA, Edsger W. Go to statement considered harmful. **Communications of the ACM**, New York, v. 11, n. 3, p. 147-148, mar. 1968.
 
-HARTMANIS, Juris; STEARNS, Richard E. On the computational complexity of algorithms. **Transactions of the American Mathematical Society**, Providence, v. 117, p. 285-306, maio 1965.
+HARTMANIS, Juris; STEARNS, Richard E. On the computational complexity of algorithms. **Transactions of the American Mathematical Society**, Providence, v. 117, p. 285-306, maio 1965. DOI: https://doi.org/10.1090/S0002-9947-1965-0170805-7.
 
 HENNESSY, John L.; PATTERSON, David A. A new golden age for computer architecture. **Communications of the ACM**, New York, v. 62, n. 2, p. 48-60, fev. 2019. DOI: https://doi.org/10.1145/3282307.
 
-KNUTH, Donald E. Big omicron and big omega and big theta. **ACM SIGACT News**, New York, v. 8, n. 2, p. 18-24, abr. 1976.
+KNUTH, Donald E. Big omicron and big omega and big theta. **ACM SIGACT News**, New York, v. 8, n. 2, p. 18-24, abr./jun. 1976. DOI: https://doi.org/10.1145/1008328.1008329.
 
 KNUTH, Donald E. **The art of computer programming**: sorting and searching. 2. ed. Reading: Addison-Wesley, 1998. v. 3.
 
@@ -337,7 +342,7 @@ RITCHIE, Dennis M.; THOMPSON, Ken. The UNIX time-sharing system. **Communication
 
 SUTTER, Herb. The free lunch is over: a fundamental turn toward concurrency in software. **Dr. Dobb's Journal**, San Francisco, v. 30, n. 3, mar. 2005.
 
-TURING, Alan M. On computable numbers, with an application to the Entscheidungsproblem. **Proceedings of the London Mathematical Society**, London, s. 2, v. 42, n. 1, p. 230-265, 1937.
+TURING, Alan M. On computable numbers, with an application to the Entscheidungsproblem. **Proceedings of the London Mathematical Society**, London, s. 2, v. 42, n. 1, p. 230-265, 1937. DOI: https://doi.org/10.1112/plms/s2-42.1.230.
 
 VASWANI, Ashish *et al*. Attention is all you need. *In*: CONFERENCE ON NEURAL INFORMATION PROCESSING SYSTEMS, 31., 2017, Long Beach. **Advances in Neural Information Processing Systems 30**. Red Hook: Curran Associates, 2017. p. 5998-6008.
 

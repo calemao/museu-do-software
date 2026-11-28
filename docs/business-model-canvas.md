@@ -129,7 +129,7 @@ Consulta feita em 28/11/2026, em fontes oficiais e na imprensa. **Nenhuma oportu
 | Política Nacional Aldir Blanc (PNAB) 2026, Goiás | Secretaria de Estado da Cultura de Goiás | Fomento a projetos culturais | Proponente do estado de Goiás; inscrição no Sistema Baru | **Encerrada** (inscrições de março a abril de 2026) | goias.gov.br/cultura |
 | Chamadas do Ibram | Instituto Brasileiro de Museus | Fomento a museus e memória | Em geral, voltadas a museus cadastrados e instituições | Nenhuma chamada de fomento aberta compatível encontrada | gov.br/museus |
 
-Como o museu é um projeto acadêmico individual, sem CNPJ nem cadastro como museu, a maioria das linhas de fomento exigiria antes formalizar um proponente (pessoa jurídica, grupo de pesquisa ou extensão da faculdade). Recomenda-se acompanhar a abertura da Lei Rouanet de 2027, uma eventual quarta edição do Centelha em Goiás e editais internos de extensão da própria faculdade.
+Como o museu é um projeto acadêmico de equipe, sem CNPJ nem cadastro como museu, a maioria das linhas de fomento exigiria antes formalizar um proponente (pessoa jurídica, grupo de pesquisa ou extensão da faculdade). Recomenda-se acompanhar a abertura da Lei Rouanet de 2027, uma eventual quarta edição do Centelha em Goiás e editais internos de extensão da própria faculdade.
 
 ## Próximos passos para validar
 

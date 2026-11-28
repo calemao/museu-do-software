@@ -18,7 +18,7 @@ Decisão tomada em 28/11/2026 e registrada em [decisoes.md](decisoes.md).
 
 ### Relação com o PDF
 
-O PDF de Construção de Software II pede um aplicativo em **React Native com TypeScript** e avalia o uso de hooks. O projeto foi implementado em Angular, a stack do aluno, e o requisito de celular é atendido pelo PWA. As equivalências com os hooks estão em [paradigmas.md](paradigmas.md), seção 3. **Esta escolha deve ser confirmada com o professor da disciplina.** Se ele exigir React Native, um app Expo pode ser feito consumindo a mesma API sem mudar o back-end.
+O PDF de Construção de Software II pede um aplicativo em **React Native com TypeScript** e avalia o uso de hooks. O projeto foi implementado em Angular, a stack que a equipe domina, e o requisito de celular é atendido pelo PWA. As equivalências com os hooks estão em [paradigmas.md](paradigmas.md), seção 3. **Esta escolha deve ser confirmada com o professor da disciplina.** Se ele exigir React Native, um app Expo pode ser feito consumindo a mesma API sem mudar o back-end.
 
 A escolha também se apoia em dados de uso: 60% dos usuários de internet no Brasil acessam a rede só pelo celular (TIC Domicílios 2024; ver [personas.md](personas.md)).
 
