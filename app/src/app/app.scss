@@ -4,33 +4,6 @@
   min-height: 100vh;
 }
 
-/* ---- ambiente: grade tecnica + halos de luz, sem competir com o texto ---- */
-.ambiente {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(48rem 32rem at 8% -4%, var(--cor-halo-a), transparent 70%),
-    radial-gradient(42rem 30rem at 100% 38%, var(--cor-halo-b), transparent 70%);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--cor-grade) 1px, transparent 1px),
-      linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
-  }
-}
-
-:host-context([data-tema='claro']) .ambiente::after {
-  background-size: 48px 48px;
-  mask-image: linear-gradient(180deg, #000 0, transparent 34rem);
-}
-
 .pular {
   position: absolute;
   left: 0.5rem;
@@ -51,6 +24,8 @@
   position: sticky;
   top: 0;
   z-index: 30;
+  /* app instalado no iPhone: o conteudo comeca abaixo da barra de status */
+  padding-top: env(safe-area-inset-top);
   color: var(--cor-topo-texto);
   background: var(--cor-topo);
   backdrop-filter: blur(14px) saturate(140%);
@@ -92,7 +67,7 @@
   text-decoration: none;
   font-family: var(--fonte-titulo);
   font-size: 1.2rem;
-  padding: 0.3rem 0;
+  padding: 0.45rem 0;
 
   strong {
     color: var(--cor-acento);
@@ -127,6 +102,7 @@
   border: 1.5px solid var(--cor-acento);
   border-radius: 0.5rem;
   padding: 0.1rem 0.4rem;
+  box-shadow: 0 0 0 4px var(--cor-brilho);
   transition: box-shadow 0.25s ease;
 
   i {
@@ -137,25 +113,6 @@
   }
 }
 
-.marca:hover .marca-nome {
-  white-space: nowrap;
-}
-
-@media (max-width: 26rem) {
-  .marca {
-    font-size: 1.05rem;
-    gap: 0.5rem;
-  }
-
-  .tema-botao,
-  .menu-botao {
-    padding-inline: 0.75rem;
-  }
-}
-
-.marca-icone {
-  box-shadow: 0 0 0 4px var(--cor-brilho);
-}
 
 @keyframes piscar {
   to {
@@ -388,5 +345,104 @@ main {
 
   strong {
     color: var(--cor-acento);
+  }
+}
+
+/* ---- itens do menu que so aparecem no menu recolhido (celular e tablet) ---- */
+.menu-titulo {
+  display: none;
+}
+
+.menu .instalar {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.75rem 0.25rem;
+  color: var(--cor-acento);
+  text-align: left;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+@media (min-width: 66rem) {
+  .menu .extra {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  /* cabecalho numa linha so: a busca e o menu passam para a barra inferior */
+  .busca-botao,
+  .menu-botao {
+    display: none;
+  }
+
+  .topo-interno {
+    flex-wrap: nowrap;
+  }
+
+  /* backdrop-filter faria do cabecalho o "container" dos elementos fixos e prenderia a folha do menu nele */
+  .topo {
+    backdrop-filter: none;
+    background: var(--cor-topo-solido);
+  }
+
+  /* espaco para a barra fixa nao cobrir o fim do conteudo */
+  .rodape {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  }
+
+  /* o menu abre como uma folha que sobe de baixo, acima da barra */
+  .menu.aberto {
+    position: fixed;
+    inset: auto 0 calc(4rem + env(safe-area-inset-bottom)) 0;
+    z-index: 31;
+    max-height: calc(100dvh - 9rem);
+    overflow-y: auto;
+    padding: 0.75rem 1.25rem 1rem;
+    background: var(--cor-superficie);
+    border-top: 1px solid var(--cor-borda-forte);
+    border-radius: var(--raio-grande) var(--raio-grande) 0 0;
+    box-shadow: var(--cor-sombra);
+    animation: folha 0.22s ease-out;
+
+    a,
+    .instalar {
+      min-height: 3rem;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .menu-titulo {
+    display: block;
+    margin: 0 0 0.25rem;
+    font-family: var(--fonte-codigo);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cor-suave);
+  }
+
+}
+
+/* tocar fora fecha o menu recolhido (celular e tablet) */
+.veu {
+  position: fixed;
+  inset: 0;
+  z-index: 29;
+  background: rgb(0 0 0 / 35%);
+}
+
+@keyframes folha {
+  from {
+    transform: translateY(1rem);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu.aberto {
+    animation: none;
   }
 }

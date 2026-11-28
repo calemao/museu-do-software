@@ -18,9 +18,20 @@ export function comEstado<T>(fonte: Observable<T>): Observable<Estado<T>> {
 
 export const ESTADO_VAZIO: Estado<never> = { carregando: true, erro: null, dados: null };
 
-export function mensagemDeErro(e: unknown): string {
+export const MENSAGEM_OFFLINE =
+  'Você está sem conexão, e esta página ainda não foi aberta neste aparelho. ' +
+  'As páginas já visitadas continuam disponíveis; esta abre assim que a internet voltar.';
+
+/**
+ * Texto do erro para a tela. `online` vem de navigator.onLine; o parametro existe para o teste.
+ * Sem rede, o service worker responde 504 quando a pagina nao esta no cache; sem service worker, o status e 0.
+ */
+export function mensagemDeErro(e: unknown, online: boolean = navigator.onLine): string {
   if (e instanceof HttpErrorResponse) {
-    if (e.status === 0) {
+    if ((e.status === 0 || e.status === 504) && !online) {
+      return MENSAGEM_OFFLINE;
+    }
+    if (e.status === 0 || e.status === 504) {
       return 'Não foi possível falar com o servidor. Verifique se a API está em execução.';
     }
     if (e.status === 404) {

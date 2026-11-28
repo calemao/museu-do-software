@@ -4,12 +4,22 @@
   <meta charset="utf-8">
   <title>Museu do Software</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Museu web da história do software, dos primórdios à era da inteligência artificial, com destaques do Brasil.">
+  <meta name="theme-color" content="#0a0e13">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <script>try{var t=localStorage.getItem('museu.tema');if(t!=='claro'&&t!=='escuro'){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}document.documentElement.dataset.tema=t}catch(e){document.documentElement.dataset.tema='escuro'}</script>
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <!-- iOS: abre em tela cheia quando adicionado à Tela de Início -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Museu Software">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <script>try{var t=localStorage.getItem('museu.tema');if(t!=='claro'&&t!=='escuro'){t=matchMedia('(prefers-color-scheme: light)').matches?'claro':'escuro'}document.documentElement.dataset.tema=t}catch(e){document.documentElement.dataset.tema='escuro'}try{document.querySelector('meta[name=theme-color]').content=document.documentElement.dataset.tema==='claro'?'#f3f0ea':'#0a0e13'}catch(e){}</script>
 </head>
 <body>
   <app-root></app-root>
+  <noscript>O Museu do Software precisa de JavaScript ativado para funcionar.</noscript>
 </body>
 </html>

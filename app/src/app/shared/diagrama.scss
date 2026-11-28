@@ -25,6 +25,11 @@
     outline: 3px solid var(--cor-foco);
     outline-offset: 2px;
   }
+
+  /* toque: alvo de pelo menos 44 px de altura */
+  @media (pointer: coarse) {
+    min-height: 2.75rem;
+  }
 }
 
 .etapas {

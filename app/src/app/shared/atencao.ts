@@ -42,6 +42,7 @@ const PESOS: Record<number, number[]> = {
     .palavra.escolhivel { cursor: pointer; border-style: dashed; border-color: var(--cor-borda-forte); }
     .palavra[aria-pressed='true'] { border-style: solid; border-color: var(--cor-historia); }
     .palavra:focus-visible { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+    @media (pointer: coarse) { .palavra { min-width: 2.75rem; min-height: 2.75rem; } }
   `,
 })
 export class Atencao {

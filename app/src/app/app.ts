@@ -3,11 +3,14 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
 import { BuscaGlobalService } from './core/busca-global.service';
+import { PwaService } from './core/pwa.service';
 import { TemaService } from './core/tema.service';
+import { AvisosPwa } from './shared/avisos-pwa';
+import { BarraApp } from './shared/barra-app';
 import { BuscaGlobal } from './shared/busca-global';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, BuscaGlobal],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, BuscaGlobal, AvisosPwa, BarraApp],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -16,6 +19,7 @@ export class App {
   private readonly router = inject(Router);
   protected readonly tema = inject(TemaService);
   protected readonly busca = inject(BuscaGlobalService);
+  protected readonly pwa = inject(PwaService);
 
   protected readonly menuAberto = signal(false);
   protected readonly rolou = signal(false);
@@ -64,6 +68,20 @@ export class App {
     };
     addEventListener('pointermove', aoMover, { passive: true });
     destroyRef.onDestroy(() => removeEventListener('pointermove', aoMover));
+
+    // Esc fecha o menu (no celular ele abre como uma folha sobre o conteudo)
+    const aoTeclar = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && this.menuAberto()) {
+        this.menuAberto.set(false);
+      }
+    };
+    addEventListener('keydown', aoTeclar);
+    destroyRef.onDestroy(() => removeEventListener('keydown', aoTeclar));
+  }
+
+  protected instalar(): void {
+    this.menuAberto.set(false);
+    void this.pwa.instalar();
   }
 
   protected alternarMenu(): void {

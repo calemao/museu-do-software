@@ -31,6 +31,7 @@
     </div>
 
     <nav id="menu-principal" class="menu" [class.aberto]="menuAberto()" aria-label="Principal">
+      <p class="menu-titulo" aria-hidden="true">Explorar o museu</p>
       <ul>
         <li><a routerLink="/linha-do-tempo" routerLinkActive="ativo" [routerLinkActiveOptions]="exato">Linha do tempo</a></li>
         <li><a routerLink="/linha-do-tempo" [queryParams]="{ brasil: 1 }" routerLinkActive="ativo" [routerLinkActiveOptions]="exato">Brasil</a></li>
@@ -38,10 +39,21 @@
         <li><a routerLink="/personagens" routerLinkActive="ativo">Pessoas</a></li>
         <li><a routerLink="/tecnologias" routerLinkActive="ativo">Tecnologias</a></li>
         <li><a routerLink="/sobre" routerLinkActive="ativo">Sobre</a></li>
+        <li class="extra"><a routerLink="/referencias" routerLinkActive="ativo">Referências</a></li>
+        <li class="extra"><a routerLink="/uso" routerLinkActive="ativo">Uso do museu</a></li>
+        @if (pwa.podeInstalar()) {
+          <li class="extra"><button type="button" class="botao-link instalar" (click)="instalar()">Instalar o aplicativo</button></li>
+        } @else if (pwa.ios && !pwa.instalado()) {
+          <li class="extra"><a routerLink="/sobre" fragment="instalar">Instalar no iPhone</a></li>
+        }
       </ul>
     </nav>
   </div>
 </header>
+
+@if (menuAberto()) {
+  <div class="veu" aria-hidden="true" (click)="menuAberto.set(false)"></div>
+}
 
 <app-busca-global />
 
@@ -58,6 +70,15 @@
       <a routerLink="/referencias">Referências</a> ·
       <a routerLink="/uso">Uso do museu</a> ·
       <a routerLink="/sobre">Sobre</a>
+      @if (pwa.podeInstalar()) {
+        · <button type="button" class="botao-link" (click)="instalar()">Instalar o aplicativo</button>
+      } @else if (!pwa.instalado()) {
+        · <a routerLink="/sobre" fragment="instalar">Instalar no celular</a>
+      }
     </p>
   </div>
 </footer>
+
+<app-barra-app [menuAberto]="menuAberto()" (alternarMenu)="alternarMenu()" />
+
+<app-avisos-pwa />

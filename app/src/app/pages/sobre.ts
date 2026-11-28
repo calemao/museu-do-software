@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { InteracaoService } from '../core/interacao.service';
+import { PwaService } from '../core/pwa.service';
 
 @Component({
   selector: 'app-sobre',
@@ -29,6 +30,35 @@ import { InteracaoService } from '../core/interacao.service';
       <li>As ilustrações são originais e evocam cada época; não são registros históricos.</li>
     </ul>
 
+    <h2 id="instalar">Instalar o museu no celular ou no computador</h2>
+    @if (pwa.instalado()) {
+      <p>O museu já está aberto como aplicativo neste aparelho.</p>
+    } @else if (pwa.podeInstalar()) {
+      <p>
+        Este navegador permite instalar o museu como aplicativo: ele ganha um ícone na tela inicial e abre em
+        janela própria, sem a barra do navegador.
+      </p>
+      <p><button type="button" class="botao" (click)="pwa.instalar()">Instalar o aplicativo</button></p>
+    } @else if (pwa.ios) {
+      <p>No iPhone e no iPad, a instalação é feita pelo Safari:</p>
+      <ol>
+        <li>Toque no botão Compartilhar (o quadrado com uma seta para cima).</li>
+        <li>Escolha “Adicionar à Tela de Início”.</li>
+        <li>Confirme em “Adicionar”. O museu passa a abrir em tela cheia, como um aplicativo.</li>
+      </ol>
+    } @else {
+      <p>
+        No Android, use o Chrome e escolha “Instalar app” ou “Adicionar à tela inicial” no menu de três pontos.
+        No computador, o Chrome e o Edge mostram um ícone de instalação na barra de endereço. No iPhone, use o
+        Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.
+      </p>
+    }
+    <p>
+      Depois de aberto uma vez com internet, o museu guarda a própria interface no aparelho. As páginas que você
+      já visitou continuam disponíveis sem conexão; as demais, a busca e os registros de uso precisam de
+      internet, e as fotografias, que vêm de acervos externos, só aparecem com conexão.
+    </p>
+
     <h2>Privacidade</h2>
     <p>
       O museu registra, de forma anônima, quais telas e verbetes são abertos, para estudar o uso. Não há
@@ -37,12 +67,14 @@ import { InteracaoService } from '../core/interacao.service';
 
     <h2>Créditos técnicos</h2>
     <p>
-      Front-end em Angular e TypeScript; API em Java com Spring Boot. Tipografia: Fraunces, Inter e
+      Front-end em Angular e TypeScript, instalável como aplicativo (PWA); API em Java com Spring Boot. Tipografia: Fraunces, Inter e
       JetBrains Mono, distribuídas sob a licença SIL Open Font License 1.1.
     </p>
   `,
 })
 export class SobrePagina {
+  protected readonly pwa = inject(PwaService);
+
   constructor() {
     inject(InteracaoService).registrar('ABRIR_TELA', 'sobre');
   }

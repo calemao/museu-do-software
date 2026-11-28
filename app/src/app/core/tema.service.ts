@@ -11,6 +11,8 @@ export class TemaService {
     const novo: Tema = this.tema() === 'claro' ? 'escuro' : 'claro';
     this.tema.set(novo);
     document.documentElement.dataset['tema'] = novo;
+    // cor da barra do navegador e da barra de status do app instalado acompanha o tema
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', novo === 'claro' ? '#f3f0ea' : '#0a0e13');
     try {
       localStorage.setItem('museu.tema', novo);
     } catch {

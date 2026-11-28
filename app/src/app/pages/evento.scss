@@ -256,3 +256,92 @@
   color: var(--cor-historia);
   font-weight: 600;
 }
+
+/* ---- sumario recolhivel no alto da pagina (ate 62rem) ---- */
+.sumario-movel {
+  margin: 0 0 1.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background: var(--cor-superficie);
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    span {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--cor-suave);
+    }
+
+    &::after {
+      content: '';
+      width: 0.5rem;
+      height: 0.5rem;
+      border-right: 2px solid currentcolor;
+      border-bottom: 2px solid currentcolor;
+      transform: rotate(45deg) translateY(-0.15rem);
+      transition: transform 0.2s ease;
+    }
+  }
+
+  &[open] summary::after {
+    transform: rotate(-135deg);
+  }
+
+  ol {
+    margin: 0;
+    padding: 0 0.5rem 0.5rem;
+    list-style: none;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.4rem;
+    color: var(--cor-texto);
+    text-decoration: none;
+
+    &:active {
+      background: var(--cor-brilho);
+    }
+  }
+}
+
+@media (min-width: 62rem) {
+  .sumario-movel {
+    display: none;
+  }
+}
+
+/* abaixo de 62rem a ficha vem depois do texto: o sumario dela seria inutil ali */
+@media (max-width: 61.99rem) {
+  .ficha .sumario {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .ficha .chip {
+    min-height: 2.75rem;
+  }
+
+  /* tablet deitado: sumario lateral tocavel */
+  .sumario a {
+    min-height: 2.75rem;
+    align-items: center;
+  }
+}

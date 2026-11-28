@@ -626,3 +626,30 @@
     outline-offset: 2px;
   }
 }
+
+/* botao com aparencia de link (acoes dentro de texto, como "Instalar o aplicativo") */
+.botao-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cor-link);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+/* toque: links de navegacao com pelo menos 44 px de altura (WCAG 2.5.5), sem mudar o visual com mouse */
+@media (pointer: coarse) {
+  .grupo h2 a,
+  .vizinhos a,
+  .trilha a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  .botao-alternar {
+    min-height: 2.75rem;
+  }
+}

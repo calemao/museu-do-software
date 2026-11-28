@@ -48,6 +48,18 @@ import { Visor } from '../shared/visor';
           <app-periodo-icone class="icone-grande" [slug]="e.periodoSlug" />
         </header>
 
+        @if (secoes().length > 1) {
+          <!-- celular e tablet: o sumario fica no alto, recolhido; na tela larga ele esta na ficha lateral -->
+          <details class="sumario-movel" #sumarioMovel>
+            <summary>Nesta página <span>{{ secoes().length }} seções</span></summary>
+            <ol>
+              @for (s of secoes(); track s.id) {
+                <li><a [href]="'#' + s.id" (click)="sumarioMovel.open = false; irPara($event, s.id)">{{ s.texto }}</a></li>
+              }
+            </ol>
+          </details>
+        }
+
         <div class="verbete-corpo" [attr.data-periodo]="e.periodoSlug">
           <article class="verbete-texto" aria-label="Texto do verbete">
             @if (e.texto) {
