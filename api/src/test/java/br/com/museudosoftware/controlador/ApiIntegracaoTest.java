@@ -47,6 +47,14 @@ class ApiIntegracaoTest {
     }
 
     @Test
+    void retorna404ParaInteracaoDeSessaoInexistente() throws Exception {
+        mvc.perform(post("/api/interacoes")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"sessaoId\":\"sessao-que-nao-existe\",\"tipoEvento\":\"ABRIR_TELA\",\"tela\":\"inicio\"}"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void rejeitaInteracaoInvalida() throws Exception {
         mvc.perform(post("/api/interacoes")
                         .contentType(MediaType.APPLICATION_JSON)
