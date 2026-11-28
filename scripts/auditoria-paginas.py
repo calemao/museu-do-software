@@ -36,7 +36,7 @@ with sync_playwright() as p:
         pg.on('pageerror', lambda e: erros.append(str(e)))
         if STUB:
             img = open(sys.argv[sys.argv.index('--stub-imagens') + 1], 'rb').read() if len(sys.argv) > sys.argv.index('--stub-imagens') + 1 else b''
-            pg.route(re.compile(r'https://(commons\.wikimedia\.org|upload\.wikimedia\.org|thumb\.wikimedia\.org|www\.gov\.br|www\.tse\.jus\.br|tdn\.totvs\.com)/.*'),
+            pg.route(re.compile(r'https://(commons\.wikimedia\.org|upload\.wikimedia\.org|thumb\.wikimedia\.org|www\.gov\.br|www\.tse\.jus\.br|tdn\.totvs\.com|raw\.githubusercontent\.com|live\.staticflickr\.com)/.*'),
                      lambda r: r.fulfill(status=200, body=img, content_type='image/jpeg'))
         # paginas gerais
         for rota, sel in [('/', 'h1'), ('/linha-do-tempo', 'app-evento-card'), ('/exposicoes', '.cartao'), ('/personagens', 'h1'),
