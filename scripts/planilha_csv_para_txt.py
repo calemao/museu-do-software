@@ -63,7 +63,7 @@ def main():
         if sys.argv[1] == "Eventos":
             valores[0] = valores[0].split(".")[0].strip()  # "4. Internet (1990–2010)" -> "4"
         saida.append(" || ".join(valores))
-    (RAIZ / "conteudo" / arquivo).write_text(cabecalho + "\n".join(saida) + "\n", encoding="utf-8")
+    (RAIZ / "conteudo" / arquivo).write_text(cabecalho + "\n".join(saida) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(saida)} linhas -> conteudo/{arquivo}")
 
 

@@ -40,7 +40,7 @@ def main():
         if not l[0].strip():
             sys.exit(f"linha {n} da planilha sem verbete")
         saida.append(" || ".join(limpar(c) for c in l))
-    SAIDA.write_text(CABECALHO + "\n".join(saida) + "\n", encoding="utf-8")
+    SAIDA.write_text(CABECALHO + "\n".join(saida) + "\n", encoding="utf-8", newline="\n")
     print(f"{SAIDA.name}: {len(saida)} imagens")
 
 

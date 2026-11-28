@@ -160,7 +160,7 @@ def main():
                 f"SELECT 'IMAGEM', {sql(m['url'])}, {sql(m['legenda'])}, {sql(m['alt'])}, {sql(m['credito'])}, "
                 f"{sql(m['licenca'])}, {sql(m['origem'])}, {m['ordem']}, {'TRUE' if m['provisoria'] else 'FALSE'}, id "
                 f"FROM evento WHERE slug = {sql(slug)};")
-    SAIDA.write_text("\n".join(saida) + "\n", encoding="utf-8")
+    SAIDA.write_text("\n".join(saida) + "\n", encoding="utf-8", newline="\n")
     n_m = sum(len(v) for v in midias.values())
     n_p = sum(m["provisoria"] for v in midias.values() for m in v)
     print(f"{SAIDA.name}: {total_textos} textos, {n_m} imagens ({n_p} provisorias)")

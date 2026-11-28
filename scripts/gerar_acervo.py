@@ -191,7 +191,7 @@ def main():
             for fid in fids:
                 out.append(f"INSERT INTO {tabela}_fonte ({tabela}_id, fonte_id) VALUES ((SELECT id FROM {tabela} WHERE slug = {g.sql(slug_)}), {fonte_sub(fid)});")
 
-    SAIDA.write_text("\n".join(out) + "\n", encoding="utf-8")
+    SAIDA.write_text("\n".join(out) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(eventos)} eventos ({len(novos)} novos), {sum(1 for e in eventos if e['fim'])} intervalos, "
           f"{sum(1 for e in eventos if e['aprox'])} aproximados, {sum(1 for e in eventos if e['nota'])} notas de data, "
           f"{n_rel} relacoes novas, {len(fontes.ordem)} fontes -> {SAIDA.relative_to(RAIZ)}")

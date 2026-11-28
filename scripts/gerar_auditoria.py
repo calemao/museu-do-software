@@ -165,7 +165,7 @@ Registradas com legenda que diz o que mostram:
 - Imagens com licença registrada em rodadas anteriores e sem conferência datada aparecem assim no inventário abaixo.
 """
     destino = RAIZ / "docs" / "auditoria-verbetes.md"
-    destino.write_text(cab + "\n".join(linhas_md) + "\n" + pend + "\n".join(inv) + "\n", encoding="utf-8")
+    destino.write_text(cab + "\n".join(linhas_md) + "\n" + pend + "\n".join(inv) + "\n", encoding="utf-8", newline="\n")
     print(f"{total} verbetes -> {destino.relative_to(RAIZ)}")
 
 

@@ -329,7 +329,7 @@ def main():
         for x, y in ((a, b), (b, a)):
             saida.append(f"INSERT INTO evento_relacao (evento_id, relacionado_id, tipo_relacao) VALUES "
                          f"((SELECT id FROM evento WHERE slug = {sql(x)}), (SELECT id FROM evento WHERE slug = {sql(y)}), {sql(tipo)});")
-    SAIDA.write_text("\n".join(saida) + "\n", encoding="utf-8")
+    SAIDA.write_text("\n".join(saida) + "\n", encoding="utf-8", newline="\n")
     print(f"{len(eventos)} eventos, {len(registros['personagem'])} personagens, {len(registros['tecnologia'])} tecnologias, {len(exposicoes)} exposicoes, {len(relacoes)} relacoes, {len(fontes.ordem)} fontes -> {SAIDA.relative_to(RAIZ)}")
 
 
