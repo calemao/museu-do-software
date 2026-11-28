@@ -1,24 +1,39 @@
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="topo">
+<div class="ambiente" aria-hidden="true"></div>
+
+<header class="topo" [class.rolou]="rolou()">
+  <div class="progresso" aria-hidden="true"></div>
   <div class="topo-interno">
     <a class="marca" routerLink="/" aria-label="Museu do Software, página inicial">
-      <span class="marca-icone" aria-hidden="true">{{ '{' }}&nbsp;{{ '}' }}</span>
-      <span>Museu do Software</span>
+      <span class="marca-icone" aria-hidden="true">{{ '{' }}<i></i>{{ '}' }}</span>
+      <span class="marca-nome">Museu do <strong>Software</strong></span>
     </a>
 
-    <button type="button" class="menu-botao" aria-controls="menu-principal"
-            [attr.aria-expanded]="menuAberto()" (click)="alternarMenu()">
-      Menu
-    </button>
+    <div class="controles">
+      <button type="button" class="tema-botao" (click)="tema.alternar()"
+              [attr.aria-label]="tema.tema() === 'escuro' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro'">
+        @if (tema.tema() === 'escuro') {
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" /></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" /></svg>
+        }
+      </button>
+      <button type="button" class="menu-botao" aria-controls="menu-principal"
+              [attr.aria-expanded]="menuAberto()" (click)="alternarMenu()">
+        Menu
+      </button>
+    </div>
 
     <nav id="menu-principal" class="menu" [class.aberto]="menuAberto()" aria-label="Principal">
       <ul>
-        <li><a routerLink="/linha-do-tempo" routerLinkActive="ativo">Linha do tempo</a></li>
+        <li><a routerLink="/linha-do-tempo" routerLinkActive="ativo" [routerLinkActiveOptions]="exato">Linha do tempo</a></li>
+        <li><a routerLink="/linha-do-tempo" [queryParams]="{ brasil: 1 }" routerLinkActive="ativo" [routerLinkActiveOptions]="exato">Brasil</a></li>
+        <li><a routerLink="/exposicoes" routerLinkActive="ativo">Percursos</a></li>
         <li><a routerLink="/personagens" routerLinkActive="ativo">Pessoas</a></li>
         <li><a routerLink="/tecnologias" routerLinkActive="ativo">Tecnologias</a></li>
-        <li><a routerLink="/exposicoes" routerLinkActive="ativo">Percursos</a></li>
         <li><a routerLink="/busca" routerLinkActive="ativo">Busca</a></li>
+        <li><a routerLink="/sobre" routerLinkActive="ativo">Sobre</a></li>
       </ul>
     </nav>
   </div>
@@ -29,10 +44,14 @@
 </main>
 
 <footer class="rodape">
-  <p>Museu do Software · Projeto Integrador 2026/2 · SENAI FATESG</p>
-  <p>
-    Todo verbete aponta para fontes consultáveis.
-    <a routerLink="/referencias">Referências</a> ·
-    <a routerLink="/uso">Uso do museu</a>
-  </p>
+  <div class="rodape-interno">
+    <p class="rodape-marca">Museu do <strong>Software</strong></p>
+    <p>Projeto Integrador 2026/2 · SENAI FATESG</p>
+    <p>
+      Todo verbete aponta para fontes consultáveis.
+      <a routerLink="/referencias">Referências</a> ·
+      <a routerLink="/uso">Uso do museu</a> ·
+      <a routerLink="/sobre">Sobre</a>
+    </p>
+  </div>
 </footer>

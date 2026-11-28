@@ -1,0 +1,104 @@
+/* Tokens de identidade. Escuro = "arquivo digital"; claro = "museu editorial". */
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/fraunces-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url('/fonts/jetbrains-mono-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+:root {
+  --largura: 74rem;
+  --raio: 0.6rem;
+  --raio-grande: 1rem;
+  --fonte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fonte-titulo: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --fonte-codigo: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --suave-transicao: 0.3s ease;
+
+  /* escuro (padrao) */
+  color-scheme: dark;
+  --cor-fundo: #0a0e13;
+  --cor-superficie: #141d27;
+  --cor-superficie-2: #1b2732;
+  --cor-texto: #e8eef2;
+  --cor-suave: #9baab5;
+  --cor-borda: rgb(255 255 255 / 11%);
+  --cor-borda-forte: rgb(255 255 255 / 22%);
+  --cor-link: #65dcc5;
+  --cor-acento: #65dcc5;
+  --cor-historia: #ffb86b;
+  --cor-topo: rgb(10 14 19 / 62%);
+  --cor-topo-solido: rgb(10 14 19 / 92%);
+  --cor-topo-texto: #e8eef2;
+  --cor-destaque: #65dcc5;
+  --cor-sobre-destaque: #04201a;
+  --cor-foco: #ffb86b;
+  --cor-erro: #ff9b9b;
+  --cor-etiqueta: #1b2732;
+  --cor-brasil-fundo: rgb(101 220 197 / 14%);
+  --cor-brasil-texto: #8ef0da;
+  --cor-brilho: rgb(101 220 197 / 16%);
+  --cor-sombra: 0 10px 30px rgb(0 0 0 / 45%);
+  --cor-grade: rgb(255 255 255 / 4.5%);
+  --cor-halo-a: rgb(101 220 197 / 14%);
+  --cor-halo-b: rgb(255 184 107 / 10%);
+
+  --p-primordios: #d6b27a;
+  --p-fundacao: #f0966a;
+  --p-expansao: #6fd1a8;
+  --p-internet: #7fb6f2;
+  --p-era-digital: #c29cf0;
+}
+
+:root[data-tema='claro'] {
+  color-scheme: light;
+  --cor-fundo: #f4efe6;
+  --cor-superficie: #fffdf8;
+  --cor-superficie-2: #efe8da;
+  --cor-texto: #1a1d21;
+  --cor-suave: #5a5f66;
+  --cor-borda: rgb(40 30 10 / 16%);
+  --cor-borda-forte: rgb(40 30 10 / 34%);
+  --cor-link: #0b5c8c;
+  --cor-acento: #0b6e63;
+  --cor-historia: #8a4f00;
+  --cor-topo: rgb(244 239 230 / 70%);
+  --cor-topo-solido: rgb(244 239 230 / 95%);
+  --cor-topo-texto: #1a1d21;
+  --cor-destaque: #12373a;
+  --cor-sobre-destaque: #fffdf8;
+  --cor-foco: #0b5fff;
+  --cor-erro: #9b1c1c;
+  --cor-etiqueta: #efe8da;
+  --cor-brasil-fundo: #dcefe6;
+  --cor-brasil-texto: #0f5132;
+  --cor-brilho: rgb(11 110 99 / 12%);
+  --cor-sombra: 0 10px 28px rgb(60 40 10 / 16%);
+  --cor-grade: rgb(60 40 10 / 7%);
+  --cor-halo-a: rgb(11 110 99 / 10%);
+  --cor-halo-b: rgb(138 79 0 / 8%);
+
+  --p-primordios: #7a5522;
+  --p-fundacao: #9a3d10;
+  --p-expansao: #1f6a4e;
+  --p-internet: #1d559a;
+  --p-era-digital: #66309a;
+}

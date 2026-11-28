@@ -9,10 +9,11 @@ import { InteracaoService } from '../core/interacao.service';
 import { faixaDoPeriodo } from '../core/rotulos';
 import { Carga } from '../shared/carga';
 import { EventoCard } from '../shared/evento-card';
+import { PeriodoIcone } from '../shared/periodo-icone';
 
 @Component({
   selector: 'app-periodo',
-  imports: [RouterLink, Carga, EventoCard],
+  imports: [RouterLink, Carga, EventoCard, PeriodoIcone],
   template: `
     <nav aria-label="Trilha de navegação" class="trilha">
       <a routerLink="/linha-do-tempo">Linha do tempo</a>
@@ -20,11 +21,14 @@ import { EventoCard } from '../shared/evento-card';
     @let p = periodo();
     <app-carga [estado]="dados()">
       @if (p) {
-        <h1>{{ p.nome }}</h1>
-        <p class="faixa">{{ faixa(p) }}</p>
-        @if (p.descricao) {
-          <p class="lead">{{ p.descricao }}</p>
-        }
+        <header class="cabeca-periodo" [attr.data-periodo]="p.slug">
+          <p class="faixa">{{ faixa(p) }}</p>
+          <h1>{{ p.nome }}</h1>
+          @if (p.descricao) {
+            <p class="lead">{{ p.descricao }}</p>
+          }
+          <app-periodo-icone class="icone-grande" [slug]="p.slug" />
+        </header>
       }
       @if (dados().dados; as d) {
         <h2>Verbetes do período</h2>

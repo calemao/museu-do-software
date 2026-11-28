@@ -4,14 +4,36 @@
   min-height: 100vh;
 }
 
+/* ---- ambiente: grade tecnica + halos de luz, sem competir com o texto ---- */
+.ambiente {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(48rem 32rem at 8% -4%, var(--cor-halo-a), transparent 70%),
+    radial-gradient(42rem 30rem at 100% 38%, var(--cor-halo-b), transparent 70%);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--cor-grade) 1px, transparent 1px),
+      linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%);
+  }
+}
+
 .pular {
   position: absolute;
   left: 0.5rem;
   top: -4rem;
-  z-index: 20;
+  z-index: 40;
   padding: 0.6rem 1rem;
   background: var(--cor-destaque);
-  color: #fff;
+  color: var(--cor-sobre-destaque);
   border-radius: 0 0 var(--raio) var(--raio);
 
   &:focus {
@@ -19,63 +41,176 @@
   }
 }
 
+/* ---- cabecalho translucido que solidifica ao rolar ---- */
 .topo {
-  background: var(--cor-topo);
-  color: var(--cor-topo-texto);
   position: sticky;
   top: 0;
-  z-index: 10;
-  box-shadow: 0 1px 0 rgb(0 0 0 / 25%);
+  z-index: 30;
+  color: var(--cor-topo-texto);
+  background: var(--cor-topo);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+
+  &.rolou {
+    background: var(--cor-topo-solido);
+    border-bottom-color: var(--cor-borda);
+  }
+}
+
+.progresso {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cor-acento), var(--cor-historia));
+  transform-origin: 0 50%;
+  transform: scaleX(var(--rolagem, 0));
 }
 
 .topo-interno {
   max-width: var(--largura);
   margin: 0 auto;
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1rem;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0.25rem 0.75rem;
 }
 
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.7rem;
   color: inherit;
   text-decoration: none;
-  font-weight: 700;
-  font-size: 1.15rem;
-  padding: 0.35rem 0;
+  font-family: var(--fonte-titulo);
+  font-size: 1.2rem;
+  padding: 0.3rem 0;
+
+  strong {
+    color: var(--cor-acento);
+    font-weight: 700;
+  }
+}
+
+.marca-nome {
+  white-space: nowrap;
+}
+
+@media (max-width: 26rem) {
+  .marca {
+    font-size: 1.05rem;
+    gap: 0.5rem;
+  }
+
+  .tema-botao,
+  .menu-botao {
+    padding-inline: 0.75rem;
+  }
 }
 
 .marca-icone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
   font-family: var(--fonte-codigo);
-  background: var(--cor-topo-texto);
-  color: var(--cor-topo);
-  border-radius: var(--raio);
-  padding: 0.1rem 0.45rem;
+  font-weight: 700;
   font-size: 0.95rem;
+  color: var(--cor-acento);
+  border: 1.5px solid var(--cor-acento);
+  border-radius: 0.5rem;
+  padding: 0.1rem 0.4rem;
+  transition: box-shadow 0.25s ease;
+
+  i {
+    width: 0.4rem;
+    height: 0.9rem;
+    background: var(--cor-historia);
+    animation: piscar 1.1s steps(2, start) infinite;
+  }
 }
 
-.menu-botao {
+.marca:hover .marca-nome {
+  white-space: nowrap;
+}
+
+@media (max-width: 26rem) {
+  .marca {
+    font-size: 1.05rem;
+    gap: 0.5rem;
+  }
+
+  .tema-botao,
+  .menu-botao {
+    padding-inline: 0.75rem;
+  }
+}
+
+.marca-icone {
+  box-shadow: 0 0 0 4px var(--cor-brilho);
+}
+
+@keyframes piscar {
+  to {
+    visibility: hidden;
+  }
+}
+
+.controles {
   margin-left: auto;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  order: 2;
+}
+
+.tema-botao,
+.menu-botao {
   background: transparent;
   color: inherit;
-  border: 1px solid currentcolor;
-  border-radius: var(--raio);
-  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
   min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.45rem 0.9rem;
   font: inherit;
   cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    border-color: var(--cor-acento);
+    color: var(--cor-acento);
+  }
+}
+
+.tema-botao {
+  display: grid;
+  place-items: center;
+  padding: 0;
+
+  svg {
+    width: 1.3rem;
+    height: 1.3rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
 }
 
 .menu {
   display: none;
   flex-basis: 100%;
+  order: 3;
 
   &.aberto {
     display: block;
+    padding-bottom: 0.75rem;
   }
 
   ul {
@@ -87,40 +222,68 @@
   }
 
   a {
+    position: relative;
     display: block;
-    padding: 0.7rem 0.25rem;
+    padding: 0.75rem 0.25rem;
     color: inherit;
     text-decoration: none;
-    border-bottom: 3px solid transparent;
+    border-bottom: 1px solid var(--cor-borda);
 
     &:hover {
-      border-bottom-color: currentcolor;
+      color: var(--cor-acento);
     }
 
     &.ativo {
-      border-bottom-color: var(--cor-acento);
+      color: var(--cor-acento);
       font-weight: 700;
     }
   }
 }
 
-@media (min-width: 52rem) {
+@media (min-width: 66rem) {
   .menu-botao {
     display: none;
+  }
+
+  .controles {
+    order: 3;
+    margin-left: 0;
   }
 
   .menu {
     display: block;
     flex-basis: auto;
+    order: 2;
     margin-left: auto;
 
     ul {
       flex-direction: row;
-      gap: 1.25rem;
+      gap: 1.35rem;
     }
 
     a {
       padding: 0.6rem 0.1rem;
+      border-bottom: 0;
+      font-size: 0.95rem;
+
+      /* indicador da secao atual: sublinhado que "desenha" */
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0.15rem;
+        height: 2px;
+        background: var(--cor-acento);
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: transform 0.25s ease;
+      }
+
+      &:hover::after,
+      &.ativo::after {
+        transform: scaleX(1);
+      }
     }
   }
 }
@@ -130,18 +293,34 @@ main {
   width: 100%;
   max-width: var(--largura);
   margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
+  padding: 1.5rem 1rem 4rem;
   outline: none;
 }
 
 .rodape {
-  background: var(--cor-superficie);
   border-top: 1px solid var(--cor-borda);
-  padding: 1.25rem 1rem;
-  text-align: center;
-  font-size: 0.9rem;
+  background: color-mix(in srgb, var(--cor-superficie) 70%, transparent);
+  padding: 2rem 0;
+  font-size: 0.92rem;
+  color: var(--cor-suave);
+}
+
+.rodape-interno {
+  max-width: var(--largura);
+  margin: 0 auto;
+  padding: 0 1rem;
 
   p {
-    margin: 0.25rem 0;
+    margin: 0.3rem 0;
+  }
+}
+
+.rodape-marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  color: var(--cor-texto);
+
+  strong {
+    color: var(--cor-acento);
   }
 }

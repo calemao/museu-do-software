@@ -1,60 +1,119 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
 import { ESTADO_VAZIO, comEstado } from '../core/estado';
 import { InteracaoService } from '../core/interacao.service';
-import { faixaDoPeriodo } from '../core/rotulos';
 import { Carga } from '../shared/carga';
+import { Computador } from '../shared/computador';
+import { EventoCard } from '../shared/evento-card';
+import { LinhaPeriodos } from '../shared/linha-periodos';
+import { PixelIcone } from '../shared/pixel-icone';
+import { Revelar } from '../shared/revelar';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Carga],
+  imports: [RouterLink, Carga, Computador, EventoCard, LinhaPeriodos, PixelIcone, Revelar],
+  styleUrl: './home.scss',
   template: `
     <section class="heroi" aria-labelledby="titulo-heroi">
-      <h1 id="titulo-heroi">Museu do Software</h1>
+      <div class="pixels" aria-hidden="true">
+        @for (px of pixels; track px.nome) {
+          <app-pixel-icone [nome]="px.nome" [class]="'px ' + px.pos" />
+        }
+      </div>
+
+      <p class="rotulo">Arquivo vivo · Do cartão perfurado à IA</p>
+      <h1 id="titulo-heroi">A história por trás de <em>cada linha de código.</em></h1>
       <p class="lead">
-        Uma viagem pela história do software: das primeiras ideias de programação às linguagens, aos
-        sistemas, à internet e à inteligência artificial, com destaque para o que aconteceu no Brasil.
+        Uma viagem por cinco períodos, com as pessoas, as linguagens e os sistemas que fizeram o software
+        acontecer, e com destaque para o Brasil.
       </p>
       <div class="acoes">
         <a class="botao" routerLink="/linha-do-tempo">Explorar a linha do tempo</a>
         <a class="botao secundario" routerLink="/exposicoes">Ver percursos guiados</a>
       </div>
 
-      <form class="busca" role="search" (submit)="buscar($event, termo.value)">
-        <label for="busca-home">Buscar no acervo</label>
-        <div class="linha">
-          <input #termo id="busca-home" name="q" type="search" minlength="2" autocomplete="off"
-                 placeholder="Ex.: Unix, Ada Lovelace, Pix" />
-          <button class="botao" type="submit">Buscar</button>
-        </div>
-      </form>
-    </section>
+      <div class="palco">
+        <app-computador class="heroi-arte" />
+        <div class="pedestal" aria-hidden="true"></div>
+      </div>
 
-    <section class="bloco" aria-labelledby="titulo-periodos">
-      <h2 id="titulo-periodos">Cinco períodos da história</h2>
-      <app-carga [estado]="periodos()">
-        @if (periodos().dados; as lista) {
-          <ol class="periodos">
+      @if (periodos().dados; as lista) {
+        <nav class="regua" aria-label="Ir para um período">
+          <ol>
             @for (p of lista; track p.slug) {
-              <li class="cartao periodo" [attr.data-periodo]="p.slug">
-                <p class="faixa">{{ faixa(p) }}</p>
-                <h3><a [routerLink]="['/periodo', p.slug]">{{ p.nome }}</a></h3>
-                @if (p.descricao) {
-                  <p>{{ p.descricao }}</p>
-                }
-                @if (contagem()[p.slug]; as n) {
-                  <p class="contagem">{{ n }} {{ n === 1 ? 'verbete' : 'verbetes' }}</p>
-                }
+              <li [attr.data-periodo]="p.slug">
+                <a [routerLink]="['/periodo', p.slug]">
+                  <span class="ano">{{ p.anoInicio ?? 'antes de 1950' }}</span>
+                  <span class="nome">{{ p.nome }}</span>
+                </a>
               </li>
             }
           </ol>
+        </nav>
+      }
+    </section>
+
+    <form class="busca busca-faixa" role="search" (submit)="buscar($event, termo.value)">
+      <label for="busca-home">Buscar no acervo</label>
+      <div class="linha">
+        <input #termo id="busca-home" name="q" type="search" minlength="2" autocomplete="off"
+               placeholder="Ex.: Unix, Ada Lovelace, Pix" />
+        <button class="botao" type="submit">Buscar</button>
+      </div>
+    </form>
+
+    @if (numeros(); as n) {
+      <dl class="acervo" aria-label="O acervo em números">
+        @for (item of n; track item.rotulo) {
+          <div>
+            <dt>{{ item.rotulo }}</dt>
+            <dd>{{ item.valor }}</dd>
+          </div>
+        }
+      </dl>
+    }
+
+    <section class="bloco" appRevelar aria-labelledby="titulo-periodos">
+      <p class="rotulo">Linha do tempo</p>
+      <h2 id="titulo-periodos">Cinco períodos da história</h2>
+      <app-carga [estado]="periodos()">
+        @if (periodos().dados; as lista) {
+          <app-linha-periodos [periodos]="lista" [contagem]="contagem()" [(selecionado)]="selecionado" />
+
+          @for (p of [periodoAtual()]; track p?.slug) {
+            @if (p) {
+              <section class="painel" animate.enter="painel-entra" [attr.data-periodo]="p.slug"
+                       aria-live="polite" [attr.aria-label]="'Destaques de ' + p.nome">
+                <div class="painel-cabeca">
+                  <div>
+                    <h3>{{ p.nome }}</h3>
+                    @if (p.descricao) {
+                      <p class="lead">{{ p.descricao }}</p>
+                    }
+                  </div>
+                  <a class="botao secundario" [routerLink]="['/periodo', p.slug]">
+                    Abrir o período
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+                <div class="grade">
+                  @for (e of destaques(); track e.slug) {
+                    <app-evento-card [evento]="e" />
+                  } @empty {
+                    <p class="msg">Ainda não há verbetes neste período.</p>
+                  }
+                </div>
+              </section>
+            }
+          }
         }
       </app-carga>
     </section>
 
-    <section class="bloco" aria-labelledby="titulo-expo">
+    <section class="bloco" appRevelar aria-labelledby="titulo-expo">
+      <p class="rotulo">Exposições</p>
       <h2 id="titulo-expo">Percursos guiados</h2>
       <app-carga [estado]="exposicoes()">
         @if (exposicoes().dados; as lista) {
@@ -63,7 +122,7 @@ import { Carga } from '../shared/carga';
               <li class="cartao">
                 <h3><a [routerLink]="['/exposicao', x.slug]">{{ x.titulo }}</a></h3>
                 @if (x.descricao) {
-                  <p>{{ x.descricao }}</p>
+                  <p class="resumo">{{ x.descricao }}</p>
                 }
               </li>
             }
@@ -81,6 +140,26 @@ export class HomePagina {
   protected readonly periodos = toSignal(comEstado(this.api.periodos()), { initialValue: ESTADO_VAZIO });
   protected readonly exposicoes = toSignal(comEstado(this.api.exposicoes()), { initialValue: ESTADO_VAZIO });
   private readonly eventos = toSignal(comEstado(this.api.eventos()), { initialValue: ESTADO_VAZIO });
+  private readonly personagens = toSignal(comEstado(this.api.personagens()), { initialValue: ESTADO_VAZIO });
+  private readonly tecnologias = toSignal(comEstado(this.api.tecnologias()), { initialValue: ESTADO_VAZIO });
+  private readonly fontes = toSignal(comEstado(this.api.fontes()), { initialValue: ESTADO_VAZIO });
+
+  /** Icones decorativos em volta do heroi (so em telas largas). */
+  protected readonly pixels = [
+    { nome: 'janela', pos: 'p1' },
+    { nome: 'disquete', pos: 'p2' },
+    { nome: 'ampulheta', pos: 'p3' },
+    { nome: 'pasta', pos: 'p4' },
+    { nome: 'cartao', pos: 'p5' },
+    { nome: 'seta', pos: 'p6' },
+  ];
+
+  /** Periodo exibido no painel: comeca no primeiro. */
+  protected readonly selecionado = linkedSignal(() => this.periodos().dados?.[0]?.slug ?? '');
+
+  protected readonly periodoAtual = computed(() =>
+    (this.periodos().dados ?? []).find((p) => p.slug === this.selecionado()),
+  );
 
   protected readonly contagem = computed(() => {
     const total: Record<string, number> = {};
@@ -90,7 +169,26 @@ export class HomePagina {
     return total;
   });
 
-  protected readonly faixa = faixaDoPeriodo;
+  /** Ate 3 verbetes do periodo; os do Brasil entram primeiro para dar visibilidade ao recorte nacional. */
+  protected readonly destaques = computed(() => {
+    const doPeriodo = (this.eventos().dados ?? []).filter((e) => e.periodoSlug === this.selecionado());
+    return [...doPeriodo.filter((e) => e.brasil), ...doPeriodo.filter((e) => !e.brasil)].slice(0, 3);
+  });
+
+  /** Totais reais do acervo (so aparecem quando todas as listas carregaram). */
+  protected readonly numeros = computed(() => {
+    const dados = [this.eventos().dados, this.personagens().dados, this.tecnologias().dados, this.fontes().dados];
+    if (dados.some((d) => !d)) {
+      return null;
+    }
+    const [e, p, t, f] = dados as unknown[][];
+    return [
+      { rotulo: 'Verbetes', valor: e.length },
+      { rotulo: 'Pessoas e organizações', valor: p.length },
+      { rotulo: 'Tecnologias', valor: t.length },
+      { rotulo: 'Fontes', valor: f.length },
+    ];
+  });
 
   constructor() {
     this.interacoes.registrar('ABRIR_TELA', 'home');

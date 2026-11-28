@@ -69,6 +69,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/estatisticas').then((m) => m.EstatisticasPagina),
   },
   {
+    path: 'sobre',
+    title: `Sobre · ${TITULO}`,
+    loadComponent: () => import('./pages/sobre').then((m) => m.SobrePagina),
+  },
+  {
     path: '**',
     title: `Não encontrado · ${TITULO}`,
     loadComponent: () => import('./pages/nao-encontrado').then((m) => m.NaoEncontradoPagina),
