@@ -6,16 +6,16 @@ Este documento registra o que foi testado, como e com qual resultado. Ele separa
 - **verificações por emulação**: Playwright com Chromium simulando tamanhos de tela, toque e falta de rede;
 - **testes em aparelhos físicos**: celulares e tablets reais.
 
-> **Situação em 28/11/2026:** a instalação do PWA, o uso sem internet e o aviso de nova versão **ainda não foram testados em aparelho físico**. Tudo isso foi verificado por emulação no Chromium. O aluno abriu o museu em celulares pela rede local (`http://`, sem HTTPS), o que permite ver o layout, mas não ativa o service worker; esse acesso não foi registrado com modelo e versão. A seção 6 traz o procedimento e a ficha de registro.
+> **Situação em 28/11/2026:** a instalação do PWA, o uso sem internet e o aviso de nova versão **ainda não foram testados em aparelho físico**. Tudo isso foi verificado por emulação no Chromium. A equipe abriu o museu em celulares pela rede local (`http://`, sem HTTPS), o que permite ver o layout, mas não ativa o service worker; esse acesso não foi registrado com modelo e versão. A seção 6 traz o procedimento e a ficha de registro.
 
-**Cobertura de código:** o projeto tem um perfil JaCoCo (`scripts\verificar.ps1 -Cobertura`), mas a cobertura **ainda não foi medida**, porque o Maven não roda no ambiente de desenvolvimento usado nesta rodada. Quando for medida no Windows, registre o percentual aqui.
+**Cobertura de código:** o projeto tem um perfil JaCoCo (`scripts\verificar.ps1 -Cobertura`), mas a cobertura **ainda não foi medida**, porque o Maven não consegue baixar dependências no ambiente Linux em nuvem usado nesta rodada. Quando for medida no Windows, registre o percentual aqui.
 
 ## 1. Resumo
 
 | Conjunto | Ferramenta | Onde rodou | Resultado |
 | --- | --- | --- | --- |
-| API: unidade e integração | JUnit 5, Mockito, Spring Boot Test, MockMvc | Windows 11 (computador do aluno), `scripts/verificar.ps1`, 28/11/2026 às 15h13 | 41 testes, 0 falhas (BUILD SUCCESS). **Atenção:** essa execução é anterior à troca de lista por `HashSet` na busca (commit `a10f02e`); a API precisa ser testada de novo |
-| Front-end: unidade | Vitest (builder `@angular/build:unit-test`, jsdom) | Ambiente Linux de desenvolvimento | 24 testes em 4 arquivos, 0 falhas |
+| API: unidade e integração | JUnit 5, Mockito, Spring Boot Test, MockMvc | Windows 11 (computador de Christian Amsberg Janner), `scripts/verificar.ps1`, 28/11/2026 às 15h13 | 41 testes, 0 falhas (BUILD SUCCESS). **Atenção:** essa execução é anterior à troca de lista por `HashSet` na busca (commit `a10f02e`) e à inclusão do teste de 404 para sessão inexistente; a suíte precisa ser executada de novo (42 testes esperados) |
+| Front-end: unidade | Vitest (builder `@angular/build:unit-test`, jsdom) | Ambiente Linux em nuvem (ver nota abaixo da tabela) | 24 testes em 4 arquivos, 0 falhas |
 | Integração ponta a ponta | PowerShell, `scripts/verificar-integracao.ps1` | Windows 11, com API e app rodando | 41 verificações OK |
 | Auditoria das páginas | Playwright, `scripts/auditoria-paginas.py` | Windows 11 (imagens reais) e Linux (imagens substituídas) | 71 verbetes × 4 contextos + páginas gerais, 0 falhas |
 | Responsividade | Playwright, `scripts/testar-responsividade.py` | Linux, Chromium emulando toque | 7 larguras × 86 páginas, 0 falhas |
@@ -26,6 +26,8 @@ Este documento registra o que foi testado, como e com qual resultado. Ele separa
 | Cobertura de código | JaCoCo | — | **Não medida** |
 | Aparelhos físicos (PWA) | — | — | **Não realizado** |
 
+Nota: nas linhas marcadas "Linux", a execução ocorreu em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento (Chromium do Playwright), não em computador dos integrantes. Ver [declaracao-uso-ia.md](declaracao-uso-ia.md).
+
 ## 2. API (JUnit 5)
 
 Comando: `powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1` (roda `mvn test`; instala o Maven em `C:\Dev\tools` se faltar). Os testes de integração sobem a aplicação com um H2 em memória e aplicam todas as migrações do Flyway, então também conferem o SQL gerado a partir da planilha.
@@ -34,12 +36,14 @@ Comando: `powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1` (rod
 | --- | --- | --- | --- |
 | `servico/InteracaoServiceTest` | Unidade (Mockito) | 2 | Data e hora da interação vêm do relógio; sessão inexistente é recusada e nada é gravado |
 | `servico/TextoTest` | Unidade | 3 | Busca ignora acentos e maiúsculas; marcações internas do texto não entram na busca |
-| `controlador/ApiIntegracaoTest` | Integração (MockMvc) | 7 | Rotas respondem 200, 201, 400 e 404 nos casos certos; busca exige ao menos dois caracteres |
+| `controlador/ApiIntegracaoTest` | Integração (MockMvc) | 8 | Rotas respondem 200, 201, 400 e 404 nos casos certos (inclusive interação com sessão inexistente, via HTTP); busca exige ao menos dois caracteres |
 | `controlador/ConteudoSeedTest` | Integração | 5 | Os cinco períodos e os eventos da planilha estão no banco, com fontes, personagens, tecnologias e relações |
 | `controlador/CronologiaTest` | Integração | 9 | Todas as listas seguem a ordem cronológica; cada ano cai na faixa do seu período; anterior e próximo seguem a linha do tempo |
 | `controlador/VerbetesAmpliadosTest` | Integração | 12 | Todo verbete tem texto ampliado, fontes e imagem ou interativo; links, imagens e interativos apontam para algo que existe; datas corrigidas |
 | `controlador/DocumentacaoTest` | Integração | 3 | Swagger UI e a descrição OpenAPI respondem |
-| **Total** | | **41** | |
+| **Total** | | **42** | |
+
+A execução de 28/11/2026 (15h13) teve 41 testes. O 42º, `retorna404ParaInteracaoDeSessaoInexistente`, foi escrito depois e **ainda não foi executado**: ele confirma pela rota HTTP o que o teste de unidade do serviço só mostra pela exceção. Até a próxima execução no Windows, não há resultado para ele.
 
 ### 2.1 Os dois testes de unidade pedidos em Teste de Software
 
@@ -123,7 +127,7 @@ Os três scripts abaixo usam Python 3 e Playwright (`pip install playwright` e `
 
 Abre os 71 verbetes em quatro contextos (computador e celular, tema claro e escuro) e as páginas gerais. Confere erros no console, imagens quebradas, links internos, rolagem horizontal e se a API respondeu. O resultado alimenta `docs/auditoria-verbetes.md` (via `scripts/gerar_auditoria.py`).
 
-- Windows 11, com imagens reais da internet: 0 falhas (rodada anterior, executada pelo aluno).
+- Windows 11, com imagens reais da internet: 0 falhas (rodada anterior, executada no Windows de Christian Amsberg Janner).
 - Linux, contra o build de produção com service worker (`http://localhost:4300`), com as imagens externas trocadas por uma imagem local (`--stub-imagens`): 0 falhas em 28/11/2026.
 
 ### 4.2 Responsividade (`scripts/testar-responsividade.py`)
@@ -174,7 +178,7 @@ O experimento de ordenação do relatório de Análise e Projeto de Algoritmos e
 
 ### 4.7 Compatibilidade com Windows
 
-Os scripts Python e Node usam caminhos com `pathlib`/`path` e gravam arquivos com quebra de linha LF, e funcionam no Windows com Python 3 e Node instalados. Os resultados das seções 3 e 4 foram obtidos no ambiente Linux de desenvolvimento; a sequência para repeti-los no Windows está em [entrega.md](entrega.md).
+Os scripts Python e Node usam caminhos com `pathlib`/`path` e gravam arquivos com quebra de linha LF, e funcionam no Windows com Python 3 e Node instalados. Os resultados das seções 3 e 4 foram obtidos em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento, não em computador dos integrantes ([declaracao-uso-ia.md](declaracao-uso-ia.md)); a sequência para repeti-los no Windows está em [entrega.md](entrega.md).
 
 ## 5. Verificações manuais
 

@@ -80,7 +80,7 @@ flowchart TB
 
 ## 5. Avaliação heurística
 
-Avaliação feita em 28/11/2026 pelo desenvolvedor, percorrendo o museu em emulação de celular (320 a 430 px), tablet (768 px) e desktop (1440 px), com apoio dos scripts de verificação. Gravidade na escala de Nielsen: 0 (não é problema) a 4 (catástrofe).
+Avaliação registrada em 28/11/2026, percorrendo o museu em emulação de celular (320 a 430 px), tablet (768 px) e desktop (1440 px), com apoio dos scripts de verificação e de ferramenta de inteligência artificial ([declaracao-uso-ia.md](declaracao-uso-ia.md)). Quais integrantes conduziram e revisaram a avaliação deve ser confirmado pela equipe antes da entrega. Gravidade na escala de Nielsen: 0 (não é problema) a 4 (catástrofe).
 
 | # | Problema encontrado | Heurística violada | Gravidade | Melhoria aplicada |
 | --- | --- | --- | --- | --- |

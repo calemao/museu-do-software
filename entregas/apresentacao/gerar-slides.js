@@ -50,7 +50,7 @@ async function icone(Comp, cor) {
 async function main() {
   const pres = new pptxgen();
   pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 pol.
-  pres.author = "Christian Amsberg Janner";
+  pres.author = "Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares";
   pres.title = "Museu do Software";
   pres.subject = "Projeto Integrador 2026/2";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
@@ -112,10 +112,13 @@ async function main() {
   s.addText("{ ▮ }", { x: 0.7, y: 1.3, w: 3, h: 0.8, fontFace: "Courier New", fontSize: 40, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "Marca" });
   s.addText("Museu do Software", { placeholder: "title" });
   s.addText("A história por trás de cada linha de código", { placeholder: "body" });
-  s.addText("Christian Amsberg Janner · Engenharia de Software, 6º período\nProjeto Integrador 2026/2 · Faculdade SENAI FATESG · 07/12/2026", {
-    x: 0.7, y: 5.6, w: 6.4, h: 0.8, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "Autoria" });
+  s.addText([
+    { text: "Equipe: Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares", options: { color: C.text1, breakLine: true } },
+    { text: "Engenharia de Software, 6º período · Faculdade SENAI FATESG", options: { breakLine: true } },
+    { text: "Projeto Integrador 2026/2 · Abordagem 1, eixo Software · 07/12/2026" },
+  ], { x: 0.7, y: 5.3, w: 6.6, h: 1.1, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "Equipe e instituição" });
   imagem(s, "Página inicial do museu", path.join(TELAS, "desktop-inicio-escuro.png"), 7.5, 1.6, 5.3, 3.31);
-  s.addNotes("Apresentar o projeto: um museu web responsivo sobre a história do software, do século XIX à inteligência artificial, com destaque para o Brasil. Abordagem 1 do PI, eixo Software, desenvolvido individualmente.");
+  s.addNotes("Apresentar o projeto e a equipe: um museu web responsivo sobre a história do software, do século XIX à inteligência artificial, com destaque para o Brasil. Abordagem 1 do PI (Museu Web Responsivo), eixo Software.");
 
   // 2. Problema
   pres.addSection({ title: "Contexto" });
@@ -170,8 +173,28 @@ async function main() {
     x: 1.05, y: 5.85, w: 11.6, h: 0.55, fontSize: 14, color: C.accent2, margin: 0, isTextBox: true, objectName: "Aviso personas" });
   s.addNotes("Três perfis: estudante, professor e visitante. Deixar claro que são hipóteses; não houve entrevistas. O roteiro de entrevistas e a ficha de registro estão prontos para validar.");
 
-  // 5. Acervo
+  // 5. Eixos
   pres.addSection({ title: "Produto" });
+  s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Produto" });
+  s.addText("Eixo temático: Software", { placeholder: "title" });
+  s.addText("O PI define quatro eixos, um por grupo", { x: 0.6, y: 1.55, w: 5.6, h: 0.45, fontSize: 16, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Eixos do PI título" });
+  ["Segurança da Computação", "Hardware", "Software", "Inteligência Artificial"].forEach((e, i) => {
+    const sw = e === "Software";
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 2.15 + i * 0.95, w: 5.6, h: 0.75, rectRadius: 0.12,
+      fill: { color: sw ? C.accent1 : C.background2 }, line: { color: "243241", width: 0.75 }, objectName: "Eixo " + e });
+    s.addText(sw ? e + "  ·  nosso grupo" : e, { x: 0.9, y: 2.15 + i * 0.95, w: 5.1, h: 0.75, fontSize: 17, bold: sw, color: sw ? C.background1 : C.text2,
+      valign: "middle", margin: 0, isTextBox: true, objectName: "Eixo texto " + e });
+  });
+  s.addText("Dentro do eixo, quatro categorias propostas pela equipe", { x: 6.9, y: 1.55, w: 5.8, h: 0.45, fontSize: 16, bold: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Categorias título" });
+  s.addChart(pres.charts.BAR, [{ name: "Verbetes", labels: ["Sistemas e plataformas", "Fundamentos e linguagens", "Sociedade e mercado", "Contexto de hardware"], values: [32, 22, 12, 5] }], {
+    x: 6.9, y: 2.1, w: 5.8, h: 3.7, barDir: "bar", showValue: true, dataLabelPosition: "outEnd", dataLabelColor: HEX.dk1, dataLabelFontSize: 14, dataLabelFontFace: "+mn-lt",
+    chartColors: [HEX.accent1], showLegend: false, catAxisLabelColor: HEX.dk1, catAxisLabelFontFace: "+mn-lt", catAxisLabelFontSize: 13, catAxisOrientation: "maxMin",
+    valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "Gráfico de verbetes por categoria",
+  });
+  s.addText("Categorias da equipe: não aparecem no enunciado; confirmação pedida ao professor.", { x: 0.6, y: 6.15, w: 12.1, h: 0.4, fontSize: 13, color: C.accent2, margin: 0, isTextBox: true, objectName: "Ressalva categorias" });
+  s.addNotes("O enunciado define quatro eixos (Segurança, Hardware, Software e IA), e cada grupo fica com um. O nosso é Software. Para organizar o acervo, a equipe dividiu o eixo em quatro categorias, que servem de filtro na linha do tempo. Essa divisão é nossa e foi submetida ao professor.");
+
+  // 6. Acervo
   s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Produto" });
   s.addText("Um acervo de 71 verbetes em cinco períodos", { placeholder: "title" });
   s.addChart(pres.charts.BAR, [{ name: "Verbetes", labels: ["Primórdios", "Fundação", "Expansão", "Internet", "Era Digital e IA"], values: [5, 14, 19, 21, 12] }], {
@@ -239,7 +262,7 @@ async function main() {
     imagem(s, "Celular: " + leg, path.join(TELAS, arq), x, 1.6, 2.25, 4.87);
   });
   const mob = [["Barra inferior", "Início, Linha do tempo, Buscar, Percursos e Mais"], ["Toque confortável", "alvos de pelo menos 44 px em telas de toque"],
-    ["Sem rolagem lateral", "0 falhas em 86 páginas, de 320 a 1440 px de largura"]];
+    ["Sem rolagem lateral", "0 falhas em 86 páginas, de 320 a 1440 px de largura (emulação)"]];
   mob.forEach(([t, d], i) => {
     s.addText([{ text: t, options: { bold: true, fontSize: 18, color: C.text1, breakLine: true } }, { text: d, options: { fontSize: 15, color: C.text2 } }],
       { x: 8.6, y: 1.8 + i * 1.5, w: 4.1, h: 1.2, valign: "top", margin: 0, isTextBox: true, objectName: "Mobile " + (i + 1) });
@@ -265,7 +288,7 @@ async function main() {
   // 11. Testes
   s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Mobile e testes" });
   s.addText("Testes e resultados obtidos", { placeholder: "title" });
-  const tiles = [["41", "testes da API", "JUnit 5 e Mockito · Windows"], ["24", "testes do front-end", "Vitest"], ["0", "violações de acessibilidade", "axe-core · 52 combinações"],
+  const tiles = [["41", "testes da API", "JUnit 5 e Mockito · 28/11, antes das últimas mudanças"], ["24", "testes do front-end", "Vitest"], ["0", "violações de acessibilidade", "axe-core · 52 combinações"],
     ["0", "falhas de responsividade", "7 larguras × 86 páginas"], ["11/11", "verificações do PWA", "emulação no Chromium"], ["0", "falhas na auditoria", "71 verbetes × 4 contextos"]];
   tiles.forEach(([n, t, d], i) => {
     const x = 0.6 + (i % 3) * 4.1, y = 1.7 + Math.floor(i / 3) * 2.3;
@@ -274,8 +297,8 @@ async function main() {
     s.addText([{ text: t, options: { bold: true, fontSize: 16, color: C.text1, breakLine: true } }, { text: d, options: { fontSize: 13, color: C.text2 } }],
       { x: x + 0.3, y: y + 1.05, w: 3.3, h: 0.8, margin: 0, isTextBox: true, objectName: "Resultado texto " + (i + 1) });
   });
-  s.addText("Cobertura de código ainda não medida. Acessibilidade: 2 problemas encontrados e corrigidos antes de chegar a zero.", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Ressalva" });
-  s.addNotes("Separar onde cada teste rodou: os 41 da API no Windows do aluno; os demais no ambiente Linux de desenvolvimento, com Chromium. Lembrar de rodar verificar.ps1 de novo antes da apresentação, porque a busca mudou depois da última execução.");
+  s.addText("Cobertura não medida. Sem teste com usuários nem com leitor de tela. Acessibilidade: 2 problemas corrigidos antes de chegar a zero.", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Ressalva" });
+  s.addNotes("Separar onde cada teste rodou: os 41 da API no Windows de um integrante, antes das últimas mudanças; os demais em ambiente Linux em nuvem, com Chromium. Antes da apresentação, rodar verificar.ps1 de novo (42 testes esperados) e atualizar este slide com o resultado real.");
 
   // 12. Limitações
   pres.addSection({ title: "Fechamento" });
@@ -304,13 +327,14 @@ async function main() {
   s = pres.addSlide({ masterName: "Titulo", sectionTitle: "Fechamento" });
   s.addText("{ ▮ }", { x: 0.7, y: 1.3, w: 3, h: 0.8, fontFace: "Courier New", fontSize: 40, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "Marca final" });
   s.addText("Obrigado", { placeholder: "title" });
+  s.addText("Christian Amsberg Janner · Lucca Lopes Araújo · Lucas Valadares", { x: 0.7, y: 4.9, w: 6.6, h: 0.45, fontSize: 15, color: C.text1, margin: 0, isTextBox: true, objectName: "Equipe final" });
   s.addText("Software tem história, e ela cabe no bolso", { placeholder: "body" });
   s.addText([
     { text: "71 verbetes com fontes, do século XIX à IA", options: { bullet: true, breakLine: true } },
     { text: "O Brasil na mesma linha do tempo do mundo", options: { bullet: true, breakLine: true } },
     { text: "Uma API, um app, qualquer aparelho", options: { bullet: true } },
   ], { x: 7.6, y: 2.4, w: 5.1, h: 2.4, fontSize: 18, color: C.text1, paraSpaceAfter: 10, margin: 0, isTextBox: true, objectName: "Resumo final" });
-  s.addText("github.com/calemao/museu-do-software", { x: 0.7, y: 5.6, w: 6.4, h: 0.5, fontSize: 14, color: C.text2, fontFace: "Courier New", margin: 0, isTextBox: true, objectName: "Repositório" });
+  s.addText("github.com/calemao/museu-do-software", { x: 0.7, y: 5.7, w: 6.4, h: 0.5, fontSize: 14, color: C.text2, fontFace: "Courier New", margin: 0, isTextBox: true, objectName: "Repositório" });
   s.addNotes("Fechar com as três ideias e abrir para perguntas.");
 
   const saida = path.join(__dirname, "apresentacao.pptx");

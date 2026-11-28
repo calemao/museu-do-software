@@ -6,7 +6,7 @@ Prazos: ponto de controle em **03/12/2026**, entrega em **05/12/2026 às 23h59**
 
 ## 1. Sequência de verificação no Windows
 
-Os resultados de testes deste repositório foram obtidos assim: a API no Windows do aluno (28/11, antes da última mudança na busca); o front-end, a responsividade, o PWA, a acessibilidade e as migrações em PostgreSQL no ambiente Linux de desenvolvimento. Repita no Windows, nesta ordem, a partir da raiz do repositório:
+Os resultados de testes deste repositório foram obtidos assim: a API no Windows de Christian Amsberg Janner (28/11, antes da última mudança na busca); o front-end, a responsividade, o PWA, a acessibilidade e as migrações em PostgreSQL em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento ([declaracao-uso-ia.md](declaracao-uso-ia.md)). Repita no Windows, nesta ordem, a partir da raiz do repositório:
 
 ```powershell
 # 0. backup do banco (API parada)
@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File .\scripts\backup-banco.ps1
 
 # 1. testes da API, com cobertura (inclui a mudança da busca com HashSet)
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1 -Cobertura
-#    esperado: Tests run: 41, Failures: 0 e as linhas "Cobertura de linhas" e "Cobertura de desvios"
+#    esperado: Tests run: 42, Failures: 0 e as linhas "Cobertura de linhas" e "Cobertura de desvios"
 
 # 2. front-end: dependências, testes e build
 cd app; npm install; npx ng test --watch=false; npx ng build; cd ..
@@ -144,22 +144,22 @@ Cuidados: serviços gratuitos costumam ter disco temporário, então o H2 em arq
 >
 > Professor(a), boa tarde.
 >
-> No meu Projeto Integrador (Museu do Software, Abordagem 1, eixo Software, desenvolvido individualmente), a API foi feita em Java 21 com Spring Boot e grava cada interação do visitante com data e hora, tipo de evento, tela e sessão, como pede o documento.
+> No Projeto Integrador da nossa equipe (Museu do Software, Abordagem 1, eixo Software; integrantes Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares), a API foi feita em Java 21 com Spring Boot e grava cada interação do visitante com data e hora, tipo de evento, tela e sessão, como pede o documento.
 >
-> O front-end foi feito em Angular com TypeScript, responsivo e instalável no celular como aplicativo (PWA), consumindo a mesma API. Ele funciona no Android e no iPhone, abre sem internet as páginas já visitadas e usa estado reativo (signals), com tratamento de carregamento e erro em todas as telas. No documento, relaciono esses recursos aos hooks do React (useState, useEffect, useMemo).
+> O front-end foi feito em Angular com TypeScript, responsivo e instalável no celular como aplicativo (PWA), consumindo a mesma API. Ele funciona no Android e no iPhone, abre sem internet as páginas já visitadas e usa estado reativo (signals), com tratamento de carregamento e erro em todas as telas. No documento, relacionamos esses recursos aos hooks do React (useState, useEffect, useMemo).
 >
-> O documento da disciplina menciona React Native com TypeScript. A versão PWA em Angular atende ao requisito, ou é obrigatório entregar também um aplicativo em React Native? Se for obrigatório, faço um aplicativo Expo enxuto consumindo a mesma API.
+> O documento da disciplina menciona React Native com TypeScript. A versão PWA em Angular atende ao requisito, ou é obrigatório entregar também um aplicativo em React Native? Se for obrigatório, faremos um aplicativo Expo enxuto consumindo a mesma API.
 >
 > Obrigado,
-> Christian Amsberg Janner
+> Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares
 
 ### 7.2 "Respostas e progresso nos desafios"
 
-> Professor(a), o documento do PI pede que a API grave as interações do visitante, incluindo "respostas e progresso nos desafios". Como o meu projeto é da Abordagem 1 (Museu Web Responsivo), sem jogos nem desafios, a API registra os períodos, eixos, verbetes, personagens, tecnologias, percursos e buscas acessados, com data e hora, tipo de evento, tela e sessão, e mostra as estatísticas numa página de uso. Esse registro de navegação atende ao requisito no caso do museu web, ou o senhor espera algum tipo de desafio ou progresso também nessa abordagem?
+> Professor(a), o documento do PI pede que a API grave as interações do visitante, incluindo "respostas e progresso nos desafios". Como o nosso projeto é da Abordagem 1 (Museu Web Responsivo), sem jogos nem desafios, a API registra os períodos, eixos, verbetes, personagens, tecnologias, percursos e buscas acessados, com data e hora, tipo de evento, tela e sessão, e mostra as estatísticas numa página de uso. Esse registro de navegação atende ao requisito no caso do museu web, ou o(a) senhor(a) espera algum tipo de desafio ou progresso também nessa abordagem?
 
 ### 7.3 Subdivisão do eixo Software
 
-> Professor(a), o documento do PI define quatro eixos temáticos (Segurança da Computação, Hardware, Software e Inteligência Artificial), e o meu projeto trata do eixo Software. Para organizar o acervo, dividi esse eixo em quatro categorias próprias: Fundamentos e linguagens, Sistemas e plataformas, Sociedade e mercado, e Contexto de hardware. Essa subdivisão é uma proposta minha e não aparece no documento. Posso mantê-la, ou o senhor prefere outra organização?
+> Professor(a), o documento do PI define quatro eixos temáticos (Segurança da Computação, Hardware, Software e Inteligência Artificial), e o nosso projeto trata do eixo Software. Para organizar o acervo, dividimos esse eixo em quatro categorias próprias: Fundamentos e linguagens, Sistemas e plataformas, Sociedade e mercado, e Contexto de hardware. Essa subdivisão é uma proposta da equipe e não aparece no documento. Podemos mantê-la, ou o(a) senhor(a) prefere outra organização? Além disso, o requisito 3.1.2 pede que o sistema apresente informações relacionadas aos quatro eixos. Como cada grupo fica com um eixo, entendemos que basta tratar o eixo Software, citando os outros eixos só quando o verbete depende deles (por exemplo, o contexto de hardware). Esse entendimento está correto?
 
 ## 8. Se o React Native for exigido: proposta enxuta
 
@@ -188,27 +188,32 @@ Não foi implementado: depende da resposta do professor.
 | Fotos externas não carregarem na apresentação | Baixo a médio | Visitar antes as páginas da demonstração; plano B com os slides (`entregas/apresentacao/roteiro.md`) |
 | Protótipo de IHC não registrado | Médio na avaliação de IHC | Anexar esboços, se existirem; caso contrário, assumir a lacuna (já documentada em `ihc.md`) |
 | Personas sem pesquisa própria | Médio na avaliação de Empreendedorismo | Fazer ao menos 3 entrevistas com o roteiro pronto |
-| Nome do professor em branco nos documentos | Baixo | Preencher os campos "[preencher]" em `entregas/` e regenerar |
+| Nome do professor em branco nos documentos | Baixo | Preencher "Professor(a) da disciplina: [preencher]" em `entregas/teste-de-software/testes-de-unidade.md` e `entregas/analise-algoritmos/relatorio-tecnico.md` (e, por consequência, nos .docx e .pdf gerados) e regenerar |
+| Uso de IA não declarado | Médio a alto, conforme a regra de cada professor | Revisar e adaptar `docs/declaracao-uso-ia.md`; perguntar aos professores se e como a declaração deve ser anexada |
+| Divisão das falas não definida | Médio na apresentação | Preencher a coluna "Quem fala" do roteiro e ensaiar com os três integrantes |
 | Commits não enviados ao GitHub | Alto se esquecer | `git push origin main` antes de 05/12 |
 
 ## 10. Checklist por prazo
 
 | Prazo | Ação | Prioridade | Responsável |
 | --- | --- | --- | --- |
-| Até 30/11 | Enviar as mensagens 7.1, 7.2 e 7.3 aos professores | Alta | Aluno |
-| Até 03/12 | Backup do banco (seção 2) | Alta | Aluno |
-| Até 03/12 | Sequência de verificação no Windows (seção 1), incluindo cobertura | Alta | Aluno |
-| Até 03/12 | Registrar resultados e cobertura em `docs/testes.md` | Alta | Aluno |
-| Até 03/12 | Teste do PWA no celular com túnel HTTPS (seção 3) | Alta | Aluno |
-| Até 03/12 | Validação da API com PostgreSQL descartável (seção 4) | Média | Aluno |
-| Até 05/12 | Preencher o nome dos professores e regenerar os PDFs (`python entregas/gerar_documentos.py`) | Alta | Aluno |
-| Até 05/12 | Teste de usabilidade com 3 a 5 pessoas (`docs/pesquisa/teste-usabilidade.md`) | Média | Aluno |
-| Até 05/12 | Entrevistas para personas e BMC (`docs/pesquisa/`) | Média | Aluno |
-| Até 05/12 | Verificação com leitor de tela (`docs/pesquisa/leitor-de-tela.md`) | Média | Aluno |
-| Até 05/12 | Se exigido, app Expo enxuto (seção 8) | Alta, se exigido | Aluno |
-| Até 05/12 | Dar acesso de leitura ao professor e `git push origin main` (seção 5) | Alta | Aluno |
-| Até 05/12 | Entregar os PDFs de Teste de Software e de APA | Alta | Aluno |
-| Até 07/12 | Atualizar o slide 10 com o resultado do celular | Média | Aluno |
-| Até 07/12 | Ensaiar a apresentação com o roteiro (`entregas/apresentacao/roteiro.md`) | Alta | Aluno |
-| 07/12 | Backup do banco antes e depois da apresentação | Média | Aluno |
-| Após respostas | Ajustar escopo e documentação conforme as respostas dos professores | Alta | Aluno e professores |
+| Até 30/11 | Enviar as mensagens 7.1, 7.2 e 7.3 aos professores | Alta | Equipe |
+| Até 30/11 | Perguntar aos professores sobre a declaração de uso de IA (`docs/declaracao-uso-ia.md`) | Alta | Equipe |
+| Até 03/12 | Backup do banco (seção 2) | Alta | Equipe |
+| Até 03/12 | Sequência de verificação no Windows (seção 1), incluindo cobertura | Alta | Equipe |
+| Até 03/12 | Registrar resultados e cobertura em `docs/testes.md` | Alta | Equipe |
+| Até 03/12 | Teste do PWA no celular com túnel HTTPS (seção 3) | Alta | Equipe |
+| Até 03/12 | Validação da API com PostgreSQL descartável (seção 4) | Média | Equipe |
+| Até 05/12 | Preencher o nome dos professores e regenerar os PDFs (`python entregas/gerar_documentos.py`) | Alta | Equipe |
+| Até 05/12 | Teste de usabilidade com 3 a 5 pessoas (`docs/pesquisa/teste-usabilidade.md`) | Média | Equipe |
+| Até 05/12 | Entrevistas para personas e BMC (`docs/pesquisa/`) | Média | Equipe |
+| Até 05/12 | Verificação com leitor de tela (`docs/pesquisa/leitor-de-tela.md`) | Média | Equipe |
+| Até 05/12 | Se exigido, app Expo enxuto (seção 8) | Alta, se exigido | Equipe |
+| Até 05/12 | Dar acesso de leitura ao professor e `git push origin main` (seção 5) | Alta | Equipe |
+| Até 05/12 | Entregar os PDFs de Teste de Software e de APA | Alta | Equipe |
+| Até 05/12 | Revisar a declaração de uso de IA e anexá-la conforme a orientação recebida | Alta | Equipe |
+| Até 07/12 | Atualizar os slides 11 (PWA, celular) e 12 (número real de testes da API) | Média | Equipe |
+| Até 07/12 | Definir quem fala em cada slide (coluna do roteiro) e ensaiar a demonstração das interações gravadas (`/uso`) | Alta | Equipe |
+| Até 07/12 | Ensaiar a apresentação com o roteiro (`entregas/apresentacao/roteiro.md`) | Alta | Equipe |
+| 07/12 | Backup do banco antes e depois da apresentação | Média | Equipe |
+| Após respostas | Ajustar escopo e documentação conforme as respostas dos professores | Alta | Equipe e professores |

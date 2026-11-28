@@ -1,11 +1,13 @@
 # Documentação do Museu do Software
 
-Índice dos documentos e de onde cada requisito do PDF do Projeto Integrador 2026/2 é atendido. A seção 3.4 do PDF (integração entre grupos) não se aplica: o projeto é individual.
+Índice dos documentos e de onde cada requisito do PDF do Projeto Integrador 2026/2 é atendido. A seção 3.4 do PDF (integração entre grupos) ficou fora do escopo por decisão da equipe, que documenta só o próprio produto.
 
 ## Documentos
 
 | Documento | Conteúdo |
 | --- | --- |
+| [conformidade.md](conformidade.md) | Matriz de conformidade com o PDF do PI: requisito, fonte (página e item), evidência, situação e o que falta |
+| [declaracao-uso-ia.md](declaracao-uso-ia.md) | Texto sugerido de declaração de uso de inteligência artificial, a revisar pela equipe |
 | [escopo.md](escopo.md) | Requisitos funcionais e não funcionais tirados do PDF, camadas de entrega, pendências |
 | [decisoes.md](decisoes.md) | Registro datado das decisões de projeto |
 | [arquitetura.md](arquitetura.md) | Diagramas de arquitetura, componentes, sequência, implantação e entidade-relacionamento; endpoints |
@@ -27,13 +29,17 @@
 
 ## Requisitos do PDF por disciplina
 
+Resumo. A matriz completa, com fontes e situação item a item, está em [conformidade.md](conformidade.md).
+
 | Disciplina | Pedido | Onde está | Situação |
 | --- | --- | --- | --- |
 | Construção de Software II | API Spring que grava interações (data e hora, tipo, tela, sessão) | `api/`, [arquitetura.md](arquitetura.md) seções 5 e 8 | Feito |
 | | README com execução, endpoints e modelo de dados | [../README.md](../README.md), [modelo-de-dados.md](modelo-de-dados.md) | Feito |
 | | App em React Native + TypeScript com hooks | App em Angular + PWA; equivalência em [paradigmas.md](paradigmas.md) | **Alternativa; confirmar com o professor** |
 | | Design responsivo | [mobile-pwa.md](mobile-pwa.md), [testes.md](testes.md) seção 4.2 | Feito (testado por emulação) |
-| | Versionamento | Histórico do Git | Feito |
+| | "Respostas e progresso nos desafios" | Só navegação é registrada; sem desafios na Abordagem 1 | **Confirmar com o professor** |
+| | Eixos temáticos (3.1.2 e 3.2.3) | Eixo Software, com quatro categorias propostas pela equipe | **Confirmar com o professor** |
+| | Versionamento e tipagem | Histórico do Git; TypeScript sem o modo `strict` | Feito, com ressalva |
 | Teste de Software | 2 testes de unidade, entregues em PDF com código e explicação | `entregas/teste-de-software/testes-de-unidade.pdf` | Pronto; **falta preencher o nome do professor** |
 | IHC | Público-alvo | [ihc.md](ihc.md) seção 2 | Feito |
 | | Protótipo antes da implementação | [ihc.md](ihc.md) seção 3 | **Não existe registro anterior à implementação**; há documentação retrospectiva das telas |
