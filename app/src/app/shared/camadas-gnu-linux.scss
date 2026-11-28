@@ -1,0 +1,55 @@
+.pilha {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.distro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+}
+
+.camadas {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.camada {
+  &.kernel {
+    background: color-mix(in srgb, var(--cor-acento) 9%, var(--cor-fundo));
+  }
+  &.gnu {
+    background: color-mix(in srgb, var(--cor-historia) 9%, var(--cor-fundo));
+  }
+  &.hw {
+    border-style: dashed;
+  }
+}
+
+/* no modo Android a camada GNU e substituida: so o kernel e compartilhado */
+.modo-android .camada.gnu {
+  background: var(--cor-fundo);
+  border-style: dotted;
+}
+
+.chave-distro {
+  position: relative;
+  width: 2.25rem;
+  border: 2px solid var(--cor-periodo, var(--cor-acento));
+  border-left: 0;
+  border-radius: 0 var(--raio) var(--raio) 0;
+
+  span {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(90deg);
+    white-space: nowrap;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cor-periodo, var(--cor-acento));
+  }
+}

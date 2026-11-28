@@ -1,0 +1,115 @@
+/* Base comum aos interativos dos verbetes (camadas GNU/Linux, JVM, fluxo do Pix, fluxo de um LLM). */
+:host {
+  display: block;
+  clear: both;
+  margin: 2rem 0;
+}
+
+.interativo {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-grande);
+  background:
+    linear-gradient(var(--cor-grade) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--cor-grade) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--cor-superficie);
+  box-shadow: var(--sombra-repouso);
+
+  h3 {
+    margin: 0.2rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  .rotulo {
+    margin: 0;
+  }
+
+  .explica {
+    margin: 0 0 1rem;
+    color: var(--cor-suave);
+    font-size: 0.92rem;
+  }
+}
+
+.peca {
+  box-sizing: border-box;
+  min-width: 0;
+  position: relative;
+  display: grid;
+  gap: 0.15rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.85rem;
+  border: 2px solid var(--cor-borda-forte);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    opacity 0.2s ease;
+
+  &:hover,
+  &[aria-pressed='true'],
+  &.ativa {
+    border-color: var(--cor-periodo, var(--cor-acento));
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 18%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 2px;
+  }
+
+  .nome {
+    font-weight: 600;
+  }
+
+  .sub {
+    font-family: var(--fonte-codigo);
+    font-size: 0.75rem;
+    color: var(--cor-suave);
+  }
+}
+
+.descricao {
+  min-height: 3.2rem;
+  margin: 1.25rem 0 0.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--cor-periodo, var(--cor-acento));
+  background: color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 7%, transparent);
+  border-radius: 0 var(--raio) var(--raio) 0;
+  font-size: 0.95rem;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.nota {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--cor-suave);
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.05rem 0.5rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  font-family: var(--fonte-codigo);
+  font-size: 0.72rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .peca {
+    transition: none;
+  }
+}

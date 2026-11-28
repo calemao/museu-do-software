@@ -1,0 +1,84 @@
+.atores {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.ator {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: 3.5rem;
+  padding: 0.5rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--cor-suave);
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background-color 0.25s ease;
+
+  &.ativo {
+    border-color: var(--cor-periodo, var(--cor-acento));
+    color: var(--cor-texto);
+    background: color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 12%, transparent);
+  }
+
+  .nome {
+    font-weight: 600;
+  }
+
+  .sub {
+    font-family: var(--fonte-codigo);
+    font-size: 0.72rem;
+  }
+}
+
+.etapas {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.peca {
+  height: 100%;
+  align-content: start;
+
+  .num {
+    font-family: var(--fonte-codigo);
+    font-weight: 700;
+    color: var(--cor-historia);
+  }
+
+  &.feita {
+    opacity: 0.75;
+  }
+}
+
+@media (max-width: 48rem) {
+  .etapas {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 30rem) {
+  .etapas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ator {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ator {
+    transition: none;
+  }
+}

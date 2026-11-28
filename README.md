@@ -12,12 +12,36 @@ Projeto Integrador 2026/2 (SENAI FATESG, Engenharia de Software, 6º período). 
 
 ## Situação
 
-Fase de pesquisa e definição de escopo. Ainda não há código.
+API (Java 21, Spring Boot 3.4, Flyway, H2) e front-end (Angular) funcionando, com 68 eventos e 15 verbetes ampliados com imagens, fontes e interativos.
 
 ## Estrutura
 
+- `api/`: API REST (porta 8080). Banco H2 em arquivo em `api/data` (não apague: o Flyway atualiza o conteúdo sozinho).
+- `app/`: front-end Angular (porta 4200, com proxy de `/api` para a 8080).
+- `conteudo/`: dados históricos validados (planilha de pesquisa exportada), textos ampliados e imagens.
+- `scripts/`: geração das migrações a partir da planilha e verificações.
 - `docs/`: escopo, arquitetura, decisões e relatório.
-- `conteudo/`: dados históricos validados (planilha de pesquisa exportada) e suas fontes.
+
+## Como executar (Windows, PowerShell)
+
+```powershell
+# testes da API (instala o Maven em C:\Dev\tools se faltar)
+powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1
+
+# API em http://localhost:8080 (Swagger em /swagger-ui.html)
+cd api; mvn spring-boot:run
+
+# em outro terminal: front-end em http://localhost:4200
+cd app; npm install; npm start
+
+# em um terceiro terminal, com os dois rodando: confere a integração
+powershell -ExecutionPolicy Bypass -File .\scripts\verificar-integracao.ps1
+
+# com a API parada: consulta o banco (somente leitura)
+powershell -ExecutionPolicy Bypass -File .\scripts\verificar-integracao.ps1 -Banco
+```
+
+Testes do front-end: `cd app; npm test -- --watch=false`.
 
 ## Prazos
 
@@ -33,8 +57,9 @@ Fase de pesquisa e definição de escopo. Ainda não há código.
 
 ## Textos ampliados e imagens dos verbetes
 
-- `conteudo/textos/<slug>.md`: texto ampliado do verbete (seções `@@ fontes` e `@@ texto`). No texto: `## Seção`, `> **Rótulo.** destaque`, `:: data | marco`, `[[imagem N]]`, `[[comparar N M]]`.
-- `conteudo/midias.txt`: aba "Mídias" da planilha (imagem, legenda, texto alternativo, crédito, licença, página de origem e se é **provisória**).
-- `python3 scripts/gerar_textos.py` gera `R__textos_e_midias.sql`, migração repetível: o Flyway a reaplica quando muda, sem apagar `api\data`.
+- `conteudo/textos/<slug>.md`: texto ampliado do verbete (seções `@@ fontes` e `@@ texto`). No texto: `## Seção`, `- lista`, `> **Rótulo.** destaque`, `:: data | marco`, `[[imagem N]]`, `[[comparar N M]]`, `[[interativo nome]]`, blocos de código com três crases e links internos `[texto](/evento/slug)`.
+- Interativos disponíveis: `maquina-turing`, `programa-armazenado`, `camadas-gnu-linux`, `jvm`, `fluxo-pix`, `fluxo-llm` (registrados em `app/src/app/shared/texto-rico.ts` e em `INTERATIVOS` no gerador).
+- Fluxo das imagens: aba "Mídias" da planilha → baixar como CSV → `python3 scripts/midias_csv_para_txt.py Midias.csv` (gera `conteudo/midias.txt`) → `python3 scripts/gerar_textos.py`. Não edite `midias.txt` à mão: a alteração parte da planilha.
+- `python3 scripts/gerar_textos.py` valida verbetes, imagens, links internos, interativos e tamanhos de coluna e gera `R__textos_e_midias.sql`, migração repetível: o Flyway a reaplica quando muda, sem apagar `api\data`.
 
 Imagens com `provisoria = Sim` são materiais protegidos usados apenas no ambiente acadêmico. Antes de qualquer publicação, troque-as: `SELECT url, fonte_url FROM midia WHERE provisoria = TRUE`.

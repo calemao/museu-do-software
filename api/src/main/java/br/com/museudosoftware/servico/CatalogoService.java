@@ -1,5 +1,7 @@
 package br.com.museudosoftware.servico;
 
+import br.com.museudosoftware.dominio.Evento;
+
 import br.com.museudosoftware.dto.Dtos.BuscaDto;
 import br.com.museudosoftware.dto.Dtos.EixoDto;
 import br.com.museudosoftware.dto.Dtos.EventoDetalheDto;
@@ -118,8 +120,15 @@ public class CatalogoService {
                     "O termo de busca precisa ter ao menos " + TAMANHO_MINIMO_BUSCA + " caracteres");
         }
         String alvo = Texto.normalizar(termo.trim());
-        List<EventoResumoDto> achadosEventos = eventos.findAllByOrderByAnoAscIdAsc().stream()
+        // primeiro os eventos que tem o termo no titulo ou no resumo; depois os que so o citam no texto ampliado
+        List<Evento> todos = eventos.findAllByOrderByAnoAscIdAsc();
+        List<Evento> noResumo = todos.stream()
                 .filter(e -> Texto.contem(e.getTitulo(), alvo) || Texto.contem(e.getResumo(), alvo))
+                .toList();
+        List<Evento> noTexto = todos.stream()
+                .filter(e -> !noResumo.contains(e) && Texto.contem(Texto.semMarcacao(e.getTexto()), alvo))
+                .toList();
+        List<EventoResumoDto> achadosEventos = java.util.stream.Stream.concat(noResumo.stream(), noTexto.stream())
                 .map(EventoResumoDto::de).toList();
         List<PersonagemResumoDto> achadosPersonagens = personagens.findAllByOrderByNomeAsc().stream()
                 .filter(p -> Texto.contem(p.getNome(), alvo))

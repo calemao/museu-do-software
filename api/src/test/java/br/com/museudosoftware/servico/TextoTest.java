@@ -20,4 +20,12 @@ class TextoTest {
         assertTrue(Texto.contem("Fundação do Serpro", Texto.normalizar("fundacao")));
         assertFalse(Texto.contem("Fundação do Serpro", Texto.normalizar("cobol")));
     }
+
+    @Test
+    void semMarcacaoIgnoraBlocosEDestinoDosLinks() {
+        String texto = "Veja [[imagem 1]] e o [Unix](/evento/unix).\n[[interativo jvm]]";
+        assertEquals("Veja   e o [Unix].\n ", Texto.semMarcacao(texto));
+        assertFalse(Texto.contem(Texto.semMarcacao(texto), Texto.normalizar("imagem")));
+        assertEquals("", Texto.semMarcacao(null));
+    }
 }

@@ -34,7 +34,7 @@ Em 1973, o núcleo do sistema foi reescrito em **C**, linguagem que Ritchie dese
 
 ## Legado
 
-O Unix deu origem a uma família inteira de sistemas. No Brasil, nos anos 1980, surgiram sistemas compatíveis desenvolvidos no país, como o PLURIX, do NCE/UFRJ, e o SOX, da Cobra. O Linux, criado em 1991, também segue o modelo do Unix.
+O Unix deu origem a uma família inteira de sistemas. No Brasil, nos anos 1980, surgiram sistemas compatíveis desenvolvidos no país, como o PLURIX, do NCE/UFRJ, e o SOX, da Cobra. O [Linux](/evento/linux), criado em 1991, também segue o modelo do Unix.
 
 ## Linha do tempo
 

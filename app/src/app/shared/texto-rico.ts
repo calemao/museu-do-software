@@ -3,6 +3,10 @@ import { Component, computed, input, output } from '@angular/core';
 import { Midia } from '../core/models';
 import { RouterLink } from '@angular/router';
 import { Figura } from './figura';
+import { CamadasGnuLinux } from './camadas-gnu-linux';
+import { FluxoLlm } from './fluxo-llm';
+import { FluxoPix } from './fluxo-pix';
+import { Jvm } from './jvm';
 import { MaquinaTuring } from './maquina-turing';
 import { ProgramaArmazenado } from './programa-armazenado';
 import { Inline, analisar } from './texto-rico.parser';
@@ -10,7 +14,7 @@ import { Inline, analisar } from './texto-rico.parser';
 /** Renderiza o texto ampliado de um verbete em blocos (sem innerHTML: nada do texto vira HTML). */
 @Component({
   selector: 'app-texto-rico',
-  imports: [Figura, NgTemplateOutlet, RouterLink, MaquinaTuring, ProgramaArmazenado],
+  imports: [Figura, NgTemplateOutlet, RouterLink, MaquinaTuring, ProgramaArmazenado, CamadasGnuLinux, Jvm, FluxoPix, FluxoLlm],
   template: `
     <ng-template #trecho let-partes>
       @for (p of partes; track $index) {
@@ -76,6 +80,10 @@ import { Inline, analisar } from './texto-rico.parser';
           @switch (b.nome) {
             @case ('maquina-turing') { <app-maquina-turing /> }
             @case ('programa-armazenado') { <app-programa-armazenado /> }
+            @case ('camadas-gnu-linux') { <app-camadas-gnu-linux /> }
+            @case ('jvm') { <app-jvm /> }
+            @case ('fluxo-pix') { <app-fluxo-pix /> }
+            @case ('fluxo-llm') { <app-fluxo-llm /> }
           }
         }
         @case ('comparar') {

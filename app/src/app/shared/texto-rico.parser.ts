@@ -7,7 +7,7 @@
  *   :: data | texto      -> marco de uma linha do tempo (linhas seguidas formam uma linha)
  *   [[imagem N]]         -> figura com a N-esima imagem do verbete
  *   [[comparar N M]]     -> duas imagens lado a lado (antes e depois)
- *   [[interativo nome]]  -> componente interativo (ex.: maquina-turing, programa-armazenado)
+ *   [[interativo nome]]  -> componente interativo (maquina-turing, programa-armazenado, camadas-gnu-linux, jvm, fluxo-pix, fluxo-llm)
  *   ```linguagem Titulo   -> bloco de codigo (fecha com ```), com indentacao preservada
  * Inline: **negrito**, *italico*, `codigo`, [texto](/evento/slug) (link interno) ou [texto](https://...).
  */

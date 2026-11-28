@@ -19,6 +19,8 @@
 /* ---- corpo: texto + ficha lateral ---- */
 .verbete-corpo {
   display: grid;
+  /* minmax(0, 1fr): um bloco de codigo largo rola dentro dele, sem alargar a pagina no celular */
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
   align-items: start;
 }

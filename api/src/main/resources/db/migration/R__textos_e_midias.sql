@@ -231,6 +231,143 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Punch cards', 'University of Washington, Applied Mathematics', 'Material didático', NULL, 'https://staff.washington.edu/rjl/uwhpsc-coursera/punchcard.html', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fortran' AND f.origem = 'texto' AND f.url = 'https://staff.washington.edu/rjl/uwhpsc-coursera/punchcard.html' GROUP BY e.id;
 
+-- java
+UPDATE evento SET texto = '## Contexto: um projeto que não era para a Web
+
+Em junho de 1991, James Gosling, Mike Sheridan e Patrick Naughton, da Sun Microsystems, começaram o **Green Project**, um esforço para criar software para uma nova geração de aparelhos eletrônicos. A linguagem que nasceu ali se chamou primeiro **Oak**, por causa de um carvalho em frente à sala de Gosling, depois **Green** e, por fim, **Java**, nome do café originário da ilha indonésia de Java.
+
+[[imagem 1]]
+
+## A virada: a Web
+
+Quando a [World Wide Web](/evento/world-wide-web) começou a se espalhar, a Sun percebeu que uma linguagem capaz de rodar em qualquer computador era exatamente o que a internet precisava. O Java foi apresentado em 23 de maio de 1995, e o **JDK 1.0** saiu em janeiro de 1996, com a promessa resumida no lema *"write once, run anywhere"* (escreva uma vez, rode em qualquer lugar). Os principais navegadores logo passaram a executar **applets**, pequenos programas Java embutidos em páginas, e a linguagem ganhou popularidade rapidamente.
+
+## Como o Java cumpre a promessa: a máquina virtual
+
+O segredo é uma camada intermediária. O código Java não é traduzido diretamente para as instruções de um processador específico, mas para **bytecode**, um formato neutro. Quem executa esse bytecode é a **Java Virtual Machine (JVM)**, que existe para cada sistema operacional. O mesmo arquivo compilado roda em Windows, Linux ou macOS, desde que haja uma JVM.
+
+[[interativo jvm]]
+
+## Como é programar em Java
+
+O Java foi pensado para ser familiar a quem já conhecia [C](/evento/linguagem-c) e C++, mas mais seguro. É orientado a objetos, e a memória é liberada automaticamente por um **coletor de lixo** (*garbage collector*): o programador cria objetos, e a JVM recupera a memória quando eles deixam de ser usados. Este é o mesmo problema mostrado nos verbetes de [FORTRAN](/evento/fortran), [COBOL](/evento/cobol-codasyl) e C:
+
+```java Soma de 1 a 100 em Java
+public class Soma {
+    public static void main(String[] args) {
+        int soma = 0;
+        for (int i = 1; i <= 100; i++) {
+            soma += i;
+        }
+        System.out.println(soma);
+    }
+}
+```
+
+Repare na herança do C (o `for`, as chaves, o `+=`) e na estrutura típica do Java: até o programa mais simples fica dentro de uma classe.
+
+## Evolução da plataforma
+
+- **1998:** a versão J2SE 1.2, chamada de "Java 2", amplia muito a biblioteca padrão.
+- **2004:** o Java 5 traz os *generics*, tipos parametrizados como `List<String>`.
+- **2006 e 2007:** a Sun libera a JVM como software livre, sob a GPL, em novembro de 2006, e conclui a abertura do código central em maio de 2007, dando origem ao **OpenJDK**.
+- **2010:** a Oracle conclui a compra da Sun em 27 de janeiro; James Gosling deixa a empresa em abril.
+- **2014:** o Java 8 introduz as expressões lambda, aproximando a linguagem da programação funcional.
+- **2018 em diante:** a partir do Java 10, lançado em março de 2018, sai uma nova versão a cada seis meses. Algumas recebem suporte de longo prazo (LTS), como o Java 11 (2018), 17 (2021), 21 (2023) e 25, lançado em 16 de setembro de 2025.
+
+## Impacto
+
+O Java se tornou uma das principais linguagens de sistemas corporativos: bancos, governos e grandes empresas adotaram a plataforma pela portabilidade, pela biblioteca extensa e pela estabilidade das versões. A ideia de uma máquina virtual que isola o programa do hardware influenciou outras plataformas, e o ecossistema da JVM passou a abrigar outras linguagens. O Java também foi a linguagem base dos aplicativos Android em seus primeiros anos.
+
+> **Curiosidade.** O próprio backend deste museu, que entrega os verbetes que você está lendo, é escrito em Java, com o framework Spring Boot.
+
+## Linha do tempo
+
+:: 06/1991 | Começa o Green Project na Sun.
+:: 23/05/1995 | Apresentação do Java.
+:: 01/1996 | Lançamento do JDK 1.0.
+:: 11/2006 | A JVM é liberada sob a GPL; nasce o caminho para o OpenJDK.
+:: 27/01/2010 | A Oracle conclui a compra da Sun.
+:: 03/2018 | Java 10 inaugura as versões semestrais.
+:: 16/09/2025 | Lançamento do Java 25, versão LTS.' WHERE slug = 'java';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Java (programming language)', 'Wikipédia (en)', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/Java_(programming_language)', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'java' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Java_(programming_language)' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('JDK Project: releases', 'OpenJDK', 'Documentação oficial', NULL, 'https://openjdk.org/projects/jdk/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'java' AND f.origem = 'texto' AND f.url = 'https://openjdk.org/projects/jdk/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('James Gosling, Fellow 2019', 'Computer History Museum', 'Página de museu', 2019, 'https://www.computerhistory.org/fellowawards/hall/james-gosling/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'java' AND f.origem = 'texto' AND f.url = 'https://www.computerhistory.org/fellowawards/hall/james-gosling/' GROUP BY e.id;
+
+-- lancamento-do-chatgpt
+UPDATE evento SET texto = '## Antes de tudo: o ChatGPT não é "a IA"
+
+A inteligência artificial é um campo de pesquisa com mais de sete décadas, que inclui de programas de xadrez a sistemas de visão computacional. Os **modelos de linguagem** são uma parte desse campo: redes neurais treinadas com grandes volumes de texto para prever palavras. O **ChatGPT** é um **produto de software**, lançado pela empresa OpenAI, que coloca esses modelos numa interface de conversa. Distinguir as três coisas, o campo, a tecnologia e o produto, é essencial para entender esta história.
+
+## Da arquitetura Transformer aos GPTs
+
+A base técnica veio em 2017, com o artigo que apresentou a arquitetura [Transformer](/evento/transformer-attention-is-all-you-need). Ela permitia treinar modelos de linguagem muito maiores, processando o texto em paralelo.
+
+[[imagem 1]]
+
+A OpenAI aplicou a ideia numa série de modelos chamada **GPT** (*Generative Pre-trained Transformer*):
+
+- **GPT-1** (junho de 2018), com 117 milhões de parâmetros;
+- **GPT-2** (fevereiro de 2019), com 1,5 bilhão, inicialmente liberado só em versões menores, por receio de uso para gerar desinformação;
+- **GPT-3** (junho de 2020), com 175 bilhões de parâmetros.
+
+Cada modelo era mais capaz que o anterior, mas todos eram, em essência, máquinas de continuar textos, e não assistentes.
+
+## Como um modelo de linguagem gera texto
+
+O modelo não consulta um banco de respostas prontas. Ele divide o texto em pedaços chamados **tokens** e, a cada passo, calcula quais tokens têm mais probabilidade de vir em seguida. Escolhe um, acrescenta ao texto e repete o processo até completar a resposta. A demonstração abaixo mostra a ideia com números ilustrativos.
+
+[[interativo fluxo-llm]]
+
+## Do modelo ao assistente
+
+O passo que transformou um gerador de texto num assistente foi o treinamento com **feedback humano**. Em janeiro de 2022, a OpenAI apresentou o **InstructGPT**, treinado para seguir instruções. O ChatGPT seguiu o mesmo caminho, num processo chamado RLHF (aprendizado por reforço com feedback humano):
+
+- pessoas contratadas escreveram conversas de exemplo, fazendo os papéis de usuário e de assistente;
+- depois, ordenaram respostas alternativas do modelo da melhor para a pior, o que gerou um **modelo de recompensa**;
+- por fim, o modelo foi ajustado para produzir respostas que esse modelo de recompensa avaliasse melhor.
+
+## 30 de novembro de 2022
+
+Nessa data, a OpenAI lançou o ChatGPT como uma **prévia de pesquisa gratuita**. O modelo era ajustado a partir da série GPT-3.5, cujo treinamento havia terminado no início de 2022. O próprio anúncio listava limitações: o sistema às vezes dava "plausible-sounding but incorrect or nonsensical answers" (respostas que parecem plausíveis, mas são incorretas ou sem sentido), mudava a resposta conforme pequenas alterações na pergunta e costumava ser prolixo.
+
+> **Uma limitação que continua importante.** Modelos de linguagem podem produzir informações falsas com aparência de verdade. Por isso, conteúdos gerados por IA precisam ser conferidos em fontes confiáveis, como as que este museu indica em cada verbete.
+
+## De produto a plataforma
+
+A resposta do público superou as expectativas da própria empresa. Em março de 2023, chegou o GPT-4, e o ChatGPT passou a ganhar novas capacidades e versões pagas. Segundo a OpenAI, o serviço tinha 500 milhões de usuários ativos por semana em março de 2025, 800 milhões em outubro de 2025 e 900 milhões no início de 2026. A empresa de pesquisa Sensor Tower estimou que o aplicativo passou de 1 bilhão de usuários ativos mensais em maio de 2026, mas essa é uma **estimativa de terceiros**, com metodologia diferente da usada pela OpenAI.
+
+O ChatGPT também se tornou uma plataforma: empresas o integram aos seus sistemas, desenvolvedores constroem aplicações sobre os modelos, e concorrentes lançaram produtos semelhantes. No Brasil, surgiram modelos treinados para o português, como os da [Maritaca AI](/evento/maritalk-e-sabia-maritaca-ai) e a [Amazônia IA](/evento/amazonia-ia-widelabs).
+
+## Impactos e debates
+
+A chegada do ChatGPT levou a inteligência artificial generativa para escolas, empresas e governos em pouco tempo, e abriu debates que seguem em aberto: o uso em avaliações escolares, os efeitos sobre o trabalho, a autoria de textos, a privacidade de dados e a confiabilidade das respostas. No Brasil, essas discussões se somam às regras já existentes sobre dados pessoais, como a [LGPD](/evento/lgpd-lei-13-709).
+
+## Linha do tempo
+
+:: 2017 | Artigo apresenta a arquitetura Transformer.
+:: 06/2018 | GPT-1.
+:: 02/2019 | GPT-2, liberado em etapas.
+:: 06/2020 | GPT-3, com 175 bilhões de parâmetros.
+:: 01/2022 | InstructGPT, treinado com feedback humano.
+:: 30/11/2022 | Lançamento do ChatGPT.
+:: 03/2023 | GPT-4.' WHERE slug = 'lancamento-do-chatgpt';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Introducing ChatGPT', 'OpenAI', 'Anúncio oficial', 2022, 'https://openai.com/index/chatgpt/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-chatgpt' AND f.origem = 'texto' AND f.url = 'https://openai.com/index/chatgpt/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('ChatGPT is everywhere. Here''s where it came from', 'MIT Technology Review', 'Reportagem', 2023, 'https://www.technologyreview.com/2023/02/08/1068068/chatgpt-is-everywhere-heres-where-it-came-from/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-chatgpt' AND f.origem = 'texto' AND f.url = 'https://www.technologyreview.com/2023/02/08/1068068/chatgpt-is-everywhere-heres-where-it-came-from/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('A Scoping Review of ChatGPT Research in Accounting and Finance', 'arXiv', 'Artigo acadêmico', 2024, 'https://arxiv.org/abs/2412.05731', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-chatgpt' AND f.origem = 'texto' AND f.url = 'https://arxiv.org/abs/2412.05731' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('ChatGPT chega a 800 milhões de usuários semanais', 'Olhar Digital', 'Reportagem', 2025, 'https://olhardigital.com.br/2025/10/06/pro/chatgpt-chega-a-800-milhoes-de-usuarios-semanais/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-chatgpt' AND f.origem = 'texto' AND f.url = 'https://olhardigital.com.br/2025/10/06/pro/chatgpt-chega-a-800-milhoes-de-usuarios-semanais/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('ChatGPT chega a 900 milhões de usuários e ultrapassa 50 milhões de assinantes pagos', 'Hardware.com.br', 'Reportagem', 2026, 'https://www.hardware.com.br/?p=356600', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-chatgpt' AND f.origem = 'texto' AND f.url = 'https://www.hardware.com.br/?p=356600' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('ChatGPT chega a um bilhão de usuários mensais em três anos, apontam dados', 'Olhar Digital', 'Reportagem', 2026, 'https://olhardigital.com.br/2026/06/02/inteligencia-artificial/chatgpt-chega-a-1-bilhao-de-usuarios-mensais-em-tres-anos-apontam-dados/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'lancamento-do-chatgpt' AND f.origem = 'texto' AND f.url = 'https://olhardigital.com.br/2026/06/02/inteligencia-artificial/chatgpt-chega-a-1-bilhao-de-usuarios-mensais-em-tres-anos-apontam-dados/' GROUP BY e.id;
+
 -- linguagem-c
 UPDATE evento SET texto = '## Uma linguagem nascida para escrever o Unix
 
@@ -275,7 +412,7 @@ Em 1978, Brian Kernighan e Dennis Ritchie publicaram *The C Programming Language
 
 ## Legado
 
-O C e a família de linguagens que ele inspirou, como C++ e Java, estão entre as mais usadas da história. Sistemas operacionais, compiladores, bancos de dados e boa parte da infraestrutura de software foram escritos em C, e sua sintaxe, com chaves, ponto e vírgula e `for`, tornou-se familiar para várias gerações de programadores.
+O C e a família de linguagens que ele inspirou, como C++ e [Java](/evento/java), estão entre as mais usadas da história. Sistemas operacionais, compiladores, bancos de dados e boa parte da infraestrutura de software foram escritos em C, e sua sintaxe, com chaves, ponto e vírgula e `for`, tornou-se familiar para várias gerações de programadores.
 
 ## Linha do tempo
 
@@ -289,6 +426,63 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'linguagem-c' AND f.origem = 'texto' AND f.url = 'https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ken Thompson', 'Encyclopaedia Britannica', 'Enciclopédia', NULL, 'https://www.britannica.com/biography/Kenneth-Lane-Thompson', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'linguagem-c' AND f.origem = 'texto' AND f.url = 'https://www.britannica.com/biography/Kenneth-Lane-Thompson' GROUP BY e.id;
+
+-- linux
+UPDATE evento SET texto = '## Um estudante, um 386 e o MINIX
+
+Em 1991, Linus Torvalds estudava ciência da computação na Universidade de Helsinque, na Finlândia, e queria explorar os recursos do processador Intel 386 do seu novo PC. Usava o **MINIX**, sistema parecido com o Unix que o professor Andrew Tanenbaum havia lançado em 1987 para fins didáticos, e o compilador **GCC**, do [Projeto GNU](/evento/projeto-gnu). Insatisfeito com as limitações do MINIX, começou a escrever o próprio núcleo.
+
+[[imagem 1]]
+
+## A mensagem de 25 de agosto de 1991
+
+Nesse dia, Torvalds postou no grupo de discussão `comp.os.minix` que estava fazendo um sistema operacional livre para computadores 386, descrevendo o projeto como "just a hobby" (só um passatempo), sem a pretensão de ser grande e profissional. No pós-escrito, avisava que o código não era portável e dependia de recursos específicos do 386.
+
+A versão 0.01 foi publicada em 17 de setembro de 1991.
+
+## A decisão que mudou tudo: a GPL
+
+As primeiras versões ainda não eram software livre: tinham uma licença do próprio Torvalds, com restrições. Nas notas da versão 0.12, Torvalds propôs adotar a **GPL**, a licença do Projeto GNU, que passou a valer a partir de 1º de fevereiro de 1992. Com isso, qualquer pessoa poderia usar, estudar, modificar e redistribuir o código, desde que as versões derivadas continuassem livres.
+
+Décadas depois, Torvalds atribuiu à GPL boa parte do sucesso do Linux: a licença garantia que melhorias feitas por empresas e voluntários voltassem para o projeto.
+
+> **"O Linux é obsoleto".** No fim de janeiro de 1992, o próprio Tanenbaum criticou o projeto no mesmo grupo de discussão. Para ele, um núcleo monolítico, em que todo o sistema roda como um único programa, era uma escolha ultrapassada diante dos micronúcleos, e a dependência do 386 limitava o futuro do sistema. O debate entre os dois virou um clássico da história do software.
+
+## Kernel, não sistema completo
+
+O Linux é um **kernel**: o núcleo que gerencia processos, memória, arquivos e dispositivos. Sozinho, ele não forma um sistema utilizável. O que as pessoas instalam é uma **distribuição**, que reúne o kernel, as ferramentas do Projeto GNU, interfaces gráficas, aplicativos e um sistema para instalar e atualizar programas. O diagrama abaixo mostra como essas camadas se encaixam; a história das ferramentas está no verbete do [Projeto GNU](/evento/projeto-gnu).
+
+[[interativo camadas-gnu-linux]]
+
+As distribuições surgiram cedo: o **Slackware**, a mais antiga ainda em atividade, e o projeto **Debian** são de 1993. No Brasil, a [Conectiva](/evento/conectiva-linux), de Curitiba, traduziu o Slackware para o português e se tornou uma das distribuições mais relevantes do país.
+
+[[imagem 2]]
+
+## Um modelo de desenvolvimento
+
+O Linux também ficou conhecido pela forma como é feito. Milhares de pessoas e empresas contribuem pela internet, com mantenedores responsáveis por cada parte do código e Torvalds coordenando as versões. Em 2007, duas organizações que apoiavam o projeto se fundiram para formar a **Linux Foundation**.
+
+> **Curiosidade.** Torvalds anunciou em 1996 que o mascote do Linux seria um pinguim. O nome **Tux** foi sugerido depois por James Hughes.
+
+## Legado
+
+O kernel Linux está hoje em servidores, supercomputadores, roteadores e dispositivos embarcados. Também é a base do **Android**: em 2013, sistemas Android já respondiam por cerca de 75% do mercado de smartphones. Nem todo sistema com kernel Linux usa as ferramentas GNU, e o Android é o exemplo mais conhecido, o que reforça a importância de distinguir o kernel do sistema completo.
+
+## Linha do tempo
+
+:: 1987 | Tanenbaum lança o MINIX.
+:: 25/08/1991 | Torvalds anuncia o projeto em comp.os.minix.
+:: 17/09/1991 | Versão 0.01.
+:: 01/02/1992 | O Linux passa a ser distribuído sob a GPL.
+:: 1993 | Surgem o Slackware e o Debian.
+:: 1994 | Versão 1.0 do kernel.
+:: 2007 | Criação da Linux Foundation.' WHERE slug = 'linux';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('History of Linux', 'Wikipédia (en)', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/History_of_Linux', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'linux' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/History_of_Linux' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Linus Torvalds Gives GPL Credit for Linux''s Success (eWeek, 2016)', 'eWeek', 'Reportagem', 2016, 'https://www.eweek.com/enterprise-apps/linus-torvalds-gives-gpl-credit-for-linux-s-success/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'linux' AND f.origem = 'texto' AND f.url = 'https://www.eweek.com/enterprise-apps/linus-torvalds-gives-gpl-credit-for-linux-s-success/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The GNU Project (Richard Stallman)', 'GNU Project', 'Texto do autor', NULL, 'https://www.gnu.org/gnu/thegnuproject.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'linux' AND f.origem = 'texto' AND f.url = 'https://www.gnu.org/gnu/thegnuproject.html' GROUP BY e.id;
 
 -- note-g-de-ada-lovelace
 UPDATE evento SET texto = '## Contexto
@@ -338,6 +532,132 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'note-g-de-ada-lovelace' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/Analytical_engine' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Babbage''s Analytical Engine, 1834-1871 (Trial model)', 'Science Museum Group', 'Acervo de museu', NULL, 'https://collection.sciencemuseumgroup.org.uk/objects/co62245/', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'note-g-de-ada-lovelace' AND f.origem = 'texto' AND f.url = 'https://collection.sciencemuseumgroup.org.uk/objects/co62245/' GROUP BY e.id;
+
+-- pix
+UPDATE evento SET texto = '## Antes do Pix
+
+Até 2020, transferir dinheiro entre bancos no Brasil dependia de instrumentos como a TED e o DOC, com horários de funcionamento e tarifas, ou do boleto, que podia levar dias para ser compensado. A base técnica para movimentar dinheiro em tempo real entre instituições já existia desde 2002, quando o Banco Central pôs em funcionamento o [Sistema de Transferência de Reservas](/evento/sistema-de-pagamentos-brasileiro-e-o-str), mas ela atendia aos bancos, não diretamente às pessoas. Em 2018, o Banco Central já apresentava, no Relatório de Economia Bancária, o desenho de um sistema de pagamentos instantâneos para o país.
+
+## Uma infraestrutura pública, não um aplicativo
+
+O Pix não é um aplicativo nem um banco: é uma **infraestrutura** criada e operada pelo **Banco Central do Brasil**. As pessoas usam o Pix pelo aplicativo da sua própria instituição (banco, cooperativa ou instituição de pagamento), e todas essas instituições se conectam a dois sistemas centrais do Banco Central:
+
+- o **DICT** (Diretório de Identificadores de Contas Transacionais), que guarda as **chaves Pix** e as associa às contas;
+- o **SPI** (Sistema de Pagamentos Instantâneos), que **liquida** cada pagamento, transferindo o dinheiro entre as instituições.
+
+Em junho de 2020, o Banco Central instituiu oficialmente o SPI e a **Conta Pagamentos Instantâneos (Conta PI)**, uma conta que cada participante direto mantém no próprio BC. O cadastro das chaves começou em 5 de outubro, o sistema entrou em operação restrita em 3 de novembro, e o **funcionamento pleno começou em 16 de novembro de 2020**.
+
+## Como uma transação acontece
+
+Para quem usa, o Pix leva poucos segundos. Por trás, várias etapas de software trocam mensagens entre a instituição de quem paga, o Banco Central e a instituição de quem recebe. Siga o caminho de um pagamento:
+
+[[interativo fluxo-pix]]
+
+Dois detalhes técnicos explicam a confiança no sistema. A liquidação é **bruta e em tempo real** (LBTR): cada pagamento é processado e liquidado individualmente, assim que chega, e não pode ser desfeito pelo sistema. E o SPI funciona **24 horas por dia, 7 dias por semana**, sem janelas de fechamento, numa arquitetura de alta disponibilidade com redundância completa, conectada às instituições pela Rede do Sistema Financeiro Nacional (RSFN).
+
+> **Chave não é conta.** A chave Pix (CPF, CNPJ, e-mail, celular ou uma chave aleatória) é só um apelido. O DICT a traduz nos dados da conta, e por isso o pagador vê o nome do recebedor antes de confirmar.
+
+## Os números de uma adoção rápida
+
+Em 2025, o Pix registrou 79,8 bilhões de transações, que movimentaram R$ 35,36 trilhões. Em 2026, até outubro, já eram 76 bilhões de transações, 17,6% a mais que no mesmo período do ano anterior. Em 6 de novembro de 2026, o sistema bateu o recorde de **319,7 milhões de transações em um único dia**.
+
+Segundo o governo federal, em outubro de 2026 o Pix tinha 154 milhões de usuários pessoas físicas, o equivalente a 89% da população adulta, e 14 milhões de pessoas jurídicas ativas. O Banco Central atribui ao Pix um papel central na inclusão financeira: a parcela de adultos com conta bancária chegou a 96,4%.
+
+> **Atenção às fontes.** Os números do Pix mudam todos os meses e variam conforme o critério (usuários cadastrados ou ativos, por exemplo). Os valores acima são os divulgados em novembro de 2026; o Banco Central publica as estatísticas atualizadas mensalmente.
+
+## Por que o Pix está num museu do software
+
+O Pix mostra como o software se tornou infraestrutura de um país. Não há nele uma grande invenção de hardware: o que existe são sistemas, protocolos e regras que permitem a centenas de instituições diferentes trocar mensagens padronizadas com segurança, a qualquer hora. É também um caso brasileiro que chamou atenção internacional, e que se conecta a outras iniciativas do sistema financeiro, como o [Open Finance](/evento/open-banking-e-open-finance-no-brasil).
+
+## Linha do tempo
+
+:: 2002 | Entra em funcionamento o STR, liquidação em tempo real entre bancos.
+:: 2018 | O Banco Central apresenta o desenho do sistema de pagamentos instantâneos.
+:: 06/2020 | Instituídos o SPI e a Conta PI.
+:: 05/10/2020 | Começa o cadastro das chaves Pix.
+:: 16/11/2020 | Funcionamento pleno do Pix.
+:: 06/11/2026 | Recorde de 319,7 milhões de transações em um dia.' WHERE slug = 'pix';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Princípios para Infraestruturas do Mercado Financeiro: SPI', 'Banco Central do Brasil', 'Documento oficial', NULL, 'https://www.bcb.gov.br/content/estabilidadefinanceira/sistemapagamentosinstantaneos_docs/principios_infraestruturas_mercado_financeiro.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://www.bcb.gov.br/content/estabilidadefinanceira/sistemapagamentosinstantaneos_docs/principios_infraestruturas_mercado_financeiro.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Circular nº 3.985 (DICT, conta transacional e Conta PI)', 'Banco Central do Brasil', 'Norma', 2020, 'https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50921/Circ_3985_v3_L.pdf', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://normativos.bcb.gov.br/Lists/Normativos/Attachments/50921/Circ_3985_v3_L.pdf' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Banco Central publica regras e avança na implementação do Pix', 'Teletime', 'Reportagem', 2020, 'https://teletime.com.br/16/06/2020/banco-central-publica-regras-e-avanca-na-implementacao-do-pix/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://teletime.com.br/16/06/2020/banco-central-publica-regras-e-avanca-na-implementacao-do-pix/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Pix celebra 6 anos como motor de inclusão e eficiência financeira', 'Agência Gov', 'Notícia oficial', 2026, 'https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://agenciagov.ebc.com.br/noticias/202611/pix-celebra-6-anos-como-motor-de-inclusao-e-eficiencia-financeira-em-todo-o-brasil' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Pix bate recorde em 2025 e movimenta R$ 35,4 trilhões', 'Metrópoles', 'Reportagem', 2026, 'https://metropoles.com/brasil/pix-bate-recorde-em-2025-e-movimenta-r-354-trilhoes', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://metropoles.com/brasil/pix-bate-recorde-em-2025-e-movimenta-r-354-trilhoes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Pix completa 6 anos e supera 1 bilhão de chaves cadastradas', 'SBT News', 'Reportagem', 2026, 'https://sbtnews.sbt.com.br/noticia/economia/pix-completa-6-anos-e-supera-1-bilhao-de-chaves-cadastradas', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'pix' AND f.origem = 'texto' AND f.url = 'https://sbtnews.sbt.com.br/noticia/economia/pix-completa-6-anos-e-supera-1-bilhao-de-chaves-cadastradas' GROUP BY e.id;
+
+-- projeto-gnu
+UPDATE evento SET texto = '## Contexto: o fim de uma comunidade
+
+Em 1971, Richard Stallman começou a trabalhar no Laboratório de Inteligência Artificial do MIT, onde havia uma longa tradição de compartilhar programas: quem melhorava um software repassava as mudanças aos colegas. No início dos anos 1980, essa cultura se desfez. Em 1981, a empresa Symbolics contratou a maior parte dos programadores do laboratório, e em 1982 o MIT trocou seu sistema operacional próprio por um sistema comercial, cujo código não podia ser estudado nem compartilhado.
+
+[[imagem 1]]
+
+Stallman costuma contar um episódio que resume a mudança: ao tentar corrigir um problema de uma impressora do laboratório, teve negado o acesso ao código-fonte do programa que a controlava. Para ele, a questão deixava de ser técnica e passava a ser ética: quem usa um programa deveria poder entendê-lo e adaptá-lo.
+
+## O anúncio de 27 de setembro de 1983
+
+Nessa data, Stallman anunciou o **GNU**, nome recursivo que significa "GNU''s Not Unix" ("GNU não é Unix"). A proposta era construir um sistema operacional completo e compatível com o [Unix](/evento/unix), a ser distribuído livremente a qualquer pessoa. O anúncio listava as primeiras peças: um núcleo (kernel), um editor de texto, um interpretador de comandos (shell), um compilador de C, um ligador e um montador.
+
+A compatibilidade com o Unix era estratégica: permitia que usuários e programas migrassem aos poucos. Em janeiro de 1984, Stallman deixou o MIT para trabalhar no projeto em tempo integral.
+
+## Livre como em liberdade, não como em grátis
+
+O projeto deu nome a uma ideia: **software livre**. Em inglês, *free* significa tanto "livre" quanto "grátis", e o GNU sempre insistiu no primeiro sentido. Pela definição da Free Software Foundation, um programa é livre quando quem o usa tem quatro liberdades essenciais:
+
+- **Liberdade 0:** executar o programa como quiser, para qualquer propósito;
+- **Liberdade 1:** estudar como o programa funciona e modificá-lo, o que exige acesso ao código-fonte;
+- **Liberdade 2:** redistribuir cópias para ajudar outras pessoas;
+- **Liberdade 3:** distribuir versões modificadas.
+
+> **Por que começa no zero?** A lista tinha três liberdades no início. A de executar o programa foi acrescentada depois, mas considerada tão fundamental que ficou em primeiro lugar, como "liberdade 0", uma piada com a contagem que começa em zero na programação.
+
+Software livre pode ser vendido: a definição trata da liberdade de quem recebe o programa, não do preço.
+
+## A GPL e o copyleft
+
+Para garantir que essas liberdades não se perdessem quando alguém modificasse um programa, o projeto criou o **copyleft**: o autor usa o direito autoral para exigir que versões derivadas continuem livres. A **GNU General Public License (GPL)**, publicada em fevereiro de 1989, generalizou esse mecanismo para qualquer projeto. A versão 2 saiu em 1991 e a 3, em 2007.
+
+## Ferramentas que viraram infraestrutura
+
+Ao longo dos anos 1980, o projeto produziu peças que se tornaram onipresentes. O **GNU Emacs** começou a ser escrito em setembro de 1984 e ficou utilizável no início de 1985, mesmo ano em que Stallman fundou a **Free Software Foundation (FSF)**. Vieram depois o compilador que se tornaria o **GCC**, a biblioteca C (**glibc**), desenvolvida por Roland McGrath, e o shell **bash**, de Brian Fox.
+
+## A peça que faltava: o kernel
+
+Por volta de 1990, o sistema GNU estava quase completo, exceto pelo núcleo. O kernel do projeto, o **GNU Hurd**, atrasou, em parte porque dependia da liberação de outro software, o micronúcleo Mach. A lacuna foi preenchida por fora: em 1991, o estudante finlandês Linus Torvalds criou o [Linux](/evento/linux), que em 1992 passou a ser software livre. Combinado com as ferramentas GNU, formou um sistema operacional completo e livre.
+
+[[interativo camadas-gnu-linux]]
+
+## GNU/Linux ou Linux?
+
+Stallman pede que o sistema completo seja chamado de **GNU/Linux**, para reconhecer que boa parte dele vem do Projeto GNU, e desaconselha chamá-lo apenas de "Linux". Na prática, o nome curto se popularizou. Para entender a história, vale separar três coisas: o **Projeto GNU** (ferramentas, bibliotecas e a filosofia do software livre), o **kernel Linux** (o núcleo) e as **distribuições** (pacotes prontos para instalar, que reúnem os dois e muitos outros programas).
+
+## Legado
+
+O GNU mostrou que era possível construir software de grande porte de forma colaborativa e aberta, e a GPL se tornou uma das licenças mais usadas do mundo. No Brasil, a [Conectiva](/evento/conectiva-linux), fundada em Curitiba, levou distribuições GNU/Linux em português a empresas e usuários a partir dos anos 1990.
+
+## Linha do tempo
+
+:: 1971 | Stallman entra no Laboratório de IA do MIT.
+:: 27/09/1983 | Anúncio do Projeto GNU.
+:: 01/1984 | Stallman deixa o MIT e começa a escrever o GNU.
+:: 1985 | GNU Emacs utilizável; fundação da FSF.
+:: 02/1989 | Primeira versão da GPL.
+:: 1992 | Com o kernel Linux livre, surge um sistema GNU/Linux completo.' WHERE slug = 'projeto-gnu';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('The GNU Project (Richard Stallman)', 'GNU Project', 'Texto do autor', NULL, 'https://www.gnu.org/gnu/thegnuproject.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'projeto-gnu' AND f.origem = 'texto' AND f.url = 'https://www.gnu.org/gnu/thegnuproject.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Initial Announcement (27/09/1983)', 'GNU Project', 'Documento original', 1983, 'https://www.gnu.org/gnu/initial-announcement.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'projeto-gnu' AND f.origem = 'texto' AND f.url = 'https://www.gnu.org/gnu/initial-announcement.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('What is Free Software?', 'GNU Project / Free Software Foundation', 'Documento oficial', NULL, 'https://www.gnu.org/philosophy/free-sw.html', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'projeto-gnu' AND f.origem = 'texto' AND f.url = 'https://www.gnu.org/philosophy/free-sw.html' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('GNU General Public License, version 1', 'Free Software Foundation', 'Documento original', 1989, 'https://www.gnu.org/licenses/gpl-1.0', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'projeto-gnu' AND f.origem = 'texto' AND f.url = 'https://www.gnu.org/licenses/gpl-1.0' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Free software', 'Encyclopaedia Britannica', 'Enciclopédia', NULL, 'https://www.britannica.com/science/free-software', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'projeto-gnu' AND f.origem = 'texto' AND f.url = 'https://www.britannica.com/science/free-software' GROUP BY e.id;
 
 -- turing-on-computable-numbers
 UPDATE evento SET texto = '## Uma pergunta sobre os limites da matemática
@@ -426,7 +746,7 @@ Em 1973, o núcleo do sistema foi reescrito em **C**, linguagem que Ritchie dese
 
 ## Legado
 
-O Unix deu origem a uma família inteira de sistemas. No Brasil, nos anos 1980, surgiram sistemas compatíveis desenvolvidos no país, como o PLURIX, do NCE/UFRJ, e o SOX, da Cobra. O Linux, criado em 1991, também segue o modelo do Unix.
+O Unix deu origem a uma família inteira de sistemas. No Brasil, nos anos 1980, surgiram sistemas compatíveis desenvolvidos no país, como o PLURIX, do NCE/UFRJ, e o SOX, da Cobra. O [Linux](/evento/linux), criado em 1991, também segue o modelo do Unix.
 
 ## Linha do tempo
 
@@ -530,10 +850,15 @@ INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, font
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Two_women_operating_ENIAC.gif?width=1200', 'Betty Jennings (à esquerda) e Frances Bilas no painel de controle do ENIAC: o programa era montado em cabos e chaves.', 'Duas mulheres diante de painéis com chaves e cabos do ENIAC', 'U.S. Army Photo', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC.gif', 1, FALSE, id FROM evento WHERE slug = 'first-draft-of-a-report-on-the-edvac';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Edvac.jpg?width=1200', 'O EDVAC instalado no Ballistic Research Laboratory: o programa passava a ficar na memória, junto com os dados.', 'Armários de um computador antigo enfileirados numa sala, com um operador', 'U.S. Army Photo', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Edvac.jpg', 2, FALSE, id FROM evento WHERE slug = 'first-draft-of-a-report-on-the-edvac';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/FortranCardPROJ039.agr.jpg?width=1400', 'Cartão perfurado com uma linha de um programa FORTRAN: cada linha do programa ocupava um cartão.', 'Cartão retangular com texto impresso no topo e colunas de furos retangulares', 'Arnold Reinhold (Wikimedia Commons)', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:FortranCardPROJ039.agr.jpg', 1, FALSE, id FROM evento WHERE slug = 'fortran';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/James_Gosling_2008.jpg?width=900', 'James Gosling, que liderou a criação do Java na Sun Microsystems, em 2008.', 'Retrato de um homem de barba e óculos sorrindo', 'Peter Campbell (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:James_Gosling_2008.jpg', 1, FALSE, id FROM evento WHERE slug = 'java';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Transformer,_full_architecture.png?width=1000', 'Diagrama da arquitetura Transformer, com codificador e decodificador formados por camadas de atenção. É a base dos modelos GPT.', 'Diagrama de blocos coloridos empilhados, ligados por setas, mostrando codificador e decodificador', 'dvgodoy (Wikimedia Commons), CC BY 4.0', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png', 1, FALSE, id FROM evento WHERE slug = 'lancamento-do-chatgpt';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pdp-11-40.jpg?width=1000', 'Um PDP-11/40 exposto em Viena. Foi na família PDP-11 que o C nasceu e que o Unix foi reescrito em C, em 1973.', 'Gabinete alto de minicomputador com painéis, unidades de disco e chaves', 'Stefan Kögl (Wikimedia Commons)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pdp-11-40.jpg', 1, FALSE, id FROM evento WHERE slug = 'linguagem-c';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/LinuxCon_Europe_Linus_Torvalds_03.jpg?width=900', 'Linus Torvalds, criador do kernel Linux, na LinuxCon Europe de 2014, em Düsseldorf.', 'Homem de óculos falando em um palco', 'Krd (Wikimedia Commons)', 'Licença não confirmada. Uso acadêmico provisório', 'https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03.jpg', 1, TRUE, id FROM evento WHERE slug = 'linux';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Tux.svg?width=500', 'Tux, o pinguim desenhado por Larry Ewing em 1996 e adotado como mascote do Linux.', 'Desenho de um pinguim sentado, preto e branco com bico e pés amarelos', 'lewing@isc.tamu.edu e The GIMP', 'Uso livre com atribuição (permissão de Larry Ewing)', 'https://commons.wikimedia.org/wiki/File:Tux.svg', 2, FALSE, id FROM evento WHERE slug = 'linux';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Diagram_for_the_computation_of_Bernoulli_numbers.jpg?width=1400', 'A tabela da Nota G: cada linha é uma operação da Máquina Analítica, com as variáveis usadas e o resultado.', 'Tabela impressa em colunas com números de operação, variáveis e fórmulas', 'Ada Lovelace, em Sketch of the Analytical Engine (1843)', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg', 1, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg?width=900', 'Ada Lovelace em aquarela atribuída a Alfred Edward Chalon, por volta de 1840.', 'Retrato em aquarela de uma jovem com vestido de noite e leque', 'Alfred Edward Chalon (atribuído) / Science Museum Group', 'Domínio público (reprodução de obra bidimensional)', 'https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg', 2, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg?width=1200', 'Modelo experimental de uma parte da Máquina Analítica, em construção quando Babbage morreu, em 1871 (Science Museum, Londres).', 'Mecanismo de metal com colunas de engrenagens sobre uma base', 'Science Museum London / Science and Society Picture Library', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg', 3, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg?width=900', 'Richard Stallman, fundador do Projeto GNU e da Free Software Foundation, em palestra em Saint-Étienne (França), em 2008.', 'Homem de cabelos e barba longos falando ao microfone', 'NicoBZH (Wikimedia Commons), CC BY-SA 2.0', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg', 1, FALSE, id FROM evento WHERE slug = 'projeto-gnu';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_Aged_16.jpg?width=900', 'Alan Turing aos 16 anos, cerca de oito anos antes de escrever On Computable Numbers.', 'Retrato em preto e branco de um adolescente de terno e gravata', 'Possivelmente Arthur Reginald Chaffin (Wikimedia Commons)', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg', 1, FALSE, id FROM evento WHERE slug = 'turing-on-computable-numbers';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ken_n_dennis.jpg?width=900', 'Ken Thompson (à esquerda) e Dennis Ritchie, os principais criadores do Unix.', 'Dois homens lado a lado, um de barba e óculos', 'Autor desconhecido, via The Jargon File', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Ken_n_dennis.jpg', 1, FALSE, id FROM evento WHERE slug = 'unix';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pdp-7-oslo-2004.jpeg?width=1200', 'Um PDP-7, minicomputador da DEC lançado em 1964, em restauração em Oslo. Foi numa máquina deste modelo que o Unix nasceu.', 'Armários metálicos de um minicomputador com painel de luzes e chaves', 'Matias Fjeld (Wikimedia Commons)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pdp-7-oslo-2004.jpeg', 2, FALSE, id FROM evento WHERE slug = 'unix';

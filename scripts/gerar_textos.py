@@ -19,6 +19,11 @@ V3 = RAIZ / "api/src/main/resources/db/migration/V3__conteudo_inicial.sql"
 SAIDA = RAIZ / "api/src/main/resources/db/migration/R__textos_e_midias.sql"
 SEP = " || "
 ACESSO = "2026-11-27"
+# Componentes registrados em app/src/app/shared/texto-rico.ts (@switch do bloco "interativo").
+INTERATIVOS = {"maquina-turing", "programa-armazenado", "camadas-gnu-linux", "jvm", "fluxo-pix", "fluxo-llm"}
+# Tamanho maximo das colunas (V1 e V4): o gerador falha antes de o Flyway falhar.
+LIMITES_MIDIA = {"legenda": 500, "alt": 500, "credito": 300, "licenca": 200, "url": 1000, "origem": 1000}
+LIMITES_FONTE = (("titulo", 500), ("autores", 500), ("tipo", 60), ("ano", 4), ("url", 1000))
 
 
 def sql(v):
@@ -53,6 +58,9 @@ def ler_midias(slugs):
             sys.exit(f"midias.txt:{n}: texto alternativo obrigatorio")
         if not url.startswith("https://") or not origem.startswith("https://"):
             sys.exit(f"midias.txt:{n}: url da imagem e pagina de origem devem ser https")
+        for campo, maximo in LIMITES_MIDIA.items():
+            if len(locals()[campo]) > maximo:
+                sys.exit(f"midias.txt:{n}: {campo} passa de {maximo} caracteres")
         midias.setdefault(slug, []).append(
             dict(ordem=int(ordem), url=url, legenda=legenda, alt=alt, credito=credito,
                  licenca=licenca, origem=origem, provisoria=provisoria.lower().startswith("s")))
@@ -72,6 +80,13 @@ def ler_texto(caminho):
             campos = [c.strip() for c in re.split(r"\s*\|\|\s*", linha.strip())]
             if len(campos) != 5:
                 sys.exit(f"{caminho.name}: fonte com {len(campos)} campos (esperados 5): {linha}")
+            for (nome, maximo), valor in zip(LIMITES_FONTE, campos):
+                if len(valor) > maximo:
+                    sys.exit(f"{caminho.name}: fonte com {nome} acima de {maximo} caracteres: {linha}")
+            if campos[3] and not campos[3].isdigit():
+                sys.exit(f"{caminho.name}: ano da fonte deve ser numerico: {linha}")
+            if not campos[4].startswith("https://"):
+                sys.exit(f"{caminho.name}: url da fonte deve ser https: {linha}")
             fontes.append(campos)
     return secoes["texto"], fontes
 
@@ -94,6 +109,8 @@ def main():
         if slug not in slugs:
             sys.exit(f"{arq.name}: verbete inexistente '{slug}'")
         texto, fontes = ler_texto(arq)
+        if len(texto) > 20000:
+            sys.exit(f"{arq.name}: texto com {len(texto)} caracteres (a coluna evento.texto aceita 20000)")
         n_imgs = len(midias.get(slug, []))
         for ref in re.findall(r"\[\[imagem (\d+)\]\]", texto):
             if not 1 <= int(ref) <= n_imgs:
@@ -101,6 +118,12 @@ def main():
         for ref in re.findall(r"\]\(/evento/([a-z0-9-]+)\)", texto):
             if ref not in slugs:
                 sys.exit(f"{arq.name}: link para verbete inexistente '/evento/{ref}'")
+        for ref in re.findall(r"^\[\[interativo ([a-z0-9-]+)\]\]$", texto, flags=re.M):
+            if ref not in INTERATIVOS:
+                sys.exit(f"{arq.name}: interativo desconhecido '{ref}' (registre-o em texto-rico.ts e em INTERATIVOS)")
+        for ref in re.findall(r"\]\((https?://[^)\s]+)\)", texto):
+            if not ref.startswith("https://"):
+                sys.exit(f"{arq.name}: link externo deve ser https: {ref}")
         total_textos += 1
         saida.append(f"-- {slug}")
         saida.append(f"UPDATE evento SET texto = {sql(texto)} WHERE slug = {sql(slug)};")

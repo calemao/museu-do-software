@@ -45,7 +45,7 @@ Em 1978, Brian Kernighan e Dennis Ritchie publicaram *The C Programming Language
 
 ## Legado
 
-O C e a família de linguagens que ele inspirou, como C++ e Java, estão entre as mais usadas da história. Sistemas operacionais, compiladores, bancos de dados e boa parte da infraestrutura de software foram escritos em C, e sua sintaxe, com chaves, ponto e vírgula e `for`, tornou-se familiar para várias gerações de programadores.
+O C e a família de linguagens que ele inspirou, como C++ e [Java](/evento/java), estão entre as mais usadas da história. Sistemas operacionais, compiladores, bancos de dados e boa parte da infraestrutura de software foram escritos em C, e sua sintaxe, com chaves, ponto e vírgula e `for`, tornou-se familiar para várias gerações de programadores.
 
 ## Linha do tempo
 

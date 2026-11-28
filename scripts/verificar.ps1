@@ -65,7 +65,7 @@ if ($Alvo -eq 'api') {
 } elseif ($Alvo -eq 'app') {
     Push-Location $projeto
     Registrar "== npm test"
-    $codigo = Executar 'npm' @('test', '--', '--watchAll=false')
+    $codigo = Executar 'npm' @('test', '--', '--watch=false')
     Pop-Location
 } else {
     Registrar "Alvo desconhecido: $Alvo"; exit 1

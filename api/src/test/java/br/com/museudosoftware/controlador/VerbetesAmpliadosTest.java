@@ -1,0 +1,154 @@
+package br.com.museudosoftware.controlador;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.hamcrest.Matchers.containsString;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.hasSize;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.util.List;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+
+/**
+ * Confere os verbetes ampliados carregados pela migracao repetivel R__textos_e_midias.sql:
+ * textos, imagens com credito, fontes extras, links internos e blocos interativos.
+ */
+@SpringBootTest
+@AutoConfigureMockMvc
+@TestPropertySource(properties = "spring.datasource.url=jdbc:h2:mem:teste-verbetes;MODE=PostgreSQL;DB_CLOSE_DELAY=-1")
+class VerbetesAmpliadosTest {
+
+    private static final Pattern LINK_INTERNO = Pattern.compile("\\]\\(/evento/([a-z0-9-]+)\\)");
+    private static final Pattern IMAGEM = Pattern.compile("\\[\\[imagem (\\d+)\\]\\]");
+    private static final Pattern INTERATIVO = Pattern.compile("\\[\\[interativo ([a-z0-9-]+)\\]\\]");
+    /** Os mesmos nomes registrados em app/src/app/shared/texto-rico.ts. */
+    private static final Set<String> INTERATIVOS = Set.of(
+            "maquina-turing", "programa-armazenado", "camadas-gnu-linux", "jvm", "fluxo-pix", "fluxo-llm");
+
+    @Autowired
+    private MockMvc mvc;
+
+    @Autowired
+    private JdbcTemplate jdbc;
+
+    @Autowired
+    private ObjectMapper json;
+
+    private JsonNode evento(String slug) throws Exception {
+        String corpo = mvc.perform(get("/api/eventos/" + slug))
+                .andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString(java.nio.charset.StandardCharsets.UTF_8);
+        return json.readTree(corpo);
+    }
+
+    @Test
+    void quinzeVerbetesTemTextoAmpliado() {
+        Integer comTexto = jdbc.queryForObject("SELECT COUNT(*) FROM evento WHERE texto IS NOT NULL", Integer.class);
+        assertThat(comTexto).isEqualTo(15);
+    }
+
+    @Test
+    void lotesBeCTemTextoFontesEImagensEsperadas() throws Exception {
+        record Esperado(String slug, String trecho, int imagens) { }
+        List<Esperado> esperados = List.of(
+                new Esperado("projeto-gnu", "[[interativo camadas-gnu-linux]]", 1),
+                new Esperado("linux", "Kernel, não sistema completo", 2),
+                new Esperado("java", "[[interativo jvm]]", 1),
+                new Esperado("pix", "[[interativo fluxo-pix]]", 0),
+                new Esperado("lancamento-do-chatgpt", "[[interativo fluxo-llm]]", 1));
+        for (Esperado e : esperados) {
+            JsonNode no = evento(e.slug());
+            assertThat(no.path("texto").asText()).as(e.slug()).contains(e.trecho());
+            assertThat(no.path("midias").size()).as(e.slug() + " imagens").isEqualTo(e.imagens());
+            assertThat(no.path("fontes").size()).as(e.slug() + " fontes").isGreaterThanOrEqualTo(4);
+            for (JsonNode m : no.path("midias")) {
+                assertThat(m.path("credito").asText()).as(e.slug() + " credito").isNotBlank();
+                assertThat(m.path("licenca").asText()).as(e.slug() + " licenca").isNotBlank();
+                assertThat(m.path("fonteUrl").asText()).as(e.slug() + " origem").startsWith("https://");
+                assertThat(m.path("textoAlternativo").asText()).as(e.slug() + " alt").isNotBlank();
+            }
+        }
+    }
+
+    @Test
+    void textosDistinguemConceitosQueCostumamSerConfundidos() throws Exception {
+        assertThat(evento("projeto-gnu").path("texto").asText()).contains("kernel").contains("GPL");
+        assertThat(evento("linux").path("texto").asText()).contains("**kernel**").contains("**distribuição**");
+        assertThat(evento("pix").path("texto").asText()).contains("**infraestrutura**").contains("Banco Central");
+        assertThat(evento("lancamento-do-chatgpt").path("texto").asText())
+                .contains("o ChatGPT não é \"a IA\"").contains("**produto de software**");
+    }
+
+    @Test
+    void imagemProvisoriaFicaMarcadaEComSituacaoNaLicenca() throws Exception {
+        JsonNode linux = evento("linux");
+        assertThat(linux.path("midias").get(0).path("provisoria").asBoolean()).isTrue();
+        assertThat(linux.path("midias").get(1).path("provisoria").asBoolean()).isFalse();
+        List<String> licencas = jdbc.queryForList("SELECT licenca FROM midia WHERE provisoria = TRUE", String.class);
+        assertThat(licencas).hasSize(3).allSatisfy(l -> assertThat(l).containsIgnoringCase("provisório"));
+    }
+
+    @Test
+    void linksImagensEInterativosDosTextosApontamParaAlgoQueExiste() throws Exception {
+        List<String> slugs = jdbc.queryForList("SELECT slug FROM evento WHERE texto IS NOT NULL", String.class);
+        for (String slug : slugs) {
+            JsonNode no = evento(slug);
+            String texto = no.path("texto").asText();
+            Matcher link = LINK_INTERNO.matcher(texto);
+            while (link.find()) {
+                mvc.perform(get("/api/eventos/" + link.group(1))).andExpect(status().isOk());
+            }
+            Matcher imagem = IMAGEM.matcher(texto);
+            while (imagem.find()) {
+                assertThat(Integer.parseInt(imagem.group(1))).as(slug + " " + imagem.group())
+                        .isBetween(1, no.path("midias").size());
+            }
+            Matcher interativo = INTERATIVO.matcher(texto);
+            while (interativo.find()) {
+                assertThat(INTERATIVOS).as(slug).contains(interativo.group(1));
+            }
+        }
+    }
+
+    @Test
+    void imagensSaemNaOrdemDaPlanilha() throws Exception {
+        JsonNode midias = evento("linux").path("midias");
+        assertThat(midias.get(0).path("legenda").asText()).contains("Torvalds");
+        assertThat(midias.get(1).path("legenda").asText()).contains("Tux");
+    }
+
+    @Test
+    void buscaEncontraOsNovosVerbetesPeloTituloEPeloTextoAmpliado() throws Exception {
+        mvc.perform(get("/api/busca").param("q", "pix"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.eventos[*].slug", hasItem("pix")));
+        // "bytecode" so aparece no texto ampliado do Java, nao no titulo nem no resumo
+        mvc.perform(get("/api/busca").param("q", "bytecode"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.eventos[*].slug", hasItem("java")));
+        // marcacoes como [[imagem 1]] nao contam como conteudo
+        mvc.perform(get("/api/busca").param("q", "interativo"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.eventos", hasSize(0)));
+    }
+
+    @Test
+    void verbeteDoPixNaoTemImagemMasTemFontesOficiais() throws Exception {
+        mvc.perform(get("/api/eventos/pix"))
+                .andExpect(jsonPath("$.midias", hasSize(0)))
+                .andExpect(jsonPath("$.fontes[*].url", hasItem(containsString("bcb.gov.br"))));
+    }
+}

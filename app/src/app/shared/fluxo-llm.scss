@@ -1,0 +1,96 @@
+.texto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+  font-family: var(--fonte-codigo);
+  font-size: 0.9rem;
+}
+
+.token {
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 0.35rem;
+
+  &.gerado {
+    border-color: var(--cor-periodo, var(--cor-acento));
+    background: color-mix(in srgb, var(--cor-periodo, var(--cor-acento)) 12%, transparent);
+  }
+}
+
+.cursor {
+  color: var(--cor-acento);
+  animation: piscar 1s steps(2) infinite;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0;
+  }
+}
+
+.candidatos {
+  margin: 1rem 0 0;
+
+  figcaption {
+    font-size: 0.8rem;
+    color: var(--cor-suave);
+    margin-bottom: 0.4rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 7rem 1fr 3rem;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+
+    &.escolhido code {
+      color: var(--cor-acento);
+      font-weight: 700;
+    }
+  }
+}
+
+.barra {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--cor-superficie-2);
+  overflow: hidden;
+
+  span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--cor-periodo, var(--cor-acento));
+    transition: width 0.4s ease;
+  }
+}
+
+.pct {
+  text-align: right;
+  font-family: var(--fonte-codigo);
+  color: var(--cor-suave);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+
+  .barra span {
+    transition: none;
+  }
+}
