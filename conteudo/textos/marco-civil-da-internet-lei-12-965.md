@@ -13,6 +13,8 @@ No fim dos anos 2000, o Brasil discutia projetos de lei que tratavam a internet 
 
 O texto foi construído em um processo aberto, com consultas públicas pela internet, nas quais qualquer pessoa podia comentar cada artigo. Depois, tramitou no Congresso entre 2011 e 2014. A **Lei nº 12.965** foi sancionada em **23 de abril de 2014**, durante o NETmundial, encontro internacional sobre governança da internet realizado em São Paulo, e entrou em vigor 60 dias depois de publicada.
 
+[[imagem 1]]
+
 ## O que a lei garante
 
 [[interativo marco-civil]]
@@ -24,6 +26,8 @@ Entre seus pontos centrais:
 - **liberdade de expressão**: em regra, um provedor de aplicações só pode ser responsabilizado por conteúdo de terceiros se descumprir uma ordem judicial para removê-lo (art. 19).
 
 > **O artigo 19 no Supremo.** Em 26 de junho de 2025, o Supremo Tribunal Federal declarou o artigo 19 parcialmente inconstitucional, por 8 votos a 3. Para crimes e atos ilícitos em geral, as plataformas passaram a poder ser responsabilizadas a partir de notificação, sem ordem judicial prévia; para crimes contra a honra e serviços como mensagens privadas e e-mail, continua valendo a regra original. Em junho de 2026, a Corte concluiu o julgamento dos recursos e definiu que a nova interpretação vale para fatos posteriores à decisão de 2025, até que o Congresso atualize a lei.
+
+[[imagem 2]]
 
 ## Legado
 

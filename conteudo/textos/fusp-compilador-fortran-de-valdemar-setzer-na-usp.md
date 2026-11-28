@@ -7,6 +7,8 @@ Nos anos 1960, a computação no Brasil se aprendia na prática, dentro dos cent
 
 Em 1967, Setzer defendeu na Escola Politécnica da USP a tese **"FUSP: um compilador para FORTRAN com programa-objeto codificado"**. O relato histórico escrito por professores que viveram aquele período afirma que ela foi **provavelmente a primeira tese de doutorado sobre um tema de computação no Brasil**. Os próprios autores usam o "provavelmente": não há levantamento que confirme isso de forma definitiva.
 
+[[imagem 1]]
+
 ## O que faz um compilador
 
 O [FORTRAN](/evento/fortran) permitia escrever fórmulas matemáticas quase como no papel. Para o computador executar o programa, um **compilador** precisa traduzir esse texto para as instruções da máquina, o chamado **programa-objeto**.
@@ -16,6 +18,8 @@ O [FORTRAN](/evento/fortran) permitia escrever fórmulas matemáticas quase como
 O título da tese indica a escolha de Setzer: em vez de gerar diretamente as instruções do processador, o FUSP produzia um programa-objeto **codificado**, uma representação intermediária que era então executada. A tese não está digitalizada nas fontes consultadas, por isso não é possível detalhar aqui o funcionamento interno do compilador.
 
 > **O que se sabe com segurança.** O título, o ano (1967), o autor e a instituição. A afirmação de pioneirismo vem de um relato de colegas e é apresentada por eles com cautela.
+
+[[imagem 2]]
 
 ## Contexto e legado
 

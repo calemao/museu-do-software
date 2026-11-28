@@ -16,6 +16,8 @@ A resposta, apresentada em **2019**, foi o **TL++** (também escrito **TLPP**, d
 
 > **Quando, exatamente?** Em fevereiro de 2019, o fórum técnico da TOTVS já discutia regras de análise de código para fontes `.tlpp`, e em agosto do mesmo ano parceiros divulgavam o anúncio da nova linguagem. O mês do lançamento oficial não foi confirmado em fonte da própria TOTVS, por isso o museu exibe apenas o ano.
 
+[[imagem 1]]
+
 ## ADVPL e TL++ não são a mesma coisa
 
 É comum ver as duas tratadas como nomes diferentes da mesma linguagem. Não são. O TL++ aceita o estilo do ADVPL, mas acrescenta regras e recursos que o ADVPL não tem, e cada fonte declara a que linguagem pertence pela extensão do arquivo:
@@ -64,6 +66,8 @@ Com o servidor de aplicação de codinome **Harpia** (versão 20.3, associado ao
 ## O TL++ hoje
 
 O TL++ é a base das partes mais novas do ecossistema TOTVS. A nova interface do [Protheus](/evento/do-siga-advanced-ao-erp-protheus), anunciada em 2020, tem *front-end* em Angular com a biblioteca PO UI e *back-end* REST que aceita tanto as APIs tradicionais em ADVPL quanto as novas em TL++.
+
+[[imagem 2]]
 
 ## Por que está no museu
 

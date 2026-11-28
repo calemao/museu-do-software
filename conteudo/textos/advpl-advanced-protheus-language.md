@@ -46,6 +46,8 @@ user function substr1()
 return
 ```
 
+[[imagem 1]]
+
 ## Compilar e executar no servidor
 
 No ADVPL, o compilador e o interpretador são o próprio **TOTVS Application Server**, segundo o TDN. Cada arquivo-fonte compilado vira um **APO** (*Advanced Protheus Object*), guardado no **repositório de objetos (RPO)** e carregado pelo servidor quando é chamado. Não há a etapa de ligação (*linkedição*) que, em C, junta o código compilado num executável.

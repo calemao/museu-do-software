@@ -18,6 +18,8 @@ Uma loja virtual reunia, em um site, o que antes estava espalhado entre catálog
 
 No fim dos anos 1990, os investidores Antonio Bonchristiano, Marcelo Ballona e Flávio Jansen, com apoio do fundo GP Investimentos, criaram a TBL, que comprou a Booknet. Ela serviu de base para o **Submarino.com**, lançado em **novembro de 1999**. Meses depois veio o estouro da bolha das empresas de internet, mas o Submarino sobreviveu e se tornou uma das principais marcas do comércio eletrônico brasileiro. Em 2006, Submarino, Americanas.com e Shoptime se uniram na B2W.
 
+[[imagem 1]]
+
 ## Por que importa
 
 A Booknet abriu um caminho que mudaria o varejo brasileiro. O comércio eletrônico depende de software em todas as etapas: vitrine, busca, carrinho, pagamento, estoque e entrega. Mais tarde, meios de pagamento digitais como o [Pix](/evento/pix) se tornariam parte essencial dessa cadeia.

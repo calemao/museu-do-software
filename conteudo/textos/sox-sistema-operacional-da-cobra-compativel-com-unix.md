@@ -8,6 +8,8 @@ SOX (sistema operacional) || Wikipédia || Enciclopédia || || https://pt.wikipe
 
 Em meados dos anos 1980, a Cobra projetava uma nova linha de computadores, a **linha X**, e precisava de um sistema operacional para ela. O mercado mundial convergia para o [Unix](/evento/unix), mas licenciar o sistema da AT&T esbarrava nas regras da [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica) e no discurso de autonomia tecnológica da época. A empresa decidiu criar um sistema próprio, compatível com o UNIX: o **SOX**.
 
+[[imagem 1]]
+
 ## Como foi feito
 
 O SOX foi desenvolvido sob a liderança de **Ivan da Costa Marques**, que assumiu a presidência da Cobra em 1986. Em vez de partir do código da AT&T, a equipe usou como referência a **SVID** (*System V Interface Definition*), a especificação pública de como o UNIX System V deveria se comportar. Segundo o artigo de 2026 sobre os sistemas brasileiros:

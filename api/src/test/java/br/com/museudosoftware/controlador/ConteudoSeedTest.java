@@ -47,8 +47,10 @@ class ConteudoSeedTest {
                 .andExpect(jsonPath("$.midias[0].licenca").value("Domínio público"))
                 .andExpect(jsonPath("$.midias[0].provisoria").value(false))
                 .andExpect(jsonPath("$.fontes[*].url", hasItem("https://twobithistory.org/2018/08/18/ada-lovelace-note-g.html")));
+        // a foto sem credito do gov.br foi trocada pela da Comunicacao Poli/USP (politica de uso do Jornal da USP)
         mvc.perform(get("/api/eventos/patinho-feio"))
-                .andExpect(jsonPath("$.midias[0].provisoria").value(true));
+                .andExpect(jsonPath("$.midias[0].provisoria").value(false))
+                .andExpect(jsonPath("$.midias[0].credito").value(org.hamcrest.Matchers.containsString("Poli/USP")));
         // imagens do Wikimedia Commons apontam para o arquivo ou miniatura direta, nunca para Special:FilePath
         mvc.perform(get("/api/eventos/urna-eletronica-brasileira"))
                 .andExpect(jsonPath("$.midias", hasSize(2)))

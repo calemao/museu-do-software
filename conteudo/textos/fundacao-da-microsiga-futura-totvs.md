@@ -6,7 +6,12 @@ Garoto do programa || IstoÉ Dinheiro || Reportagem || 2000 || https://istoedinh
 Microsiga e Logocenter confirmam fusão de R$ 380 milhões || Baguete || Reportagem || 2005 || https://baguete.com.br/noticias/microsiga-e-logocenter-confirmam-fusao-de-r380-milhoes
 Como a TOTVS tem transformado o ambiente de trabalho || Forbes Brasil || Reportagem || 2016 || https://forbes.com.br/negocios/2016/11/como-a-totvs-tem-transformado-o-ambiente-de-trabalho/
 Conselho de administração || TOTVS Relações com Investidores || Página institucional || || https://ri.totvs.com/en/corporate-governance/board-of-directors
-Entrevista com Ernesto Haberkorn, fundador da SIGA || Startupi || Reportagem || || https://startupi.com.br/?p=208158
+Entrevista com Ernesto Haberkorn, fundador da SIGA || Startupi || Reportagem || 2013 || https://startupi.com.br/?p=208158
+Sistema Integrado: uma ideia que deu certo (relato de Ernesto Haberkorn) || ERPFlex || Depoimento || || https://erpflex.com.br/sistema-integrado/
+Empreendedorismo na área de software (palestra de Ernesto Haberkorn no ERP Summit) || ERPFlex || Reportagem || 2017 || https://erpflex.com.br/empreendedorismo-na-area-de-software/
+Do mainframe ao PC: a trajetória de Ernesto Haberkorn || Diário do Comércio || Reportagem || || https://dcomercio.com.br/publicacao/s/do-mainframe-ao-pc-a-trajetoria-de-ernesto-haberkorn-
+Pioneiro do software no país diz que segredo é compartilhar || Terra || Reportagem || || https://www.terra.com.br/economia/meu-negocio/pioneiro-do-software-no-pais-diz-que-segredo-e-compartilhar,1e6283320f325410VgnVCM10000098cceb0aRCRD.html
+Brazilian multinationals in information technology: software production and the offshoring of services || ProQuest || Artigo acadêmico || || https://www.proquest.com/docview/921734404
 @@ texto
 ## Software de gestão para quem não tinha mainframe
 
@@ -20,9 +25,11 @@ Com a chegada dos microcomputadores e minicomputadores fabricados no país, dura
 
 A história da TOTVS costuma ser contada a partir de três nomes, que correspondem a momentos diferentes:
 
-- **SIGA** era a empresa de processamento de dados de **Ernesto Haberkorn**. As fontes divergem sobre o ano de fundação: uma entrevista com o próprio Haberkorn fala em 1969; outros textos dizem 1974. É a operação precursora, anterior à Microsiga.
+- **SIGA** (Sistemas Integrados de Gerência Automática) era o *bureau* de serviços de processamento de dados de **Ernesto Haberkorn**, a operação precursora da Microsiga. O nome veio de um sistema integrado de gestão que Haberkorn vinha programando na ESC, subsidiária da Siemens; quando a Siemens fechou a ESC no Brasil, em setembro de 1974, ele obteve autorização para usar o sistema e abriu o *bureau*. No relato publicado no blog da ERPFlex, empresa que ele fundou depois, Haberkorn data esse início em **19 de setembro de 1974**.
 - **Microsiga Software S.A.** foi fundada em **1983** por **Laércio Cosentino** e Ernesto Haberkorn, segundo a página de relações com investidores da TOTVS, para oferecer software integrado de gestão a pequenas e médias empresas.
 - **TOTVS S.A.** é o nome adotado em **2005**, quando, segundo a mesma página, a companhia alterou sua razão social.
+
+> **1969 ou 1974?** O ano de 1969 aparece na Wikipédia, em textos de divulgação e numa reportagem do Startupi de 2013, sempre na voz de quem escreve, sem citar documento nem relato do fundador. O relato do próprio Haberkorn (ERPFlex), reportagens do Terra e do Diário do Comércio e um artigo acadêmico sobre multinacionais brasileiras de software dão 1974. O museu adota 1974 porque a data vem do fundador, com dia e circunstância. Não foi encontrado o registro de abertura da empresa, que resolveria a questão de forma definitiva.
 
 [[interativo totvs-linhagem]]
 
@@ -57,7 +64,7 @@ A trajetória da Microsiga mostra o outro lado da história do software brasilei
 
 ## Linha do tempo
 
-:: 1969 ou 1974 | Ernesto Haberkorn mantém a SIGA, empresa de processamento de dados (as fontes divergem sobre o ano).
+:: 19/09/1974 | Ernesto Haberkorn abre o bureau de serviços SIGA, segundo o próprio relato (outras fontes dizem 1969).
 :: 1983 | Laércio Cosentino e Ernesto Haberkorn fundam a Microsiga Software S.A.
 :: 1986 | Fundação da ABES.
 :: 1990 | Início do sistema de franquias exclusivas.

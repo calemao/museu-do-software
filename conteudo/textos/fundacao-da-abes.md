@@ -28,6 +28,8 @@ Em 1990, a ABES e outros grupos participaram, junto ao CONIN, da revisão da pol
 
 A ABES continua representando empresas do setor e publica, com a consultoria IDC, estudos periódicos sobre o mercado brasileiro de software e serviços. A [Microsiga](/evento/fundacao-da-microsiga-futura-totvs), fundada em 1983, é um exemplo das empresas de software que cresciam naquela década.
 
+[[imagem 1]]
+
 ## Linha do tempo
 
 :: 09/1986 | Dezesseis empresários fundam a ABES, em São Paulo.

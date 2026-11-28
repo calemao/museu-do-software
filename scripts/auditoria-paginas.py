@@ -115,6 +115,7 @@ with sync_playwright() as p:
         if erros: falhas.append(f'{nome}: erros JS {erros[:3]}')
         ctx.close()
     br.close()
+por_verbete['_imagens'] = 'simuladas' if STUB else 'reais'  # registra se as imagens externas foram carregadas de verdade
 json.dump(por_verbete, open('auditoria-paginas.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print(f'{len(slugs)} verbetes x {len(contextos)} contextos (desktop/celular, claro/escuro) + páginas gerais')
 print(f'{len(falhas)} falhas'); [print(' -', f) for f in falhas[:60]]

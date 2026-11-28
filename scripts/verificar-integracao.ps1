@@ -88,7 +88,12 @@ foreach ($slug in ($ampliados.Keys | Sort-Object)) {
 $linux = Obter '/api/eventos/linux'
 Conferir ($linux.midias[0].provisoria -eq $false -and $linux.midias[1].provisoria -eq $false) 'linux : licencas das 2 imagens conferidas'
 $patinho = Obter '/api/eventos/patinho-feio'
-Conferir ($patinho.midias[0].provisoria -eq $true) 'patinho-feio : imagem provisoria continua marcada'
+Conferir ($patinho.midias[0].provisoria -eq $false) 'patinho-feio : foto da Poli/USP com uso permitido (nao provisoria)'
+$semImagemAntes = @('advpl-advanced-protheus-language','tl-plus-plus-tlpp-a-evolucao-do-advpl','marco-civil-da-internet-lei-12-965','booknet-primeira-loja-virtual-brasileira','maritalk-e-sabia-maritaca-ai','amazonia-ia-widelabs','fusp-compilador-fortran-de-valdemar-setzer-na-usp','sox-sistema-operacional-da-cobra-compativel-com-unix','fundacao-da-abes')
+$comImagem = @($semImagemAntes | Where-Object { @((Obter "/api/eventos/$_").midias).Count -gt 0 }).Count
+Conferir ($comImagem -eq 9) "9 verbetes que estavam sem imagem agora tem imagem (veio $comImagem)"
+$amazonia = Obter '/api/eventos/amazonia-ia-widelabs'
+Conferir ($amazonia.dataExibicao -eq '08/2024') "amazonia-ia-widelabs : data revista para 08/2024 (veio $($amazonia.dataExibicao))"
 
 Write-Host '== Ordem cronologica'
 $crescente = $true

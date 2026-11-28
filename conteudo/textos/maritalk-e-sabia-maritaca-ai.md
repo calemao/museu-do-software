@@ -19,6 +19,8 @@ A **Maritaca AI** foi fundada em **2022** pelo engenheiro e cientista da computa
 
 Treinar modelos de linguagem exige enorme capacidade de processamento, concentrada em poucas empresas e países. Em 2024, Nogueira apontou dois obstáculos ao desenvolvimento de IA no Brasil: a falta de especialistas e, principalmente, a capacidade de computação, que chamou de "o grande gargalo". A empresa seguiu lançando novas versões, como o Sabiá-4 Thinking, voltado a tarefas de raciocínio.
 
+[[imagem 1]]
+
 ## Contexto
 
 A Maritaca faz parte de um movimento de modelos de linguagem brasileiros, ao lado da [Amazônia IA](/evento/amazonia-ia-widelabs). Todos se apoiam na arquitetura [Transformer](/evento/transformer-attention-is-all-you-need), de 2017. A discussão sobre soberania tecnológica que eles levantam lembra, em outro contexto, os debates da época da [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica).

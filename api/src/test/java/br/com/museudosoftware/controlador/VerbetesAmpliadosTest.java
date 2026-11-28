@@ -114,14 +114,21 @@ class VerbetesAmpliadosTest {
 
     @Test
     void imagemProvisoriaFicaMarcadaEComSituacaoNaLicenca() throws Exception {
-        // licencas conferidas no Wikimedia Commons em 28/11/2026; o Patinho Feio segue provisorio (foto sem credito)
+        // licencas conferidas em 28/11/2026: as tres provisorias anteriores foram regularizadas ou substituidas
         JsonNode linux = evento("linux");
         assertThat(linux.path("midias").get(0).path("provisoria").asBoolean()).isFalse();
-        assertThat(evento("patinho-feio").path("midias").get(0).path("provisoria").asBoolean()).isTrue();
+        assertThat(evento("patinho-feio").path("midias").get(0).path("provisoria").asBoolean()).isFalse();
         // provisoria = TRUE: material protegido em uso academico ou licenca ainda nao conferida
         List<String> licencas = jdbc.queryForList("SELECT licenca FROM midia WHERE provisoria = TRUE", String.class);
-        assertThat(licencas).hasSize(3).allSatisfy(l -> assertThat(l.toLowerCase())
-                .satisfiesAnyOf(t -> assertThat(t).contains("provisório"), t -> assertThat(t).contains("não conferido")));
+        assertThat(licencas).isEmpty();
+        // regra para o futuro: material sem licenca nao pode estar marcado como liberado
+        Integer protegidoComoLiberado = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM midia WHERE provisoria = FALSE AND (LOWER(licenca) LIKE '%provisório%' OR LOWER(licenca) LIKE '%não conferido%')",
+                Integer.class);
+        assertThat(protegidoComoLiberado).isZero();
+        // a captura protegida da TDN saiu da exibicao
+        Integer tdn = jdbc.queryForObject("SELECT COUNT(*) FROM midia WHERE url LIKE '%tdn.totvs%'", Integer.class);
+        assertThat(tdn).isZero();
         Integer semCredito = jdbc.queryForObject(
                 "SELECT COUNT(*) FROM midia WHERE credito IS NULL OR licenca IS NULL OR fonte_url IS NULL OR texto_alternativo IS NULL",
                 Integer.class);
@@ -170,6 +177,44 @@ class VerbetesAmpliadosTest {
         mvc.perform(get("/api/busca").param("q", "interativo"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.eventos", hasSize(0)));
+    }
+
+    @Test
+    void verbetesQueEstavamSemImagemGanharamImagensComLicenca() throws Exception {
+        record Esperado(String slug, int imagens) { }
+        List<Esperado> esperados = List.of(
+                new Esperado("advpl-advanced-protheus-language", 1),
+                new Esperado("tl-plus-plus-tlpp-a-evolucao-do-advpl", 2),
+                new Esperado("marco-civil-da-internet-lei-12-965", 2),
+                new Esperado("booknet-primeira-loja-virtual-brasileira", 1),
+                new Esperado("maritalk-e-sabia-maritaca-ai", 1),
+                new Esperado("amazonia-ia-widelabs", 1),
+                new Esperado("fusp-compilador-fortran-de-valdemar-setzer-na-usp", 2),
+                new Esperado("sox-sistema-operacional-da-cobra-compativel-com-unix", 1),
+                new Esperado("fundacao-da-abes", 1));
+        for (Esperado e : esperados) {
+            JsonNode no = evento(e.slug());
+            assertThat(no.path("midias").size()).as(e.slug() + " imagens").isEqualTo(e.imagens());
+            for (int i = 1; i <= e.imagens(); i++) {
+                assertThat(no.path("texto").asText()).as(e.slug() + " posiciona a imagem " + i).contains("[[imagem " + i + "]]");
+            }
+            for (JsonNode m : no.path("midias")) {
+                assertThat(m.path("provisoria").asBoolean()).as(e.slug()).isFalse();
+                assertThat(m.path("licenca").asText()).as(e.slug()).isNotBlank();
+            }
+        }
+        Integer total = jdbc.queryForObject("SELECT COUNT(*) FROM midia", Integer.class);
+        assertThat(total).isEqualTo(84);
+    }
+
+    @Test
+    void amazoniaIaTemDataDeLancamentoCorrigida() throws Exception {
+        mvc.perform(get("/api/eventos/amazonia-ia-widelabs"))
+                .andExpect(jsonPath("$.ano").value(2024))
+                .andExpect(jsonPath("$.dataExibicao").value("08/2024"))
+                .andExpect(jsonPath("$.texto").value(containsString("30 de julho de 2024")));
+        assertThat(evento("fundacao-da-microsiga-futura-totvs").path("texto").asText())
+                .contains("19 de setembro de 1974").contains("1969 ou 1974?");
     }
 
     @Test
