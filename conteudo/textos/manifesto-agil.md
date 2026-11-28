@@ -7,6 +7,8 @@ Writing The Agile Manifesto || Martin Fowler || Artigo || 2006 || https://martin
 
 Desde a [conferência da OTAN de 1968](/evento/conferencia-da-otan-sobre-engenharia-de-software), a engenharia de software buscava formas de controlar projetos grandes. Nos anos 1980 e 1990, muitas empresas adotaram processos detalhados, com longas fases de especificação e documentação antes de qualquer programação. Para vários desenvolvedores, esses métodos tinham se tornado lentos demais para um mundo em que os requisitos mudavam durante o projeto.
 
+[[imagem 1]]
+
 Ao longo dos anos 1990 surgiram alternativas mais leves, como o Scrum, a Programação Extrema (XP), o DSDM, o Crystal e o desenvolvimento orientado a funcionalidades.
 
 ## Snowbird, fevereiro de 2001

@@ -22,3 +22,6 @@ dist/
 
 # Banco H2 local da API
 api/data/
+
+# Resultado da auditoria com Playwright
+auditoria-paginas.json

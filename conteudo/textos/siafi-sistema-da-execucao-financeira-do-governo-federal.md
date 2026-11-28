@@ -8,6 +8,8 @@ Lei nº 4.320, de 17 de março de 1964 (normas de direito financeiro) || Presid�
 
 Até meados dos anos 1980, a contabilidade do governo federal era feita de forma dispersa: cada órgão mantinha seus registros, muitos em papel, e consolidar as contas da União levava meses. Era difícil saber, em um dado dia, quanto o governo tinha gasto e quanto ainda podia gastar.
 
+[[imagem 1]]
+
 ## 2 de janeiro de 1987
 
 O **Sistema Integrado de Administração Financeira do Governo Federal (Siafi)** entrou oficialmente no ar em **2 de janeiro de 1987**. Foi desenvolvido pelo [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf) para a **Secretaria do Tesouro Nacional** e funcionava, como sistema contábil, em computadores de grande porte (*mainframes*), acessados por terminais nos órgãos de todo o país.

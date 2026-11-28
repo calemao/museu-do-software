@@ -4,7 +4,7 @@ Ibase e RNP, pai e mãe da rede verde-e-amarela || Senado Federal || Notícia ||
 @@ texto
 ## Comprar livros sem sair de casa
 
-Em 1995, a [internet comercial](/evento/inicio-da-internet-comercial-no-brasil) mal começava no Brasil, e pouca gente tinha acesso. Nos Estados Unidos, a Amazon, fundada em 1994, vendia livros pela web. Depois de visitar a sede da Amazon, o empreendedor **Jack London** fundou, ainda em **1995**, a **Booknet**, apontada como a **primeira loja virtual do Brasil**.
+Em 1995, a [internet comercial](/evento/inicio-da-internet-comercial-no-brasil) mal começava no Brasil, e pouca gente tinha acesso. Nos Estados Unidos, a Amazon, fundada em 1994, vendia livros pela web. Depois de visitar a sede da Amazon, o empreendedor **Jack London** fundou, ainda em **1995**, a **Booknet**, apontada pela Fast Company Brasil como a **primeira loja virtual do Brasil**. É uma afirmação da revista: o museu não encontrou uma segunda fonte que confirme a primazia.
 
 ## Como funcionava uma loja na web dos anos 1990
 

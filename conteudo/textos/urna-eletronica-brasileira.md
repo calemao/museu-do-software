@@ -10,7 +10,7 @@ A ideia de mecanizar o voto é antiga no Brasil: o primeiro Código Eleitoral, d
 
 Nas eleições municipais de 1996, cerca de **70 mil urnas**, então chamadas de Coletor Eletrônico de Votos (CEV), receberam votos de mais de 32 milhões de eleitores em 57 cidades, aproximadamente um terço do eleitorado. Aviões da Força Aérea levaram os equipamentos aos destinos.
 
-O primeiro modelo, a **UE96**, tinha processador Intel 386SX de 40 MHz e 2 MB de memória. Em 2000, pela primeira vez, todo o eleitorado votou eletronicamente.
+O primeiro modelo, a **UE96**, tinha processador Intel 386SX de 40 MHz e 2 MB de memória. A expansão foi gradual: em **1998**, a votação eletrônica chegou a **537 municípios**, e em **2000**, pela primeira vez, todo o eleitorado votou eletronicamente. O dia exato da primeira votação de 1996 aparece de formas diferentes nas fontes regionais, por isso o museu registra apenas o ano.
 
 [[comparar 1 2]]
 

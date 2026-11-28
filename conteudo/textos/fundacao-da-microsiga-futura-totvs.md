@@ -12,6 +12,8 @@ Entrevista com Ernesto Haberkorn, fundador da SIGA || Startupi || Reportagem || 
 
 No começo dos anos 1980, os grandes sistemas de gestão rodavam em computadores caros, ao alcance de bancos, governos e grandes empresas. Quem não podia ter um computador próprio contratava **empresas de processamento de dados**, que recebiam os papéis do cliente, digitavam, processavam em suas máquinas e devolviam relatórios.
 
+[[imagem 1]]
+
 Com a chegada dos microcomputadores e minicomputadores fabricados no país, durante a [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica), pequenas e médias empresas passaram a poder informatizar contas, estoques e folhas de pagamento. Faltava software adequado, em português e preparado para as regras fiscais e trabalhistas brasileiras, que mudavam com frequência.
 
 ## SIGA, Microsiga e TOTVS: não confundir

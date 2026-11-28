@@ -9,6 +9,8 @@ Como o CPF virou a chave de acesso aos serviços públicos digitais || Serpro ||
 
 Em **1º de dezembro de 1964**, a Lei nº 4.516 criou o **Serviço Federal de Processamento de Dados (Serpro)**, ligado ao Ministério da Fazenda, para modernizar o processamento de informações do governo federal. Entre 1966 e 1967, o Serpro instalou unidades regionais nas dez regiões fiscais da Receita Federal. O desafio era nacional: cadastrar e processar dados de milhões de contribuintes em um país grande, com comunicações precárias.
 
+[[imagem 1]]
+
 ## O CPF
 
 A Lei nº 4.862, de 29 de novembro de 1965, previu um **Registro de Pessoas Físicas** para o imposto de renda. O Decreto-Lei nº 401, de 30 de dezembro de 1968, o transformou no **Cadastro de Pessoas Físicas (CPF)**. Entre 1968 e 1969, o Serpro implantou o CPF e o sistema do **Imposto de Renda Pessoa Física**, que a própria empresa descreve como os primeiros grandes sistemas nacionais.

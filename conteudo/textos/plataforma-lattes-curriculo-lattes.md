@@ -8,6 +8,8 @@ Plataforma Lattes (LAWCC 2015) || CLEI || Artigo acadêmico || 2015 || https://c
 
 Até o fim dos anos 1990, pesquisadores brasileiros preenchiam currículos diferentes para cada agência de fomento, universidade ou programa de pós-graduação. Os dados não conversavam entre si, e avaliar a produção científica do país exigia reunir informações espalhadas.
 
+[[imagem 1]]
+
 ## O Currículo Lattes
 
 Em **agosto de 1999**, o **CNPq** lançou o **Currículo Lattes**, um formulário padronizado de currículo que integrava os modelos existentes. O sistema foi desenvolvido por grupos da UFSC (Stela) e da UFPE (C.E.S.A.R.), com a empresa Multisoft e técnicos do CNPq. Ele deu origem à **Plataforma Lattes**, que reúne também diretórios de grupos de pesquisa e de instituições.

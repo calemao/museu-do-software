@@ -119,7 +119,7 @@ class VerbetesAmpliadosTest {
         assertThat(linux.path("midias").get(1).path("provisoria").asBoolean()).isFalse();
         // provisoria = TRUE: material protegido em uso academico ou licenca ainda nao conferida
         List<String> licencas = jdbc.queryForList("SELECT licenca FROM midia WHERE provisoria = TRUE", String.class);
-        assertThat(licencas).hasSize(10).allSatisfy(l -> assertThat(l.toLowerCase())
+        assertThat(licencas).hasSize(15).allSatisfy(l -> assertThat(l.toLowerCase())
                 .satisfiesAnyOf(t -> assertThat(t).contains("provisório"), t -> assertThat(t).contains("não conferido")));
         Integer semCredito = jdbc.queryForObject(
                 "SELECT COUNT(*) FROM midia WHERE credito IS NULL OR licenca IS NULL OR fonte_url IS NULL OR texto_alternativo IS NULL",
@@ -172,9 +172,10 @@ class VerbetesAmpliadosTest {
     }
 
     @Test
-    void verbeteDoPixNaoTemImagemMasTemFontesOficiais() throws Exception {
+    void verbeteDoPixTemFotoDoBancoCentralEFontesOficiais() throws Exception {
         mvc.perform(get("/api/eventos/pix"))
-                .andExpect(jsonPath("$.midias", hasSize(0)))
+                .andExpect(jsonPath("$.midias", hasSize(1)))
+                .andExpect(jsonPath("$.midias[0].licenca").value("CC BY 2.0"))
                 .andExpect(jsonPath("$.fontes[*].url", hasItem(containsString("bcb.gov.br"))));
     }
 

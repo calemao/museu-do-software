@@ -7,6 +7,8 @@ Relatório de Inflação, junho de 2002 (box sobre o novo SPB) || Banco Central 
 
 Todos os dias, os bancos transferem entre si valores enormes, resultado de pagamentos, aplicações e operações com títulos. Até o início dos anos 2000, no Brasil, boa parte dessas transferências era compensada em lote, no fim do dia, e o Banco Central muitas vezes acabava garantindo operações que só seriam liquidadas depois. Se um banco quebrasse no meio do caminho, o problema podia se espalhar para os outros: é o chamado **risco sistêmico**.
 
+[[imagem 1]]
+
 ## A reestruturação do SPB
 
 O Banco Central conduziu então a reestruturação do **Sistema de Pagamentos Brasileiro (SPB)**, o conjunto de regras, sistemas e instituições que movimentam o dinheiro no país. O marco foi a entrada em funcionamento, em **22 de abril de 2002**, do **Sistema de Transferência de Reservas (STR)**.

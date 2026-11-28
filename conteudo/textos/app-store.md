@@ -23,6 +23,8 @@ O modelo era simples para o usuário e novo para o mercado:
 
 [[interativo loja-apps]]
 
+Segundo o comunicado da Apple de 10 de julho de 2008, a loja abriu com **mais de 500 aplicativos**, gratuitos e pagos. Nos computadores, ela ficou disponível naquele dia, pelo iTunes 7.7; nos iPhones, a partir do dia seguinte, com o software 2.0 e o lançamento do iPhone 3G. Por isso as datas de 10 e 11 de julho aparecem em fontes diferentes: as duas estão corretas para canais distintos.
+
 > **Software no bolso.** A App Store transformou o celular em plataforma: em vez de comprar um aparelho com funções fixas, o usuário passou a montar o seu conjunto de programas, de jogos a bancos.
 
 ## Efeitos

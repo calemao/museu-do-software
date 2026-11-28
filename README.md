@@ -12,7 +12,7 @@ Projeto Integrador 2026/2 (SENAI FATESG, Engenharia de Software, 6º período). 
 
 ## Situação
 
-API (Java 21, Spring Boot 3.4, Flyway, H2) e front-end (Angular) funcionando, com 68 eventos, todos com texto ampliado, fontes e imagem ou ilustração interativa. Auditoria em `docs/auditoria-verbetes.md`.
+API (Java 21, Spring Boot 3.4, Flyway, H2) e front-end (Angular) funcionando, com 71 eventos em ordem cronológica, todos com texto ampliado, fontes e imagem ou ilustração interativa. Auditoria em `docs/auditoria-verbetes.md` (gerada por `scripts/gerar_auditoria.py`).
 
 ## Estrutura
 
@@ -42,6 +42,19 @@ powershell -ExecutionPolicy Bypass -File .\scripts\verificar-integracao.ps1 -Ban
 ```
 
 Testes do front-end: `cd app; npm test -- --watch=false`.
+
+Auditoria de todas as páginas com Playwright (API e Angular rodando; Python 3 instalado):
+
+```powershell
+pip install playwright
+python -m playwright install chromium
+python scripts\auditoria-paginas.py http://localhost:4200
+python scripts\gerar_auditoria.py auditoria-paginas.json
+```
+
+## Ordem cronológica
+
+Todas as listas da API seguem `Cronologia.ORDEM`: período (Primórdios a Era Digital e IA) e depois ano, mês e dia comparados como números, nunca como texto. Intervalos são ordenados pelo início e exibidos como estão ("1942–1945"); datas aproximadas aparecem com "cerca de"; quando o mês ou o dia não estão confirmados, o evento fica antes dos eventos do mesmo ano com data completa. Cada evento traz `chaveCronologica`, usada pelo front para ordenar listas combinadas. A busca aceita `ordem=cronologica` (o padrão é a relevância). Os campos `ano_fim`, `data_aproximada` e `nota_data` vêm das colunas K a M da aba Eventos.
 
 ## Prazos
 

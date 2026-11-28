@@ -8,6 +8,8 @@ Primórdios da rede || Revista Pesquisa FAPESP || Reportagem || || https://revis
 
 Até meados dos anos 1990, a internet no Brasil era uma rede acadêmica. A [conexão de 1991](/evento/primeira-conexao-do-brasil-a-internet), pela FAPESP, e a Rede Nacional de Pesquisas (RNP) atendiam universidades e institutos de pesquisa. Empresas e pessoas comuns não tinham como contratar acesso.
 
+[[imagem 1]]
+
 ## Quem venderia o acesso?
 
 A dúvida, em 1994 e 1995, era se a internet seria um serviço de telecomunicações, monopólio da estatal **Embratel**, ou um serviço aberto à concorrência. A decisão do governo foi separar as camadas:

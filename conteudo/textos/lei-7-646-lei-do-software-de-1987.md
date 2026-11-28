@@ -7,6 +7,8 @@ História || ABES || Página institucional || || https://abes.org.br/a-abes/hist
 
 Nos anos 1980, discutia-se no mundo todo como proteger juridicamente os programas de computador. Seriam invenções, protegidas por patente, ou obras, protegidas por direito autoral? No Brasil, a questão se misturava com a [reserva de mercado](/evento/lei-7-232-politica-nacional-de-informatica): além de proteger os autores, o governo queria favorecer as empresas nacionais.
 
+[[imagem 1]]
+
 ## A lei de 1987
 
 A **Lei nº 7.646**, de **18 de dezembro de 1987**, assinada pelo presidente José Sarney, foi a primeira lei brasileira específica sobre software. Ela combinava duas lógicas.

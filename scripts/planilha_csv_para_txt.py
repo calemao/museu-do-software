@@ -59,7 +59,10 @@ def main():
         linha = linha + [""] * (26 - len(linha))
         if sys.argv[1] == "Relacoes" and "proposta pelo projeto" in (linha[4] or "").lower():
             continue
-        saida.append(" || ".join(limpar(linha[i]) for i in indices))
+        valores = [limpar(linha[i]) for i in indices]
+        if sys.argv[1] == "Eventos":
+            valores[0] = valores[0].split(".")[0].strip()  # "4. Internet (1990–2010)" -> "4"
+        saida.append(" || ".join(valores))
     (RAIZ / "conteudo" / arquivo).write_text(cabecalho + "\n".join(saida) + "\n", encoding="utf-8")
     print(f"{len(saida)} linhas -> conteudo/{arquivo}")
 

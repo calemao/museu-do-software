@@ -101,6 +101,8 @@ Depois do [ChatGPT](/evento/lancamento-do-chatgpt), empresas e governos de vári
 
 Em julho de 2024, a WideLabs anunciou o modelo, descrito pela empresa como um dos primeiros grandes modelos de linguagem nativos do português brasileiro, e o apresentou em Brasília, na Conferência Nacional de Ciência, Tecnologia e Inovação, na mesma semana em que o governo discutia um plano nacional de inteligência artificial. Segundo reportagens do TecMundo e do Canaltech, o lançamento ao público ocorreu em **abril de 2025**.
 
+> **Primeiro?** O TecMundo afirma que a WideLabs teve o primeiro grande modelo de linguagem brasileiro, em agosto de 2024. O museu não usa essa formulação: a [Maritaca AI](/evento/maritalk-e-sabia-maritaca-ai) já oferecia o MariTalk em 2023. A diferença está no critério, porque cada empresa destaca um aspecto, como o tamanho do modelo ou o treinamento desde o início em português.
+
 O desenvolvimento foi feito em parceria com a **Nvidia** e a **Oracle**, e o modelo roda em dois centros de dados da Oracle no Brasil. A empresa informou ter usado grandes conjuntos de dados de fontes brasileiras, como institutos de pesquisa e universidades, seguindo a [LGPD](/evento/lgpd-lei-13-709), e planejava modelos menores especializados em áreas como direito, comunicação e medicina.
 
 [[interativo fluxo-llm]]
@@ -149,6 +151,8 @@ O modelo era simples para o usuário e novo para o mercado:
 - as atualizações eram distribuídas pela própria loja.
 
 [[interativo loja-apps]]
+
+Segundo o comunicado da Apple de 10 de julho de 2008, a loja abriu com **mais de 500 aplicativos**, gratuitos e pagos. Nos computadores, ela ficou disponível naquele dia, pelo iTunes 7.7; nos iPhones, a partir do dia seguinte, com o software 2.0 e o lançamento do iPhone 3G. Por isso as datas de 10 e 11 de julho aparecem em fontes diferentes: as duas estão corretas para canais distintos.
 
 > **Software no bolso.** A App Store transformou o celular em plataforma: em vez de comprar um aparelho com funções fixas, o usuário passou a montar o seu conjunto de programas, de jogos a bancos.
 
@@ -248,7 +252,7 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 -- booknet-primeira-loja-virtual-brasileira
 UPDATE evento SET texto = '## Comprar livros sem sair de casa
 
-Em 1995, a [internet comercial](/evento/inicio-da-internet-comercial-no-brasil) mal começava no Brasil, e pouca gente tinha acesso. Nos Estados Unidos, a Amazon, fundada em 1994, vendia livros pela web. Depois de visitar a sede da Amazon, o empreendedor **Jack London** fundou, ainda em **1995**, a **Booknet**, apontada como a **primeira loja virtual do Brasil**.
+Em 1995, a [internet comercial](/evento/inicio-da-internet-comercial-no-brasil) mal começava no Brasil, e pouca gente tinha acesso. Nos Estados Unidos, a Amazon, fundada em 1994, vendia livros pela web. Depois de visitar a sede da Amazon, o empreendedor **Jack London** fundou, ainda em **1995**, a **Booknet**, apontada pela Fast Company Brasil como a **primeira loja virtual do Brasil**. É uma afirmação da revista: o museu não encontrou uma segunda fonte que confirme a primazia.
 
 ## Como funcionava uma loja na web dos anos 1990
 
@@ -539,6 +543,8 @@ UPDATE evento SET texto = '## O Linux em português
 
 Em meados dos anos 1990, o [Linux](/evento/linux) se espalhava entre estudantes e profissionais pela internet, mas instalá-lo exigia conhecimento técnico e quase toda a documentação estava em inglês. Para a maioria dos usuários brasileiros, essa era uma barreira real.
 
+[[imagem 1]]
+
 ## A Conectiva
 
 Em **28 de agosto de 1995**, um grupo liderado por **Arnaldo Carvalho de Melo** fundou a **Conectiva**, em **Curitiba**. A empresa traduziu para o português a distribuição Slackware e passou a produzir a sua própria distribuição, o **Conectiva Linux**, que se tornou uma das mais relevantes do país. Além do suporte completo ao português, a Conectiva desenvolveu ferramentas gráficas de instalação e configuração e melhorou o reconhecimento de hardware.
@@ -574,6 +580,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Quando o software começou a atrasar
 
 Nos anos 1960, os computadores ficaram muito mais rápidos e baratos, e os sistemas encomendados a eles cresceram na mesma proporção: sistemas operacionais, controle de tráfego aéreo, reservas de passagens, defesa. Os projetos de software passaram a estourar prazos e orçamentos e a chegar cheios de erros. Muitos participantes da época descreveram essa situação como uma **"crise do software"**.
+
+[[imagem 1]]
 
 ## Garmisch, outubro de 1968
 
@@ -667,6 +675,8 @@ UPDATE evento SET texto = '## Quem cuida da internet brasileira?
 
 Com a abertura da [internet comercial](/evento/inicio-da-internet-comercial-no-brasil), em 1995, surgiram perguntas novas: quem distribuiria os nomes terminados em .br e os endereços IP, quem recomendaria padrões técnicos, como coordenar governo, empresas, universidades e usuários? A resposta foi criar um comitê com representantes dos vários setores, e não entregar a internet a um único órgão.
 
+[[imagem 1]]
+
 ## A portaria de 1995
 
 A **Portaria Interministerial nº 147**, de **31 de maio de 1995**, dos ministérios das Comunicações e da Ciência e Tecnologia, criou o **Comitê Gestor Internet do Brasil**. Entre suas atribuições estavam:
@@ -717,6 +727,8 @@ UPDATE evento SET texto = '## Do formulário de papel ao disquete
 
 Durante décadas, a declaração do Imposto de Renda era um formulário de papel, preenchido à mão, entregue em agências e depois digitado por operadores para entrar nos sistemas do [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf). Era um trabalho enorme, sujeito a erros de preenchimento e de digitação. Em **1991**, a Receita Federal passou a aceitar a declaração em **disquete**, gerada por um programa de computador, o **PGD** (Programa Gerador da Declaração), desenvolvido pelo Serpro.
 
+[[imagem 1]]
+
 ## A declaração pela internet
 
 Em **1997**, o Serpro criou o **ReceitaNet**, e a Receita Federal passou a receber declarações do Imposto de Renda **pela internet**. O contribuinte instalava o programa a partir de um CD ou baixando-o da rede, preenchia a declaração no próprio computador e a transmitia on-line, recebendo um recibo de entrega.
@@ -752,6 +764,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## O que é um ERP
 
 Uma empresa tem vendas, compras, estoque, contas a pagar e a receber, contabilidade, impostos e folha de pagamento. Durante décadas, cada área teve seu próprio programa, quando tinha algum, e os dados passavam de um para outro em papel ou redigitados.
+
+[[imagem 1]]
 
 Um **ERP** (*Enterprise Resource Planning*, planejamento de recursos empresariais) junta essas áreas num só sistema, dividido em **módulos** que gravam no **mesmo banco de dados**. Uma venda registrada no faturamento baixa o estoque, gera a conta a receber e produz o lançamento contábil, sem redigitação.
 
@@ -836,6 +850,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## "Funciona na minha máquina"
 
 Um dos problemas mais antigos do desenvolvimento de software é o programa que funciona no computador de quem o escreveu e falha no servidor, porque a versão de uma biblioteca é diferente ou falta uma configuração. As **máquinas virtuais** resolviam parte disso, simulando um computador inteiro, com seu próprio sistema operacional, mas eram pesadas e lentas para iniciar.
+
+[[imagem 1]]
 
 O [kernel Linux](/evento/linux) já tinha recursos para isolar processos, como *namespaces* e *cgroups*, mas usá-los diretamente era complicado.
 
@@ -1033,6 +1049,8 @@ UPDATE evento SET texto = '## Software de gestão para quem não tinha mainframe
 
 No começo dos anos 1980, os grandes sistemas de gestão rodavam em computadores caros, ao alcance de bancos, governos e grandes empresas. Quem não podia ter um computador próprio contratava **empresas de processamento de dados**, que recebiam os papéis do cliente, digitavam, processavam em suas máquinas e devolviam relatórios.
 
+[[imagem 1]]
+
 Com a chegada dos microcomputadores e minicomputadores fabricados no país, durante a [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica), pequenas e médias empresas passaram a poder informatizar contas, estoques e folhas de pagamento. Faltava software adequado, em português e preparado para as regras fiscais e trabalhistas brasileiras, que mudavam com frequência.
 
 ## SIGA, Microsiga e TOTVS: não confundir
@@ -1149,6 +1167,8 @@ UPDATE evento SET texto = '## Um banco sem agências
 
 No início dos anos 2010, abrir uma conta ou conseguir um cartão de crédito no Brasil costumava envolver filas, papelada e tarifas altas. Ao mesmo tempo, o smartphone e as [lojas de aplicativos](/evento/app-store) tinham se espalhado, e a computação em nuvem barateava a infraestrutura de software. Abria-se espaço para instituições financeiras que operassem inteiramente pelo celular.
 
+[[imagem 1]]
+
 ## A fundação
 
 O **Nubank** foi fundado em **maio de 2013**, em São Paulo, por **David Vélez**, colombiano que relatava ter enfrentado dificuldades para abrir uma conta ao chegar ao Brasil, **Cristina Junqueira** e **Edward Wible**. O primeiro produto veio em **2014**: um **cartão de crédito sem anuidade**, de cor roxa, administrado por um **aplicativo**. A meta inicial era chegar a 1 milhão de clientes em cinco anos.
@@ -1217,6 +1237,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Um site para cada órgão
 
 Até o fim dos anos 2010, o governo federal tinha centenas de sites, cada órgão com seu endereço, seu visual e, muitas vezes, seu próprio cadastro e senha. Para pedir um serviço, o cidadão precisava descobrir qual órgão era responsável e criar mais uma conta.
+
+[[comparar 1 2]]
 
 ## O decreto de 2019
 
@@ -1294,6 +1316,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Uma rede só para universidades
 
 Até meados dos anos 1990, a internet no Brasil era uma rede acadêmica. A [conexão de 1991](/evento/primeira-conexao-do-brasil-a-internet), pela FAPESP, e a Rede Nacional de Pesquisas (RNP) atendiam universidades e institutos de pesquisa. Empresas e pessoas comuns não tinham como contratar acesso.
+
+[[imagem 1]]
 
 ## Quem venderia o acesso?
 
@@ -1471,6 +1495,8 @@ UPDATE evento SET texto = '## A era dos portais
 
 Em meados dos anos 1990, entrar na internet era, para muita gente, entrar em um **portal**: uma página de abertura que reunia notícias, bate-papo, e-mail, busca e, muitas vezes, o próprio serviço de acesso discado. Para os grandes grupos de comunicação, a internet era ao mesmo tempo uma ameaça e uma oportunidade de levar seu conteúdo para um novo meio.
 
+[[imagem 1]]
+
 ## Três dias em abril de 1996
 
 No fim de **abril de 1996**, com apenas três dias de diferença, foram lançados dois portais brasileiros:
@@ -1508,6 +1534,8 @@ UPDATE evento SET texto = '## A informática como questão de Estado
 
 Nos anos 1970, o governo brasileiro passou a tratar a informática como setor estratégico. Órgãos como a CAPRE e, depois, a Secretaria Especial de Informática (SEI) controlavam a importação de equipamentos para estimular a fabricação nacional de minicomputadores e microcomputadores, em um regime conhecido como **reserva de mercado**. Foi nesse ambiente que surgiram a Cobra e o [Cobra 530](/evento/sod-sistema-operacional-da-cobra-para-o-cobra-530). Em 1984, essas regras foram transformadas em lei.
 
+[[imagem 1]]
+
 ## A lei
 
 A **Lei nº 7.232**, de **29 de outubro de 1984**, assinada pelo presidente João Figueiredo, instituiu a **Política Nacional de Informática**. Seu objetivo, segundo o artigo 2º, era desenvolver a capacidade nacional em informática para o desenvolvimento social, cultural, político, tecnológico e econômico do país. Entre os princípios estavam a orientação e o estímulo do Estado ao setor, a proteção à produção nacional e a proteção da privacidade dos dados.
@@ -1541,6 +1569,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Como proteger algo que não se toca?
 
 Nos anos 1980, discutia-se no mundo todo como proteger juridicamente os programas de computador. Seriam invenções, protegidas por patente, ou obras, protegidas por direito autoral? No Brasil, a questão se misturava com a [reserva de mercado](/evento/lei-7-232-politica-nacional-de-informatica): além de proteger os autores, o governo queria favorecer as empresas nacionais.
+
+[[imagem 1]]
 
 ## A lei de 1987
 
@@ -1586,6 +1616,8 @@ UPDATE evento SET texto = '## Uma lei para o mercado aberto
 
 Nos anos 1990, o Brasil abriu o mercado de informática: a Lei nº 8.248, de 1991, encerrou a reserva de mercado. As regras da [Lei do Software de 1987](/evento/lei-7-646-lei-do-software-de-1987), com cadastramento obrigatório e exigência de "similar nacional", não faziam mais sentido. Ao mesmo tempo, acordos internacionais de propriedade intelectual pediam que os países protegessem os programas de computador como obras literárias.
 
+[[imagem 1]]
+
 ## A lei de 1998
 
 A **Lei nº 9.609**, de **19 de fevereiro de 1998**, sancionada no mesmo dia que a nova Lei de Direitos Autorais (Lei nº 9.610), trata da proteção da propriedade intelectual de programas de computador e de sua comercialização. Seus pontos centrais:
@@ -1623,9 +1655,11 @@ UPDATE evento SET texto = '## Dados como matéria-prima
 
 Nos anos 2010, empresas e governos passaram a coletar e cruzar dados pessoais em escala inédita: cadastros, compras, localização, histórico de navegação. Esses dados movem serviços úteis, mas também podem ser vazados, vendidos ou usados para discriminar. A Europa aprovou em 2016 o seu regulamento geral de proteção de dados, o GDPR, e o Brasil, que já tinha regras dispersas e o [Marco Civil da Internet](/evento/marco-civil-da-internet-lei-12-965), discutia uma lei geral.
 
+[[imagem 1]]
+
 ## A lei
 
-A **Lei Geral de Proteção de Dados Pessoais (LGPD)**, Lei nº 13.709, foi sancionada em **14 de agosto de 2018**. Depois de adiamentos, entrou em vigor em **18 de setembro de 2020**, e as sanções administrativas passaram a valer em **1º de agosto de 2021**. Ela se aplica a empresas e órgãos públicos que tratam dados de pessoas no Brasil, na internet ou fora dela.
+A **Lei Geral de Proteção de Dados Pessoais (LGPD)**, Lei nº 13.709, foi sancionada em **14 de agosto de 2018**. Depois de adiamentos, entrou em vigor em **18 de setembro de 2020**, data fixada pela Lei nº 14.058, de 2020, e as sanções administrativas passaram a valer em **1º de agosto de 2021**. Ela se aplica a empresas e órgãos públicos que tratam dados de pessoas no Brasil, na internet ou fora dela.
 
 Para tratar dados pessoais, é preciso ter uma **base legal**, como o consentimento do titular, o cumprimento de uma obrigação legal ou a execução de um contrato:
 
@@ -1774,6 +1808,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Processos pesados, software atrasado
 
 Desde a [conferência da OTAN de 1968](/evento/conferencia-da-otan-sobre-engenharia-de-software), a engenharia de software buscava formas de controlar projetos grandes. Nos anos 1980 e 1990, muitas empresas adotaram processos detalhados, com longas fases de especificação e documentação antes de qualquer programação. Para vários desenvolvedores, esses métodos tinham se tornado lentos demais para um mundo em que os requisitos mudavam durante o projeto.
+
+[[imagem 1]]
 
 Ao longo dos anos 1990 surgiram alternativas mais leves, como o Scrum, a Programação Extrema (XP), o DSDM, o Crystal e o desenvolvimento orientado a funcionalidades.
 
@@ -2025,6 +2061,8 @@ UPDATE evento SET texto = '## De quem são os dados bancários?
 
 Tradicionalmente, o histórico de um cliente, como movimentações, salário, pagamentos em dia, ficava preso ao banco onde ele tinha conta. Para conseguir uma oferta melhor em outra instituição, era preciso começar do zero. A ideia do **open banking** é inverter essa lógica: os dados pertencem ao cliente, que pode autorizar seu compartilhamento com outras instituições.
 
+[[imagem 1]]
+
 ## As fases
 
 O **Banco Central** iniciou a implementação do **Open Banking** em **1º de fevereiro de 2021**, em quatro fases:
@@ -2110,6 +2148,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Antes do Pix
 
 Até 2020, transferir dinheiro entre bancos no Brasil dependia de instrumentos como a TED e o DOC, com horários de funcionamento e tarifas, ou do boleto, que podia levar dias para ser compensado. A base técnica para movimentar dinheiro em tempo real entre instituições já existia desde 2002, quando o Banco Central pôs em funcionamento o [Sistema de Transferência de Reservas](/evento/sistema-de-pagamentos-brasileiro-e-o-str), mas ela atendia aos bancos, não diretamente às pessoas. Em 2018, o Banco Central já apresentava, no Relatório de Economia Bancária, o desenho de um sistema de pagamentos instantâneos para o país.
+
+[[imagem 1]]
 
 ## Uma infraestrutura pública, não um aplicativo
 
@@ -2218,6 +2258,8 @@ UPDATE evento SET texto = '## Um currículo para cada agência
 
 Até o fim dos anos 1990, pesquisadores brasileiros preenchiam currículos diferentes para cada agência de fomento, universidade ou programa de pós-graduação. Os dados não conversavam entre si, e avaliar a produção científica do país exigia reunir informações espalhadas.
 
+[[imagem 1]]
+
 ## O Currículo Lattes
 
 Em **agosto de 1999**, o **CNPq** lançou o **Currículo Lattes**, um formulário padronizado de currículo que integrava os modelos existentes. O sistema foi desenvolvido por grupos da UFSC (Stela) e da UFPE (C.E.S.A.R.), com a empresa Multisoft e técnicos do CNPq. Ele deu origem à **Plataforma Lattes**, que reúne também diretórios de grupos de pesquisa e de instituições.
@@ -2255,6 +2297,8 @@ UPDATE evento SET texto = '## O UNIX que não se podia licenciar
 
 Desde meados dos anos 1970, pesquisadores brasileiros que faziam doutorado no exterior voltavam acostumados ao [Unix](/evento/unix). Queriam o mesmo ambiente no Brasil, mas o licenciamento junto à AT&T, dona do sistema, não foi possível. Ao mesmo tempo, a [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica) incentivava o desenvolvimento de tecnologia no país.
 
+[[imagem 1]]
+
 ## O PLURIX
 
 Em **1982**, o NCE/UFRJ decidiu construir uma alternativa nacional: o **PLURIX**, um sistema operacional compatível com o UNIX no nível do usuário, feito sem o código da AT&T. O projeto foi coordenado por **Newton Faller**, com liderança técnica de **Pedro Salenbauch**, e desenvolvido junto com o **PEGASUS-32X**, um supermicrocomputador projetado para processamento paralelo, com processadores da família Motorola 68000. O primeiro protótipo funcional ficou pronto em **1984**.
@@ -2268,6 +2312,8 @@ Duas características chamam atenção:
 
 O sistema foi licenciado a empresas brasileiras, entre elas a Embracomp.
 
+O protótipo de 1984 ainda não era um sistema completo. Segundo o Projeto Memória do NCE, foi em **1987**, com recursos do FIPEC, fundo de apoio à pesquisa do Banco do Brasil, que o PLURIX ganhou utilitários, bibliotecas e compilador C, e passou a poder ser usado no dia a dia. As fontes também divergem sobre a duração do projeto: o artigo do WICS fala em protótipo em 1984, e o repositório do código derivado descreve o sistema como concebido entre 1982 e 1986. As datas medem etapas diferentes, do protótipo ao sistema completo.
+
 > **Compatível, mas não copiado.** Ser "compatível no nível do usuário" significa que os comandos e programas se comportam como no UNIX, mesmo com o código interno escrito do zero.
 
 ## Descendentes
@@ -2279,6 +2325,7 @@ O PLURIX deu origem a dois sistemas. O **MULPLIX**, adaptado ao multiprocessador
 :: Meados dos anos 1970 | Pesquisadores brasileiros conhecem o UNIX no exterior.
 :: 1982 | O NCE inicia o PLURIX, com o PEGASUS-32X.
 :: 1984 | Primeiro protótipo funcional.
+:: 1987 | Com recursos do FIPEC, o PLURIX vira sistema completo, com compilador C.
 :: 1989 | Faller e Salenbauch publicam artigo sobre o sistema.
 :: 11/1991 | Primeira versão do MULPLIX.' WHERE slug = 'plurix-sistema-operacional-tipo-unix-do-nce-ufrj';
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
@@ -2294,6 +2341,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Antes da internet, a Bitnet
 
 No fim dos anos 1980, cientistas brasileiros precisavam trocar mensagens e arquivos com colegas do exterior. Em agosto de 1988, a **FAPESP** estabeleceu sua primeira ligação internacional, com o **Fermilab**, laboratório de física de altas energias em Illinois, nos Estados Unidos. Em outubro do mesmo ano, a rede acadêmica paulista **ANSP** se tornou a primeira da América do Sul a entrar na **Bitnet**, uma rede de universidades que já permitia correio eletrônico, mas ainda não usava os protocolos da internet. O Laboratório Nacional de Computação Científica (LNCC), no Rio, também se conectou à Bitnet em 1988.
+
+[[imagem 1]]
 
 Em 1989, o CNPq criou a **Rede Nacional de Pesquisas (RNP)** para interligar as redes acadêmicas dos estados.
 
@@ -2441,6 +2490,8 @@ UPDATE evento SET texto = '## Uma máquina que só lia números
 
 O [B-205 da PUC-Rio](/evento/b-205-na-puc-rio), instalado em 1960, tinha uma limitação séria para quem queria programar em uma linguagem de alto nível: sua leitora **não lia cartões alfanuméricos**, só números. Programar significava escrever diretamente os códigos numéricos das instruções da máquina.
 
+[[imagem 1]]
+
 Naquela época, a comunidade internacional discutia o **ALGOL**, uma linguagem criada por um comitê de cientistas europeus e norte-americanos e publicada como ALGOL 60. Ela introduziu ideias que se tornaram padrão, como a descrição formal da sintaxe e os blocos de código com variáveis locais, e influenciou muitas linguagens posteriores.
 
 ## O protótipo de compilador
@@ -2475,6 +2526,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Um FORTRAN que não podia chamar a si mesmo
 
 O [FORTRAN](/evento/fortran) dos anos 1960 não permitia **recursividade**: um subprograma não podia chamar a si mesmo, direta ou indiretamente. A razão era técnica. Os compiladores reservavam um único lugar fixo na memória para as variáveis e o endereço de retorno de cada subprograma. Se ele chamasse a si mesmo, a nova chamada apagaria os dados da anterior.
+
+[[imagem 1]]
 
 Linguagens como o ALGOL 60 já admitiam recursão, usando uma **pilha**: a cada chamada, um novo espaço é empilhado, e ele é removido quando a chamada termina.
 
@@ -2518,6 +2571,8 @@ UPDATE evento SET texto = '## Nomes em vez de números
 
 Na internet, cada computador é identificado por um número, o endereço IP. Para facilitar a vida das pessoas, o **DNS** (*Domain Name System*) traduz nomes em números, organizando-os em uma hierarquia: no topo ficam os domínios de primeiro nível, como `.com`, `.org` e os códigos de país, como `.br`, `.pt` e `.ar`. Cada país tem um domínio próprio, administrado por uma entidade local.
 
+[[imagem 1]]
+
 [[interativo dns-br]]
 
 ## 18 de abril de 1989
@@ -2549,6 +2604,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## Uma empresa pública para processar dados
 
 Em **1º de dezembro de 1964**, a Lei nº 4.516 criou o **Serviço Federal de Processamento de Dados (Serpro)**, ligado ao Ministério da Fazenda, para modernizar o processamento de informações do governo federal. Entre 1966 e 1967, o Serpro instalou unidades regionais nas dez regiões fiscais da Receita Federal. O desafio era nacional: cadastrar e processar dados de milhões de contribuintes em um país grande, com comunicações precárias.
+
+[[imagem 1]]
 
 ## O CPF
 
@@ -2593,6 +2650,8 @@ UPDATE evento SET texto = '## O dinheiro público em papel
 
 Até meados dos anos 1980, a contabilidade do governo federal era feita de forma dispersa: cada órgão mantinha seus registros, muitos em papel, e consolidar as contas da União levava meses. Era difícil saber, em um dado dia, quanto o governo tinha gasto e quanto ainda podia gastar.
 
+[[imagem 1]]
+
 ## 2 de janeiro de 1987
 
 O **Sistema Integrado de Administração Financeira do Governo Federal (Siafi)** entrou oficialmente no ar em **2 de janeiro de 1987**. Foi desenvolvido pelo [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf) para a **Secretaria do Tesouro Nacional** e funcionava, como sistema contábil, em computadores de grande porte (*mainframes*), acessados por terminais nos órgãos de todo o país.
@@ -2630,6 +2689,8 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 UPDATE evento SET texto = '## O risco escondido nas transferências
 
 Todos os dias, os bancos transferem entre si valores enormes, resultado de pagamentos, aplicações e operações com títulos. Até o início dos anos 2000, no Brasil, boa parte dessas transferências era compensada em lote, no fim do dia, e o Banco Central muitas vezes acabava garantindo operações que só seriam liquidadas depois. Se um banco quebrasse no meio do caminho, o problema podia se espalhar para os outros: é o chamado **risco sistêmico**.
+
+[[imagem 1]]
 
 ## A reestruturação do SPB
 
@@ -2746,6 +2807,17 @@ O Cobra 530 precisava de um sistema operacional próprio. A empresa desenvolveu 
 
 > **Multiusuário em 1980.** Num minicomputador, vários terminais eram ligados à mesma máquina, e o sistema operacional precisava repartir o processador e a memória entre todos, protegendo os dados de cada um. O SOD fazia isso em um equipamento inteiramente projetado no país.
 
+## Uma família de sistemas da Cobra
+
+O SOD não foi o único sistema operacional da empresa. O mesmo artigo de Silva, Bastos e Borges cita dois irmãos, voltados a máquinas menores:
+
+- o **SOM**, sistema em disquete para o **Cobra 300**, lançado em 1979;
+- o **SPM**, compatível com o **CP/M 2.2**, o sistema mais popular dos microcomputadores de 8 bits, usado nos anos 1980.
+
+Juntos, mostram uma estratégia comum na reserva de mercado: sistemas próprios para os computadores de maior porte e compatibilidade com padrões internacionais nos micros, para aproveitar os programas já existentes.
+
+> **Sobre a data.** O artigo associa o Cobra 530 a 1980, mas não informa o ano em que o SOD ficou pronto. Por isso o museu apresenta a data como aproximada, sem mês nem dia.
+
 ## Contexto
 
 O Cobra 530 e o SOD foram resultado da reserva de mercado para minicomputadores, que depois seria consolidada pela [Lei 7.232](/evento/lei-7-232-politica-nacional-de-informatica). A linha 500 foi muito usada por bancos. A experiência da Cobra com software de sistema levaria, poucos anos depois, ao [SOX](/evento/sox-sistema-operacional-da-cobra-compativel-com-unix), seu sistema compatível com o UNIX.
@@ -2754,7 +2826,9 @@ O Cobra 530 e o SOD foram resultado da reserva de mercado para minicomputadores,
 
 :: 1972 | O Patinho Feio é apresentado na USP.
 :: Anos 1970 | Protótipos G-10 e G-11 na USP.
-:: 1980 | A Cobra lança o Cobra 530, com o sistema SOD.
+:: 1979 | O SOM, em disquete, é lançado para o Cobra 300.
+:: 1980 | A Cobra lança o Cobra 530, com o sistema SOD (ano aproximado para o sistema).
+:: Anos 1980 | O SPM, compatível com o CP/M 2.2, atende os microcomputadores.
 :: Anos 1980 | Linha 500 se espalha, sobretudo em bancos.' WHERE slug = 'sod-sistema-operacional-da-cobra-para-o-cobra-530';
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sod-sistema-operacional-da-cobra-para-o-cobra-530' AND f.origem = 'texto' AND f.url = 'https://sol.sbc.org.br/index.php/wics/article/view/43201' GROUP BY e.id;
@@ -2930,6 +3004,8 @@ UPDATE evento SET texto = '## Do supermicro ao PC
 
 Nos anos 1990, o computador pessoal com processador Intel x86 se tornou a máquina mais comum do mundo, inclusive nas universidades brasileiras. O NCE/UFRJ levou para ela a experiência acumulada com o [PLURIX](/evento/plurix-sistema-operacional-tipo-unix-do-nce-ufrj): o resultado foi o **TROPIX**.
 
+[[imagem 1]]
+
 ## O sistema
 
 O TROPIX é um desdobramento direto do PLURIX. Funcionou primeiro no supermicrocomputador PEGASUS-32X e depois foi **portado para a arquitetura Intel x86**. Segue a filosofia do [Unix](/evento/unix): é **multiusuário** e **multitarefa**. A coordenação foi de **Pedro Salenbauch** e **Oswaldo Vernet**.
@@ -2948,6 +3024,10 @@ O TROPIX foi distribuído sob a **licença GNU GPL**, a mesma criada pelo [Proje
 
 > **Contemporâneo do Linux.** O TROPIX chegou aos PCs na mesma década do [Linux](/evento/linux), que acabou se tornando o sistema livre dominante. O TROPIX ficou restrito ao meio acadêmico, mas é um registro de que o Brasil tinha seu próprio sistema do tipo Unix para PC.
 
+## Quando o TROPIX chegou ao PC
+
+As datas desta passagem não são exatas. O repositório público do código registra que o sistema foi levado em **1987** ao computador **ICARUS**, ainda antes dos PCs. O Núcleo de Memória do NCE conta que, com o fim da reserva de mercado e a chegada dos microcomputadores, Pedro Salenbauch assumiu o desafio de levar para o PC o sistema que rodava no PEGASUS. Nenhuma das fontes consultadas dá o ano exato do porte para a arquitetura x86, por isso o museu usa a década, **anos 1990**, em vez de inventar uma data.
+
 ## Legado
 
 Com o TROPIX termina a linhagem de sistemas operacionais do NCE iniciada com o [SOCO](/evento/soco-primeiro-sistema-operacional-do-nce-ufrj), nos anos 1970. A preservação do código permite que ele seja estudado hoje, como documento histórico e como exemplo de projeto de sistema operacional.
@@ -2955,6 +3035,7 @@ Com o TROPIX termina a linhagem de sistemas operacionais do NCE iniciada com o [
 ## Linha do tempo
 
 :: 1982–1984 | PLURIX, base do TROPIX.
+:: 1987 | O sistema é levado ao computador ICARUS, segundo o repositório do código.
 :: Anos 1990 | O TROPIX é portado para PCs com processador Intel x86.
 :: Anos 1990 | Distribuição sob a licença GNU GPL.' WHERE slug = 'tropix-sistema-operacional-do-nce-ufrj-para-pcs';
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Autonomia e Soberania Digital: a trajetória dos sistemas operacionais brasileiros no NCE/UFRJ e na Cobra Computadores', 'Gabriel P. Silva; Valéria M. Bastos; José Antonio S. Borges', 'Artigo acadêmico (WICS/CSBC 2026)', 2026, 'https://sol.sbc.org.br/index.php/wics/article/view/43201', DATE '2026-11-27', 'texto');
@@ -3114,7 +3195,7 @@ A ideia de mecanizar o voto é antiga no Brasil: o primeiro Código Eleitoral, d
 
 Nas eleições municipais de 1996, cerca de **70 mil urnas**, então chamadas de Coletor Eletrônico de Votos (CEV), receberam votos de mais de 32 milhões de eleitores em 57 cidades, aproximadamente um terço do eleitorado. Aviões da Força Aérea levaram os equipamentos aos destinos.
 
-O primeiro modelo, a **UE96**, tinha processador Intel 386SX de 40 MHz e 2 MB de memória. Em 2000, pela primeira vez, todo o eleitorado votou eletronicamente.
+O primeiro modelo, a **UE96**, tinha processador Intel 386SX de 40 MHz e 2 MB de memória. A expansão foi gradual: em **1998**, a votação eletrônica chegou a **537 municípios**, e em **2000**, pela primeira vez, todo o eleitorado votou eletronicamente. O dia exato da primeira votação de 1996 aparece de formas diferentes nas fontes regionais, por isso o museu registra apenas o ano.
 
 [[comparar 1 2]]
 
@@ -3198,28 +3279,63 @@ INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, font
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1620_Model_1.jpg', 'Um IBM 1620 Model 1 em funcionamento no Computer History Museum. Foi um computador deste modelo que a USP comprou em 1962.', 'Console de computador com painel de luzes e uma máquina de escrever acoplada', 'RTC (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:IBM_1620_Model_1.jpg', 1, FALSE, id FROM evento WHERE slug = 'cescem-vestibular-processado-por-computador-na-usp';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Commodore_Grace_M._Hopper,_USN_(covered).jpg?width=900', 'Grace Hopper em 1984. Consultora técnica do comitê do COBOL, ela criou antes o FLOW-MATIC, que influenciou a linguagem.', 'Retrato oficial de uma mulher idosa em uniforme da Marinha dos EUA', 'U.S. Navy / James S. Davis', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Commodore_Grace_M._Hopper,_USN_(covered).jpg', 1, FALSE, id FROM evento WHERE slug = 'cobol-codasyl';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1130_TNMOC-CP.jpg?width=1200', 'Um IBM 1130 em funcionamento no National Museum of Computing, na Inglaterra. A dissertação de 1971 tratava de um compilador SNOBOL para esse modelo de computador.', 'Computador de mesa com console de luzes, máquina de escrever e leitora de cartões', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:IBM_1130_TNMOC-CP.jpg', 1, TRUE, id FROM evento WHERE slug = 'compilador-snobol-para-o-ibm-1130-coppe-ufrj';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Conectiva_Linux_3.0.jpg?width=1200', 'CD de instalação do Conectiva Linux Guarani 3.0, lançado em 1998.', 'CD prateado com a marca Conectiva Linux e o nome Guarani', 'Esan br / Wikimedia Commons, CC BY-SA 4.0', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Conectiva_Linux_3.0.jpg', 1, FALSE, id FROM evento WHERE slug = 'conectiva-linux';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Peternaur.JPG?width=900', 'Peter Naur, que editou com Brian Randell o relatório da conferência de 1968.', 'Retrato de homem idoso de cabelos brancos', 'Eriktj / Wikimedia Commons, CC BY-SA 3.0', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Peternaur.JPG', 1, FALSE, id FROM evento WHERE slug = 'conferencia-da-otan-sobre-engenharia-de-software';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/FriedrichLBauer29-05-1995.jpg?width=900', 'Friedrich L. Bauer em 1995. Professor alemão, participou da organização da conferência e é associado à difusão do termo engenharia de software.', 'Homem de terno conversando em uma reunião', 'Rolf Kickuth / Wikimedia Commons, CC BY-SA 4.0', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:FriedrichLBauer29-05-1995.jpg', 2, FALSE, id FROM evento WHERE slug = 'conferencia-da-otan-sobre-engenharia-de-software';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1130_at_CHM.agr.JPG?width=1200', 'Um IBM 1130 preservado no Computer History Museum. Foi em uma máquina deste modelo que o COPPEFOR rodava na COPPE/UFRJ.', 'Computador de mesa com console, máquina de escrever e unidade de disco', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:IBM_1130_at_CHM.agr.JPG', 1, TRUE, id FROM evento WHERE slug = 'coppefor-compilador-fortran-residente-da-coppe-ufrj';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Demi_Getschko_Abrint_2018.jpg?width=1200', 'Demi Getschko em 2018. Engenheiro que participou da primeira conexão da FAPESP à internet, dirige o NIC.br, braço executivo do CGI.br.', 'Homem de cabelos grisalhos falando em um evento', 'Moretti / Wikimedia Commons, CC BY-SA 4.0', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Demi_Getschko_Abrint_2018.jpg', 1, FALSE, id FROM evento WHERE slug = 'criacao-do-comite-gestor-da-internet-no-brasil-cgi-br';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pr%C3%A9dio_da_Receita_Federal.JPG?width=1200', 'Prédio da Receita Federal em Porto Alegre, conhecido como Chocolatão, em 2013.', 'Edifício alto de fachada marrom', 'Paulo rsmenezes / Wikimedia Commons, CC BY-SA 3.0 BR', 'CC BY-SA 3.0 BR', 'https://commons.wikimedia.org/wiki/File:Pr%C3%A9dio_da_Receita_Federal.JPG', 1, FALSE, id FROM evento WHERE slug = 'declaracao-do-irpf-pela-internet';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://tdn.totvs.com/download/attachments/573183963/2020-11-18%2016_52_57-TOTVS%20Constru%C3%A7%C3%A3o%20e%20Projetos%20%28TOTVS%29%2002.9.0099.png?version=1&modificationDate=1605904609927&api=v2', 'Tela de entrada da nova interface do Protheus, construída em Angular com a biblioteca PO UI, em captura publicada pela TOTVS em novembro de 2020.', 'Tela de login com o logotipo da TOTVS e o título Linha Protheus', 'TOTVS, documentação TDN (2020)', 'Material protegido; uso acadêmico provisório', 'https://tdn.totvs.com/display/framework/Nova+interface+do+Protheus+com+PO+UI', 1, TRUE, id FROM evento WHERE slug = 'do-siga-advanced-ao-erp-protheus';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/518392245AG185_TechCrunch_D_-_Solomon_Hykes.jpg?width=1200', 'Solomon Hykes, criador do Docker, no TechCrunch Disrupt Europe, em Londres, em 2014.', 'Homem falando em um palco de conferência', 'TechCrunch / Wikimedia Commons, CC BY 2.0', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:518392245AG185_TechCrunch_D_-_Solomon_Hykes.jpg', 1, FALSE, id FROM evento WHERE slug = 'docker';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Two_women_operating_ENIAC.gif?width=1200', 'Betty Jennings (à esquerda) e Frances Bilas no painel de controle do ENIAC: o programa era montado em cabos e chaves.', 'Duas mulheres diante de painéis com chaves e cabos do ENIAC', 'U.S. Army Photo', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Two_women_operating_ENIAC.gif', 1, FALSE, id FROM evento WHERE slug = 'first-draft-of-a-report-on-the-edvac';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Edvac.jpg?width=1200', 'O EDVAC instalado no Ballistic Research Laboratory: o programa passava a ficar na memória, junto com os dados.', 'Armários de um computador antigo enfileirados numa sala, com um operador', 'U.S. Army Photo', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:Edvac.jpg', 2, FALSE, id FROM evento WHERE slug = 'first-draft-of-a-report-on-the-edvac';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/FortranCardPROJ039.agr.jpg?width=1400', 'Cartão perfurado com uma linha de um programa FORTRAN: cada linha do programa ocupava um cartão.', 'Cartão retangular com texto impresso no topo e colunas de furos retangulares', 'Arnold Reinhold (Wikimedia Commons)', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:FortranCardPROJ039.agr.jpg', 1, FALSE, id FROM evento WHERE slug = 'fortran';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/La%C3%A9rcio_Cosentino.png?width=900', 'Laércio Cosentino, cofundador da Microsiga, em painel da ABES Conference em 2018.', 'Homem de terno falando ao microfone em um painel', 'CDTV (YouTube) / Wikimedia Commons, CC BY 3.0', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:La%C3%A9rcio_Cosentino.png', 1, FALSE, id FROM evento WHERE slug = 'fundacao-da-microsiga-futura-totvs';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ernesto_Haberkorn.png?width=800', 'Ernesto Haberkorn, fundador da SIGA e cofundador da Microsiga.', 'Retrato de homem idoso', 'Andersonop / Wikimedia Commons', 'CC0 declarado no Commons; não conferido', 'https://commons.wikimedia.org/wiki/File:Ernesto_Haberkorn.png', 2, TRUE, id FROM evento WHERE slug = 'fundacao-da-microsiga-futura-totvs';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/UFRJ-Praia_Vermelha.jpg?width=1200', 'O antigo campus da Universidade do Brasil, hoje UFRJ, na Praia Vermelha. A SBC funcionou por duas décadas em uma casa desse campus, na avenida Venceslau Brás.', 'Prédio histórico de uma universidade com fachada clássica', 'Fulviusbsas (Wikimedia Commons)', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:UFRJ-Praia_Vermelha.jpg', 1, TRUE, id FROM evento WHERE slug = 'fundacao-da-sociedade-brasileira-de-computacao-sbc';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/David_V%C3%A9lez.jpg?width=900', 'David Vélez, cofundador e presidente-executivo do Nubank, em foto de 2021.', 'Retrato de homem de camisa sorrindo', 'Nubank / Wikimedia Commons, CC BY-SA 4.0', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:David_V%C3%A9lez.jpg', 1, FALSE, id FROM evento WHERE slug = 'fundacao-do-nubank';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Redegoverno.gov.br_-_Ci%C3%AAncia_e_Tecnologia_%282002-02-05%29.png?width=1000', 'O portal Rede Governo em fevereiro de 2002, antecessor dos portais de serviços do governo federal.', 'Página web antiga com menus e lista de serviços do governo', 'Governo do Brasil, via Wikimedia Commons', 'Domínio público segundo o Commons; não conferido', 'https://commons.wikimedia.org/wiki/File:Redegoverno.gov.br_-_Ci%C3%AAncia_e_Tecnologia_%282002-02-05%29.png', 1, TRUE, id FROM evento WHERE slug = 'gov-br-portal-unico-do-governo-federal';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Gov.br_-_Ci%C3%AAncia_e_Tecnologia_%282025-11-20%29.png?width=1000', 'O portal gov.br em novembro de 2025, numa página de serviços de ciência e tecnologia.', 'Página web moderna do gov.br com barra superior e lista de serviços', 'Governo do Brasil, via Wikimedia Commons', 'Domínio público segundo o Commons; não conferido', 'https://commons.wikimedia.org/wiki/File:Gov.br_-_Ci%C3%AAncia_e_Tecnologia_%282025-11-20%29.png', 2, TRUE, id FROM evento WHERE slug = 'gov-br-portal-unico-do-governo-federal';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Modem-usr-courier-v34-front-online.jpg?width=1200', 'Modem analógico US Robotics Courier V.34, do tipo usado no acesso discado à internet em meados dos anos 1990.', 'Modem de mesa com luzes indicadoras acesas no painel frontal', 'Bortzmeyer / Wikimedia Commons, CC BY-SA 3.0', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Modem-usr-courier-v34-front-online.jpg', 1, FALSE, id FROM evento WHERE slug = 'inicio-da-internet-comercial-no-brasil';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/James_Gosling_2008.jpg?width=900', 'James Gosling, que liderou a criação do Java na Sun Microsystems, em 2008.', 'Retrato de um homem de barba e óculos sorrindo', 'Peter Campbell (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:James_Gosling_2008.jpg', 1, FALSE, id FROM evento WHERE slug = 'java';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Transformer,_full_architecture.png?width=1000', 'Diagrama da arquitetura Transformer, com codificador e decodificador formados por camadas de atenção. É a base dos modelos GPT.', 'Diagrama de blocos coloridos empilhados, ligados por setas, mostrando codificador e decodificador', 'dvgodoy (Wikimedia Commons), CC BY 4.0', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png', 1, FALSE, id FROM evento WHERE slug = 'lancamento-do-chatgpt';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/UOL_logo_old.png?width=600', 'Logotipo antigo do Universo Online (UOL).', 'Logotipo com as letras UOL', 'UOL, via Wikimedia Commons', 'CC BY-SA 3.0 segundo o Commons; marca registrada, não conferido', 'https://commons.wikimedia.org/wiki/File:UOL_logo_old.png', 1, TRUE, id FROM evento WHERE slug = 'lancamento-do-uol-e-do-bol';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Carlos-Roberto-Gauch-next-to-CP-500.webp?width=1200', 'Carlos Roberto Gauch, vice-presidente da Prológica, ao lado de um computador da empresa, provavelmente um CP-500, no Jornal do Brasil de 26/09/1984, um mês antes da lei.', 'Foto em preto e branco de um homem ao lado de um microcomputador com teclado e monitor', 'Isaias Feitosa / Jornal do Brasil, via Wikimedia Commons', 'Domínio público (segundo o Wikimedia Commons)', 'https://commons.wikimedia.org/wiki/File:Carlos-Roberto-Gauch-next-to-CP-500.webp', 1, FALSE, id FROM evento WHERE slug = 'lei-7-232-politica-nacional-de-informatica';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Microdigital_TK85.jpg?width=1200', 'Microdigital TK85, microcomputador brasileiro dos anos 1980 compatível com o Sinclair ZX81.', 'Pequeno computador preto com teclado embutido', 'Nate Cull / Wikimedia Commons, CC BY-SA 2.0', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Microdigital_TK85.jpg', 2, FALSE, id FROM evento WHERE slug = 'lei-7-232-politica-nacional-de-informatica';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Scopus_e_Itautec_sistema_operacional_SISNE_Plus_V3.30_R05_720x400.png?width=900', 'Tela do SISNE Plus, sistema operacional usado em microcomputadores nacionais da Scopus e da Itautec: software feito no Brasil na época das leis de informática.', 'Tela de texto de um sistema operacional em modo caractere', 'Ghettoblaster / Wikimedia Commons', 'Domínio público (segundo o Wikimedia Commons)', 'https://commons.wikimedia.org/wiki/File:Scopus_e_Itautec_sistema_operacional_SISNE_Plus_V3.30_R05_720x400.png', 1, FALSE, id FROM evento WHERE slug = 'lei-7-646-lei-do-software-de-1987';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Di%C3%A1rio_Oficial_da_Uni%C3%A3o_%28Brazil%29.jpg?width=1200', 'Primeira edição do Diário Oficial da União, de 1º de outubro de 1862, exposta em 2012. É no Diário Oficial que leis como a 9.609 são publicadas.', 'Página antiga de jornal oficial exposta em vitrine', 'Marcello Casal Jr./Agência Brasil, CC BY 3.0 BR', 'CC BY 3.0 BR', 'https://commons.wikimedia.org/wiki/File:Di%C3%A1rio_Oficial_da_Uni%C3%A3o_%28Brazil%29.jpg', 1, FALSE, id FROM evento WHERE slug = 'lei-9-609-lei-do-software';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Conhe%C3%A7a_a_Lei_Geral_de_Prote%C3%A7%C3%A3o_de_Dados_%28LGPD%29.png?width=900', 'Infográfico educativo sobre a LGPD produzido pelo projeto EPTrilhas em 2023 (ilustração, não fotografia).', 'Infográfico colorido com tópicos da Lei Geral de Proteção de Dados', 'EPTrilhas / Wikimedia Commons, CC BY 4.0', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Conhe%C3%A7a_a_Lei_Geral_de_Prote%C3%A7%C3%A3o_de_Dados_%28LGPD%29.png', 1, FALSE, id FROM evento WHERE slug = 'lgpd-lei-13-709';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Pdp-11-40.jpg?width=1000', 'Um PDP-11/40 exposto em Viena. Foi na família PDP-11 que o C nasceu e que o Unix foi reescrito em C, em 1973.', 'Gabinete alto de minicomputador com painéis, unidades de disco e chaves', 'Stefan Kögl (Wikimedia Commons)', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Pdp-11-40.jpg', 1, FALSE, id FROM evento WHERE slug = 'linguagem-c';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/LinuxCon_Europe_Linus_Torvalds_03.jpg?width=900', 'Linus Torvalds, criador do kernel Linux, na LinuxCon Europe de 2014, em Düsseldorf.', 'Homem de óculos falando em um palco', 'Krd (Wikimedia Commons)', 'Licença não confirmada. Uso acadêmico provisório', 'https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03.jpg', 1, TRUE, id FROM evento WHERE slug = 'linux';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Tux.svg?width=500', 'Tux, o pinguim desenhado por Larry Ewing em 1996 e adotado como mascote do Linux.', 'Desenho de um pinguim sentado, preto e branco com bico e pés amarelos', 'lewing@isc.tamu.edu e The GIMP', 'Uso livre com atribuição (permissão de Larry Ewing)', 'https://commons.wikimedia.org/wiki/File:Tux.svg', 2, FALSE, id FROM evento WHERE slug = 'linux';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Martin_Fowler_%282008%29.jpg?width=900', 'Martin Fowler, um dos 17 signatários do Manifesto Ágil, em 2008.', 'Homem de óculos e barba sorrindo', 'Ade Oshineye / Wikimedia Commons, CC BY 2.0', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Martin_Fowler_%282008%29.jpg', 1, FALSE, id FROM evento WHERE slug = 'manifesto-agil';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ward_Cunningham_-_Commons-1.jpg?width=900', 'Ward Cunningham, signatário do manifesto e criador do primeiro wiki, em 2011.', 'Retrato de homem de barba branca', 'Carrigg Photography / Wikimedia Foundation, CC BY-SA 3.0', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Ward_Cunningham_-_Commons-1.jpg', 2, FALSE, id FROM evento WHERE slug = 'manifesto-agil';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_PC_5150.jpg?width=1000', 'Um IBM PC 5150, lançado em 1981, com teclado e monitor monocromático verde, executando o MS-DOS.', 'Computador pessoal bege com duas unidades de disquete, teclado e monitor de tela verde', 'Boffy b (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:IBM_PC_5150.jpg', 1, FALSE, id FROM evento WHERE slug = 'ms-dos-e-ibm-pc';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_1130_console_lights_and_typewriter_at_CHM.agr.jpg?width=1200', 'Painel de luzes e máquina de escrever do console de um IBM 1130, preservado no Computer History Museum.', 'Painel com fileiras de lâmpadas indicadoras e uma máquina de escrever elétrica embutida em uma mesa', 'Wikimedia Commons', 'Licença livre do Wikimedia Commons; tipo não conferido', 'https://commons.wikimedia.org/wiki/File:IBM_1130_console_lights_and_typewriter_at_CHM.agr.jpg', 1, TRUE, id FROM evento WHERE slug = 'nap-montador-assembler-para-o-ibm-1130-puc-rio';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Diagram_for_the_computation_of_Bernoulli_numbers.jpg?width=1400', 'A tabela da Nota G: cada linha é uma operação da Máquina Analítica, com as variáveis usadas e o resultado.', 'Tabela impressa em colunas com números de operação, variáveis e fórmulas', 'Ada Lovelace, em Sketch of the Analytical Engine (1843)', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg', 1, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ada_Lovelace_portrait.jpg?width=900', 'Ada Lovelace em aquarela atribuída a Alfred Edward Chalon, por volta de 1840.', 'Retrato em aquarela de uma jovem com vestido de noite e leque', 'Alfred Edward Chalon (atribuído) / Science Museum Group', 'Domínio público (reprodução de obra bidimensional)', 'https://commons.wikimedia.org/wiki/File:Ada_Lovelace_portrait.jpg', 2, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg?width=1200', 'Modelo experimental de uma parte da Máquina Analítica, em construção quando Babbage morreu, em 1871 (Science Museum, Londres).', 'Mecanismo de metal com colunas de engrenagens sobre uma base', 'Science Museum London / Science and Society Picture Library', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:Babbages_Analytical_Engine,_1834-1871._(9660574685).jpg', 3, FALSE, id FROM evento WHERE slug = 'note-g-de-ada-lovelace';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Brazil.jpg?width=1200', 'Edifício-sede do Banco Central do Brasil, em Brasília, em 2015. O Banco Central regulamentou o Open Finance.', 'Edifício alto e escuro em Brasília', 'Jonas Pereira/Agência Senado, CC BY 2.0', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Central_Bank_of_Brazil.jpg', 1, FALSE, id FROM evento WHERE slug = 'open-banking-e-open-finance-no-brasil';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://www.gov.br/en/government-of-brazil/latest-news/2022/fifty-years-ago-the-first-computer-designed-and-built-in-brazil-was-presented/fydwdrbx0aue5kz.jpg/@@images/7e780e66-2935-44a6-b738-c345880235ee.jpeg', 'O Patinho Feio, primeiro computador projetado e construído no Brasil, apresentado na Escola Politécnica da USP em 1972.', 'Gabinete de computador com painel frontal de chaves e lâmpadas', 'Governo do Brasil (gov.br)', 'Site gov.br sob CC BY-ND 3.0; autoria da foto não informada. Uso acadêmico provisório', 'https://www.gov.br/en/government-of-brazil/latest-news/2022/fifty-years-ago-the-first-computer-designed-and-built-in-brazil-was-presented', 1, TRUE, id FROM evento WHERE slug = 'patinho-feio';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Brazil.jpg?width=1200', 'Edifício-sede do Banco Central do Brasil, em Brasília, em 2015. O Pix foi criado e é gerido pelo Banco Central.', 'Edifício alto e escuro em Brasília', 'Jonas Pereira/Agência Senado, CC BY 2.0', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Central_Bank_of_Brazil.jpg', 1, FALSE, id FROM evento WHERE slug = 'pix';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Z3_Deutsches_Museum.JPG?width=1200', 'Réplica da Z3 no Deutsches Museum, em Munique. A máquina original de 1941 foi destruída em um bombardeio em 1943.', 'Armários de relés e uma mesa de comando de uma máquina de calcular antiga, em exposição', 'Venusianer (Wikimedia Commons), GFDL', 'GFDL', 'https://commons.wikimedia.org/wiki/File:Z3_Deutsches_Museum.JPG', 1, FALSE, id FROM evento WHERE slug = 'plankalkul-konrad-zuse';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%A9sar_Lattes_%281954%29.tif?width=800', 'O físico César Lattes em 1954. A plataforma do CNPq leva o seu nome.', 'Retrato em preto e branco de um homem jovem de terno', 'Arquivo Nacional, via Wikimedia Commons', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:C%C3%A9sar_Lattes_%281954%29.tif', 1, FALSE, id FROM evento WHERE slug = 'plataforma-lattes-curriculo-lattes';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Mestres_e_Doutores_cadastrados_na_Plataforma_Lattes_%282023%29.png?width=1000', 'Número de mestres e doutores cadastrados na Plataforma Lattes, em gráfico de 2023 (ilustração, não fotografia).', 'Gráfico com a quantidade de mestres e doutores cadastrados', 'Kris Herik de Oliveira / Wikimedia Commons, CC BY-SA 4.0', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mestres_e_Doutores_cadastrados_na_Plataforma_Lattes_%282023%29.png', 2, FALSE, id FROM evento WHERE slug = 'plataforma-lattes-curriculo-lattes';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/PegasusPlurix_team.jpg?width=1200', 'Equipe do computador Pegasus e do sistema PLURIX no NCE/UFRJ, em 1987.', 'Grupo de pessoas posando ao lado de equipamentos de computador', 'Gabriel P. Silva / Wikimedia Commons, CC BY 3.0', 'CC BY 3.0', 'https://commons.wikimedia.org/wiki/File:PegasusPlurix_team.jpg', 1, FALSE, id FROM evento WHERE slug = 'plurix-sistema-operacional-tipo-unix-do-nce-ufrj';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Fermilab_Robert_Rathbun_Wilson_Hall_2011.jpg?width=1200', 'Wilson Hall, edifício central do Fermilab, nos Estados Unidos, em 2011. A primeira ligação da FAPESP à internet foi feita com esse laboratório.', 'Edifício alto de concreto com duas torres unidas, cercado por gramado', 'CramBetter.com / Wikimedia Commons, CC BY 4.0', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Fermilab_Robert_Rathbun_Wilson_Hall_2011.jpg', 1, FALSE, id FROM evento WHERE slug = 'primeira-conexao-do-brasil-a-internet';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/PunchCardDecks.agr.jpg?width=900', 'Programas em cartões perfurados, uma linha de código por cartão. Era assim que programas em FORTRAN como o do apêndice de 1965 eram entregues ao computador.', 'Caixa de papelão com maços de cartões perfurados separados por marcações', 'Arnold Reinhold (Wikimedia Commons), CC BY-SA 2.5', 'CC BY-SA 2.5', 'https://commons.wikimedia.org/wiki/File:PunchCardDecks.agr.jpg', 1, FALSE, id FROM evento WHERE slug = 'programa-em-fortran-publicado-como-apendice-de-artigo-cientifico';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg?width=900', 'Richard Stallman, fundador do Projeto GNU e da Free Software Foundation, em palestra em Saint-Étienne (França), em 2008.', 'Homem de cabelos e barba longos falando ao microfone', 'NicoBZH (Wikimedia Commons), CC BY-SA 2.0', 'CC BY-SA 2.0', 'https://commons.wikimedia.org/wiki/File:NicoBZH_-_Richard_Stallman_(by-sa)_(10).jpg', 1, FALSE, id FROM evento WHERE slug = 'projeto-gnu';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Datatron_205_computer.jpg?width=1200', 'Um Datatron 205, mesmo modelo do B-205 da PUC-Rio, cujo funcionamento o simulador reproduzia.', 'Sala com computador de grande porte, painel de controle e unidades de fita', 'U.S. Geological Survey, via Wikimedia Commons', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Datatron_205_computer.jpg', 1, FALSE, id FROM evento WHERE slug = 'puc-rio-prototipo-de-compilador-algol-e-simulador-do-b-205';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/IBM_7040_and_accessories_%281%29.jpg?width=1200', 'IBM 7040 com impressora, leitora e perfuradora de cartões e unidades de fita. O IBM 7044, usado na PUC-Rio, era a versão compatível e mais rápida do 7040.', 'Conjunto de gabinetes cinzentos de computador de grande porte em museu', 'Norsk Teknisk Museum / Wikimedia Commons, CC BY-SA 4.0', 'CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:IBM_7040_and_accessories_%281%29.jpg', 1, FALSE, id FROM evento WHERE slug = 'recursividade-em-fortran-na-puc-rio-ibm-7044';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/DotBr_logo.svg?width=600', 'Marca do domínio .br, delegado ao Brasil em 1989 e hoje administrado pelo NIC.br, braço executivo do CGI.br.', 'Logotipo com as letras .br', 'CGI.br / Wikimedia Commons', 'Domínio público (segundo o Wikimedia Commons)', 'https://commons.wikimedia.org/wiki/File:DotBr_logo.svg', 1, FALSE, id FROM evento WHERE slug = 'registro-do-dominio-br';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Serpro-POA.jpg?width=1200', 'Entrada da regional do Serpro em Porto Alegre, em 2011.', 'Entrada de prédio com o logotipo do Serpro', 'Rachmaninoff / Wikimedia Commons, CC BY-SA 3.0', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Serpro-POA.jpg', 1, FALSE, id FROM evento WHERE slug = 'serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/As_novas_instala%C3%A7%C3%B5es_do_Tesouro_Nacional.jpg?width=1200', 'Inauguração da Contadoria Central da República no Tesouro Nacional, em 1924, com protocolo por fichas: a contabilidade pública décadas antes do Siafi.', 'Fotos antigas de funcionários em salas com mesas e arquivos de fichas', 'O Malho, 1924, via Hemeroteca Digital Brasileira e Wikimedia Commons', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:As_novas_instala%C3%A7%C3%B5es_do_Tesouro_Nacional.jpg', 1, FALSE, id FROM evento WHERE slug = 'siafi-sistema-da-execucao-financeira-do-governo-federal';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Central_Bank_of_Brazil.jpg?width=1200', 'Edifício-sede do Banco Central do Brasil, em Brasília, em 2015. O Banco Central opera o STR.', 'Edifício alto e escuro em Brasília', 'Jonas Pereira/Agência Senado, CC BY 2.0', 'CC BY 2.0', 'https://commons.wikimedia.org/wiki/File:Central_Bank_of_Brazil.jpg', 1, FALSE, id FROM evento WHERE slug = 'sistema-de-pagamentos-brasileiro-e-o-str';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Punched_card_program_deck.agr.jpg?width=1000', 'Um programa inteiro em cartões perfurados, de cerca de 1969. Os sistemas administrativos das universidades dessa época recebiam programas e dados nesse formato.', 'Maço grosso de cartões perfurados presos por um elástico', 'Arnold Reinhold (Wikimedia Commons)', 'GFDL / CC BY-SA (à escolha)', 'https://commons.wikimedia.org/wiki/File:Punched_card_program_deck.agr.jpg', 1, FALSE, id FROM evento WHERE slug = 'sistemas-dre-e-pape-no-nce-ufrj';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/KL_Intel_i8080_Black_Background.jpg?width=1000', 'Um Intel 8080, lançado em 1974. O SOCO foi feito para microcomputadores com processadores compatíveis com este chip.', 'Circuito integrado retangular de cerâmica com duas fileiras de pinos dourados, sobre fundo preto', 'Konstantin Lanzet (Wikimedia Commons), CC BY-SA 3.0', 'CC BY-SA 3.0 / GFDL', 'https://commons.wikimedia.org/wiki/File:KL_Intel_i8080_Black_Background.jpg', 1, FALSE, id FROM evento WHERE slug = 'soco-primeiro-sistema-operacional-do-nce-ufrj';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Nce-ufrj.JPG?width=1200', 'Entrada do Núcleo de Computação Eletrônica (NCE) da UFRJ em 2010. O núcleo desenvolveu o SOCO, o PLURIX e o TROPIX.', 'Fachada de prédio com a placa do Núcleo de Computação Eletrônica', 'FabioMr / Wikimedia Commons, CC BY-SA 3.0', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Nce-ufrj.JPG', 2, FALSE, id FROM evento WHERE slug = 'soco-primeiro-sistema-operacional-do-nce-ufrj';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Transformer,_full_architecture.png?width=1000', 'A arquitetura Transformer: à esquerda, o codificador; à direita, o decodificador, ambos formados por camadas de atenção e de redes neurais simples.', 'Diagrama de blocos coloridos empilhados, ligados por setas, mostrando codificador e decodificador', 'dvgodoy (Wikimedia Commons), CC BY 4.0', 'CC BY 4.0', 'https://commons.wikimedia.org/wiki/File:Transformer,_full_architecture.png', 1, FALSE, id FROM evento WHERE slug = 'transformer-attention-is-all-you-need';
+INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Nce-ufrj.JPG?width=1200', 'Entrada do Núcleo de Computação Eletrônica (NCE) da UFRJ em 2010, onde o TROPIX foi desenvolvido.', 'Fachada de prédio com a placa do Núcleo de Computação Eletrônica', 'FabioMr / Wikimedia Commons, CC BY-SA 3.0', 'CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Nce-ufrj.JPG', 1, FALSE, id FROM evento WHERE slug = 'tropix-sistema-operacional-do-nce-ufrj-para-pcs';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Alan_Turing_Aged_16.jpg?width=900', 'Alan Turing aos 16 anos, cerca de oito anos antes de escrever On Computable Numbers.', 'Retrato em preto e branco de um adolescente de terno e gravata', 'Possivelmente Arthur Reginald Chaffin (Wikimedia Commons)', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg', 1, FALSE, id FROM evento WHERE slug = 'turing-on-computable-numbers';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/UNIVAC-120_BRL61-0890.jpg?width=1000', 'Um Univac 120, o mesmo modelo que começou a operar no DAE de São Paulo em 1957, em foto do levantamento de computadores do Exército dos EUA de 1961.', 'Máquina eletrônica de cartões perfurados com gabinetes e leitora de cartões', 'U.S. Army / Ballistic Research Laboratory', 'Domínio público (obra do governo dos EUA)', 'https://commons.wikimedia.org/wiki/File:UNIVAC-120_BRL61-0890.jpg', 1, FALSE, id FROM evento WHERE slug = 'univac-120-em-sao-paulo-1957';
 INSERT INTO midia (tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id) SELECT 'IMAGEM', 'https://commons.wikimedia.org/wiki/Special:FilePath/Ken_n_dennis.jpg?width=900', 'Ken Thompson (à esquerda) e Dennis Ritchie, os principais criadores do Unix.', 'Dois homens lado a lado, um de barba e óculos', 'Autor desconhecido, via The Jargon File', 'Domínio público', 'https://commons.wikimedia.org/wiki/File:Ken_n_dennis.jpg', 1, FALSE, id FROM evento WHERE slug = 'unix';

@@ -8,6 +8,8 @@ História || ABES || Página institucional || || https://abes.org.br/a-abes/hist
 
 Nos anos 1990, o Brasil abriu o mercado de informática: a Lei nº 8.248, de 1991, encerrou a reserva de mercado. As regras da [Lei do Software de 1987](/evento/lei-7-646-lei-do-software-de-1987), com cadastramento obrigatório e exigência de "similar nacional", não faziam mais sentido. Ao mesmo tempo, acordos internacionais de propriedade intelectual pediam que os países protegessem os programas de computador como obras literárias.
 
+[[imagem 1]]
+
 ## A lei de 1998
 
 A **Lei nº 9.609**, de **19 de fevereiro de 1998**, sancionada no mesmo dia que a nova Lei de Direitos Autorais (Lei nº 9.610), trata da proteção da propriedade intelectual de programas de computador e de sua comercialização. Seus pontos centrais:

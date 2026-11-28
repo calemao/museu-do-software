@@ -7,6 +7,8 @@ ALGOL 60 || Wikipedia || Enciclopédia || || https://en.wikipedia.org/wiki/ALGOL
 
 O [B-205 da PUC-Rio](/evento/b-205-na-puc-rio), instalado em 1960, tinha uma limitação séria para quem queria programar em uma linguagem de alto nível: sua leitora **não lia cartões alfanuméricos**, só números. Programar significava escrever diretamente os códigos numéricos das instruções da máquina.
 
+[[imagem 1]]
+
 Naquela época, a comunidade internacional discutia o **ALGOL**, uma linguagem criada por um comitê de cientistas europeus e norte-americanos e publicada como ALGOL 60. Ela introduziu ideias que se tornaram padrão, como a descrição formal da sintaxe e os blocos de código com variáveis locais, e influenciou muitas linguagens posteriores.
 
 ## O protótipo de compilador

@@ -7,6 +7,8 @@ Docker (software) || Wikipedia || Enciclopédia || || https://en.wikipedia.org/w
 
 Um dos problemas mais antigos do desenvolvimento de software é o programa que funciona no computador de quem o escreveu e falha no servidor, porque a versão de uma biblioteca é diferente ou falta uma configuração. As **máquinas virtuais** resolviam parte disso, simulando um computador inteiro, com seu próprio sistema operacional, mas eram pesadas e lentas para iniciar.
 
+[[imagem 1]]
+
 O [kernel Linux](/evento/linux) já tinha recursos para isolar processos, como *namespaces* e *cgroups*, mas usá-los diretamente era complicado.
 
 ## A palestra de 2013

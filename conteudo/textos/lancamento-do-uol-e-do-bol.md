@@ -6,6 +6,8 @@ Ibase e RNP, pai e mãe da rede verde-e-amarela || Senado Federal || Notícia ||
 
 Em meados dos anos 1990, entrar na internet era, para muita gente, entrar em um **portal**: uma página de abertura que reunia notícias, bate-papo, e-mail, busca e, muitas vezes, o próprio serviço de acesso discado. Para os grandes grupos de comunicação, a internet era ao mesmo tempo uma ameaça e uma oportunidade de levar seu conteúdo para um novo meio.
 
+[[imagem 1]]
+
 ## Três dias em abril de 1996
 
 No fim de **abril de 1996**, com apenas três dias de diferença, foram lançados dois portais brasileiros:

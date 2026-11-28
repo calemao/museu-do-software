@@ -1,78 +1,101 @@
 # Auditoria dos verbetes
 
-Levantamento feito em 27/11/2026 sobre os 68 eventos da planilha (migração V3), os textos em `conteudo/textos/` e as imagens da aba Mídias, conferido nos dados carregados pelas migrações.
+Gerada por `scripts/gerar_auditoria.py` a partir da planilha exportada (`conteudo/*.txt`), dos textos em `conteudo/textos/` e, na coluna Angular, do resumo da auditoria com Playwright (`scripts/auditoria-paginas.py`). A ordem das linhas é a da planilha; a ordem cronológica do museu é calculada pela API.
 
-Classificação usada no levantamento inicial: 1 = só resumo; 2 = texto que precisa de complementação; 3 = texto sem imagem; 4 = precisa melhorar referências; 5 = completo, preservado.
+## Como ler as colunas
 
-| Período | Verbete | Antes | Depois: texto | Imagens | Recurso visual no app | Fontes |
-|---|---|---|---|---|---|---|
-| Primórdios | Note G de Ada Lovelace | 5 (preservado) | 3405 caracteres | 3 | — | 6 |
-| Primórdios | Censo brasileiro com cartões perfurados | 5 (preservado) | 2873 caracteres | 1 | — | 6 |
-| Primórdios | Turing: "On Computable Numbers" | 5 (preservado) | 5105 caracteres | 1 | maquina-turing | 4 |
-| Primórdios | Plankalkül (Konrad Zuse) | 1 (só resumo) | 3562 caracteres | 1 | — | 6 |
-| Primórdios | First Draft of a Report on the EDVAC | 5 (preservado) | 3922 caracteres | 2 | programa-armazenado | 7 |
-| Fundação | FORTRAN | 5 (preservado) | 3903 caracteres | 1 | — | 6 |
-| Fundação | Univac 120 em São Paulo (1957) | 1 (só resumo) | 2687 caracteres | 1 | — | 11 |
-| Fundação | COBOL / CODASYL | 5 (preservado) | 4451 caracteres | 1 | — | 5 |
-| Fundação | B-205 na PUC-Rio | 1 (só resumo) | 3382 caracteres | 1 | — | 8 |
-| Fundação | PUC-Rio: protótipo de compilador Algol e simulador do B-205 | 1 (só resumo) | 2470 caracteres | 0 | compilacao | 5 |
-| Fundação | Bradesco adota o IBM 1401 | 1 (só resumo) | 2514 caracteres | 1 | — | 8 |
-| Fundação | CESCEM: vestibular processado por computador na USP | 1 (só resumo) | 2936 caracteres | 1 | — | 3 |
-| Fundação | Programa em Fortran publicado como apêndice de artigo científico | 1 (só resumo) | 2393 caracteres | 1 | — | 5 |
-| Fundação | FUSP: compilador FORTRAN de Valdemar Setzer na USP | 1 (só resumo) | 2543 caracteres | 0 | compilacao | 2 |
-| Fundação | Serpro e os primeiros grandes sistemas nacionais (CPF e IRPF) | 1 (só resumo) | 2763 caracteres | 0 | cpf-digitos | 12 |
-| Fundação | Conferência da OTAN sobre Engenharia de Software | 1 (só resumo) | 3022 caracteres | 0 | otan-temas | 7 |
-| Fundação | Unix | 5 (preservado) | 2933 caracteres | 2 | — | 3 |
-| Fundação | BASIC para o IBM 1130 (ITA) | 1 (só resumo) | 2381 caracteres | 1 (1 provisória) | compilacao | 4 |
-| Fundação | Recursividade em FORTRAN na PUC-Rio (IBM 7044) | 1 (só resumo) | 2378 caracteres | 0 | recursao | 4 |
-| Expansão | NAP: montador Assembler para o IBM 1130 (PUC-Rio) | 1 (só resumo) | 2314 caracteres | 1 (1 provisória) | compilacao | 4 |
-| Expansão | Sistemas DRE e PAPE no NCE/UFRJ | 1 (só resumo) | 2470 caracteres | 1 | — | 4 |
-| Expansão | Compilador SNOBOL para o IBM 1130 (COPPE/UFRJ) | 1 (só resumo) | 2165 caracteres | 1 (1 provisória) | compilacao | 7 |
-| Expansão | COPPEFOR: compilador FORTRAN residente da COPPE/UFRJ | 1 (só resumo) | 3213 caracteres | 1 (1 provisória) | compilacao | 9 |
-| Expansão | Linguagem C | 5 (preservado) | 3555 caracteres | 1 | — | 4 |
-| Expansão | Patinho Feio | 1 (só resumo) | 3092 caracteres | 1 (1 provisória) | programa-armazenado | 9 |
-| Expansão | SOCO: primeiro sistema operacional do NCE/UFRJ | 1 (só resumo) | 2319 caracteres | 1 | — | 5 |
-| Expansão | Fundação da Sociedade Brasileira de Computação (SBC) | 1 (só resumo) | 2646 caracteres | 1 (1 provisória) | — | 7 |
-| Expansão | SOD: sistema operacional da Cobra para o Cobra 530 | 1 (só resumo) | 1913 caracteres | 0 | camadas-so | 4 |
-| Expansão | MS-DOS e IBM PC | 1 (só resumo) | 2774 caracteres | 1 | camadas-so | 6 |
-| Expansão | PLURIX: sistema operacional tipo UNIX do NCE/UFRJ | 1 (só resumo) | 2251 caracteres | 0 | linhagem-unix | 8 |
-| Expansão | Fundação da Microsiga (futura TOTVS) | 1 (só resumo) | 2276 caracteres | 0 | erp-modulos | 8 |
-| Expansão | Projeto GNU | 5 (preservado) | 4976 caracteres | 1 | camadas-gnu-linux | 7 |
-| Expansão | Lei 7.232 – Política Nacional de Informática | 1 (só resumo) | 2617 caracteres | 0 | atividades-informatica | 4 |
-| Expansão | Fundação da ABES | 1 (só resumo) | 2285 caracteres | 0 | leis-software | 6 |
-| Expansão | Lei 7.646 – Lei do Software de 1987 | 1 (só resumo) | 2468 caracteres | 0 | leis-software | 5 |
-| Expansão | Siafi: sistema da execução financeira do governo federal | 1 (só resumo) | 2214 caracteres | 0 | despesa-publica | 8 |
-| Expansão | Registro do domínio .br | 1 (só resumo) | 2000 caracteres | 0 | dns-br | 5 |
-| Expansão | SOX: sistema operacional da Cobra compatível com UNIX | 1 (só resumo) | 2548 caracteres | 0 | linhagem-unix | 8 |
-| Internet | TROPIX: sistema operacional do NCE/UFRJ para PCs | 1 (só resumo) | 1893 caracteres | 0 | linhagem-unix | 6 |
-| Internet | Primeira conexão do Brasil à internet | 1 (só resumo) | 2824 caracteres | 0 | rede-1991 | 9 |
-| Internet | Linux | 5 (preservado) | 3897 caracteres | 2 (1 provisória) | camadas-gnu-linux | 5 |
-| Internet | World Wide Web | 5 (preservado) | 2628 caracteres | 1 | — | 4 |
-| Internet | Booknet: primeira loja virtual brasileira | 1 (só resumo) | 1991 caracteres | 0 | loja-virtual | 4 |
-| Internet | Cadê?: buscador brasileiro | 1 (só resumo) | 2201 caracteres | 0 | catalogo-busca | 5 |
-| Internet | Conectiva Linux | 1 (só resumo) | 2347 caracteres | 0 | camadas-gnu-linux | 6 |
-| Internet | Criação do Comitê Gestor da Internet no Brasil (CGI.br) | 1 (só resumo) | 2662 caracteres | 0 | cgi-composicao | 9 |
-| Internet | Início da internet comercial no Brasil | 1 (só resumo) | 2232 caracteres | 0 | cadeia-acesso | 7 |
-| Internet | Java | 5 (preservado) | 4060 caracteres | 1 | jvm | 6 |
-| Internet | Lançamento do UOL e do BOL | 1 (só resumo) | 2052 caracteres | 0 | portal-1996 | 4 |
-| Internet | Urna eletrônica brasileira | 5 (preservado) | 2121 caracteres | 2 (2 provisória) | — | 5 |
-| Internet | Declaração do IRPF pela internet | 1 (só resumo) | 2154 caracteres | 0 | irpf-internet | 6 |
-| Internet | Lei 9.609 – Lei do Software | 1 (só resumo) | 2206 caracteres | 0 | leis-software | 5 |
-| Internet | Plataforma Lattes (Currículo Lattes) | 1 (só resumo) | 1907 caracteres | 0 | lattes-base | 8 |
-| Internet | ICP-Brasil: infraestrutura de chaves públicas | 1 (só resumo) | 2525 caracteres | 0 | cadeia-certificados | 5 |
-| Internet | Manifesto Ágil | 1 (só resumo) | 2488 caracteres | 0 | valores-ageis | 5 |
-| Internet | Sistema de Pagamentos Brasileiro e o STR | 1 (só resumo) | 2097 caracteres | 0 | str-liquidacao | 6 |
-| Internet | App Store | 1 (só resumo) | 2021 caracteres | 1 (1 provisória) | loja-apps | 3 |
-| Era Digital e IA | Docker | 1 (só resumo) | 2403 caracteres | 0 | container-vm | 6 |
-| Era Digital e IA | Fundação do Nubank | 1 (só resumo) | 2525 caracteres | 0 | banco-app | 7 |
-| Era Digital e IA | Marco Civil da Internet (Lei 12.965) | 1 (só resumo) | 2920 caracteres | 0 | marco-civil | 6 |
-| Era Digital e IA | Transformer ("Attention Is All You Need") | 1 (só resumo) | 2413 caracteres | 1 | atencao | 3 |
-| Era Digital e IA | LGPD (Lei 13.709) | 1 (só resumo) | 2372 caracteres | 0 | lgpd-bases | 6 |
-| Era Digital e IA | gov.br: portal único do governo federal | 1 (só resumo) | 2419 caracteres | 0 | gov-br-login | 7 |
-| Era Digital e IA | Pix | 3 (sem imagem; mantido) | 4326 caracteres | 0 | fluxo-pix | 8 |
-| Era Digital e IA | Open Banking e Open Finance no Brasil | 1 (só resumo) | 2280 caracteres | 0 | open-finance | 6 |
-| Era Digital e IA | Lançamento do ChatGPT | 5 (preservado) | 4748 caracteres | 1 | fluxo-llm | 8 |
-| Era Digital e IA | MariTalk e Sabiá (Maritaca AI) | 1 (só resumo) | 2381 caracteres | 0 | llm-treinamento | 6 |
-| Era Digital e IA | Amazônia IA (WideLabs) | 1 (só resumo) | 2381 caracteres | 0 | fluxo-llm | 5 |
+- **Texto**: tamanho do texto ampliado e número de seções.
+- **Datas**: todas as datas foram revalidadas na planilha em 27 e 28/11/2026. "Com nota" quer dizer que a página mostra uma nota sobre divergência entre fontes ou falta de precisão. "Aproximada" é exibida com "cerca de".
+- **Fotografia histórica**: *fotografia* é uma foto real (pessoa, equipamento, lugar ou objeto, da época ou preservado em museu); *documento* é a reprodução de documento, tela, logotipo ou diagrama; *provisória* é imagem com direitos não confirmados, que não deve ser tratada como autorizada para publicação pública. Créditos e licenças estão na aba Mídias.
+- **Referências**: fontes citadas pelo texto ampliado e total de fontes exibidas na página (texto e planilha).
+- **Ilustração do museu**: diagramas e simuladores interativos feitos para o museu (não são fotografias).
+- **Banco/API**: o verbete, o texto, as imagens e as fontes carregam pelas migrações (V1 a V5 e as duas repetíveis), conferido no PGlite com as migrações reais. A verificação no Spring/H2 real é feita por `scripts/verificar.ps1` e `scripts/verificar-integracao.ps1 -Banco`.
+- **Angular**: resultado da auditoria com Playwright em desktop e celular, modos claro e escuro.
 
-Verbetes que ficaram sem fotografia usam uma ilustração explicativa feita no próprio app (componentes de `app/src/app/shared/`), identificada como ilustração, e não como documento histórico.
+## Resumo
+
+- 71 verbetes (68 da V3 e 3 novos: Protheus, ADVPL e TL++).
+- 42 com fotografia; 6 só com documento ou reprodução; 11 só com imagem provisória; 12 sem imagem (pendências abaixo).
+- 54 com ilustração interativa do museu; 59 com nota sobre a data.
+
+| Período | Data | Verbete | Texto | Datas | Fotografia histórica | Ilustração do museu | Referências | Créditos e licenças | Banco/API | Angular |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Primórdios | 1843 | Note G de Ada Lovelace | 3407 car., 6 seções | conferida, com nota na página | 2 fotografia(s); 1 documento(s) | — | 3 no texto / 6 na página | registrados (CC BY-SA 2.0; Domínio público; Domínio público (reprodução de obra bidimensional) | ok | ok em 4 contextos (3 visuais, 6 fontes) |
+| Primórdios | 1936 | Turing: "On Computable Numbers" | 5107 car., 7 seções | conferida, com nota na página | 1 fotografia(s) | maquina-turing | 2 no texto / 4 na página | registrados (Domínio público) | ok | ok em 4 contextos (2 visuais, 4 fontes) |
+| Primórdios | 1942–1945 | Plankalkül (Konrad Zuse) | 3564 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | — | 4 no texto / 6 na página | registrados (GFDL) | ok | ok em 4 contextos (1 visuais, 6 fontes) |
+| Primórdios | 30/06/1945 | First Draft of a Report on the EDVAC | 3924 car., 7 seções | conferida, com nota na página | 2 fotografia(s) | programa-armazenado | 5 no texto / 7 na página | registrados (Domínio público (obra do governo dos EUA)) | ok | ok em 4 contextos (3 visuais, 7 fontes) |
+| Primórdios | 1920 | Censo brasileiro com cartões perfurados | 2875 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | — | 3 no texto / 6 na página | registrados (Domínio público) | ok | ok em 4 contextos (1 visuais, 6 fontes) |
+| Fundação | 1957 | FORTRAN | 3905 car., 7 seções | conferida, com nota na página | 1 fotografia(s) | 1 exemplo(s) de código | 3 no texto / 6 na página | registrados (CC BY-SA 2.5) | ok | ok em 4 contextos (1 visuais, 6 fontes) |
+| Fundação | 1959–1960 | COBOL / CODASYL | 4453 car., 7 seções | conferida, com nota na página | 1 fotografia(s) | 1 exemplo(s) de código | 2 no texto / 5 na página | registrados (Domínio público (obra do governo dos EUA)) | ok | ok em 4 contextos (1 visuais, 5 fontes) |
+| Fundação | 07–11/10/1968 | Conferência da OTAN sobre Engenharia de Software | 3038 car., 5 seções | conferida | 2 fotografia(s) | otan-temas | 4 no texto / 7 na página | registrados (CC BY-SA 3.0; CC BY-SA 4.0) | ok | ok em 4 contextos (2 visuais, 7 fontes) |
+| Fundação | 1969 | Unix | 2935 car., 7 seções | conferida, com nota na página | 2 fotografia(s) | — | 2 no texto / 3 na página | registrados (CC BY-SA 3.0; Domínio público) | ok | ok em 4 contextos (2 visuais, 3 fontes) |
+| Fundação | 1957 | Univac 120 em São Paulo (1957) | 2689 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | — | 5 no texto / 11 na página | registrados (Domínio público (obra do governo dos EUA)) | ok | ok em 4 contextos (1 visuais, 11 fontes) |
+| Fundação | 13/06/1960 | B-205 na PUC-Rio | 3384 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | — | 5 no texto / 8 na página | registrados (Domínio público) | ok | ok em 4 contextos (1 visuais, 8 fontes) |
+| Expansão | 1972 | Linguagem C | 3557 car., 7 seções | conferida, com nota na página | 1 fotografia(s) | 1 exemplo(s) de código | 2 no texto / 4 na página | registrados (CC BY-SA 3.0) | ok | ok em 4 contextos (1 visuais, 4 fontes) |
+| Expansão | 1981 | MS-DOS e IBM PC | 2776 car., 6 seções | conferida, com nota na página | 1 fotografia(s) | camadas-so | 4 no texto / 6 na página | registrados (CC BY-SA 3.0 / GFDL) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Expansão | 27/09/1983 | Projeto GNU | 4978 car., 9 seções | conferida, com nota na página | 1 fotografia(s) | camadas-gnu-linux | 5 no texto / 7 na página | registrados (CC BY-SA 2.0) | ok | ok em 4 contextos (2 visuais, 7 fontes) |
+| Expansão | 24/07/1972 | Patinho Feio | 3094 car., 5 seções | conferida | 1 provisória(s) | programa-armazenado | 5 no texto / 9 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 9 fontes) |
+| Expansão | 29/10/1984 | Lei 7.232 – Política Nacional de Informática | 2633 car., 4 seções | conferida | 2 fotografia(s) | atividades-informatica | 3 no texto / 4 na página | registrados (CC BY-SA 2.0; Domínio público (segundo o Wikimedia Commons)) | ok | ok em 4 contextos (2 visuais, 4 fontes) |
+| Internet | 06/08/1991 | World Wide Web | 2630 car., 6 seções | conferida, com nota na página | 1 fotografia(s) | — | 1 no texto / 4 na página | registrados (CC BY-SA 3.0) | ok | ok em 4 contextos (1 visuais, 4 fontes) |
+| Internet | 25/08/1991 | Linux | 3899 car., 7 seções | conferida, com nota na página | 1 fotografia(s); 1 provisória(s) | camadas-gnu-linux | 3 no texto / 5 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (3 visuais, 5 fontes) |
+| Internet | 23/05/1995 | Java | 4062 car., 7 seções | conferida, com nota na página | 1 fotografia(s) | jvm + 1 exemplo(s) de código | 3 no texto / 6 na página | registrados (CC BY-SA 3.0 / GFDL) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Internet | 11–13/02/2001 | Manifesto Ágil | 2504 car., 4 seções | conferida | 2 fotografia(s) | valores-ageis | 3 no texto / 5 na página | registrados (CC BY 2.0; CC BY-SA 3.0) | ok | ok em 4 contextos (3 visuais, 5 fontes) |
+| Internet | 10/07/2008 | App Store | 2414 car., 4 seções | conferida, com nota na página | 1 provisória(s) | loja-apps | 2 no texto / 3 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 3 fontes) |
+| Internet | 1996 | Urna eletrônica brasileira | 2347 car., 5 seções | conferida, com nota na página | 2 provisória(s) | — | 2 no texto / 5 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 5 fontes) |
+| Internet | 1997 | Declaração do IRPF pela internet | 2170 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | irpf-internet | 4 no texto / 6 na página | registrados (CC BY-SA 3.0 BR) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Internet | 19/02/1998 | Lei 9.609 – Lei do Software | 2222 car., 4 seções | conferida | 1 documento(s) | leis-software | 4 no texto / 5 na página | registrados (CC BY 3.0 BR) | ok | ok em 4 contextos (3 visuais, 5 fontes) |
+| Era Digital e IA | 03/2013 | Docker | 2419 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | container-vm | 3 no texto / 6 na página | registrados (CC BY 2.0) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Era Digital e IA | 12/06/2017 | Transformer ("Attention Is All You Need") | 2415 car., 5 seções | conferida | 1 documento(s) | atencao | 2 no texto / 3 na página | registrados (CC BY 4.0) | ok | ok em 4 contextos (2 visuais, 3 fontes) |
+| Era Digital e IA | 30/11/2022 | Lançamento do ChatGPT | 4750 car., 8 seções | conferida | 1 documento(s) | fluxo-llm | 6 no texto / 8 na página | registrados (CC BY 4.0) | ok | ok em 4 contextos (2 visuais, 8 fontes) |
+| Era Digital e IA | 23/04/2014 | Marco Civil da Internet (Lei 12.965) | 2922 car., 5 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | marco-civil | 5 no texto / 6 na página | — | ok | ok em 4 contextos (1 visuais, 6 fontes) |
+| Era Digital e IA | 14/08/2018 | LGPD (Lei 13.709) | 2429 car., 4 seções | conferida, com nota na página | 1 documento(s) | lgpd-bases | 3 no texto / 6 na página | registrados (CC BY 4.0) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Era Digital e IA | 16/11/2020 | Pix | 4342 car., 6 seções | conferida, com nota na página | 1 fotografia(s) | fluxo-pix | 6 no texto / 8 na página | registrados (CC BY 2.0) | ok | ok em 4 contextos (2 visuais, 8 fontes) |
+| Fundação | 1968–1969 | Serpro e os primeiros grandes sistemas nacionais (CPF e IRPF) | 2779 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | cpf-digitos | 5 no texto / 12 na página | registrados (CC BY-SA 3.0) | ok | ok em 4 contextos (2 visuais, 12 fontes) |
+| Expansão | 1972 | COPPEFOR: compilador FORTRAN residente da COPPE/UFRJ | 3215 car., 5 seções | conferida, com nota na página | 1 provisória(s) | compilacao | 5 no texto / 9 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 9 fontes) |
+| Expansão | 1989 | SOX: sistema operacional da Cobra compatível com UNIX | 2550 car., 5 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | linhagem-unix | 4 no texto / 8 na página | — | ok | ok em 4 contextos (1 visuais, 8 fontes) |
+| Expansão | 18/12/1987 | Lei 7.646 – Lei do Software de 1987 | 2484 car., 4 seções | conferida | 1 documento(s) | leis-software | 3 no texto / 5 na página | registrados (Domínio público (segundo o Wikimedia Commons)) | ok | ok em 4 contextos (3 visuais, 5 fontes) |
+| Expansão | 1983 | Fundação da Microsiga (futura TOTVS) | 5264 car., 7 seções | conferida, com nota na página | 1 fotografia(s); 1 provisória(s) | erp-modulos, totvs-linhagem | 8 no texto / 12 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (3 visuais, 12 fontes) |
+| Expansão | 09/1986 | Fundação da ABES | 2287 car., 5 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | leis-software | 3 no texto / 6 na página | — | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Expansão | 27/07/1978 | Fundação da Sociedade Brasileira de Computação (SBC) | 2648 car., 5 seções | conferida | 1 provisória(s) | — | 5 no texto / 7 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (1 visuais, 7 fontes) |
+| Fundação | 1967 | FUSP: compilador FORTRAN de Valdemar Setzer na USP | 2545 car., 4 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | compilacao | 1 no texto / 2 na página | — | ok | ok em 4 contextos (1 visuais, 2 fontes) |
+| Fundação | 1964–1965 | CESCEM: vestibular processado por computador na USP | 2938 car., 6 seções | conferida, com nota na página | 1 fotografia(s) | — | 2 no texto / 3 na página | registrados (CC BY-SA 3.0 / GFDL) | ok | ok em 4 contextos (1 visuais, 3 fontes) |
+| Expansão | 1982–1984 | PLURIX: sistema operacional tipo UNIX do NCE/UFRJ | 2882 car., 4 seções | conferida, com nota na página | 1 fotografia(s) | linhagem-unix | 4 no texto / 8 na página | registrados (CC BY 3.0) | ok | ok em 4 contextos (2 visuais, 8 fontes) |
+| Internet | Anos 1990 | TROPIX: sistema operacional do NCE/UFRJ para PCs | 2538 car., 6 seções | conferida, com nota na página | 1 fotografia(s) | linhagem-unix | 3 no texto / 6 na página | registrados (CC BY-SA 3.0) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Expansão | 1976–1979 | SOCO: primeiro sistema operacional do NCE/UFRJ | 2321 car., 4 seções | conferida, com nota na página | 2 fotografia(s) | — | 3 no texto / 5 na página | registrados (CC BY-SA 3.0; CC BY-SA 3.0 / GFDL) | ok | ok em 4 contextos (1 visuais, 5 fontes) |
+| Expansão | 1980 (cerca de) | SOD: sistema operacional da Cobra para o Cobra 530 | 2848 car., 5 seções | aproximada; conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | camadas-so | 3 no texto / 4 na página | — | ok | ok em 4 contextos (1 visuais, 4 fontes) |
+| Fundação | Anos 1960 | PUC-Rio: protótipo de compilador Algol e simulador do B-205 | 2486 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | compilacao | 3 no texto / 5 na página | registrados (Domínio público) | ok | ok em 4 contextos (2 visuais, 5 fontes) |
+| Fundação | 1962 | Bradesco adota o IBM 1401 | 2516 car., 4 seções | conferida, com nota na página | 1 fotografia(s) | — | 5 no texto / 8 na página | registrados (Domínio público (obra do governo dos EUA)) | ok | ok em 4 contextos (1 visuais, 8 fontes) |
+| Expansão | 01/1987 | Siafi: sistema da execução financeira do governo federal | 2230 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | despesa-publica | 4 no texto / 8 na página | registrados (Domínio público) | ok | ok em 4 contextos (2 visuais, 8 fontes) |
+| Expansão | 18/04/1989 | Registro do domínio .br | 2016 car., 4 seções | conferida, com nota na página | 1 documento(s) | dns-br | 3 no texto / 5 na página | registrados (Domínio público (segundo o Wikimedia Commons)) | ok | ok em 4 contextos (2 visuais, 5 fontes) |
+| Internet | 1991 | Primeira conexão do Brasil à internet | 2840 car., 4 seções | conferida, com nota na página | 1 fotografia(s) | rede-1991 | 5 no texto / 9 na página | registrados (CC BY 4.0) | ok | ok em 4 contextos (2 visuais, 9 fontes) |
+| Internet | 1995 | Início da internet comercial no Brasil | 2248 car., 4 seções | conferida, com nota na página | 1 fotografia(s) | cadeia-acesso | 4 no texto / 7 na página | registrados (CC BY-SA 3.0) | ok | ok em 4 contextos (2 visuais, 7 fontes) |
+| Internet | 31/05/1995 | Criação do Comitê Gestor da Internet no Brasil (CGI.br) | 2678 car., 5 seções | conferida | 1 fotografia(s) | cgi-composicao | 6 no texto / 9 na página | registrados (CC BY-SA 4.0) | ok | ok em 4 contextos (2 visuais, 9 fontes) |
+| Internet | 28/08/1995 | Conectiva Linux | 2363 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | camadas-gnu-linux | 3 no texto / 6 na página | registrados (CC BY-SA 4.0) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Internet | 1995 | Booknet: primeira loja virtual brasileira | 2111 car., 5 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | loja-virtual | 2 no texto / 4 na página | — | ok | ok em 4 contextos (1 visuais, 4 fontes) |
+| Internet | 1995 | Cadê?: buscador brasileiro | 2203 car., 5 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | catalogo-busca | 4 no texto / 5 na página | — | ok | ok em 4 contextos (2 visuais, 5 fontes) |
+| Internet | 1996 | Lançamento do UOL e do BOL | 2068 car., 5 seções | conferida, com nota na página | 1 provisória(s) | portal-1996 | 2 no texto / 4 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 4 fontes) |
+| Internet | 08/1999 | Plataforma Lattes (Currículo Lattes) | 1923 car., 5 seções | conferida, com nota na página | 1 fotografia(s); 1 documento(s) | lattes-base | 4 no texto / 8 na página | registrados (CC BY-SA 4.0; Domínio público) | ok | ok em 4 contextos (2 visuais, 8 fontes) |
+| Internet | 28/06/2001 | ICP-Brasil: infraestrutura de chaves públicas | 2527 car., 5 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | cadeia-certificados | 3 no texto / 5 na página | — | ok | ok em 4 contextos (1 visuais, 5 fontes) |
+| Internet | 22/04/2002 | Sistema de Pagamentos Brasileiro e o STR | 2113 car., 4 seções | conferida | 1 fotografia(s) | str-liquidacao | 3 no texto / 6 na página | registrados (CC BY 2.0) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Era Digital e IA | 2013 | Fundação do Nubank | 2541 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | banco-app | 4 no texto / 7 na página | registrados (CC BY-SA 4.0) | ok | ok em 4 contextos (2 visuais, 7 fontes) |
+| Era Digital e IA | 2019 | gov.br: portal único do governo federal | 2439 car., 5 seções | conferida, com nota na página | 2 provisória(s) | gov-br-login | 4 no texto / 7 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (3 visuais, 7 fontes) |
+| Era Digital e IA | 01/02/2021 | Open Banking e Open Finance no Brasil | 2296 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | open-finance | 3 no texto / 6 na página | registrados (CC BY 2.0) | ok | ok em 4 contextos (2 visuais, 6 fontes) |
+| Era Digital e IA | 2023 | MariTalk e Sabiá (Maritaca AI) | 2383 car., 5 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | llm-treinamento | 3 no texto / 6 na página | — | ok | ok em 4 contextos (1 visuais, 6 fontes) |
+| Era Digital e IA | 04/2025 | Amazônia IA (WideLabs) | 2767 car., 5 seções | conferida | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | fluxo-llm | 3 no texto / 5 na página | — | ok | ok em 4 contextos (1 visuais, 5 fontes) |
+| Fundação | 1965 | Programa em Fortran publicado como apêndice de artigo científico | 2395 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | — | 3 no texto / 5 na página | registrados (CC BY-SA 2.5) | ok | ok em 4 contextos (1 visuais, 5 fontes) |
+| Expansão | 1971 | Compilador SNOBOL para o IBM 1130 (COPPE/UFRJ) | 2167 car., 4 seções | conferida, com nota na página | 1 provisória(s) | compilacao | 3 no texto / 7 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 7 fontes) |
+| Fundação | 1969 | Recursividade em FORTRAN na PUC-Rio (IBM 7044) | 2394 car., 5 seções | conferida, com nota na página | 1 fotografia(s) | recursao | 3 no texto / 4 na página | registrados (CC BY-SA 4.0) | ok | ok em 4 contextos (2 visuais, 4 fontes) |
+| Expansão | 12/1970 | NAP: montador Assembler para o IBM 1130 (PUC-Rio) | 2316 car., 5 seções | conferida, com nota na página | 1 provisória(s) | compilacao | 3 no texto / 4 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 4 fontes) |
+| Expansão | 1970–1971 (cerca de) | Sistemas DRE e PAPE no NCE/UFRJ | 2472 car., 5 seções | aproximada; conferida, com nota na página | 1 fotografia(s) | — | 3 no texto / 4 na página | registrados (GFDL / CC BY-SA (à escolha)) | ok | ok em 4 contextos (1 visuais, 4 fontes) |
+| Fundação | 1969 | BASIC para o IBM 1130 (ITA) | 2383 car., 5 seções | conferida, com nota na página | 1 provisória(s) | compilacao | 3 no texto / 4 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (2 visuais, 4 fontes) |
+| Internet | 1991–1999 | Do Siga Advanced ao ERP Protheus | 5534 car., 7 seções | conferida, com nota na página | 1 provisória(s) | erp-modulos, protheus-arquitetura + 1 exemplo(s) de código | 9 no texto / 12 na página | registrados; provisória(s) não autorizada(s) para publicação | ok | ok em 4 contextos (3 visuais, 12 fontes) |
+| Internet | 1999 | ADVPL (Advanced Protheus Language) | 5507 car., 8 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | advpl-c-java, advpl-ciclo + 1 exemplo(s) de código | 8 no texto / 11 na página | — | ok | ok em 4 contextos (3 visuais, 11 fontes) |
+| Era Digital e IA | 2019 | TL++ (TLPP): a evolução do ADVPL | 4316 car., 6 seções | conferida, com nota na página | **pendente** (nenhuma imagem com direitos verificáveis encontrada) | advpl-tlpp + 2 exemplo(s) de código | 8 no texto / 11 na página | — | ok | ok em 4 contextos (2 visuais, 11 fontes) |
+
+## Pendências de imagem
+
+Verbetes sem imagem depois da busca em Wikimedia Commons, gov.br, Agência Brasil, acervos universitários e da própria empresa. Em todos eles há uma ilustração do museu identificada como tal; nenhuma foto foi inventada ou atribuída sem procedência.
+
+- **ADVPL e TL++**: não há fotografia histórica de uma linguagem; as telas do ambiente de desenvolvimento encontradas são material protegido da TOTVS. As páginas trazem exemplos de código da documentação oficial (TDN) e diagramas.
+- **Marco Civil da Internet**: as fotos da sanção (23/04/2014) são da Agência Brasil e da Presidência, mas não foi possível obter um arquivo com endereço e licença verificáveis nesta rodada.
+- **ICP-Brasil, Booknet, Cadê, MariTalk e Sabiá, Amazônia IA, FUSP, SOD, SOX, ABES**: nenhuma imagem com licença verificável localizada (logotipos e telas de sites são marcas protegidas).

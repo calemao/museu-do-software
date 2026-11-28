@@ -13,6 +13,8 @@ AdvPL – As vantagens de se manter uma linguagem proprietária || Ricardo Mansa
 
 Uma empresa tem vendas, compras, estoque, contas a pagar e a receber, contabilidade, impostos e folha de pagamento. Durante décadas, cada área teve seu próprio programa, quando tinha algum, e os dados passavam de um para outro em papel ou redigitados.
 
+[[imagem 1]]
+
 Um **ERP** (*Enterprise Resource Planning*, planejamento de recursos empresariais) junta essas áreas num só sistema, dividido em **módulos** que gravam no **mesmo banco de dados**. Uma venda registrada no faturamento baixa o estoque, gera a conta a receber e produz o lançamento contábil, sem redigitação.
 
 [[interativo erp-modulos]]

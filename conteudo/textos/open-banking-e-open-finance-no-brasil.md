@@ -7,6 +7,8 @@ Começa hoje quarta fase do open banking || Agência Brasil || Reportagem || 202
 
 Tradicionalmente, o histórico de um cliente, como movimentações, salário, pagamentos em dia, ficava preso ao banco onde ele tinha conta. Para conseguir uma oferta melhor em outra instituição, era preciso começar do zero. A ideia do **open banking** é inverter essa lógica: os dados pertencem ao cliente, que pode autorizar seu compartilhamento com outras instituições.
 
+[[imagem 1]]
+
 ## As fases
 
 O **Banco Central** iniciou a implementação do **Open Banking** em **1º de fevereiro de 2021**, em quatro fases:

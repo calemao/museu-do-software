@@ -8,6 +8,8 @@ Software Engineering Approaches (sobre a recepção das conferências de 1968/69
 
 Nos anos 1960, os computadores ficaram muito mais rápidos e baratos, e os sistemas encomendados a eles cresceram na mesma proporção: sistemas operacionais, controle de tráfego aéreo, reservas de passagens, defesa. Os projetos de software passaram a estourar prazos e orçamentos e a chegar cheios de erros. Muitos participantes da época descreveram essa situação como uma **"crise do software"**.
 
+[[imagem 1]]
+
 ## Garmisch, outubro de 1968
 
 O Comitê de Ciência da OTAN patrocinou uma conferência de trabalho sobre o tema em **Garmisch-Partenkirchen**, na Alemanha, de **7 a 11 de outubro de 1968**. Mais de **50 pessoas de 11 países** participaram: professores, fabricantes de computadores e usuários de grandes sistemas. O presidente da conferência foi o alemão **Friedrich L. Bauer**, a quem se atribui a escolha do nome.

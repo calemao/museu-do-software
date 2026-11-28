@@ -8,6 +8,8 @@ Nubank || Wikipedia || Enciclopédia || || https://en.wikipedia.org/wiki/Nubank
 
 No início dos anos 2010, abrir uma conta ou conseguir um cartão de crédito no Brasil costumava envolver filas, papelada e tarifas altas. Ao mesmo tempo, o smartphone e as [lojas de aplicativos](/evento/app-store) tinham se espalhado, e a computação em nuvem barateava a infraestrutura de software. Abria-se espaço para instituições financeiras que operassem inteiramente pelo celular.
 
+[[imagem 1]]
+
 ## A fundação
 
 O **Nubank** foi fundado em **maio de 2013**, em São Paulo, por **David Vélez**, colombiano que relatava ter enfrentado dificuldades para abrir uma conta ao chegar ao Brasil, **Cristina Junqueira** e **Edward Wible**. O primeiro produto veio em **2014**: um **cartão de crédito sem anuidade**, de cor roxa, administrado por um **aplicativo**. A meta inicial era chegar a 1 milhão de clientes em cinco anos.

@@ -7,6 +7,8 @@ Um brasileiro no Hall da Fama da Internet || Agência FAPESP || Notícia || 2014
 
 Na internet, cada computador é identificado por um número, o endereço IP. Para facilitar a vida das pessoas, o **DNS** (*Domain Name System*) traduz nomes em números, organizando-os em uma hierarquia: no topo ficam os domínios de primeiro nível, como `.com`, `.org` e os códigos de país, como `.br`, `.pt` e `.ar`. Cada país tem um domínio próprio, administrado por uma entidade local.
 
+[[imagem 1]]
+
 [[interativo dns-br]]
 
 ## 18 de abril de 1989

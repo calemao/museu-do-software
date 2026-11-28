@@ -8,6 +8,8 @@ Os 25 momentos mais marcantes da internet brasileira || Fast Company Brasil || R
 
 Durante décadas, a declaração do Imposto de Renda era um formulário de papel, preenchido à mão, entregue em agências e depois digitado por operadores para entrar nos sistemas do [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf). Era um trabalho enorme, sujeito a erros de preenchimento e de digitação. Em **1991**, a Receita Federal passou a aceitar a declaração em **disquete**, gerada por um programa de computador, o **PGD** (Programa Gerador da Declaração), desenvolvido pelo Serpro.
 
+[[imagem 1]]
+
 ## A declaração pela internet
 
 Em **1997**, o Serpro criou o **ReceitaNet**, e a Receita Federal passou a receber declarações do Imposto de Renda **pela internet**. O contribuinte instalava o programa a partir de um CD ou baixando-o da rede, preenchia a declaração no próprio computador e a transmitia on-line, recebendo um recibo de entrega.

@@ -7,6 +7,8 @@ Recursion (computer science) || Wikipedia || Enciclopédia || || https://en.wiki
 
 O [FORTRAN](/evento/fortran) dos anos 1960 não permitia **recursividade**: um subprograma não podia chamar a si mesmo, direta ou indiretamente. A razão era técnica. Os compiladores reservavam um único lugar fixo na memória para as variáveis e o endereço de retorno de cada subprograma. Se ele chamasse a si mesmo, a nova chamada apagaria os dados da anterior.
 
+[[imagem 1]]
+
 Linguagens como o ALGOL 60 já admitiam recursão, usando uma **pilha**: a cada chamada, um novo espaço é empilhado, e ele é removido quando a chamada termina.
 
 [[interativo recursao]]

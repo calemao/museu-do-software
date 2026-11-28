@@ -9,6 +9,8 @@ History behind the 20 years of commercial internet in Brazil || RNP || Notícia 
 
 No fim dos anos 1980, cientistas brasileiros precisavam trocar mensagens e arquivos com colegas do exterior. Em agosto de 1988, a **FAPESP** estabeleceu sua primeira ligação internacional, com o **Fermilab**, laboratório de física de altas energias em Illinois, nos Estados Unidos. Em outubro do mesmo ano, a rede acadêmica paulista **ANSP** se tornou a primeira da América do Sul a entrar na **Bitnet**, uma rede de universidades que já permitia correio eletrônico, mas ainda não usava os protocolos da internet. O Laboratório Nacional de Computação Científica (LNCC), no Rio, também se conectou à Bitnet em 1988.
 
+[[imagem 1]]
+
 Em 1989, o CNPq criou a **Rede Nacional de Pesquisas (RNP)** para interligar as redes acadêmicas dos estados.
 
 ## Os primeiros pacotes

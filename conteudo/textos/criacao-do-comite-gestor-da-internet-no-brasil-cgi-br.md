@@ -10,6 +10,8 @@ Princípios para a governança e uso da internet (Resolução CGI.br/RES/2009/00
 
 Com a abertura da [internet comercial](/evento/inicio-da-internet-comercial-no-brasil), em 1995, surgiram perguntas novas: quem distribuiria os nomes terminados em .br e os endereços IP, quem recomendaria padrões técnicos, como coordenar governo, empresas, universidades e usuários? A resposta foi criar um comitê com representantes dos vários setores, e não entregar a internet a um único órgão.
 
+[[imagem 1]]
+
 ## A portaria de 1995
 
 A **Portaria Interministerial nº 147**, de **31 de maio de 1995**, dos ministérios das Comunicações e da Ciência e Tecnologia, criou o **Comitê Gestor Internet do Brasil**. Entre suas atribuições estavam:

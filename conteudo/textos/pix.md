@@ -10,6 +10,8 @@ Pix completa 6 anos e supera 1 bilhão de chaves cadastradas || SBT News || Repo
 
 Até 2020, transferir dinheiro entre bancos no Brasil dependia de instrumentos como a TED e o DOC, com horários de funcionamento e tarifas, ou do boleto, que podia levar dias para ser compensado. A base técnica para movimentar dinheiro em tempo real entre instituições já existia desde 2002, quando o Banco Central pôs em funcionamento o [Sistema de Transferência de Reservas](/evento/sistema-de-pagamentos-brasileiro-e-o-str), mas ela atendia aos bancos, não diretamente às pessoas. Em 2018, o Banco Central já apresentava, no Relatório de Economia Bancária, o desenho de um sistema de pagamentos instantâneos para o país.
 
+[[imagem 1]]
+
 ## Uma infraestrutura pública, não um aplicativo
 
 O Pix não é um aplicativo nem um banco: é uma **infraestrutura** criada e operada pelo **Banco Central do Brasil**. As pessoas usam o Pix pelo aplicativo da sua própria instituição (banco, cooperativa ou instituição de pagamento), e todas essas instituições se conectam a dois sistemas centrais do Banco Central:

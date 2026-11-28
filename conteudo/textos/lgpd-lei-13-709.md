@@ -7,9 +7,11 @@ Punições pelo uso indevido de dados pessoais começam a valer no domingo || Ag
 
 Nos anos 2010, empresas e governos passaram a coletar e cruzar dados pessoais em escala inédita: cadastros, compras, localização, histórico de navegação. Esses dados movem serviços úteis, mas também podem ser vazados, vendidos ou usados para discriminar. A Europa aprovou em 2016 o seu regulamento geral de proteção de dados, o GDPR, e o Brasil, que já tinha regras dispersas e o [Marco Civil da Internet](/evento/marco-civil-da-internet-lei-12-965), discutia uma lei geral.
 
+[[imagem 1]]
+
 ## A lei
 
-A **Lei Geral de Proteção de Dados Pessoais (LGPD)**, Lei nº 13.709, foi sancionada em **14 de agosto de 2018**. Depois de adiamentos, entrou em vigor em **18 de setembro de 2020**, e as sanções administrativas passaram a valer em **1º de agosto de 2021**. Ela se aplica a empresas e órgãos públicos que tratam dados de pessoas no Brasil, na internet ou fora dela.
+A **Lei Geral de Proteção de Dados Pessoais (LGPD)**, Lei nº 13.709, foi sancionada em **14 de agosto de 2018**. Depois de adiamentos, entrou em vigor em **18 de setembro de 2020**, data fixada pela Lei nº 14.058, de 2020, e as sanções administrativas passaram a valer em **1º de agosto de 2021**. Ela se aplica a empresas e órgãos públicos que tratam dados de pessoas no Brasil, na internet ou fora dela.
 
 Para tratar dados pessoais, é preciso ter uma **base legal**, como o consentimento do titular, o cumprimento de uma obrigação legal ou a execução de um contrato:
 

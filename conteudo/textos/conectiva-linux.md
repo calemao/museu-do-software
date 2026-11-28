@@ -7,6 +7,8 @@ Conectiva Linux 3, 4 e 5 || Hardware.com.br || Artigo || || https://hardware.com
 
 Em meados dos anos 1990, o [Linux](/evento/linux) se espalhava entre estudantes e profissionais pela internet, mas instalá-lo exigia conhecimento técnico e quase toda a documentação estava em inglês. Para a maioria dos usuários brasileiros, essa era uma barreira real.
 
+[[imagem 1]]
+
 ## A Conectiva
 
 Em **28 de agosto de 1995**, um grupo liderado por **Arnaldo Carvalho de Melo** fundou a **Conectiva**, em **Curitiba**. A empresa traduziu para o português a distribuição Slackware e passou a produzir a sua própria distribuição, o **Conectiva Linux**, que se tornou uma das mais relevantes do país. Além do suporte completo ao português, a Conectiva desenvolveu ferramentas gráficas de instalação e configuração e melhorou o reconhecimento de hardware.

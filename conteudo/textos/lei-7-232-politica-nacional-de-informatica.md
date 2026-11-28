@@ -7,6 +7,8 @@ Pioneirismo, lutas e bastidores || ABES || Publicação institucional || || http
 
 Nos anos 1970, o governo brasileiro passou a tratar a informática como setor estratégico. Órgãos como a CAPRE e, depois, a Secretaria Especial de Informática (SEI) controlavam a importação de equipamentos para estimular a fabricação nacional de minicomputadores e microcomputadores, em um regime conhecido como **reserva de mercado**. Foi nesse ambiente que surgiram a Cobra e o [Cobra 530](/evento/sod-sistema-operacional-da-cobra-para-o-cobra-530). Em 1984, essas regras foram transformadas em lei.
 
+[[imagem 1]]
+
 ## A lei
 
 A **Lei nº 7.232**, de **29 de outubro de 1984**, assinada pelo presidente João Figueiredo, instituiu a **Política Nacional de Informática**. Seu objetivo, segundo o artigo 2º, era desenvolver a capacidade nacional em informática para o desenvolvimento social, cultural, político, tecnológico e econômico do país. Entre os princípios estavam a orientação e o estímulo do Estado ao setor, a proteção à produção nacional e a proteção da privacidade dos dados.

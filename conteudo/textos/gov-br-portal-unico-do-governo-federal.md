@@ -8,6 +8,8 @@ Como o CPF virou a chave de acesso aos serviços públicos digitais || Serpro ||
 
 Até o fim dos anos 2010, o governo federal tinha centenas de sites, cada órgão com seu endereço, seu visual e, muitas vezes, seu próprio cadastro e senha. Para pedir um serviço, o cidadão precisava descobrir qual órgão era responsável e criar mais uma conta.
 
+[[comparar 1 2]]
+
 ## O decreto de 2019
 
 O **Decreto nº 9.756**, de **11 de abril de 2019**, instituiu o portal único **gov.br** e determinou a unificação dos canais digitais do governo federal. Serviços antes dispersos passaram a ser reunidos em um só endereço, com padrão visual comum. O [Serpro](/evento/serpro-e-os-primeiros-grandes-sistemas-nacionais-cpf-e-irpf) participou do lançamento e da operação da plataforma.
