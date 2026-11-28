@@ -24,11 +24,15 @@ import { FontesLista } from '../shared/fontes-lista';
           <ul class="grade">
             @for (p of grupo.itens; track p.slug) {
               <li class="cartao">
+                <p class="cartao-topo">
+                  <span class="data">{{ vida(p) }}</span>
+                  <span class="categoria">{{ p.tipo === 'ORGANIZACAO' ? 'Organização' : 'Pessoa' }}</span>
+                </p>
                 <h3><a [routerLink]="['/personagem', p.slug]">{{ p.nome }}</a></h3>
-                <p class="faixa">{{ vida(p) }}</p>
-                @if (p.pais) {
-                  <p>{{ p.pais }}</p>
-                }
+                <div class="cartao-rodape">
+                  <span class="resumo">{{ p.pais ?? '' }}</span>
+                  <span class="seta" aria-hidden="true">→</span>
+                </div>
               </li>
             }
           </ul>

@@ -2,10 +2,12 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
+import { BuscaGlobalService } from './core/busca-global.service';
 import { TemaService } from './core/tema.service';
+import { BuscaGlobal } from './shared/busca-global';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, BuscaGlobal],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -13,6 +15,7 @@ import { TemaService } from './core/tema.service';
 export class App {
   private readonly router = inject(Router);
   protected readonly tema = inject(TemaService);
+  protected readonly busca = inject(BuscaGlobalService);
 
   protected readonly menuAberto = signal(false);
   protected readonly rolou = signal(false);

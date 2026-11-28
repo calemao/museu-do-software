@@ -26,6 +26,11 @@
   }
 }
 
+:host-context([data-tema='claro']) .ambiente::after {
+  background-size: 48px 48px;
+  mask-image: linear-gradient(180deg, #000 0, transparent 34rem);
+}
+
 .pular {
   position: absolute;
   left: 0.5rem;
@@ -166,6 +171,67 @@
   order: 2;
 }
 
+.busca-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.35rem 0.5rem 0.35rem 0.85rem;
+  background: color-mix(in srgb, var(--cor-superficie) 70%, transparent);
+  color: var(--cor-suave);
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  &:hover {
+    border-color: var(--cor-acento);
+    color: var(--cor-texto);
+  }
+}
+
+.busca-kbd {
+  font-family: var(--fonte-codigo);
+  font-size: 0.7rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--cor-borda-forte);
+  border-radius: 999px;
+  color: var(--cor-suave);
+}
+
+/* celular: so a lupa, botao redondo */
+@media (max-width: 40rem) {
+  .busca-botao {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .busca-texto,
+  .busca-kbd {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .busca-kbd {
+    display: none;
+  }
+}
+
 .tema-botao,
 .menu-botao {
   background: transparent;
@@ -258,7 +324,7 @@
 
     ul {
       flex-direction: row;
-      gap: 1.35rem;
+      gap: 1.25rem;
     }
 
     a {

@@ -21,10 +21,15 @@ import { FontesLista } from '../shared/fontes-lista';
       <ul class="grade">
         @for (t of lista().dados ?? []; track t.slug) {
           <li class="cartao">
-            <h3><a [routerLink]="['/tecnologia', t.slug]">{{ t.nome }}</a></h3>
-            <p class="faixa">
-              {{ rotulo(t.categoria) }}@if (t.anoCriacao) { · {{ t.anoCriacao }} }
+            <p class="cartao-topo">
+              <span class="data">{{ t.anoCriacao ?? 'Sem data' }}</span>
+              <span class="categoria">{{ rotulo(t.categoria) }}</span>
             </p>
+            <h3><a [routerLink]="['/tecnologia', t.slug]">{{ t.nome }}</a></h3>
+            <div class="cartao-rodape">
+              <span></span>
+              <span class="seta" aria-hidden="true">→</span>
+            </div>
           </li>
         }
       </ul>

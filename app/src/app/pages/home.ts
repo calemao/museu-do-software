@@ -1,8 +1,9 @@
 import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { Router, RouterLink } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
 import { ESTADO_VAZIO, comEstado } from '../core/estado';
+import { BuscaGlobalService } from '../core/busca-global.service';
 import { InteracaoService } from '../core/interacao.service';
 import { Carga } from '../shared/carga';
 import { Computador } from '../shared/computador';
@@ -55,14 +56,13 @@ import { Revelar } from '../shared/revelar';
       }
     </section>
 
-    <form class="busca busca-faixa" role="search" (submit)="buscar($event, termo.value)">
-      <label for="busca-home">Buscar no acervo</label>
-      <div class="linha">
-        <input #termo id="busca-home" name="q" type="search" minlength="2" autocomplete="off"
-               placeholder="Ex.: Unix, Ada Lovelace, Pix" />
-        <button class="botao" type="submit">Buscar</button>
-      </div>
-    </form>
+    <div class="busca-faixa">
+      <button type="button" class="busca-falsa" (click)="busca.abrir()" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+        <span>Buscar verbetes, pessoas, tecnologias…</span>
+        <kbd aria-hidden="true">/</kbd>
+      </button>
+    </div>
 
     @if (numeros(); as n) {
       <dl class="acervo" aria-label="O acervo em números">
@@ -119,11 +119,19 @@ import { Revelar } from '../shared/revelar';
         @if (exposicoes().dados; as lista) {
           <ul class="grade">
             @for (x of lista; track x.slug) {
-              <li class="cartao">
+              <li class="cartao destaque">
+                <p class="cartao-topo">
+                  <span class="data">Percurso {{ x.ordem }}</span>
+                  <span class="categoria">Exposição</span>
+                </p>
                 <h3><a [routerLink]="['/exposicao', x.slug]">{{ x.titulo }}</a></h3>
                 @if (x.descricao) {
                   <p class="resumo">{{ x.descricao }}</p>
                 }
+                <div class="cartao-rodape">
+                  <span class="resumo">Começar o percurso</span>
+                  <span class="seta" aria-hidden="true">→</span>
+                </div>
               </li>
             }
           </ul>
@@ -134,8 +142,8 @@ import { Revelar } from '../shared/revelar';
 })
 export class HomePagina {
   private readonly api = inject(ApiService);
-  private readonly router = inject(Router);
   private readonly interacoes = inject(InteracaoService);
+  protected readonly busca = inject(BuscaGlobalService);
 
   protected readonly periodos = toSignal(comEstado(this.api.periodos()), { initialValue: ESTADO_VAZIO });
   protected readonly exposicoes = toSignal(comEstado(this.api.exposicoes()), { initialValue: ESTADO_VAZIO });
@@ -194,11 +202,4 @@ export class HomePagina {
     this.interacoes.registrar('ABRIR_TELA', 'home');
   }
 
-  protected buscar(evento: Event, termo: string): void {
-    evento.preventDefault();
-    const q = termo.trim();
-    if (q.length >= 2) {
-      void this.router.navigate(['/busca'], { queryParams: { q } });
-    }
-  }
 }

@@ -11,6 +11,11 @@
     </a>
 
     <div class="controles">
+      <button type="button" class="busca-botao" (click)="busca.abrir()" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+        <span class="busca-texto">Buscar</span>
+        <kbd class="busca-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
       <button type="button" class="tema-botao" (click)="tema.alternar()"
               [attr.aria-label]="tema.tema() === 'escuro' ? 'Mudar para o modo claro' : 'Mudar para o modo escuro'">
         @if (tema.tema() === 'escuro') {
@@ -32,12 +37,13 @@
         <li><a routerLink="/exposicoes" routerLinkActive="ativo">Percursos</a></li>
         <li><a routerLink="/personagens" routerLinkActive="ativo">Pessoas</a></li>
         <li><a routerLink="/tecnologias" routerLinkActive="ativo">Tecnologias</a></li>
-        <li><a routerLink="/busca" routerLinkActive="ativo">Busca</a></li>
         <li><a routerLink="/sobre" routerLinkActive="ativo">Sobre</a></li>
       </ul>
     </nav>
   </div>
 </header>
+
+<app-busca-global />
 
 <main id="conteudo" tabindex="-1">
   <router-outlet />

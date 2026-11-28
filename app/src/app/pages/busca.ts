@@ -6,7 +6,7 @@ import { ApiService } from '../core/api.service';
 import { ESTADO_VAZIO, Estado, comEstado } from '../core/estado';
 import { InteracaoService } from '../core/interacao.service';
 import { Busca } from '../core/models';
-import { vida } from '../core/rotulos';
+import { rotuloCategoria, vida } from '../core/rotulos';
 import { Carga } from '../shared/carga';
 import { EventoCard } from '../shared/evento-card';
 
@@ -53,8 +53,11 @@ import { EventoCard } from '../shared/evento-card';
               <ul class="grade">
                 @for (p of r.personagens; track p.slug) {
                   <li class="cartao">
+                    <p class="cartao-topo">
+                      <span class="data">{{ vida(p) }}</span>
+                      <span class="categoria">{{ p.tipo === 'ORGANIZACAO' ? 'Organização' : 'Pessoa' }}</span>
+                    </p>
                     <h3><a [routerLink]="['/personagem', p.slug]">{{ p.nome }}</a></h3>
-                    <p class="faixa">{{ vida(p) }}</p>
                   </li>
                 }
               </ul>
@@ -66,6 +69,10 @@ import { EventoCard } from '../shared/evento-card';
               <ul class="grade">
                 @for (t of r.tecnologias; track t.slug) {
                   <li class="cartao">
+                    <p class="cartao-topo">
+                      <span class="data">{{ t.anoCriacao ?? 'Sem data' }}</span>
+                      <span class="categoria">{{ rotulo(t.categoria) }}</span>
+                    </p>
                     <h3><a [routerLink]="['/tecnologia', t.slug]">{{ t.nome }}</a></h3>
                   </li>
                 }
@@ -85,6 +92,7 @@ export class BuscaPagina {
   /** Vem da query string ?q= (ligada pelo roteador). */
   readonly q = input<string | undefined>();
   protected readonly vida = vida;
+  protected readonly rotulo = rotuloCategoria;
 
   protected curto(): boolean {
     const termo = this.q();

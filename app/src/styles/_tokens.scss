@@ -56,7 +56,8 @@
   --cor-brasil-fundo: rgb(101 220 197 / 14%);
   --cor-brasil-texto: #8ef0da;
   --cor-brilho: rgb(101 220 197 / 16%);
-  --cor-sombra: 0 10px 30px rgb(0 0 0 / 45%);
+  --cor-sombra: 0 12px 32px -8px rgb(0 0 0 / 55%);
+  --sombra-repouso: none;
   --cor-grade: rgb(255 255 255 / 4.5%);
   --cor-halo-a: rgb(101 220 197 / 14%);
   --cor-halo-b: rgb(255 184 107 / 10%);
@@ -69,36 +70,38 @@
 }
 
 :root[data-tema='claro'] {
+  /* "Museu editorial": papel quente, tinta grafite, acentos de pigmento (nao neon). */
   color-scheme: light;
-  --cor-fundo: #f4efe6;
-  --cor-superficie: #fffdf8;
-  --cor-superficie-2: #efe8da;
-  --cor-texto: #1a1d21;
-  --cor-suave: #5a5f66;
-  --cor-borda: rgb(40 30 10 / 16%);
-  --cor-borda-forte: rgb(40 30 10 / 34%);
-  --cor-link: #0b5c8c;
-  --cor-acento: #0b6e63;
-  --cor-historia: #8a4f00;
-  --cor-topo: rgb(244 239 230 / 70%);
-  --cor-topo-solido: rgb(244 239 230 / 95%);
-  --cor-topo-texto: #1a1d21;
-  --cor-destaque: #12373a;
-  --cor-sobre-destaque: #fffdf8;
-  --cor-foco: #0b5fff;
-  --cor-erro: #9b1c1c;
-  --cor-etiqueta: #efe8da;
-  --cor-brasil-fundo: #dcefe6;
-  --cor-brasil-texto: #0f5132;
-  --cor-brilho: rgb(11 110 99 / 12%);
-  --cor-sombra: 0 10px 28px rgb(60 40 10 / 16%);
-  --cor-grade: rgb(60 40 10 / 7%);
-  --cor-halo-a: rgb(11 110 99 / 10%);
-  --cor-halo-b: rgb(138 79 0 / 8%);
+  --cor-fundo: #f3f0ea;
+  --cor-superficie: #fbfaf7;
+  --cor-superficie-2: #e9e4da;
+  --cor-texto: #23262b;
+  --cor-suave: #62666c;
+  --cor-borda: #e0d9cc;
+  --cor-borda-forte: #c9bfae;
+  --cor-link: #2d5f6e;
+  --cor-acento: #2f6a62;
+  --cor-historia: #8e5b26;
+  --cor-topo: rgb(243 240 234 / 78%);
+  --cor-topo-solido: rgb(243 240 234 / 96%);
+  --cor-topo-texto: #23262b;
+  --cor-destaque: #24302f;
+  --cor-sobre-destaque: #fbfaf7;
+  --cor-foco: #2d5f6e;
+  --cor-erro: #9b2c2c;
+  --cor-etiqueta: #efebe3;
+  --cor-brasil-fundo: #e2ece4;
+  --cor-brasil-texto: #2c5a3c;
+  --cor-brilho: rgb(47 106 98 / 7%);
+  --sombra-repouso: 0 1px 2px rgb(60 45 25 / 5%);
+  --cor-sombra: 0 1px 2px rgb(60 45 25 / 6%), 0 14px 28px -14px rgb(60 45 25 / 22%);
+  --cor-grade: rgb(60 45 25 / 3.5%);
+  --cor-halo-a: rgb(255 255 255 / 70%);
+  --cor-halo-b: rgb(142 91 38 / 5%);
 
-  --p-primordios: #7a5522;
-  --p-fundacao: #9a3d10;
-  --p-expansao: #1f6a4e;
-  --p-internet: #1d559a;
-  --p-era-digital: #66309a;
+  --p-primordios: #8c6a3a;
+  --p-fundacao: #a05a38;
+  --p-expansao: #47705a;
+  --p-internet: #436386;
+  --p-era-digital: #6e5389;
 }

@@ -18,12 +18,20 @@ import { EventoCard } from '../shared/evento-card';
     <app-carga [estado]="lista()">
       <ul class="grade">
         @for (x of lista().dados ?? []; track x.slug) {
-          <li class="cartao">
-            <h3><a [routerLink]="['/exposicao', x.slug]">{{ x.titulo }}</a></h3>
-            @if (x.descricao) {
-              <p>{{ x.descricao }}</p>
-            }
-          </li>
+          <li class="cartao destaque">
+                <p class="cartao-topo">
+                  <span class="data">Percurso {{ x.ordem }}</span>
+                  <span class="categoria">Exposição</span>
+                </p>
+                <h3><a [routerLink]="['/exposicao', x.slug]">{{ x.titulo }}</a></h3>
+                @if (x.descricao) {
+                  <p class="resumo">{{ x.descricao }}</p>
+                }
+                <div class="cartao-rodape">
+                  <span class="resumo">Começar o percurso</span>
+                  <span class="seta" aria-hidden="true">→</span>
+                </div>
+              </li>
         }
       </ul>
     </app-carga>

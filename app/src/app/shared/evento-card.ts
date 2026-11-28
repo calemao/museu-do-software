@@ -6,25 +6,29 @@ import { rotuloCategoria } from '../core/rotulos';
 @Component({
   selector: 'app-evento-card',
   imports: [RouterLink],
+  host: { class: 'celula' },
   template: `
     @let e = evento();
-    <article class="cartao evento" [attr.data-periodo]="e.periodoSlug">
-      <p class="data">{{ e.dataExibicao }}</p>
-      <h3>
-        <a [routerLink]="['/evento', e.slug]">{{ e.titulo }}</a>
-      </h3>
+    <article class="cartao" [attr.data-periodo]="e.periodoSlug">
+      <p class="cartao-topo">
+        <span class="data">{{ e.dataExibicao }}</span>
+        <span class="categoria">{{ rotulo(e.categoria) }}</span>
+      </p>
+      <h3><a [routerLink]="['/evento', e.slug]">{{ e.titulo }}</a></h3>
       @if (e.resumo) {
         <p class="resumo">{{ e.resumo }}</p>
       }
-      <ul class="etiquetas" aria-label="Classificação">
-        <li class="etiqueta">{{ rotulo(e.categoria) }}</li>
-        @if (e.brasil) {
-          <li class="etiqueta brasil">Brasil</li>
-        }
-        @if (e.prioridade === 'RESERVA') {
-          <li class="etiqueta suave">Complementar</li>
-        }
-      </ul>
+      <div class="cartao-rodape">
+        <ul class="etiquetas" aria-label="Destaques">
+          @if (e.brasil) {
+            <li class="etiqueta brasil">Brasil</li>
+          }
+          @if (e.prioridade === 'RESERVA') {
+            <li class="etiqueta suave">Complementar</li>
+          }
+        </ul>
+        <span class="seta" aria-hidden="true">→</span>
+      </div>
     </article>
   `,
 })
