@@ -12,9 +12,11 @@ Nas eleições municipais de 1996, cerca de **70 mil urnas**, então chamadas de
 
 O primeiro modelo, a **UE96**, tinha processador Intel 386SX de 40 MHz e 2 MB de memória. A expansão foi gradual: em **1998**, a votação eletrônica chegou a **537 municípios**, e em **2000**, pela primeira vez, todo o eleitorado votou eletronicamente. O dia exato da primeira votação de 1996 aparece de formas diferentes nas fontes regionais, por isso o museu registra apenas o ano.
 
-[[comparar 1 2]]
+[[imagem 1]]
 
 ## Um computador que muda a cada eleição
+
+[[imagem 2]]
 
 Até 2024, foram usados 14 modelos de urna. Algumas mudanças marcantes, segundo a linha do tempo do TSE:
 

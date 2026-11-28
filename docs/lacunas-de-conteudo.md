@@ -19,14 +19,13 @@ Cada evento novo precisa seguir as regras do projeto: datas e fatos conferidos e
 
 ## Pendências das imagens
 
-Situação em 28/11/2026: 72 imagens em 59 verbetes, 15 delas provisórias. A coluna "Fotografia histórica" da auditoria separa fotografias, documentos e provisórias.
+Situação em 28/11/2026 (revisão das 04h): 72 imagens em 59 verbetes, 3 delas provisórias. A coluna "Fotografia histórica" da auditoria separa fotografias, documentos e provisórias.
 
+- **Endereços das imagens**: o Wikimedia Commons deixou de servir de forma confiável miniaturas pedidas por `Special:FilePath?width=N` quando a largura não é uma das padronizadas ou é maior que o original (a auditoria com Playwright acusou 8 imagens que não carregavam). Todas as imagens do Commons passaram a apontar para o arquivo original (até 1280 px) ou para a miniatura padrão de 1280 px, conferidas uma a uma no navegador.
+- **Licenças conferidas no Commons em 28/11/2026**: as 3 fotos de IBM 1130 e a do console, o campus da UFRJ, a fila da App Store, Linus Torvalds, as duas capturas do portal do governo e o retrato de Ernesto Haberkorn deixaram de ser provisórias, com autor e licença registrados na aba Mídias.
+- **Urna eletrônica**: as fotos do site do TSE não carregam fora do próprio site (bloqueio de uso externo). Foram trocadas pela foto da UE2020 publicada pelo TSE no Wikimedia Commons (domínio público) e pela linha do tempo da Justiça Eleitoral (CC BY-SA 4.0). Não há foto da UE96 com licença verificável.
+- **Ainda provisórias (3)**: Patinho Feio (foto do gov.br sem crédito do fotógrafo), logotipo antigo do UOL (marca registrada) e a captura da nova interface do Protheus (material da TOTVS).
 - **12 verbetes sem imagem**: ADVPL, TL++, Marco Civil da Internet, ICP-Brasil, Booknet, Cadê, MariTalk e Sabiá, Amazônia IA, FUSP, SOD, SOX e ABES. Todos têm ilustração interativa do museu identificada como tal. Candidatas: fotos da sanção do Marco Civil na Agência Brasil (licença aberta, falta o arquivo com endereço conferível); acervos do NCE/UFRJ, da Poli-USP e do IME/USP, pedindo autorização; foto do Cobra 530 em acervo da Cobra/BB.
-- **Licença não conferida (Wikimedia Commons)**: 4 fotos de IBM 1130, campus da UFRJ, fila da App Store, logotipo antigo do UOL, duas capturas do portal gov.br e o retrato de Ernesto Haberkorn. O arquivo existe, mas o tipo de licença e o autor não puderam ser conferidos daqui. Basta abrir a página de origem, copiar autor e licença para a aba Mídias e trocar Provisória para "Não".
-- **Patinho Feio**: foto do gov.br sem crédito do fotógrafo. Provisória.
-- **Linus Torvalds**: licença não confirmada. Provisória.
-- **Urna eletrônica (2 imagens do TSE)**: direitos do TSE. Provisórias.
-- **Protheus**: captura da nova interface (2020) publicada na documentação da TOTVS; material protegido, provisória. Não há captura antiga de Siga Advanced ou AP5 com procedência conferível, então nenhuma foi usada.
 
 Para listar as provisórias: `SELECT url, fonte_url FROM midia WHERE provisoria = TRUE`.
 

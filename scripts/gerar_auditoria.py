@@ -19,7 +19,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 CONTEUDO = RAIZ / "conteudo"
 NOME_PERIODO = {"1": "Primórdios", "2": "Fundação", "3": "Expansão", "4": "Internet", "5": "Era Digital e IA"}
-DOCUMENTO = re.compile(r"diagrama|infográfico|tabela|logotipo|marca|tela|portal|diário oficial|mestres e doutores|interface", re.I)
+DOCUMENTO = re.compile(r"diagrama|linha do tempo|infográfico|tabela|logotipo|marca|tela|portal|diário oficial|mestres e doutores|interface", re.I)
 
 
 def linhas(arquivo):

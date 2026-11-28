@@ -67,13 +67,13 @@ catch { Write-Host "A API nao respondeu em $Api. Inicie com: cd api; mvn spring-
 Write-Host '== Conteudo'
 Conferir ($periodos.Count -eq 5) "5 periodos (veio $($periodos.Count))"
 $eventos = Obter '/api/eventos'
-Conferir ($eventos.Count -eq 68) "68 eventos (veio $($eventos.Count))"
+Conferir ($eventos.Count -eq 71) "71 eventos (veio $($eventos.Count))"
 
 $ampliados = @{
     'note-g-de-ada-lovelace' = 3; 'censo-brasileiro-com-cartoes-perfurados' = 1; 'unix' = 2; 'world-wide-web' = 1
     'urna-eletronica-brasileira' = 2; 'turing-on-computable-numbers' = 1; 'first-draft-of-a-report-on-the-edvac' = 2
     'fortran' = 1; 'cobol-codasyl' = 1; 'linguagem-c' = 1
-    'projeto-gnu' = 1; 'linux' = 2; 'java' = 1; 'pix' = 0; 'lancamento-do-chatgpt' = 1
+    'projeto-gnu' = 1; 'linux' = 2; 'java' = 1; 'pix' = 1; 'lancamento-do-chatgpt' = 1
 }
 $interativos = @{ 'projeto-gnu' = 'camadas-gnu-linux'; 'linux' = 'camadas-gnu-linux'; 'java' = 'jvm'; 'pix' = 'fluxo-pix'; 'lancamento-do-chatgpt' = 'fluxo-llm' }
 foreach ($slug in ($ampliados.Keys | Sort-Object)) {
@@ -86,7 +86,22 @@ foreach ($slug in ($ampliados.Keys | Sort-Object)) {
     }
 }
 $linux = Obter '/api/eventos/linux'
-Conferir ($linux.midias[0].provisoria -eq $true -and $linux.midias[1].provisoria -eq $false) 'linux : imagem 1 provisoria, imagem 2 nao'
+Conferir ($linux.midias[0].provisoria -eq $false -and $linux.midias[1].provisoria -eq $false) 'linux : licencas das 2 imagens conferidas'
+$patinho = Obter '/api/eventos/patinho-feio'
+Conferir ($patinho.midias[0].provisoria -eq $true) 'patinho-feio : imagem provisoria continua marcada'
+
+Write-Host '== Ordem cronologica'
+$crescente = $true
+for ($i = 1; $i -lt $eventos.Count; $i++) { if ([int64]$eventos[$i].chaveCronologica -le [int64]$eventos[$i - 1].chaveCronologica) { $crescente = $false } }
+Conferir $crescente "linha do tempo em ordem crescente ($($eventos[0].dataExibicao) ate $($eventos[$eventos.Count - 1].dataExibicao))"
+$meio = Obter "/api/eventos/$($eventos[1].slug)"
+Conferir ($meio.anterior.slug -eq $eventos[0].slug -and $meio.proximo.slug -eq $eventos[2].slug) "anterior/proximo de $($eventos[1].slug)"
+$cron = @((Obter '/api/busca?q=linux&ordem=cronologica').eventos)
+$okBusca = $cron.Count -gt 1
+for ($i = 1; $i -lt $cron.Count; $i++) { if ([int64]$cron[$i].chaveCronologica -le [int64]$cron[$i - 1].chaveCronologica) { $okBusca = $false } }
+Conferir $okBusca "busca com ordem=cronologica ($($cron.Count) resultados em ordem)"
+$totvs = Obter '/api/exposicoes/software-de-gestao-brasileiro'
+Conferir (@($totvs.eventos).Count -eq 4) 'exposicao Software de gestao feito no Brasil: 4 verbetes'
 
 Write-Host '== Busca'
 $b = Obter '/api/busca?q=bytecode'

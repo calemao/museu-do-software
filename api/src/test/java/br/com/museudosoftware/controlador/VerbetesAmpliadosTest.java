@@ -87,7 +87,7 @@ class VerbetesAmpliadosTest {
                 new Esperado("projeto-gnu", "[[interativo camadas-gnu-linux]]", 1),
                 new Esperado("linux", "Kernel, não sistema completo", 2),
                 new Esperado("java", "[[interativo jvm]]", 1),
-                new Esperado("pix", "[[interativo fluxo-pix]]", 0),
+                new Esperado("pix", "[[interativo fluxo-pix]]", 1),
                 new Esperado("lancamento-do-chatgpt", "[[interativo fluxo-llm]]", 1));
         for (Esperado e : esperados) {
             JsonNode no = evento(e.slug());
@@ -114,12 +114,13 @@ class VerbetesAmpliadosTest {
 
     @Test
     void imagemProvisoriaFicaMarcadaEComSituacaoNaLicenca() throws Exception {
+        // licencas conferidas no Wikimedia Commons em 28/11/2026; o Patinho Feio segue provisorio (foto sem credito)
         JsonNode linux = evento("linux");
-        assertThat(linux.path("midias").get(0).path("provisoria").asBoolean()).isTrue();
-        assertThat(linux.path("midias").get(1).path("provisoria").asBoolean()).isFalse();
+        assertThat(linux.path("midias").get(0).path("provisoria").asBoolean()).isFalse();
+        assertThat(evento("patinho-feio").path("midias").get(0).path("provisoria").asBoolean()).isTrue();
         // provisoria = TRUE: material protegido em uso academico ou licenca ainda nao conferida
         List<String> licencas = jdbc.queryForList("SELECT licenca FROM midia WHERE provisoria = TRUE", String.class);
-        assertThat(licencas).hasSize(15).allSatisfy(l -> assertThat(l.toLowerCase())
+        assertThat(licencas).hasSize(3).allSatisfy(l -> assertThat(l.toLowerCase())
                 .satisfiesAnyOf(t -> assertThat(t).contains("provisório"), t -> assertThat(t).contains("não conferido")));
         Integer semCredito = jdbc.queryForObject(
                 "SELECT COUNT(*) FROM midia WHERE credito IS NULL OR licenca IS NULL OR fonte_url IS NULL OR texto_alternativo IS NULL",
