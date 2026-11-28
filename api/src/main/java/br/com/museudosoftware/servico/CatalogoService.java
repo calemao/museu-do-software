@@ -22,7 +22,9 @@ import br.com.museudosoftware.repositorio.FonteRepository;
 import br.com.museudosoftware.repositorio.PeriodoRepository;
 import br.com.museudosoftware.repositorio.PersonagemRepository;
 import br.com.museudosoftware.repositorio.TecnologiaRepository;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -152,8 +154,10 @@ public class CatalogoService {
         List<Evento> noResumo = todos.stream()
                 .filter(e -> Texto.contem(e.getTitulo(), alvo) || Texto.contem(e.getResumo(), alvo))
                 .toList();
+        // conjunto: "ja achado?" custa O(1); com a lista, cada consulta percorreria os achados (O(n) por evento)
+        Set<Evento> jaAchados = new HashSet<>(noResumo);
         List<Evento> noTexto = todos.stream()
-                .filter(e -> !noResumo.contains(e) && Texto.contem(Texto.semMarcacao(e.getTexto()), alvo))
+                .filter(e -> !jaAchados.contains(e) && Texto.contem(Texto.semMarcacao(e.getTexto()), alvo))
                 .toList();
         java.util.stream.Stream<Evento> achados = java.util.stream.Stream.concat(noResumo.stream(), noTexto.stream());
         if (ordem == OrdemBusca.CRONOLOGICA) {
