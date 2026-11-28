@@ -34,3 +34,6 @@ scripts/.pglite/
 
 # axe-core usado por scripts/auditar-acessibilidade.py
 scripts/.axe/
+
+# Cache do Python
+__pycache__/
