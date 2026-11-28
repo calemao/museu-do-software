@@ -13,6 +13,7 @@ import br.com.museudosoftware.dto.Dtos.EventoDetalheDto;
 import br.com.museudosoftware.dto.Dtos.EventoResumoDto;
 import br.com.museudosoftware.dto.Dtos.PeriodoDto;
 import br.com.museudosoftware.servico.CatalogoService;
+import br.com.museudosoftware.servico.OrdemBusca;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -92,7 +93,8 @@ public class CatalogoController {
     }
 
     @GetMapping("/busca")
-    public BuscaDto busca(@RequestParam String q) {
-        return catalogo.buscar(q);
+    public BuscaDto busca(@RequestParam String q,
+                          @RequestParam(defaultValue = "relevancia") String ordem) {
+        return catalogo.buscar(q, "cronologica".equalsIgnoreCase(ordem) ? OrdemBusca.CRONOLOGICA : OrdemBusca.RELEVANCIA);
     }
 }

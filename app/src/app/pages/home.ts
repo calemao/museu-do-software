@@ -2,6 +2,7 @@ import { Component, computed, inject, linkedSignal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { ApiService } from '../core/api.service';
+import { emOrdemCronologica } from '../core/rotulos';
 import { ESTADO_VAZIO, comEstado } from '../core/estado';
 import { BuscaGlobalService } from '../core/busca-global.service';
 import { InteracaoService } from '../core/interacao.service';
@@ -177,10 +178,13 @@ export class HomePagina {
     return total;
   });
 
-  /** Ate 3 verbetes do periodo; os do Brasil entram primeiro para dar visibilidade ao recorte nacional. */
+  /**
+   * Ate 3 verbetes do periodo; os do Brasil entram primeiro na escolha, para dar visibilidade ao recorte
+   * nacional, mas a exibicao segue a ordem cronologica.
+   */
   protected readonly destaques = computed(() => {
     const doPeriodo = (this.eventos().dados ?? []).filter((e) => e.periodoSlug === this.selecionado());
-    return [...doPeriodo.filter((e) => e.brasil), ...doPeriodo.filter((e) => !e.brasil)].slice(0, 3);
+    return emOrdemCronologica([...doPeriodo.filter((e) => e.brasil), ...doPeriodo.filter((e) => !e.brasil)].slice(0, 3));
   });
 
   /** Totais reais do acervo (so aparecem quando todas as listas carregaram). */

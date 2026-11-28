@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EventoResumo } from '../core/models';
-import { rotuloCategoria } from '../core/rotulos';
+import { dataDoEvento, rotuloCategoria } from '../core/rotulos';
 
 @Component({
   selector: 'app-evento-card',
@@ -11,7 +11,7 @@ import { rotuloCategoria } from '../core/rotulos';
     @let e = evento();
     <article class="cartao" [attr.data-periodo]="e.periodoSlug">
       <p class="cartao-topo">
-        <span class="data">{{ e.dataExibicao }}</span>
+        <span class="data">{{ data(e) }}</span>
         <span class="categoria">{{ rotulo(e.categoria) }}</span>
       </p>
       <h3><a [routerLink]="['/evento', e.slug]">{{ e.titulo }}</a></h3>
@@ -35,4 +35,5 @@ import { rotuloCategoria } from '../core/rotulos';
 export class EventoCard {
   readonly evento = input.required<EventoResumo>();
   protected readonly rotulo = rotuloCategoria;
+  protected readonly data = dataDoEvento;
 }

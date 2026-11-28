@@ -46,3 +46,19 @@ export function paragrafos(texto: string | null): string[] {
     .map((p) => p.trim())
     .filter((p) => p.length > 0);
 }
+
+/**
+ * Data como o visitante deve ler: intervalos e decadas como estao na planilha,
+ * datas aproximadas com "cerca de" (nunca com mes ou dia inventados).
+ */
+export function dataDoEvento(e: { dataExibicao: string; dataAproximada?: boolean }): string {
+  return e.dataAproximada ? `cerca de ${e.dataExibicao}` : e.dataExibicao;
+}
+
+/**
+ * Ordem cronologica crescente, igual a do backend (Cronologia.ORDEM): compara a chave numerica
+ * (ano, mes, dia e cadastro), nunca o texto da data. Ordenacao estavel; nao altera a lista original.
+ */
+export function emOrdemCronologica<T extends { chaveCronologica: number }>(lista: readonly T[]): T[] {
+  return [...lista].sort((a, b) => a.chaveCronologica - b.chaveCronologica);
+}

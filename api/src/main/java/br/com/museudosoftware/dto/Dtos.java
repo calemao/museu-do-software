@@ -15,6 +15,7 @@ import br.com.museudosoftware.dominio.Sessao;
 import br.com.museudosoftware.dominio.Tecnologia;
 import br.com.museudosoftware.dominio.TipoPersonagem;
 import br.com.museudosoftware.dominio.TipoEvento;
+import br.com.museudosoftware.servico.Cronologia;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -51,36 +52,51 @@ public final class Dtos {
         }
     }
 
+    /**
+     * Resumo de um evento. {@code chaveCronologica}: chave numerica da ordem do acervo
+     * (ver {@code Cronologia}); as listas da API ja chegam nessa ordem.
+     */
     public record EventoResumoDto(String slug, String titulo, String resumo, String dataExibicao,
-                                  Integer ano, boolean brasil, String categoria,
+                                  Integer ano, Integer anoFim, Precisao precisao, boolean dataAproximada,
+                                  long chaveCronologica, boolean brasil, String categoria,
                                   Prioridade prioridade, String periodoSlug, String eixoSlug) {
         public static EventoResumoDto de(Evento e) {
             return new EventoResumoDto(e.getSlug(), e.getTitulo(), e.getResumo(), e.getDataExibicao(),
-                    e.getAno(), e.isBrasil(), e.getCategoria(), e.getPrioridade(),
+                    e.getAno(), e.getAnoFim(), e.getPrecisao(), e.isDataAproximada(), Cronologia.chave(e),
+                    e.isBrasil(), e.getCategoria(), e.getPrioridade(),
                     e.getPeriodo().getSlug(), e.getEixo().getSlug());
+        }
+
+        public static List<EventoResumoDto> emOrdem(java.util.Collection<Evento> eventos) {
+            return eventos.stream().sorted(Cronologia.ORDEM).map(EventoResumoDto::de).toList();
         }
     }
 
     public record RefDto(String slug, String nome) {
     }
 
+    /** Detalhe de um evento. {@code anterior}/{@code proximo}: vizinhos na ordem cronologica do acervo inteiro. */
     public record EventoDetalheDto(String slug, String titulo, String resumo, String texto,
                                    String dataExibicao, Integer ano, Integer mes, Integer dia,
-                                   Precisao precisao, boolean brasil, String categoria,
+                                   Integer anoFim, Precisao precisao, boolean dataAproximada, String notaData,
+                                   long chaveCronologica, boolean brasil, String categoria,
                                    Prioridade prioridade, String periodoSlug, String eixoSlug,
                                    List<FonteDto> fontes, List<RefDto> personagens,
                                    List<RefDto> tecnologias, List<EventoResumoDto> relacionados,
-                                   List<MidiaDto> midias) {
-        public static EventoDetalheDto de(Evento e) {
+                                   List<MidiaDto> midias, EventoResumoDto anterior, EventoResumoDto proximo) {
+        public static EventoDetalheDto de(Evento e, Evento anterior, Evento proximo) {
             return new EventoDetalheDto(e.getSlug(), e.getTitulo(), e.getResumo(), e.getTexto(),
-                    e.getDataExibicao(), e.getAno(), e.getMes(), e.getDia(), e.getPrecisao(),
+                    e.getDataExibicao(), e.getAno(), e.getMes(), e.getDia(), e.getAnoFim(), e.getPrecisao(),
+                    e.isDataAproximada(), e.getNotaData(), Cronologia.chave(e),
                     e.isBrasil(), e.getCategoria(), e.getPrioridade(), e.getPeriodo().getSlug(),
                     e.getEixo().getSlug(),
                     e.getFontes().stream().map(FonteDto::de).toList(),
                     e.getPersonagens().stream().map(p -> new RefDto(p.getSlug(), p.getNome())).toList(),
                     e.getTecnologias().stream().map(t -> new RefDto(t.getSlug(), t.getNome())).toList(),
-                    e.getRelacionados().stream().map(EventoResumoDto::de).toList(),
-                    e.getMidias().stream().map(MidiaDto::de).toList());
+                    EventoResumoDto.emOrdem(e.getRelacionados()),
+                    e.getMidias().stream().map(MidiaDto::de).toList(),
+                    anterior == null ? null : EventoResumoDto.de(anterior),
+                    proximo == null ? null : EventoResumoDto.de(proximo));
         }
     }
 
@@ -109,7 +125,7 @@ public final class Dtos {
             return new PersonagemDetalheDto(p.getSlug(), p.getNome(), p.getTipo(),
                     p.getAnoNascimento(), p.getAnoFalecimento(), p.getPais(), p.getBiografia(),
                     p.getFontes().stream().map(FonteDto::de).toList(),
-                    p.getEventos().stream().map(EventoResumoDto::de).toList());
+                    EventoResumoDto.emOrdem(p.getEventos()));
         }
     }
 
@@ -125,13 +141,18 @@ public final class Dtos {
         public static TecnologiaDetalheDto de(Tecnologia t) {
             return new TecnologiaDetalheDto(t.getSlug(), t.getNome(), t.getCategoria(), t.getAnoCriacao(),
                     t.getDescricao(), t.getFontes().stream().map(FonteDto::de).toList(),
-                    t.getEventos().stream().map(EventoResumoDto::de).toList());
+                    EventoResumoDto.emOrdem(t.getEventos()));
         }
     }
 
-    public record ExposicaoResumoDto(String slug, String titulo, String descricao, Integer ordem) {
+    /** {@code dataInicial}: data do evento mais antigo da exposicao (a lista vem em ordem cronologica). */
+    public record ExposicaoResumoDto(String slug, String titulo, String descricao, Integer ordem,
+                                     String dataInicial, String dataFinal, int totalEventos) {
         public static ExposicaoResumoDto de(Exposicao e) {
-            return new ExposicaoResumoDto(e.getSlug(), e.getTitulo(), e.getDescricao(), e.getOrdem());
+            List<Evento> evs = e.getEventos().stream().sorted(Cronologia.ORDEM).toList();
+            return new ExposicaoResumoDto(e.getSlug(), e.getTitulo(), e.getDescricao(), e.getOrdem(),
+                    evs.isEmpty() ? null : evs.get(0).getDataExibicao(),
+                    evs.isEmpty() ? null : evs.get(evs.size() - 1).getDataExibicao(), evs.size());
         }
     }
 
@@ -139,7 +160,7 @@ public final class Dtos {
                                       List<EventoResumoDto> eventos) {
         public static ExposicaoDetalheDto de(Exposicao e) {
             return new ExposicaoDetalheDto(e.getSlug(), e.getTitulo(), e.getDescricao(), e.getOrdem(),
-                    e.getEventos().stream().map(EventoResumoDto::de).toList());
+                    EventoResumoDto.emOrdem(e.getEventos()));
         }
     }
 

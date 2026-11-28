@@ -41,7 +41,8 @@ class VerbetesAmpliadosTest {
             "atividades-informatica", "leis-software", "erp-modulos", "despesa-publica", "dns-br", "rede-1991",
             "cadeia-acesso", "cgi-composicao", "loja-virtual", "catalogo-busca", "portal-1996", "irpf-internet",
             "lattes-base", "valores-ageis", "cadeia-certificados", "str-liquidacao", "loja-apps", "container-vm",
-            "banco-app", "marco-civil", "lgpd-bases", "gov-br-login", "open-finance", "llm-treinamento");
+            "banco-app", "marco-civil", "lgpd-bases", "gov-br-login", "open-finance", "llm-treinamento",
+            "totvs-linhagem", "protheus-arquitetura", "advpl-ciclo", "advpl-tlpp", "advpl-c-java");
 
     @Autowired
     private MockMvc mvc;
@@ -60,9 +61,9 @@ class VerbetesAmpliadosTest {
     }
 
     @Test
-    void todosOsSessentaEOitoVerbetesTemTextoAmpliadoEFontes() {
+    void todosOsVerbetesTemTextoAmpliadoEFontes() {
         Integer comTexto = jdbc.queryForObject("SELECT COUNT(*) FROM evento WHERE texto IS NOT NULL", Integer.class);
-        assertThat(comTexto).isEqualTo(68);
+        assertThat(comTexto).isEqualTo(71);
         Integer semFonteDoTexto = jdbc.queryForObject(
                 "SELECT COUNT(*) FROM evento e WHERE NOT EXISTS (SELECT 1 FROM evento_fonte ef JOIN fonte f ON f.id = ef.fonte_id "
                         + "WHERE ef.evento_id = e.id AND f.origem = 'texto')", Integer.class);
@@ -175,5 +176,30 @@ class VerbetesAmpliadosTest {
         mvc.perform(get("/api/eventos/pix"))
                 .andExpect(jsonPath("$.midias", hasSize(0)))
                 .andExpect(jsonPath("$.fontes[*].url", hasItem(containsString("bcb.gov.br"))));
+    }
+
+    @Test
+    void exposicaoBrasileiraLigaEmpresaProdutoELinguagens() throws Exception {
+        mvc.perform(get("/api/exposicoes/software-de-gestao-brasileiro"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.eventos[*].slug").value(org.hamcrest.Matchers.contains(
+                        "fundacao-da-microsiga-futura-totvs", "do-siga-advanced-ao-erp-protheus",
+                        "advpl-advanced-protheus-language", "tl-plus-plus-tlpp-a-evolucao-do-advpl")));
+        JsonNode protheus = evento("do-siga-advanced-ao-erp-protheus");
+        assertThat(protheus.path("relacionados").findValuesAsText("slug"))
+                .contains("fundacao-da-microsiga-futura-totvs", "advpl-advanced-protheus-language", "lgpd-lei-13-709");
+        // ADVPL e TL++ sao linguagens diferentes, cada uma com pagina, tecnologia e codigo proprios
+        assertThat(evento("advpl-advanced-protheus-language").path("texto").asText())
+                .contains("1994").contains("sete anos").contains("```advpl");
+        assertThat(evento("tl-plus-plus-tlpp-a-evolucao-do-advpl").path("texto").asText())
+                .contains("não são a mesma coisa").contains("```tlpp");
+        assertThat(evento("fundacao-da-microsiga-futura-totvs").path("texto").asText()).contains("SIGA, Microsiga e TOTVS");
+        mvc.perform(get("/api/tecnologias/tlpp")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.eventos[0].slug").value("tl-plus-plus-tlpp-a-evolucao-do-advpl"));
+        mvc.perform(get("/api/personagens/totvs")).andExpect(status().isOk())
+                .andExpect(jsonPath("$.eventos", hasSize(4)));
+        mvc.perform(get("/api/busca").param("q", "advpl"))
+                .andExpect(jsonPath("$.eventos[*].slug", hasItem("advpl-advanced-protheus-language")))
+                .andExpect(jsonPath("$.eventos[*].slug", hasItem("tl-plus-plus-tlpp-a-evolucao-do-advpl")));
     }
 }

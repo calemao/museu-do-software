@@ -14,14 +14,14 @@ import { EventoCard } from '../shared/evento-card';
   imports: [RouterLink, Carga],
   template: `
     <h1>Percursos guiados</h1>
-    <p class="lead">Roteiros temáticos que ligam verbetes numa sequência de leitura.</p>
+    <p class="lead">Roteiros temáticos que ligam verbetes numa sequência de leitura, em ordem cronológica.</p>
     <app-carga [estado]="lista()">
       <ul class="grade">
         @for (x of lista().dados ?? []; track x.slug) {
           <li class="cartao destaque">
                 <p class="cartao-topo">
-                  <span class="data">Percurso {{ x.ordem }}</span>
-                  <span class="categoria">Exposição</span>
+                  <span class="data">{{ x.dataInicial }}{{ x.dataFinal && x.dataFinal !== x.dataInicial ? ' → ' + x.dataFinal : '' }}</span>
+                  <span class="categoria">{{ x.totalEventos }} verbetes</span>
                 </p>
                 <h3><a [routerLink]="['/exposicao', x.slug]">{{ x.titulo }}</a></h3>
                 @if (x.descricao) {

@@ -6,8 +6,8 @@ import { catchError, of, switchMap, tap } from 'rxjs';
 import { ApiService } from '../core/api.service';
 import { ESTADO_VAZIO, comEstado } from '../core/estado';
 import { InteracaoService } from '../core/interacao.service';
-import { EventoResumo, Periodo } from '../core/models';
-import { faixaDoPeriodo, rotuloCategoria } from '../core/rotulos';
+import { Periodo } from '../core/models';
+import { dataDoEvento, faixaDoPeriodo, rotuloCategoria } from '../core/rotulos';
 import { Carga } from '../shared/carga';
 import { EventoCard } from '../shared/evento-card';
 import { FontesLista } from '../shared/fontes-lista';
@@ -31,7 +31,7 @@ import { Visor } from '../shared/visor';
         </nav>
 
         <header class="cabeca-periodo verbete-cabeca" [attr.data-periodo]="e.periodoSlug">
-          <p class="faixa">{{ e.dataExibicao }}</p>
+          <p class="faixa">{{ data(e) }}</p>
           <h1>{{ e.titulo }}</h1>
           @if (e.resumo) {
             <p class="lead">{{ e.resumo }}</p>
@@ -90,7 +90,12 @@ import { Visor } from '../shared/visor';
             <dl class="dados">
               <div>
                 <dt>Data</dt>
-                <dd>{{ e.dataExibicao }}</dd>
+                <dd>
+                  {{ data(e) }}
+                  @if (e.notaData) {
+                    <small class="nota-data">{{ e.notaData }}</small>
+                  }
+                </dd>
               </div>
               <div>
                 <dt>Período</dt>
@@ -125,21 +130,21 @@ import { Visor } from '../shared/visor';
           </aside>
         </div>
 
-        @if (vizinhos(); as v) {
-          <nav class="no-periodo" aria-label="Outros verbetes do período">
-            @if (v.anterior; as a) {
+        @if (e.anterior || e.proximo) {
+          <nav class="no-periodo" aria-label="Verbete anterior e seguinte na linha do tempo">
+            @if (e.anterior; as a) {
               <a class="cartao vizinho" [routerLink]="['/evento', a.slug]" rel="prev" [attr.data-periodo]="a.periodoSlug">
-                <span class="rotulo">← Anterior no período</span>
-                <span class="data">{{ a.dataExibicao }}</span>
+                <span class="rotulo">← Anterior na linha do tempo</span>
+                <span class="data">{{ data(a) }}</span>
                 <span class="nome-vizinho">{{ a.titulo }}</span>
               </a>
             } @else {
               <span></span>
             }
-            @if (v.proximo; as n) {
+            @if (e.proximo; as n) {
               <a class="cartao vizinho direita" [routerLink]="['/evento', n.slug]" rel="next" [attr.data-periodo]="n.periodoSlug">
-                <span class="rotulo">Próximo no período →</span>
-                <span class="data">{{ n.dataExibicao }}</span>
+                <span class="rotulo">Próximo na linha do tempo →</span>
+                <span class="data">{{ data(n) }}</span>
                 <span class="nome-vizinho">{{ n.titulo }}</span>
               </a>
             }
@@ -191,6 +196,7 @@ export class EventoPagina {
   readonly slug = input.required<string>();
   protected readonly rotulo = rotuloCategoria;
   protected readonly faixa = faixaDoPeriodo;
+  protected readonly data = dataDoEvento;
   protected readonly visor = signal(-1);
 
   protected readonly evento = toSignal(
@@ -214,22 +220,6 @@ export class EventoPagina {
   protected readonly periodo = computed(() =>
     this.periodos().find((p) => p.slug === this.evento().dados?.periodoSlug),
   );
-
-  private readonly doPeriodo = toSignal(
-    toObservable(computed(() => this.evento().dados?.periodoSlug)).pipe(
-      switchMap((slug) => (slug ? this.api.eventosDoPeriodo(slug).pipe(catchError(() => of([]))) : of([]))),
-    ),
-    { initialValue: [] as EventoResumo[] },
-  );
-
-  protected readonly vizinhos = computed(() => {
-    const lista = this.doPeriodo();
-    const i = lista.findIndex((x) => x.slug === this.evento().dados?.slug);
-    if (i < 0) {
-      return null;
-    }
-    return { anterior: lista[i - 1], proximo: lista[i + 1] };
-  });
 
   private readonly blocos = computed(() => analisar(this.evento().dados?.texto ?? null));
 

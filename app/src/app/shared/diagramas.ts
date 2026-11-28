@@ -145,6 +145,82 @@ export const DIAGRAMAS: Record<string, Diagrama> = {
     nota: 'Resumo comparativo com redação própria; consulte o texto das leis nas fontes do verbete.',
   },
 
+  'totvs-linhagem': {
+    rotulo: 'Ilustração explicativa',
+    titulo: 'SIGA, Microsiga e TOTVS: três nomes, três momentos',
+    explica: 'Avance pelas etapas para separar a empresa de processamento de dados, a empresa de software e o grupo atual.',
+    modo: 'fluxo',
+    abas: so('Linha do tempo', [
+      { nome: 'SIGA', sub: 'processamento de dados', texto: 'Ernesto Haberkorn mantinha a SIGA, empresa que processava dados para outras empresas. As fontes divergem sobre o ano de fundação (1969 ou 1974). É a operação precursora, e não a Microsiga.' },
+      { nome: 'Microsiga', sub: '1983', texto: 'Laércio Cosentino, então diretor na SIGA, propõe a Haberkorn uma empresa de software de gestão para pequenas e médias empresas, com sistemas para microcomputadores: nasce a Microsiga Software S.A.' },
+      { nome: 'Franquias', sub: '1990', texto: 'A TOTVS registra o início de um sistema de franquias exclusivas para vender e implantar os sistemas, o que espalhou o produto pelo país.' },
+      { nome: 'TOTVS S.A.', sub: '2005', texto: 'A razão social muda para TOTVS S.A. No mesmo ano, a empresa compra a Logocenter; em 2006 abre o capital e compra a RM Sistemas, e em 2008 se reorganiza com a Datasul.' },
+    ]),
+    nota: 'Datas da página de relações com investidores da TOTVS; a divergência sobre a fundação da SIGA está explicada no texto.',
+  },
+
+  'protheus-arquitetura': {
+    rotulo: 'Ilustração explicativa',
+    titulo: 'Como o Protheus é montado',
+    explica: 'Clique nas camadas, de cima (o que o usuário vê) para baixo (onde ficam os dados). Esquema simplificado da arquitetura documentada no TDN.',
+    modo: 'camadas',
+    abas: so('Camadas', [
+      { nome: 'Interface', sub: 'SmartClient ou navegador', texto: 'Programa leve que só desenha as telas e envia o que o usuário digita. As regras de negócio não ficam aqui.' },
+      { nome: 'Servidor de aplicação', sub: 'TOTVS Application Server', texto: 'Compila e executa os programas em ADVPL e TL++, gerencia as conexões e roda rotinas com ou sem interface, como processos agendados (jobs) e serviços web.' },
+      { nome: 'Repositório de objetos', sub: 'RPO', texto: 'Arquivo onde ficam os programas compilados (APOs). O servidor os carrega quando são chamados; não há etapa de ligação (linkedição) com um executável.' },
+      { nome: 'Acesso a dados', sub: 'DbAccess', texto: 'Camada que traduz as operações do sistema para o banco de dados escolhido pelo cliente, como SQL Server, Oracle ou PostgreSQL.' },
+      { nome: 'Banco de dados', sub: 'tabelas do ERP', texto: 'Onde ficam cadastros, movimentos e o dicionário de dados que descreve as tabelas e os campos de cada módulo.' },
+    ]),
+    nota: 'Nomes e papéis das camadas conforme a documentação técnica da TOTVS (TDN).',
+  },
+
+  'advpl-ciclo': {
+    rotulo: 'Ilustração explicativa',
+    titulo: 'Do fonte ADVPL à rotina em execução',
+    explica: 'Avance pelas etapas para ver como uma personalização chega ao usuário.',
+    modo: 'fluxo',
+    abas: so('Etapas', [
+      { nome: 'Fonte', sub: '.prw', texto: 'O desenvolvedor escreve a rotina em ADVPL no TOTVS Developer Studio. Personalizações de clientes usam User Function.', codigo: '#include "protheus.ch"\n\nUser Function Ola()\n  MsgInfo("Olá, museu!")\nReturn' },
+      { nome: 'Compilação', sub: 'no servidor', texto: 'O próprio servidor de aplicação compila o fonte. Segundo o TDN, o compilador e o interpretador do ADVPL são o Application Server.' },
+      { nome: 'APO no RPO', sub: 'objeto', texto: 'O resultado é um objeto (APO) guardado no repositório, ao lado das rotinas padrão do ERP.' },
+      { nome: 'Execução', sub: 'sob demanda', texto: 'Quando o usuário chama a rotina pelo menu, o servidor carrega o objeto e executa. O cliente vê apenas a tela.', codigo: 'U_Ola()' },
+    ]),
+    nota: 'Exemplo de código didático, escrito com a sintaxe documentada no TDN (User Function, MsgInfo, Return).',
+  },
+
+  'advpl-tlpp': {
+    rotulo: 'Compare as linguagens',
+    titulo: 'ADVPL e TL++: o que mudou',
+    explica: 'Clique em cada linha. As duas linguagens convivem no mesmo servidor e no mesmo repositório.',
+    modo: 'comparar',
+    colunas: ['ADVPL (1999)', 'TL++ (2019)'],
+    abas: so('Comparação', [
+      { nome: 'Extensão dos fontes', esquerda: '.prw, .prx, .prg', direita: '.tlpp', texto: 'A extensão diz ao compilador qual linguagem usar; fontes antigos não precisam ser convertidos.' },
+      { nome: 'Nomes', esquerda: 'Até 10 caracteres', direita: 'Até 255 caracteres', texto: 'Nomes longos para variáveis, funções e classes são exclusivos do TL++, segundo o TDN.' },
+      { nome: 'Tipos', esquerda: 'Dinâmicos (tipagem opcional nas versões recentes)', direita: 'Declarados e verificados na compilação', texto: 'Declarar o tipo permite ao compilador apontar erros de tipo antes da execução.' },
+      { nome: 'Organização', esquerda: 'Funções globais', direita: 'Namespaces', texto: 'Namespaces evitam conflitos de nomes entre rotinas de equipes diferentes.' },
+      { nome: 'Recursos modernos', esquerda: 'Classes e blocos de código', direita: 'Anotações (ex.: REST), JSON nativo, testes', texto: 'O TL++ acrescenta recursos de linguagens atuais, como anotações para publicar APIs REST.' },
+      { nome: 'Convivência', esquerda: 'Chama TL++ por tlpp.call()', direita: 'Chama ADVPL diretamente', texto: 'A TOTVS orienta que código novo seja feito em TL++, sem migração forçada do que já existe.' },
+    ]),
+    nota: 'Resumo com redação própria a partir das páginas TLPP x AdvPL e Nomes longos do TDN.',
+  },
+
+  'advpl-c-java': {
+    rotulo: 'Compare as linguagens',
+    titulo: 'A mesma função em C, Java e ADVPL',
+    explica: 'Uma função que soma os valores de uma lista. Clique em cada linha para comparar.',
+    modo: 'comparar',
+    colunas: ['C e Java', 'ADVPL'],
+    abas: so('Comparação', [
+      { nome: 'Declarar a função', esquerda: 'int soma(int v[], int n)  /  static int soma(int[] v)', direita: 'Static Function Soma(aValores)', texto: 'Em ADVPL, User Function e Static Function definem o alcance da rotina; o tipo do retorno não é declarado.' },
+      { nome: 'Variável local', esquerda: 'int total = 0;', direita: 'Local nTotal := 0', texto: 'O prefixo n (numérico) é uma convenção de nomes do ADVPL, não uma regra do compilador.' },
+      { nome: 'Laço', esquerda: 'for (int i = 0; i < n; i++)', direita: 'For nI := 1 To Len(aValores)', texto: 'Os arrays do ADVPL começam no índice 1, herança do padrão xBase; em C e Java começam em 0.' },
+      { nome: 'Somar', esquerda: 'total += v[i];', direita: 'nTotal += aValores[nI]', texto: 'Operadores parecidos; no ADVPL não há ponto e vírgula no fim da linha.' },
+      { nome: 'Fechar o laço e devolver', esquerda: '}  return total;', direita: 'Next  /  Return nTotal', texto: 'Blocos terminam com palavras (Next, EndIf, EndDo) em vez de chaves.' },
+    ]),
+    nota: 'Comparação didática de sintaxe; não indica que uma linguagem derive da outra.',
+  },
+
   'erp-modulos': {
     rotulo: 'Ilustração explicativa',
     titulo: 'Um ERP: módulos ligados aos mesmos dados',

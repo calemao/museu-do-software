@@ -15,7 +15,7 @@ import { ApiService } from '../core/api.service';
 import { BuscaGlobalService } from '../core/busca-global.service';
 import { InteracaoService } from '../core/interacao.service';
 import { Busca, ExposicaoResumo, Periodo } from '../core/models';
-import { faixaDoPeriodo, rotuloCategoria } from '../core/rotulos';
+import { faixaDoPeriodo, dataDoEvento, rotuloCategoria } from '../core/rotulos';
 import { normalizar, partes } from './destaque-termo';
 
 interface Item {
@@ -177,7 +177,7 @@ export class BuscaGlobal {
         id: `op-ev-${e.slug}`,
         grupo: 'Verbetes',
         titulo: e.titulo,
-        meta: `${e.dataExibicao} · ${rotuloCategoria(e.categoria)}${e.brasil ? ' · Brasil' : ''}`,
+        meta: `${dataDoEvento(e)} · ${rotuloCategoria(e.categoria)}${e.brasil ? ' · Brasil' : ''}`,
         link: ['/evento', e.slug],
         periodo: e.periodoSlug,
       })),

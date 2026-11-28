@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
 import { of, switchMap, tap } from 'rxjs';
@@ -39,7 +39,15 @@ import { EventoCard } from '../shared/evento-card';
           }
           @if (r.eventos.length > 0) {
             <section class="bloco" aria-labelledby="r-ev">
-              <h2 id="r-ev">Verbetes</h2>
+              <div class="bloco-cabeca">
+                <h2 id="r-ev">Verbetes</h2>
+                <div class="alternar" role="group" aria-label="Ordem dos verbetes">
+                  <button type="button" class="botao-alternar" [attr.aria-pressed]="!cronologica()"
+                          (click)="ordenar('relevancia')">Relevância</button>
+                  <button type="button" class="botao-alternar" [attr.aria-pressed]="cronologica()"
+                          (click)="ordenar('cronologica')">Cronológica</button>
+                </div>
+              </div>
               <div class="grade">
                 @for (e of r.eventos; track e.slug) {
                   <app-evento-card [evento]="e" />
@@ -91,6 +99,9 @@ export class BuscaPagina {
 
   /** Vem da query string ?q= (ligada pelo roteador). */
   readonly q = input<string | undefined>();
+  /** ?ordem=cronologica ordena os verbetes do mais antigo ao mais recente; o padrao e a relevancia. */
+  readonly ordem = input<string | undefined>();
+  protected readonly cronologica = computed(() => this.ordem() === 'cronologica');
   protected readonly vida = vida;
   protected readonly rotulo = rotuloCategoria;
 
@@ -100,13 +111,13 @@ export class BuscaPagina {
   }
 
   protected readonly resultado = toSignal(
-    toObservable(this.q).pipe(
-      switchMap((termo) => {
+    toObservable(computed(() => ({ termo: this.q(), ordem: this.cronologica() }))).pipe(
+      switchMap(({ termo, ordem }) => {
         const limpo = (termo ?? '').trim();
         if (limpo.length < 2) {
           return of<Estado<Busca>>({ carregando: false, erro: null, dados: null });
         }
-        return comEstado(this.api.busca(limpo)).pipe(
+        return comEstado(this.api.busca(limpo, ordem ? 'cronologica' : 'relevancia')).pipe(
           tap((e) => {
             if (!e.carregando) {
               this.interacoes.registrar('BUSCAR', 'busca', 'BUSCA', limpo);
@@ -120,6 +131,14 @@ export class BuscaPagina {
 
   protected buscar(evento: Event, termo: string): void {
     evento.preventDefault();
-    void this.router.navigate(['/busca'], { queryParams: { q: termo.trim() } });
+    const ordem = this.cronologica() ? 'cronologica' : null;
+    void this.router.navigate(['/busca'], { queryParams: { q: termo.trim(), ordem } });
+  }
+
+  protected ordenar(ordem: 'relevancia' | 'cronologica'): void {
+    void this.router.navigate(['/busca'], {
+      queryParams: { ordem: ordem === 'cronologica' ? 'cronologica' : null },
+      queryParamsHandling: 'merge',
+    });
   }
 }

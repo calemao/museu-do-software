@@ -25,7 +25,7 @@ class ConteudoSeedTest {
     @Test
     void carregaOsCincoPeriodosEOsEventosDaPlanilha() throws Exception {
         mvc.perform(get("/api/periodos")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(5)));
-        mvc.perform(get("/api/eventos")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(68)));
+        mvc.perform(get("/api/eventos")).andExpect(status().isOk()).andExpect(jsonPath("$", hasSize(71)));
     }
 
     @Test

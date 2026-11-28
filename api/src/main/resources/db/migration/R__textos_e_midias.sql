@@ -5,6 +5,93 @@ DELETE FROM evento_fonte WHERE fonte_id IN (SELECT id FROM fonte WHERE origem = 
 DELETE FROM fonte WHERE origem = 'texto';
 UPDATE evento SET texto = NULL;
 
+-- advpl-advanced-protheus-language
+UPDATE evento SET texto = '## Milhões de linhas em Clipper
+
+No início dos anos 1990, os sistemas da [Microsiga](/evento/fundacao-da-microsiga-futura-totvs) eram escritos em **Clipper**, um compilador da família **xBase**, nascida com o dBase. Era a linguagem de boa parte dos aplicativos comerciais brasileiros da época, feitos para o MS-DOS.
+
+Segundo apresentação de 2020 da equipe TOTVS Developers, a empresa tinha **milhões de linhas de código em Clipper** quando o Windows e as redes cliente/servidor mudaram o mercado. Migrar para outra linguagem exigiria reescrever e testar tudo de novo. A alternativa escolhida foi criar uma linguagem própria, que aceitasse o código xBase existente e acrescentasse o que faltava.
+
+> **ADVPL quer dizer *Advanced Protheus Language*.** O nome liga a linguagem ao [Protheus](/evento/do-siga-advanced-ao-erp-protheus), o ERP para o qual foi criada. A TOTVS a descreve como a linguagem e plataforma tecnológica usada no desenvolvimento do Protheus.
+
+## Três datas, três etapas
+
+As fontes oficiais da TOTVS dão datas diferentes para a linguagem, e a diferença não é um erro de uma delas:
+
+- A página de relações com investidores registra o **lançamento** do ADVPL em **1999**, depois de **sete anos de desenvolvimento**, o que coloca o início do trabalho por volta de **1992**.
+- A documentação técnica (TDN) diz que o ADVPL é uma linguagem **criada em 1994** para o desenvolvimento dos sistemas ERP do grupo.
+- O lançamento de 1999 coincide com o **Advanced Protheus 5**, cuja versão 5.07 já tinha o sistema escrito em ADVPL, segundo manuais e o blog de Júlio Wittwer.
+
+A leitura mais coerente é que as datas medem etapas diferentes: início do projeto, criação da linguagem e chegada ao mercado com o novo ERP. O museu posiciona o verbete em 1999, a data de lançamento registrada pela empresa.
+
+## Como é a linguagem
+
+Segundo o TDN, o ADVPL segue o padrão xBase, com herança do Clipper, do Visual Objects e do FiveWin, e permite programar de forma **procedural** ou **orientada a objetos**. Um mesmo programa pode ter telas ou rodar sem interface, como processo agendado (*job*), chamada remota (RPC) ou página web: o servidor compila arquivos HTML com ADVPL embutido, chamados **ADVPL ASP**.
+
+Algumas marcas da herança xBase:
+
+- **Arrays que começam em 1**, e não em 0 como em C e Java.
+- **Blocos de código**, trechos de programa guardados numa variável e executados depois.
+- **Prefixos nos nomes** das variáveis indicando o tipo esperado (`c` para caractere, `n` para número, `a` para array, `l` para lógico), uma convenção de estilo, não uma regra do compilador.
+- **Alcance das funções** declarado no nome: `User Function` para as rotinas de clientes e parceiros, `Static Function` para as que só existem dentro do arquivo.
+
+```advpl Exemplo do TDN: a função SubStr
+user function substr1()
+  Local cTexto := "1234567"
+  conout( SubStr( cTexto, 1 ) )    // Resultado: "1234567"
+  conout( SubStr( cTexto, 1, 5 ) ) // Resultado: "12345"
+  conout( SubStr( cTexto, 5 ) )    // Resultado: "567"
+return
+```
+
+## Compilar e executar no servidor
+
+No ADVPL, o compilador e o interpretador são o próprio **TOTVS Application Server**, segundo o TDN. Cada arquivo-fonte compilado vira um **APO** (*Advanced Protheus Object*), guardado no **repositório de objetos (RPO)** e carregado pelo servidor quando é chamado. Não há a etapa de ligação (*linkedição*) que, em C, junta o código compilado num executável.
+
+[[interativo advpl-ciclo]]
+
+Essa arquitetura tem consequências práticas: uma rotina corrigida pode ser recompilada e passa a valer para todos os usuários conectados ao servidor, e as personalizações de cada cliente convivem com as rotinas padrão no mesmo repositório.
+
+## Comparando com C e Java
+
+O ADVPL não deriva do C nem do Java, mas compará-los ajuda a ver o que é herança xBase. Em C e Java, o programador declara os tipos e fecha blocos com chaves; em ADVPL, os blocos terminam com palavras e os tipos são dinâmicos.
+
+[[interativo advpl-c-java]]
+
+## Uma linguagem proprietária
+
+Manter uma linguagem própria tem custos: a empresa precisa evoluir compilador, servidor, ferramentas e documentação, e os desenvolvedores aprendem uma tecnologia usada principalmente nesse ecossistema. Em troca, a TOTVS controla a compatibilidade e pode levar o código dos clientes para novos sistemas operacionais e bancos de dados sem reescrita, argumento central da apresentação de 2020.
+
+As ferramentas acompanharam o mercado: o ambiente de desenvolvimento, que já foi um IDE próprio e depois um plugin do Eclipse, hoje tem extensão oficial para o **Visual Studio Code**, publicada como código aberto no GitHub da TOTVS. Em 2019, a linguagem ganhou uma sucessora projetada a partir dela, o [TL++](/evento/tl-plus-plus-tlpp-a-evolucao-do-advpl).
+
+## Por que está no museu
+
+O ADVPL é um caso raro de linguagem de programação criada e mantida por uma empresa brasileira, usada por desenvolvedores da própria empresa, de clientes, de parceiros e de franquias. Sua origem ilustra um problema clássico da engenharia de software, que aparece também no [COBOL](/evento/cobol-codasyl): o que fazer quando o código acumulado vale mais do que a tecnologia em que foi escrito.
+
+## Linha do tempo
+
+:: 1991 | O Siga Advanced é lançado, escrito em Clipper.
+:: c. 1992 | Início do desenvolvimento, contando os sete anos citados pela TOTVS.
+:: 1994 | Criação da linguagem, segundo a documentação técnica (TDN).
+:: 1999 | Lançamento do ADVPL com o Advanced Protheus 5.
+:: 2019 | O TL++ é apresentado como evolução do ADVPL.' WHERE slug = 'advpl-advanced-protheus-language';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('AdvPL – Sobre', 'TOTVS Development Network (TDN)', 'Documentação técnica', 2023, 'https://tdn-homolog.totvs.com/display/tec/AdvPL%2B-%2BSobre', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://tdn-homolog.totvs.com/display/tec/AdvPL%2B-%2BSobre' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Histórico e perfil', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/a-companhia/historico-e-perfil/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/a-companhia/historico-e-perfil/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('AdvPL – As vantagens de se manter uma linguagem proprietária', 'Ricardo Mansano, TOTVS Developers', 'Apresentação técnica', 2020, 'https://speakerdeck.com/totvsdevelopers/advpl-as-vantagens-de-se-manter-uma-linguagem-proprietaria', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://speakerdeck.com/totvsdevelopers/advpl-as-vantagens-de-se-manter-uma-linguagem-proprietaria' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Protheus – do AP5 ao P11', 'Júlio Wittwer', 'Blog técnico', 2016, 'https://siga0984.wordpress.com/2016/06/17/protheus-do-ap5-ao-p11/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://siga0984.wordpress.com/2016/06/17/protheus-do-ap5-ao-p11/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Função SubStr (exemplos)', 'TOTVS (TDN)', 'Documentação técnica', NULL, 'https://tdn.totvs.com/x/2YZc', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/x/2YZc' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('AdvPL', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/AdvPL', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/AdvPL' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Glossário (ADVPL)', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/en/investor-services/glossary', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/en/investor-services/glossary' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('TOTVS Developer Studio para VS Code', 'TOTVS (GitHub)', 'Repositório oficial', NULL, 'https://github.com/totvs/tds-vscode', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'advpl-advanced-protheus-language' AND f.origem = 'texto' AND f.url = 'https://github.com/totvs/tds-vscode' GROUP BY e.id;
+
 -- amazonia-ia-widelabs
 UPDATE evento SET texto = '## Um modelo nativo do português
 
@@ -661,6 +748,90 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Os 25 momentos mais marcantes da internet brasileira', 'Fast Company Brasil', 'Reportagem', NULL, 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'declaracao-do-irpf-pela-internet' AND f.origem = 'texto' AND f.url = 'https://fastcompanybrasil.com/tech/os-25-momentos-mais-marcantes-da-internet-brasileira/' GROUP BY e.id;
 
+-- do-siga-advanced-ao-erp-protheus
+UPDATE evento SET texto = '## O que é um ERP
+
+Uma empresa tem vendas, compras, estoque, contas a pagar e a receber, contabilidade, impostos e folha de pagamento. Durante décadas, cada área teve seu próprio programa, quando tinha algum, e os dados passavam de um para outro em papel ou redigitados.
+
+Um **ERP** (*Enterprise Resource Planning*, planejamento de recursos empresariais) junta essas áreas num só sistema, dividido em **módulos** que gravam no **mesmo banco de dados**. Uma venda registrada no faturamento baixa o estoque, gera a conta a receber e produz o lançamento contábil, sem redigitação.
+
+[[interativo erp-modulos]]
+
+No Brasil, esse tipo de sistema tem um desafio extra: a legislação fiscal e trabalhista muda com frequência e varia entre estados e municípios. Um ERP brasileiro precisa ser atualizado o tempo todo e permitir que cada cliente adapte o sistema às suas regras.
+
+## Siga Advanced (1991)
+
+A linha de produtos da [Microsiga](/evento/fundacao-da-microsiga-futura-totvs) chega aos anos 1990 com o **Siga Advanced**, lançado em **1991** segundo publicação da própria TOTVS e várias fontes do setor. O sistema era escrito em **Clipper**, linguagem do padrão **xBase** muito usada no Brasil para aplicativos comerciais em MS-DOS.
+
+Com a chegada do Windows, a empresa precisou levar milhões de linhas de código para a interface gráfica. Segundo apresentação de 2020 da equipe TOTVS Developers, a primeira iniciativa foi portar o sistema para o **FiveWin**, um conjunto de bibliotecas que dava telas do Windows a programas em Clipper; a documentação técnica da TOTVS cita o caminho Clipper, Visual Objects e depois FiveWin.
+
+> **Por que não reescrever tudo?** Reescrever um ERP inteiro em outra linguagem significaria anos de trabalho e de testes, com o risco de introduzir erros em regras fiscais que já funcionavam. A resposta da Microsiga foi criar a própria linguagem, compatível com o código existente: o [ADVPL](/evento/advpl-advanced-protheus-language).
+
+## Advanced Protheus (1999)
+
+Em **1999**, a quinta geração do sistema ganhou um nome novo: **Advanced Protheus**, ou **AP5**. Segundo Júlio Wittwer, engenheiro de tecnologia da TOTVS, a primeira versão (5.07) já trazia um servidor de aplicação para Windows 9x e Windows NT, um programa cliente de interface, um ambiente de desenvolvimento (IDE) e um monitor de processos.
+
+A grande mudança foi de arquitetura. No Siga Advanced, as regras de negócio rodavam no computador de cada usuário. No Protheus, elas passaram a rodar num **servidor de aplicação**, que compila e executa os programas em ADVPL; o computador do usuário só desenha as telas.
+
+[[interativo protheus-arquitetura]]
+
+> **Uma única base para muitos clientes.** Como os programas compilados ficam num repositório no servidor, a TOTVS pode distribuir atualizações das rotinas padrão sem mexer nas personalizações de cada cliente, que ficam em objetos separados.
+
+## Personalizar sem alterar o padrão
+
+Duas ferramentas explicam por que o Protheus pôde ser adaptado a empresas de segmentos e portes diferentes:
+
+- **Dicionário de dados.** Tabelas, campos, validações e menus são descritos em metadados que o cliente pode ampliar, por exemplo criando um campo novo num cadastro, sem programar.
+- **Pontos de entrada.** Em pontos previstos das rotinas padrão, o sistema verifica se o cliente escreveu uma função com um nome combinado e, se ela existir, a executa. O exemplo abaixo vem da documentação oficial de um ponto de entrada da rotina de documentos de entrada:
+
+```advpl Ponto de entrada MT103TPC (exemplo do TDN)
+User Function MT103TPC()
+Local cTes := PARAMIXB[1]
+// Tratamentos do cliente
+Return cTes
+```
+
+A rotina padrão passa um parâmetro (`PARAMIXB`), a função do cliente devolve um valor e o processamento segue. Assim, a regra particular de uma empresa convive com as atualizações do produto.
+
+## Versões e evolução
+
+Do AP5 ao Protheus 11, segundo Wittwer, o produto ganhou novos módulos, funcionalidades e extensões da linguagem, até o **framework MVC** para ADVPL. A versão 12 teve lançamento interno em setembro de 2014, com 42 clientes voluntários no piloto, e passou a ser entregue em *releases* incrementais semestrais, segundo apresentação técnica da TOTVS.
+
+Duas atualizações mostram como o produto acompanha leis e tecnologias:
+
+- A partir do release 12.1.27, de fevereiro de 2020, a TOTVS começou a liberar pacotes de adequação à [LGPD](/evento/lgpd-lei-13-709), com controle de dados pessoais e sensíveis.
+- Em novembro de 2020, a empresa anunciou uma nova interface com **front-end em Angular**, usando a biblioteca PO UI, e *back-end* REST que aceita APIs tradicionais em ADVPL e as novas em [TL++](/evento/tl-plus-plus-tlpp-a-evolucao-do-advpl). É a mesma tecnologia de interface usada neste museu.
+
+## Por que está no museu
+
+O Protheus é um exemplo de software empresarial brasileiro que atravessou quatro décadas de mudanças de plataforma: do MS-DOS ao Windows, do cliente/servidor à web e à nuvem. Sua história mostra problemas centrais da engenharia de software, como manter milhões de linhas de código funcionando enquanto a tecnologia muda, permitir personalização sem perder a capacidade de atualizar e acompanhar uma legislação em movimento constante.
+
+## Linha do tempo
+
+:: 1983 | Fundação da Microsiga.
+:: 1991 | Lançamento do Siga Advanced.
+:: 1999 | Advanced Protheus 5 (AP5) e lançamento do ADVPL.
+:: 2014 | Lançamento interno da versão 12, com piloto em 42 clientes.
+:: 2020 | Pacotes de adequação à LGPD (release 12.1.27) e nova interface em Angular com PO UI.' WHERE slug = 'do-siga-advanced-ao-erp-protheus';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Protheus – do AP5 ao P11', 'Júlio Wittwer', 'Blog técnico', 2016, 'https://siga0984.wordpress.com/2016/06/17/protheus-do-ap5-ao-p11/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://siga0984.wordpress.com/2016/06/17/protheus-do-ap5-ao-p11/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Acesso a dados – Drivers e RDDs no AdvPL', 'Júlio Wittwer', 'Blog técnico', 2015, 'https://siga0984.wordpress.com/2015/10/24/acesso-a-dados-drivers-e-rdds-no-advpl/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://siga0984.wordpress.com/2015/10/24/acesso-a-dados-drivers-e-rdds-no-advpl/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Histórico e perfil', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/a-companhia/historico-e-perfil/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/a-companhia/historico-e-perfil/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('AdvPL – Sobre', 'TOTVS Development Network (TDN)', 'Documentação técnica', 2023, 'https://tdn-homolog.totvs.com/display/tec/AdvPL%2B-%2BSobre', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://tdn-homolog.totvs.com/display/tec/AdvPL%2B-%2BSobre' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Webinar Release 12.1.23: linha do tempo da Linha Protheus', 'TOTVS (TDN)', 'Apresentação técnica', 2019, 'https://tdn.totvs.com.br/download/attachments/374310999/Webinar_Release_12.1.23%20%281%29.pdf?api=v2', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com.br/download/attachments/374310999/Webinar_Release_12.1.23%20%281%29.pdf?api=v2' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nova interface do Protheus com PO UI', 'TOTVS (TDN)', 'Documentação técnica', 2020, 'https://tdn.totvs.com/display/framework/Nova+interface+do+Protheus+com+PO+UI', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/display/framework/Nova+interface+do+Protheus+com+PO+UI' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Adequação da Linha Protheus à LGPD', 'TOTVS (TDN)', 'Documentação técnica', 2020, 'https://tdn.totvs.com/x/9JYIHw', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/x/9JYIHw' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Ponto de entrada MT103TPC', 'TOTVS (TDN)', 'Documentação técnica', NULL, 'https://tdn.totvs.com/x/Ndtc', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/x/Ndtc' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('AdvPL – As vantagens de se manter uma linguagem proprietária', 'Ricardo Mansano, TOTVS Developers', 'Apresentação técnica', 2020, 'https://speakerdeck.com/totvsdevelopers/advpl-as-vantagens-de-se-manter-uma-linguagem-proprietaria', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'do-siga-advanced-ao-erp-protheus' AND f.origem = 'texto' AND f.url = 'https://speakerdeck.com/totvsdevelopers/advpl-as-vantagens-de-se-manter-uma-linguagem-proprietaria' GROUP BY e.id;
+
 -- docker
 UPDATE evento SET texto = '## "Funciona na minha máquina"
 
@@ -860,40 +1031,77 @@ INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM event
 -- fundacao-da-microsiga-futura-totvs
 UPDATE evento SET texto = '## Software de gestão para quem não tinha mainframe
 
-No começo dos anos 1980, os grandes sistemas de gestão rodavam em computadores caros, ao alcance de bancos, governos e grandes empresas. Com a chegada dos microcomputadores e minicomputadores nacionais, pequenas e médias empresas passaram a poder informatizar suas contas, estoques e folhas de pagamento, desde que houvesse software adequado e em português, preparado para as regras fiscais brasileiras.
+No começo dos anos 1980, os grandes sistemas de gestão rodavam em computadores caros, ao alcance de bancos, governos e grandes empresas. Quem não podia ter um computador próprio contratava **empresas de processamento de dados**, que recebiam os papéis do cliente, digitavam, processavam em suas máquinas e devolviam relatórios.
 
-## A Microsiga
+Com a chegada dos microcomputadores e minicomputadores fabricados no país, durante a [Política Nacional de Informática](/evento/lei-7-232-politica-nacional-de-informatica), pequenas e médias empresas passaram a poder informatizar contas, estoques e folhas de pagamento. Faltava software adequado, em português e preparado para as regras fiscais e trabalhistas brasileiras, que mudavam com frequência.
 
-Em **1983**, **Laércio Cosentino** e **Ernesto Haberkorn** fundaram em São Paulo a **Microsiga**, uma *software house* para oferecer sistemas de gestão a pequenas e médias empresas. Segundo a Wikipédia, a empresa se fundiu com a Siga em 1989.
+## SIGA, Microsiga e TOTVS: não confundir
 
-O tipo de produto que a empresa desenvolveu ficou conhecido como **ERP** (*Enterprise Resource Planning*): um conjunto de módulos integrados, que compartilham os mesmos dados, para as várias áreas de uma empresa.
+A história da TOTVS costuma ser contada a partir de três nomes, que correspondem a momentos diferentes:
+
+- **SIGA** era a empresa de processamento de dados de **Ernesto Haberkorn**. As fontes divergem sobre o ano de fundação: uma entrevista com o próprio Haberkorn fala em 1969; outros textos dizem 1974. É a operação precursora, anterior à Microsiga.
+- **Microsiga Software S.A.** foi fundada em **1983** por **Laércio Cosentino** e Ernesto Haberkorn, segundo a página de relações com investidores da TOTVS, para oferecer software integrado de gestão a pequenas e médias empresas.
+- **TOTVS S.A.** é o nome adotado em **2005**, quando, segundo a mesma página, a companhia alterou sua razão social.
+
+[[interativo totvs-linhagem]]
+
+> **O estagiário que virou sócio.** Cosentino começou como estagiário na SIGA aos 17 anos, segundo a Forbes. Em 1983, aos 23, já era diretor e propôs a Haberkorn criar uma empresa de software; a IstoÉ Dinheiro relata que ele convenceu o patrão a fundar a Microsiga.
+
+## O produto: sistemas integrados de gestão
+
+O tipo de produto que a empresa desenvolveu ficou conhecido como **ERP** (*Enterprise Resource Planning*, planejamento de recursos empresariais): um conjunto de módulos para as várias áreas de uma empresa que compartilham os mesmos dados.
 
 [[interativo erp-modulos]]
 
 > **Por que integrar?** Sem integração, a venda registrada no faturamento precisava ser digitada de novo no estoque e na contabilidade. Num ERP, o mesmo lançamento atualiza todas as áreas, o que reduz erros e retrabalho.
 
+A linha de produtos da Microsiga evoluiu para o [Siga Advanced e depois para o Protheus](/evento/do-siga-advanced-ao-erp-protheus), e a empresa criou uma linguagem de programação própria, o [ADVPL](/evento/advpl-advanced-protheus-language), para manter e personalizar esses sistemas.
+
+## Como a empresa cresceu
+
+- **Franquias (1990).** A TOTVS registra o início de um sistema de franquias exclusivas para vender e implantar os sistemas. Em vez de abrir filiais em todo o país, a empresa formou uma rede de parceiros locais.
+- **Exterior (1997).** A primeira filial fora do Brasil foi aberta na Argentina.
+- **Investidor estrangeiro (1999).** O fundo Advent entrou no capital, no mesmo ano em que a empresa lançou o ADVPL.
+- **México (2003).** A compra da Sipros iniciou a operação mexicana.
+
 ## De Microsiga a TOTVS
 
-Nos anos 1990 e 2000, a empresa cresceu e passou a disputar o mercado com fornecedores estrangeiros. Em **2005**, a fusão com a **Logocenter**, outra empresa brasileira de software de gestão, deu origem à holding **TOTVS**. A partir daí a empresa abriu capital e incorporou outras desenvolvedoras brasileiras de sistemas.
+Em **2005** a companhia passou a se chamar **TOTVS S.A.** e comprou a **Logocenter**, outra empresa brasileira de software de gestão. A reportagem da Baguete daquele ano descreve a operação como uma fusão que formou a holding TOTVS, com as duas empresas seguindo operando de forma independente; a Wikipédia diz que a Microsiga simplesmente mudou de nome. As duas versões descrevem a mesma transição por ângulos diferentes: a mudança de razão social e a incorporação de uma concorrente.
+
+A partir daí vieram a abertura de capital na bolsa de São Paulo e a compra da **RM Sistemas** (2006), a reorganização com a **Datasul** (2008), que reuniu grandes fornecedores nacionais de ERP, e a reorganização com a **Bematech** (2015). Em 2018, Cosentino deixou a presidência executiva para Dennis Herszkowicz e passou a presidir o conselho de administração.
 
 ## Por que está no museu
 
-A trajetória da Microsiga mostra o outro lado da história do software brasileiro: além das universidades e das estatais, uma indústria privada de aplicativos de gestão, adaptada à legislação e ao mercado do país. Seu crescimento coincide com o fim da reserva de mercado e com a [Lei do Software de 1998](/evento/lei-9-609-lei-do-software), que deu segurança jurídica à venda de programas. A [ABES](/evento/fundacao-da-abes), associação das empresas do setor, foi fundada três anos depois da Microsiga.
+A trajetória da Microsiga mostra o outro lado da história do software brasileiro: além das universidades e das estatais, uma indústria privada de aplicativos de gestão, adaptada à legislação e ao mercado do país. A empresa nasceu durante a reserva de mercado, cresceu com a [Lei do Software de 1998](/evento/lei-9-609-lei-do-software), que deu segurança jurídica à venda de programas, e chegou ao século XXI disputando clientes com fornecedores estrangeiros. A [ABES](/evento/fundacao-da-abes), associação das empresas do setor, foi fundada três anos depois da Microsiga.
 
 ## Linha do tempo
 
-:: 1983 | Laércio Cosentino e Ernesto Haberkorn fundam a Microsiga.
+:: 1969 ou 1974 | Ernesto Haberkorn mantém a SIGA, empresa de processamento de dados (as fontes divergem sobre o ano).
+:: 1983 | Laércio Cosentino e Ernesto Haberkorn fundam a Microsiga Software S.A.
 :: 1986 | Fundação da ABES.
-:: 1989 | Fusão com a Siga, segundo a Wikipédia.
-:: 2005 | A união com a Logocenter dá origem à TOTVS.' WHERE slug = 'fundacao-da-microsiga-futura-totvs';
-INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('History and Profile', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/en/the-company/history-and-profile', DATE '2026-11-27', 'texto');
-INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/en/the-company/history-and-profile' GROUP BY e.id;
+:: 1990 | Início do sistema de franquias exclusivas.
+:: 1991 | Lançamento do Siga Advanced.
+:: 1997 | Primeira filial no exterior, na Argentina.
+:: 1999 | Entrada do fundo Advent e lançamento do ADVPL.
+:: 2005 | A razão social muda para TOTVS S.A.; compra da Logocenter.
+:: 2006 | Abertura de capital e compra da RM Sistemas.
+:: 2008 | Reorganização societária com a Datasul.' WHERE slug = 'fundacao-da-microsiga-futura-totvs';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Histórico e perfil', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/a-companhia/historico-e-perfil/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/a-companhia/historico-e-perfil/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Linha do tempo da companhia', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/dev-timeline/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/dev-timeline/' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('TOTVS', 'Wikipedia', 'Enciclopédia', NULL, 'https://en.wikipedia.org/wiki/TOTVS', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://en.wikipedia.org/wiki/TOTVS' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Garoto do programa', 'IstoÉ Dinheiro', 'Reportagem', 2000, 'https://istoedinheiro.com.br/garoto-do-programa/', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://istoedinheiro.com.br/garoto-do-programa/' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Microsiga e Logocenter confirmam fusão de R$ 380 milhões', 'Baguete', 'Reportagem', 2005, 'https://baguete.com.br/noticias/microsiga-e-logocenter-confirmam-fusao-de-r380-milhoes', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://baguete.com.br/noticias/microsiga-e-logocenter-confirmam-fusao-de-r380-milhoes' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Como a TOTVS tem transformado o ambiente de trabalho', 'Forbes Brasil', 'Reportagem', 2016, 'https://forbes.com.br/negocios/2016/11/como-a-totvs-tem-transformado-o-ambiente-de-trabalho/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://forbes.com.br/negocios/2016/11/como-a-totvs-tem-transformado-o-ambiente-de-trabalho/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Conselho de administração', 'TOTVS Relações com Investidores', 'Página institucional', NULL, 'https://ri.totvs.com/en/corporate-governance/board-of-directors', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://ri.totvs.com/en/corporate-governance/board-of-directors' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Entrevista com Ernesto Haberkorn, fundador da SIGA', 'Startupi', 'Reportagem', NULL, 'https://startupi.com.br/?p=208158', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'fundacao-da-microsiga-futura-totvs' AND f.origem = 'texto' AND f.url = 'https://startupi.com.br/?p=208158' GROUP BY e.id;
 
 -- fundacao-da-sociedade-brasileira-de-computacao-sbc
 UPDATE evento SET texto = '## Uma comunidade que se reunia em seminários
@@ -2595,6 +2803,91 @@ INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, orig
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sox-sistema-operacional-da-cobra-compativel-com-unix' AND f.origem = 'texto' AND f.url = 'https://necso.ufrj.br/esocite2008/trabalhos/36033.doc' GROUP BY e.id;
 INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('SOX (sistema operacional)', 'Wikipédia', 'Enciclopédia', NULL, 'https://pt.wikipedia.org/wiki/SOX_(sistema_operacional)', DATE '2026-11-27', 'texto');
 INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'sox-sistema-operacional-da-cobra-compativel-com-unix' AND f.origem = 'texto' AND f.url = 'https://pt.wikipedia.org/wiki/SOX_(sistema_operacional)' GROUP BY e.id;
+
+-- tl-plus-plus-tlpp-a-evolucao-do-advpl
+UPDATE evento SET texto = '## Uma linguagem nova sem abandonar a antiga
+
+Duas décadas depois do lançamento do [ADVPL](/evento/advpl-advanced-protheus-language), a TOTVS enfrentava um problema conhecido de quem mantém sistemas grandes: atrair desenvolvedores acostumados a linguagens modernas sem jogar fora o código que sustentava os sistemas dos clientes.
+
+A resposta, apresentada em **2019**, foi o **TL++** (também escrito **TLPP**, de *TOTVS Language Plus Plus*). Segundo a documentação técnica da TOTVS, é uma linguagem projetada **a partir do ADVPL**: os recursos tradicionais continuam disponíveis, e recursos de outras linguagens vão sendo acrescentados.
+
+> **Quando, exatamente?** Em fevereiro de 2019, o fórum técnico da TOTVS já discutia regras de análise de código para fontes `.tlpp`, e em agosto do mesmo ano parceiros divulgavam o anúncio da nova linguagem. O mês do lançamento oficial não foi confirmado em fonte da própria TOTVS, por isso o museu exibe apenas o ano.
+
+## ADVPL e TL++ não são a mesma coisa
+
+É comum ver as duas tratadas como nomes diferentes da mesma linguagem. Não são. O TL++ aceita o estilo do ADVPL, mas acrescenta regras e recursos que o ADVPL não tem, e cada fonte declara a que linguagem pertence pela extensão do arquivo:
+
+[[interativo advpl-tlpp]]
+
+As mudanças mais visíveis:
+
+- **Tipagem.** Variáveis, parâmetros e retornos podem ter o tipo declarado, e o compilador passa a apontar incompatibilidades de tipo antes da execução, erros que no ADVPL só apareciam com o programa rodando.
+- **Nomes longos.** Até 255 caracteres para variáveis, funções e classes, contra o limite de 10 caracteres dos fontes ADVPL, segundo o TDN.
+- **Namespaces.** Rotinas de equipes ou produtos diferentes podem ter o mesmo nome sem conflito.
+- **Encapsulamento e orientação a objetos** mais completos, com controle de visibilidade de propriedades e métodos estáticos.
+- **Anotações**, usadas por exemplo para publicar uma função como serviço REST, e suporte nativo a **JSON**.
+- **Testes automatizados.** O PROBAT, ferramenta nativa do núcleo do TL++, cria e executa testes; para testar um fonte ADVPL, o teste precisa ser escrito em TL++.
+
+```tlpp Exemplo do TDN: nomes longos (trecho)
+#include ''tlpp-core.th''
+
+Function u_teste_de_nome_longo()
+  local variavel_com_nome_longo_1
+  local variavel_com_nome_longo_2
+  variavel_com_nome_longo_1 := ''var1''
+  // ...
+Return
+```
+
+```tlpp Exemplo didático: namespace e tipos declarados
+#include ''tlpp-core.th''
+
+namespace museu.exemplos
+
+Function u_saudacao(cNome as character) as character
+  Local cTexto as character
+  cTexto := "Olá, " + cNome
+Return cTexto
+```
+
+O segundo exemplo foi escrito para o museu, com a sintaxe de tipos e namespaces descrita na documentação; o primeiro é reproduzido da página do TDN sobre nomes longos.
+
+## Convivência com o código existente
+
+A regra definida pela TOTVS é de convivência: produtos já feitos em ADVPL **não precisam ser migrados**, e fontes novos são orientados a ser escritos em TL++. As duas linguagens rodam no mesmo servidor de aplicação e no mesmo repositório. Um fonte ADVPL pode chamar uma função TL++ de nome longo pela função `tlpp.call()`.
+
+Com o servidor de aplicação de codinome **Harpia** (versão 20.3, associado ao release 12.1.33 do Protheus), a camada **REST 2.0**, escrita em TL++, passou a substituir o REST anterior em ADVPL, segundo consultorias do ecossistema.
+
+## O TL++ hoje
+
+O TL++ é a base das partes mais novas do ecossistema TOTVS. A nova interface do [Protheus](/evento/do-siga-advanced-ao-erp-protheus), anunciada em 2020, tem *front-end* em Angular com a biblioteca PO UI e *back-end* REST que aceita tanto as APIs tradicionais em ADVPL quanto as novas em TL++.
+
+## Por que está no museu
+
+A passagem do ADVPL para o TL++ mostra como uma linguagem envelhece e se renova dentro de um produto vivo: em vez de uma ruptura, uma evolução gradual que preserva o investimento dos clientes. O mesmo dilema apareceu, em outra escala, na passagem do C para o C++ e na evolução do [Java](/evento/java), que também acrescentaram recursos sem quebrar o código antigo.
+
+## Linha do tempo
+
+:: 1999 | Lançamento do ADVPL.
+:: 2019 | O TL++ é apresentado como evolução do ADVPL.
+:: 2020 | Nova interface do Protheus em Angular com back-end REST em ADVPL e TL++.
+:: 2021 | Servidor de aplicação Harpia e REST 2.0 em TL++.' WHERE slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl';
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('TLPP x AdvPL', 'TOTVS Development Network (TDN)', 'Documentação técnica', NULL, 'https://tdn.totvs.com/display/tec/TLPP+x+AdvPL', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/display/tec/TLPP+x+AdvPL' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nomes longos (TLPP)', 'TOTVS Development Network (TDN)', 'Documentação técnica', NULL, 'https://tdn.totvs.com/display/tec/Nomes+longos', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/display/tec/Nomes+longos' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('PROBAT: testes em TLPP', 'TOTVS Development Network (TDN)', 'Documentação técnica', NULL, 'https://tdn.totvs.com/display/tec/PROBAT', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/display/tec/PROBAT' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nova interface do Protheus com PO UI', 'TOTVS (TDN)', 'Documentação técnica', 2020, 'https://tdn.totvs.com/display/framework/Nova+interface+do+Protheus+com+PO+UI', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://tdn.totvs.com/display/framework/Nova+interface+do+Protheus+com+PO+UI' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Nova linguagem TL++', 'Ethosx', 'Notícia de parceiro', 2019, 'https://ethosx.com/nova-linguagem-tl/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://ethosx.com/nova-linguagem-tl/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('TOTVS CodeAnalysis – Regra do TL++', 'Fórum TOTVS Developers', 'Fórum técnico', 2019, 'https://devforum.totvs.com.br/465-totvs-codeanalysis---regra-do-tl', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://devforum.totvs.com.br/465-totvs-codeanalysis---regra-do-tl' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('Binário Harpia – ERP Protheus', '2F Consultoria', 'Artigo técnico', 2021, 'https://www.2fconsultoria.com.br/2021/10/binario-harpia-erp-protheus-totvs/', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://www.2fconsultoria.com.br/2021/10/binario-harpia-erp-protheus-totvs/' GROUP BY e.id;
+INSERT INTO fonte (titulo, autores, tipo, ano_publicacao, url, acessado_em, origem) VALUES ('AdvPL – As vantagens de se manter uma linguagem proprietária', 'Ricardo Mansano, TOTVS Developers', 'Apresentação técnica', 2020, 'https://speakerdeck.com/totvsdevelopers/advpl-as-vantagens-de-se-manter-uma-linguagem-proprietaria', DATE '2026-11-27', 'texto');
+INSERT INTO evento_fonte (evento_id, fonte_id) SELECT e.id, MAX(f.id) FROM evento e, fonte f WHERE e.slug = 'tl-plus-plus-tlpp-a-evolucao-do-advpl' AND f.origem = 'texto' AND f.url = 'https://speakerdeck.com/totvsdevelopers/advpl-as-vantagens-de-se-manter-uma-linguagem-proprietaria' GROUP BY e.id;
 
 -- transformer-attention-is-all-you-need
 UPDATE evento SET texto = '## Ler uma frase palavra por palavra

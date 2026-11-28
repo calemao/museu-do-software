@@ -1,5 +1,5 @@
 # Exportacao da aba Relacoes da planilha. Ficam de fora as relacoes marcadas como "proposta pelo projeto"
-# (linhas 16 a 18 da aba), ate serem confirmadas em fonte. Separador " || ".
+# na coluna E, ate serem confirmadas em fonte. Separador " || ".
 # evento A || tipo de relacao || evento B || base da relacao
 Unix || Base técnica || Linguagem C || Ritchie: o Unix foi reescrito em C em 1973 (Britannica, linha da Linguagem C)
 PLURIX || Desdobramento || TROPIX || WICS/SBC: o TROPIX é desdobramento direto do PLURIX
@@ -16,3 +16,15 @@ Linux || Base técnica || Conectiva Linux || A Conectiva distribuiu uma distribu
 Transformer || Base técnica || Lançamento do ChatGPT || A arquitetura Transformer é a base dos modelos de linguagem atuais (linha do Transformer)
 Transformer || Base técnica || MariTalk e Sabiá (Maritaca AI) || Segundo a Maritaca AI, os modelos Sabiá 4 usam a arquitetura Transformer (Fast Company Brasil)
 Primeira conexão do Brasil à internet || Contexto || World Wide Web || A Web chega ao Brasil em 1993 (Virgílio Almeida)
+Unix || Contexto || Projeto GNU || gnu.org: o GNU foi projetado como sistema compatível com o Unix ('GNU's Not Unix')
+Projeto GNU || Base técnica || Linux || gnu.org: o sistema usado com o kernel Linux é a combinação GNU/Linux
+Linux || Base técnica || Docker || Documentação do Docker: os contêineres usam namespaces e cgroups do kernel Linux
+World Wide Web || Contexto || Java || O Java foi anunciado em 1995 com o navegador HotJava, e a Netscape anunciou que o licenciaria (linha do Java)
+Unix || Contexto || PLURIX || WICS/SBC: o PLURIX foi inspirado no UNIX Versão 7 (linha do PLURIX)
+Unix || Contexto || SOX || WICS/SBC: o SOX foi certificado como compatível com o UNIX pela X/Open em 1989 (linha do SOX)
+Serpro e os primeiros grandes sistemas nacionais || Desdobramento || Siafi || Serpro: o Siafi foi desenvolvido pelo Serpro para o Tesouro Nacional (linha do Siafi)
+Registro do domínio .br || Sucessão || Criação do CGI.br || CGI.br: a coordenação do .br passou ao Comitê Gestor criado em 1995
+Fundação da Microsiga || Desdobramento || Do Siga Advanced ao ERP Protheus || TOTVS e Wittwer: o Siga Advanced e o Advanced Protheus são produtos da Microsiga
+Do Siga Advanced ao ERP Protheus || Base técnica || ADVPL || TDN: o ADVPL foi criado para os sistemas ERP do grupo; o AP5 (5.07) já era escrito em ADVPL
+ADVPL || Desdobramento || TL++ || TDN: o TLPP é uma linguagem projetada a partir do AdvPL, e as duas convivem
+Do Siga Advanced ao ERP Protheus || Contexto || LGPD || TDN: a linha Protheus recebeu pacotes de adequação à LGPD a partir do release 12.1.27 (fevereiro de 2020)

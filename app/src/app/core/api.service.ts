@@ -71,8 +71,9 @@ export class ApiService {
     return this.http.get<Fonte[]>(`${this.base}/fontes`);
   }
 
-  busca(q: string): Observable<Busca> {
-    return this.http.get<Busca>(`${this.base}/busca`, { params: new HttpParams().set('q', q) });
+  /** `ordem`: 'relevancia' (padrao: titulo/resumo antes do texto) ou 'cronologica'. */
+  busca(q: string, ordem: 'relevancia' | 'cronologica' = 'relevancia'): Observable<Busca> {
+    return this.http.get<Busca>(`${this.base}/busca`, { params: new HttpParams().set('q', q).set('ordem', ordem) });
   }
 
   estatisticas(): Observable<Estatisticas> {

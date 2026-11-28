@@ -7,9 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface EventoRepository extends JpaRepository<Evento, Long> {
 
-    List<Evento> findAllByOrderByAnoAscIdAsc();
-
-    List<Evento> findByPeriodoSlugOrderByAnoAscIdAsc(String slug);
+    /** Sem ordem no banco: a ordem cronologica e aplicada por {@code Cronologia.ORDEM}. */
+    List<Evento> findByPeriodoSlug(String slug);
 
     Optional<Evento> findBySlug(String slug);
 }

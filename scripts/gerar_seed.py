@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Gera a migracao Flyway V3 (conteudo inicial) a partir dos arquivos de conteudo/.
 
+A V3 ja foi aplicada: o script so a reescreve com --forcar-v3 (nunca em banco existente).
+O conteudo acrescentado depois dela e gerado por scripts/gerar_acervo.py.
+
 Os arquivos conteudo/*.txt sao exportacoes das abas da planilha de pesquisa
 (fonte unica de verdade). Uso: python scripts/gerar_seed.py
 """
@@ -225,6 +228,11 @@ class Fontes:
 
 
 def main():
+    if SAIDA.exists() and "--forcar-v3" not in sys.argv:
+        # A V3 ja foi aplicada nos bancos (Flyway valida o checksum): ela nao pode mudar.
+        # Correcoes e acrescimos da planilha seguem pela migracao repetivel gerada por gerar_acervo.py.
+        print("V3 ja aplicada: preservada sem alteracao. Use scripts/gerar_acervo.py para o conteudo novo.")
+        return 0
     saida = ["-- GERADO por scripts/gerar_seed.py a partir de conteudo/*.txt. Nao editar a mao.", ""]
     fontes = Fontes()
     saida.append("-- Eixos")
@@ -236,7 +244,7 @@ def main():
                      f"({sql(s)}, {sql(n)}, {num(ai)}, {num(af)}, {sql(d)}, {o});")
 
     eventos, usados = [], set()
-    for per, data, titulo, resumo, brasil, tipo, fontes_txt, prio in ler("eventos.txt"):
+    for per, data, titulo, resumo, brasil, tipo, fontes_txt, prio, *_ in ler("eventos.txt"):
         exibicao, ano, mes, dia, prec = parse_data(data)
         cat = CATEGORIA[tipo]
         s = slug(titulo, 90)

@@ -43,8 +43,13 @@ def sql(v):
 
 
 def slugs_existentes():
+    """Eventos da V3 mais os acrescentados depois dela (coluna Slug da aba Eventos, via gerar_acervo.py)."""
     texto = V3.read_text(encoding="utf-8")
-    return set(re.findall(r"INSERT INTO evento \(.*?\) VALUES \(.*?\), \(.*?\), '([a-z0-9-]+)'", texto))
+    slugs = set(re.findall(r"INSERT INTO evento \(.*?\) VALUES \(.*?\), \(.*?\), '([a-z0-9-]+)'", texto))
+    acervo = V3.parent / "R__acervo_e_cronologia.sql"
+    if acervo.exists():
+        slugs |= set(re.findall(r"^UPDATE evento SET .*? WHERE slug = '([a-z0-9-]+)';$", acervo.read_text(encoding="utf-8"), flags=re.M))
+    return slugs
 
 
 def linhas(caminho):

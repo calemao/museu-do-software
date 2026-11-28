@@ -55,6 +55,13 @@ export interface EventoResumo {
   resumo: string | null;
   dataExibicao: string;
   ano: number | null;
+  /** Fim do intervalo ("1942–1945"); a posicao na linha do tempo usa sempre o inicio. */
+  anoFim: number | null;
+  precisao: Precisao;
+  /** Data aproximada: exibida com "cerca de". */
+  dataAproximada: boolean;
+  /** Chave numerica da ordem cronologica do acervo (igual a do backend). */
+  chaveCronologica: number;
   brasil: boolean;
   categoria: string;
   prioridade: Prioridade;
@@ -71,12 +78,16 @@ export interface EventoDetalhe extends EventoResumo {
   texto: string | null;
   mes: number | null;
   dia: number | null;
-  precisao: Precisao;
+  /** Divergencias entre fontes ou ressalvas sobre a data. */
+  notaData: string | null;
   fontes: Fonte[];
   personagens: Ref[];
   tecnologias: Ref[];
   relacionados: EventoResumo[];
   midias: Midia[];
+  /** Vizinhos na ordem cronologica do acervo inteiro (atravessa os periodos). */
+  anterior: EventoResumo | null;
+  proximo: EventoResumo | null;
 }
 
 /** Imagem de um verbete. `provisoria`: material protegido, uso academico interno (trocar antes de publicar). */
@@ -124,6 +135,10 @@ export interface ExposicaoResumo {
   titulo: string;
   descricao: string | null;
   ordem: number;
+  /** Datas do evento mais antigo e do mais recente (a lista ja vem em ordem cronologica). */
+  dataInicial: string | null;
+  dataFinal: string | null;
+  totalEventos: number;
 }
 
 export interface ExposicaoDetalhe extends ExposicaoResumo {

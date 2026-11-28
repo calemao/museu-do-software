@@ -57,6 +57,16 @@ public class Evento {
 
     private Integer dia;
 
+    /** Ano final quando a data e um intervalo (ex.: 1942–1945). A ordenacao usa sempre o inicio. */
+    private Integer anoFim;
+
+    /** Data aproximada: exibida com "cerca de"; nunca recebe mes ou dia inventados. */
+    private boolean dataAproximada;
+
+    /** Divergencias entre fontes ou ressalvas sobre a data, exibidas na ficha do verbete. */
+    @Column(length = 1000)
+    private String notaData;
+
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     private Precisao precisao;
@@ -114,6 +124,9 @@ public class Evento {
     public Integer getAno() { return ano; }
     public Integer getMes() { return mes; }
     public Integer getDia() { return dia; }
+    public Integer getAnoFim() { return anoFim; }
+    public boolean isDataAproximada() { return dataAproximada; }
+    public String getNotaData() { return notaData; }
     public Precisao getPrecisao() { return precisao; }
     public boolean isBrasil() { return brasil; }
     public String getCategoria() { return categoria; }
