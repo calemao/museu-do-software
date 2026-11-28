@@ -27,10 +27,11 @@ Museu do Software, Abordagem 1 (Museu Web Responsivo), eixo Software, cinco per�
 - O PDF cita "respostas e progresso nos desafios". No museu web, "progresso" será entendido como períodos e eventos já visitados. A confirmar com o professor.
 
 ## Requisitos não funcionais
-- Front end: React Native com TypeScript (Expo, web primeiro), com hooks e tratamento de carregamento e erro.
+- Front end: Angular com TypeScript (componentes standalone e signals), com tratamento de carregamento e erro. Previsto inicialmente em React Native/Expo; a mudança está em `decisoes.md`.
+- Celular: PWA instalável do mesmo app, com layout próprio para telas pequenas e cache das páginas visitadas (`mobile-pwa.md`).
 - Back end: Java 21, Spring Boot, validação de entrada (Bean Validation), códigos HTTP adequados, tratamento central de erros.
 - Banco: H2 em arquivo, com perfil PostgreSQL. Migrações com Flyway.
-- Testes: 2 testes de unidade (JUnit 5 e Mockito).
+- Testes: ao menos 2 testes de unidade (JUnit 5 e Mockito). Situação real em `testes.md`.
 - Documentação: README com execução do app e da API, endpoints e modelo de dados.
 - Versionamento: histórico de commits no Git, com mensagens descritivas.
 
@@ -47,7 +48,14 @@ Museu do Software, Abordagem 1 (Museu Web Responsivo), eixo Software, cinco per�
 ## Fora do escopo
 - Painel administrativo, autenticação de visitantes, jogos e desafios (Abordagem 2).
 
+## Fora do escopo (decisão de 28/11/2026)
+- Seção 3.4 do PDF (integração e padronização entre grupos): o projeto é individual.
+
 ## Pendências
 - Perguntar ao professor sobre "respostas e progresso nos desafios" no museu web.
-- Definir paleta e layout depois de conferir com o professor e com os outros grupos.
-- Documentos de IHC, relatório técnico (ABNT) e BMC, marca e persona seguem em paralelo.
+- Confirmar com o professor de Construção de Software II se o PWA em Angular atende ao requisito de app React Native.
+- Testar o PWA em aparelhos físicos (roteiro em `testes.md`).
+- Produzir os PDFs pedidos: relatório técnico de APA (roteiro em `analise-algoritmos.md`) e testes de unidade de Teste de Software (conteúdo em `testes.md`).
+- Anexar o protótipo, se houver (ver `ihc.md`).
+
+Paleta e layout já definidos (`identidade-visual.md`); IHC, BMC, marca e personas documentados em `docs/`.

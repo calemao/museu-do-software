@@ -3,7 +3,7 @@
 | Data | Decisão |
 | --- | --- |
 | 27/11/2026 | Abordagem 1 (museu web responsivo), eixo Software, cinco períodos. |
-| 27/11/2026 | Front end: Expo (React Native + TypeScript, web-first). |
+| 27/11/2026 | Front end: Expo (React Native + TypeScript, web-first). *Substituída: ver a decisão de front-end em Angular abaixo.* |
 | 27/11/2026 | Back end: Java 21 + Spring Boot (API REST). |
 | 27/11/2026 | Banco: H2 em arquivo, com perfil PostgreSQL. |
 | 27/11/2026 | Nome do projeto e do repositório: museu-do-software. |
@@ -15,3 +15,10 @@
 | 27/11/2026 | Lista fechada de `categoria` (TEORIA, LINGUAGEM, FERRAMENTA, SISTEMA_OPERACIONAL, PLATAFORMA, SISTEMA, PRODUTO, LEGISLACAO, INSTITUICAO, HARDWARE), derivada da coluna "Tipo" da planilha e protegida por CHECK na migração V2. |
 | 27/11/2026 | Quatro eixos propostos, derivados da categoria: Fundamentos e linguagens, Sistemas e plataformas, Sociedade e mercado, Contexto de hardware. **Proposta nossa, a confirmar com o professor** (o PDF não define os eixos do museu). |
 | 27/11/2026 | Seed gerado por `scripts/gerar_seed.py` a partir de `conteudo/*.txt` (exportação da planilha) para a migração V3. A planilha continua sendo a fonte única; a coluna "Observação" (nota interna de verificação) não vai para o banco. Relações marcadas como "proposta pelo projeto" ficam de fora até serem confirmadas. |
+| 28/11/2026 (registro) | Front-end implementado em **Angular** (componentes standalone, signals, TypeScript), no lugar do Expo previsto em 27/11: é a stack que o aluno domina e permitiu entregar o museu completo no prazo. A API não mudou. |
+| 28/11/2026 | Versão para celular como **PWA** do mesmo app Angular (instalável, com cache para uso sem internet), em vez de um app React Native separado. Alternativas e limites em `docs/mobile-pwa.md`. |
+| 28/11/2026 | O PDF de Construção de Software II pede React Native e avalia hooks. A equivalência com Angular está em `docs/paradigmas.md`. **A confirmar com o professor**; se for exigido, um app Expo pode consumir a mesma API. |
+| 28/11/2026 | Sem promessa de offline completo: ficam disponíveis a interface e as páginas já visitadas. Busca, registro de interações e fotos de outros sites dependem de internet. |
+| 28/11/2026 | Seção 3.4 do PDF (integração e padronização entre grupos) fora do escopo: o projeto é individual, e a documentação cobre só este produto. |
+| 28/11/2026 | Documentação técnica e acadêmica em `docs/` (arquitetura, testes, IHC, análise de algoritmos, paradigmas, BMC, identidade visual, personas, mobile/PWA), com índice em `docs/README.md`. |
+| 28/11/2026 | Busca: a verificação "já encontrado" passou de lista para conjunto (`HashSet`), de O(n·k) para O(n). Detalhes em `docs/analise-algoritmos.md`. |

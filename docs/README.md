@@ -1,0 +1,41 @@
+# Documentação do Museu do Software
+
+Índice dos documentos e de onde cada requisito do PDF do Projeto Integrador 2026/2 é atendido. A seção 3.4 do PDF (integração entre grupos) não se aplica: o projeto é individual.
+
+## Documentos
+
+| Documento | Conteúdo |
+| --- | --- |
+| [escopo.md](escopo.md) | Requisitos funcionais e não funcionais tirados do PDF, camadas de entrega, pendências |
+| [decisoes.md](decisoes.md) | Registro datado das decisões de projeto |
+| [arquitetura.md](arquitetura.md) | Diagramas de arquitetura, componentes, sequência, implantação e entidade-relacionamento; endpoints |
+| [modelo-de-dados.md](modelo-de-dados.md) | Tabelas, campos, valores permitidos e migrações |
+| [testes.md](testes.md) | Testes automatizados, verificações por emulação e manuais, com resultados reais |
+| [ihc.md](ihc.md) | ISO 9241-11, público-alvo, heurísticas de Nielsen, avaliação heurística e melhorias |
+| [analise-algoritmos.md](analise-algoritmos.md) | Algoritmos do sistema e sua complexidade; roteiro do relatório técnico |
+| [paradigmas.md](paradigmas.md) | Orientação a objetos, funcional, reativo e declarativo, com trechos do código |
+| [business-model-canvas.md](business-model-canvas.md) | Os nove blocos do modelo de negócio |
+| [identidade-visual.md](identidade-visual.md) | Marca, ícones, cores, tipografia, temas e adaptação ao celular |
+| [personas.md](personas.md) | Personas (hipóteses) e dados públicos de contexto |
+| [mobile-pwa.md](mobile-pwa.md) | Decisão pelo PWA, recursos, limites sem internet, HTTPS, iOS |
+| [auditoria-verbetes.md](auditoria-verbetes.md) | Auditoria gerada dos 71 verbetes (texto, fontes, imagens, licenças) |
+| [lacunas-de-conteudo.md](lacunas-de-conteudo.md) | O que falta no acervo e por quê |
+
+## Requisitos do PDF por disciplina
+
+| Disciplina | Pedido | Onde está | Situação |
+| --- | --- | --- | --- |
+| Construção de Software II | API Spring que grava interações (data e hora, tipo, tela, sessão) | `api/`, [arquitetura.md](arquitetura.md) seções 5 e 8 | Feito |
+| | README com execução, endpoints e modelo de dados | [../README.md](../README.md), [modelo-de-dados.md](modelo-de-dados.md) | Feito |
+| | App em React Native + TypeScript com hooks | App em Angular + PWA; equivalência em [paradigmas.md](paradigmas.md) | **Alternativa; confirmar com o professor** |
+| | Design responsivo | [mobile-pwa.md](mobile-pwa.md), [testes.md](testes.md) seção 4.2 | Feito (testado por emulação) |
+| | Versionamento | Histórico do Git | Feito |
+| Teste de Software | 2 testes de unidade, entregues em PDF com código e explicação | [testes.md](testes.md) seção 2.1 | Conteúdo pronto; **falta gerar o PDF** |
+| IHC | Público-alvo | [ihc.md](ihc.md) seção 2 | Feito |
+| | Protótipo antes da implementação | [ihc.md](ihc.md) seção 3 | **Não registrado** |
+| | Heurísticas de Nielsen e avaliação heurística com melhorias | [ihc.md](ihc.md) seções 4 e 5 | Feito |
+| Análise e Projeto de Algoritmos | Relatório técnico em PDF (ABNT) sobre a evolução da computação e a complexidade | Roteiro em [analise-algoritmos.md](analise-algoritmos.md) seção 7 | **Falta escrever e gerar o PDF** |
+| Paradigmas de Programação | Onde cada paradigma é aplicado | [paradigmas.md](paradigmas.md) | Feito |
+| Empreendedorismo | Business Model Canvas | [business-model-canvas.md](business-model-canvas.md) | Feito (hipóteses) |
+| | Marca (nome e logotipo) | [identidade-visual.md](identidade-visual.md) | Feito |
+| | Persona baseada em estudos de mercado | [personas.md](personas.md) | Hipóteses com dados públicos; **sem pesquisa própria** |

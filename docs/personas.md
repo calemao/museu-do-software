@@ -1,0 +1,67 @@
+# Personas
+
+> **Atenção:** as personas abaixo são **hipóteses de projeto**. Não foram feitas entrevistas nem pesquisas com usuários do museu. Os nomes e as histórias são fictícios. Os dados de mercado citados na seção 1 são reais e servem só de contexto; eles não descrevem o público do museu diretamente. Antes de tratar as personas como validadas, elas precisam ser confirmadas com usuários reais (roteiro em [ihc.md](ihc.md), seção 1).
+
+## 1. Dados públicos que sustentam as hipóteses
+
+| Dado | Fonte | Consequência para o projeto |
+| --- | --- | --- |
+| 60% dos usuários de internet no Brasil acessaram a rede **apenas pelo celular** em 2024; nas classes D e E, 86% | CETIC.br / NIC.br, pesquisa TIC Domicílios 2024 | O museu precisa funcionar bem no celular, não só no computador. Base da decisão pelo PWA ([mobile-pwa.md](mobile-pwa.md)) |
+| O celular é usado por 99% de quem acessa a internet no país | CETIC.br, TIC Domicílios 2024 | Celular é o dispositivo comum a praticamente todos os visitantes |
+| O ensino superior teve cerca de 9,9 milhões de matrículas em 2023, e 49% delas (4,9 milhões) eram a distância | Inep/MEC, Censo da Educação Superior 2023 | Muitos estudantes estudam fora da sala de aula, em horários e lugares variados; conteúdo acessível no celular e sem internet ajuda |
+
+Referências:
+
+- COMITÊ GESTOR DA INTERNET NO BRASIL. *Pesquisa sobre o uso das tecnologias de informação e comunicação nos domicílios brasileiros: TIC Domicílios 2024*. São Paulo: CGI.br, 2025. Disponível em: https://cetic.br/pt/pesquisa/domicilios/. Acesso em: 28 nov. 2026.
+- INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA. *Censo da Educação Superior 2023: notas estatísticas*. Brasília: Inep, 2024. Disponível em: https://www.gov.br/inep/. Acesso em: 28 nov. 2026.
+
+## 2. Persona principal: Larissa, estudante de computação
+
+| | |
+| --- | --- |
+| Idade | 20 anos |
+| Situação | 3º período de Engenharia de Software numa faculdade particular; trabalha meio período |
+| Aparelho | Celular Android intermediário, com plano de dados limitado; usa o notebook da faculdade |
+| Onde acessa | No ônibus, entre uma aula e outra, à noite em casa |
+
+**Objetivos:** entender de onde vieram os conceitos das disciplinas (compiladores, sistemas operacionais, recursão); achar material com fonte para trabalhos.
+
+**Frustrações:** artigos longos e em inglês; páginas que não abrem com sinal fraco; material sem referência que o professor não aceita.
+
+**Como o museu atende:** verbetes curtos com texto ampliado opcional; interativos que mostram o funcionamento; fontes em ABNT; app instalado que reabre sem internet as páginas que ela já visitou.
+
+**Cenário:** no ônibus, Larissa abre o app pela Tela de Início, toca em "Linha do tempo", lê o verbete do FORTRAN e segue para o de compiladores. O sinal cai num túnel; os verbetes que ela já abriu continuam disponíveis, e o app avisa que está sem conexão.
+
+## 3. Persona secundária: Prof. Marcos, docente
+
+| | |
+| --- | --- |
+| Idade | 45 anos |
+| Situação | Professor de Algoritmos e de Introdução à Computação |
+| Aparelho | Notebook ligado ao projetor; celular para preparar a aula |
+
+**Objetivos:** mostrar em aula, em poucos minutos, como uma ideia evoluiu; indicar leituras confiáveis.
+
+**Frustrações:** slides genéricos; sites com anúncios; material sem fonte.
+
+**Como o museu atende:** percursos guiados prontos; tema claro legível no projetor; links diretos para cada seção do verbete; referências por verbete e página geral de referências.
+
+**Cenário:** antes da aula sobre recursão, Marcos abre o verbete correspondente, projeta o interativo do fatorial e mostra a pilha de chamadas crescendo e diminuindo.
+
+## 4. Persona terciária: Seu Antônio, visitante curioso
+
+| | |
+| --- | --- |
+| Idade | 62 anos |
+| Situação | Aposentado, trabalhou com processamento de dados nos anos 1980 |
+| Aparelho | Celular, com letras grandes configuradas |
+
+**Objetivos:** relembrar as tecnologias que usou e descobrir o que veio depois.
+
+**Frustrações:** botões pequenos, menus escondidos, jargão sem explicação.
+
+**Como o museu atende:** alvos de toque grandes, barra inferior com rótulos escritos (não só ícones), destaques brasileiros (urna eletrônica, Pix, empresas nacionais), busca que aceita palavras sem acento.
+
+## 5. Antipersona
+
+Pesquisador que precisa de um banco de dados histórico completo e citável como fonte primária. O museu é divulgação com fontes, não um arquivo primário; ele aponta para as fontes originais em vez de substituí-las.

@@ -1,78 +1,193 @@
 # Museu do Software
 
-Projeto Integrador 2026/2 (SENAI FATESG, Engenharia de Software, 6º período). Museu web responsivo sobre a história do software, em cinco períodos, com destaques brasileiros em cada um.
+Museu web responsivo sobre a história do software, do século XIX à inteligência artificial, com destaque para as contribuições brasileiras. Funciona no computador, no tablet e no celular, e pode ser instalado como aplicativo (PWA).
 
-## Períodos
+Projeto Integrador 2026/2 · Engenharia de Software, 6º período · SENAI FATESG · Abordagem 1 (Museu Web Responsivo), eixo Software.
 
-1. Primórdios (antes de 1950)
-2. Fundação (1950–1970)
-3. Expansão (1970–1990)
-4. Internet (1990–2010)
-5. Era Digital e IA (2010–hoje)
+## Sumário
 
-## Situação
+- [Visão geral](#visão-geral)
+- [Funcionalidades](#funcionalidades)
+- [Tecnologias](#tecnologias)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Como executar](#como-executar)
+- [Aplicativo no celular (PWA)](#aplicativo-no-celular-pwa)
+- [API](#api)
+- [Registro de interações](#registro-de-interações)
+- [Conteúdo](#conteúdo)
+- [Testes e verificações](#testes-e-verificações)
+- [Documentação](#documentação)
+- [Prazos](#prazos)
 
-API (Java 21, Spring Boot 3.4, Flyway, H2) e front-end (Angular) funcionando, com 71 eventos em ordem cronológica, todos com texto ampliado, fontes e imagem ou ilustração interativa. Auditoria em `docs/auditoria-verbetes.md` (gerada por `scripts/gerar_auditoria.py`).
+## Visão geral
 
-## Estrutura
+O acervo tem 71 acontecimentos organizados em cinco períodos e quatro eixos temáticos, com 50 personagens, 42 tecnologias e 7 percursos guiados. Cada verbete tem resumo, texto ampliado, fontes consultáveis e imagem com crédito e licença ou uma ilustração interativa. 52 verbetes têm destaque brasileiro.
 
-- `api/`: API REST (porta 8080). Banco H2 em arquivo em `api/data` (não apague: o Flyway atualiza o conteúdo sozinho).
-- `app/`: front-end Angular (porta 4200, com proxy de `/api` para a 8080).
-- `conteudo/`: dados históricos validados (planilha de pesquisa exportada), textos ampliados e imagens.
-- `scripts/`: geração das migrações a partir da planilha e verificações.
-- `docs/`: escopo, arquitetura, decisões e relatório.
+| Período | Faixa | Verbetes |
+| --- | --- | --- |
+| Primórdios | antes de 1950 | 5 |
+| Fundação | 1950–1970 | 14 |
+| Expansão | 1970–1990 | 19 |
+| Internet | 1990–2010 | 21 |
+| Era Digital e IA | 2010–hoje | 12 |
 
-## Como executar (Windows, PowerShell)
+## Funcionalidades
+
+- Linha do tempo por período, com filtro "Software no Brasil".
+- Verbetes com texto ampliado, galeria de imagens, sumário, fontes em ABNT, relacionados, anterior e próximo.
+- Interativos que explicam o funcionamento: máquina de Turing, programa armazenado, JVM, recursão, dígitos do CPF, Pix, atenção e geração de texto em modelos de linguagem, entre outros.
+- Personagens, tecnologias e percursos guiados.
+- Busca global (Ctrl+K) que ignora acentos e maiúsculas.
+- Temas claro e escuro.
+- Registro anônimo de uso e página de estatísticas.
+- No celular: barra de navegação inferior, menu em folha, alvos de toque de 44 px, instalação na Tela de Início, páginas visitadas disponíveis sem internet e aviso de nova versão.
+
+## Tecnologias
+
+| Camada | Tecnologias |
+| --- | --- |
+| Front-end | Angular 22 (componentes standalone, signals, rotas sob demanda), TypeScript, RxJS, SCSS, `@angular/service-worker` |
+| Back-end | Java 21, Spring Boot 3.4 (Web, Data JPA, Validation), springdoc-openapi |
+| Banco | H2 em arquivo (perfil PostgreSQL disponível), Flyway |
+| Testes | JUnit 5, Mockito, MockMvc, Vitest, Playwright |
+| Conteúdo | Planilha de pesquisa e scripts Python que geram as migrações |
+
+## Estrutura do repositório
+
+```text
+museu-do-software/
+├── api/          API REST Spring Boot (porta 8080); banco H2 em api/data
+├── app/          Front-end Angular e PWA (porta 4200 em desenvolvimento)
+├── conteudo/     Exportações da planilha (*.txt) e textos ampliados (textos/<slug>.md)
+├── scripts/      Geradores de migração, verificações e testes com Playwright
+└── docs/         Documentação técnica e acadêmica (índice em docs/README.md)
+```
+
+> **Não apague `api/data`.** É o banco local. O Flyway atualiza o conteúdo sozinho quando as migrações repetíveis mudam.
+
+## Como executar
+
+Pré-requisitos: Java 21, Node.js 22.22 ou mais recente (exigência do Angular 22) e Python 3 para os scripts. O Maven é instalado por `scripts/verificar.ps1` se faltar.
+
+Comandos para Windows (PowerShell), a partir da raiz do repositório:
 
 ```powershell
-# testes da API (instala o Maven em C:\Dev\tools se faltar)
+# 1. testes da API
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1
 
-# API em http://localhost:8080 (documentação em /swagger-ui.html; interface original em /swagger-claro)
+# 2. API em http://localhost:8080 (documentação em /swagger-ui.html)
 cd api; mvn spring-boot:run
 
-# em outro terminal: front-end em http://localhost:4200
+# 3. em outro terminal: front-end em http://localhost:4200 (encaminha /api para a 8080)
 cd app; npm install; npm start
 
-# em um terceiro terminal, com os dois rodando: confere a integração
+# 4. em outro terminal, com os dois rodando: confere a integração
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar-integracao.ps1
 
 # com a API parada: consulta o banco (somente leitura)
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar-integracao.ps1 -Banco
 ```
 
-Testes do front-end: `cd app; npm test -- --watch=false`.
+## Aplicativo no celular (PWA)
 
-Auditoria de todas as páginas com Playwright (API e Angular rodando; Python 3 instalado):
+O service worker só é ativado no build de produção e só funciona em HTTPS ou em `localhost`.
 
 ```powershell
-pip install playwright
-python -m playwright install chromium
-python scripts\auditoria-paginas.py http://localhost:4200
-python scripts\gerar_auditoria.py auditoria-paginas.json
+cd app; npx ng build; cd ..
+python scripts\servir-pwa.py --porta 4300 --api http://localhost:8080
+# abra http://localhost:4300
 ```
 
-## Ordem cronológica
+Para instalar num celular, exponha a porta 4300 por um túnel HTTPS (`cloudflared tunnel --url http://localhost:4300` ou `ngrok http 4300`) e abra o endereço `https://` gerado. Android: menu Mais → "Instalar o aplicativo". iPhone: Safari → Compartilhar → "Adicionar à Tela de Início".
 
-Todas as listas da API seguem `Cronologia.ORDEM`: período (Primórdios a Era Digital e IA) e depois ano, mês e dia comparados como números, nunca como texto. Intervalos são ordenados pelo início e exibidos como estão ("1942–1945"); datas aproximadas aparecem com "cerca de"; quando o mês ou o dia não estão confirmados, o evento fica antes dos eventos do mesmo ano com data completa. Cada evento traz `chaveCronologica`, usada pelo front para ordenar listas combinadas. A busca aceita `ordem=cronologica` (o padrão é a relevância). Os campos `ano_fim`, `data_aproximada` e `nota_data` vêm das colunas K a M da aba Eventos.
+Sem internet, abrem a interface e as páginas já visitadas. Busca, registro de interações e fotos de outros sites precisam de conexão. Detalhes em [docs/mobile-pwa.md](docs/mobile-pwa.md).
+
+## API
+
+Base: `http://localhost:8080/api`. Documentação interativa: `/swagger-ui.html`.
+
+| Método | Rota | Descrição |
+| --- | --- | --- |
+| GET | `/eixos` | Eixos temáticos |
+| GET | `/periodos` | Períodos em ordem |
+| GET | `/periodos/{slug}/eventos` | Eventos do período |
+| GET | `/eventos?brasil=&eixo=` | Eventos com filtros |
+| GET | `/eventos/{slug}` | Verbete completo |
+| GET | `/personagens`, `/personagens/{slug}` | Personagens |
+| GET | `/tecnologias`, `/tecnologias/{slug}` | Tecnologias |
+| GET | `/exposicoes`, `/exposicoes/{slug}` | Percursos guiados |
+| GET | `/fontes` | Referências |
+| GET | `/busca?q=&ordem=` | Busca com no mínimo 2 caracteres; `ordem` é `relevancia` (padrão) ou `cronologica` |
+| POST | `/sessoes` | Abre uma sessão anônima |
+| POST | `/interacoes` | Registra uma interação |
+| GET | `/estatisticas` | Totais por tipo de evento e por tela |
+
+Erros seguem um formato único em JSON: 400 para pedido inválido e 404 para recurso inexistente.
+
+Todas as listas seguem `Cronologia.ORDEM`: período e depois ano, mês e dia comparados como números, nunca como texto. Cada evento traz `chaveCronologica` para o front ordenar listas combinadas. Diagramas e detalhes em [docs/arquitetura.md](docs/arquitetura.md).
+
+## Registro de interações
+
+O app grava as ações do visitante para acompanhamento de uso, sem dados pessoais:
+
+```http
+POST /api/sessoes      {"dispositivo": "celular"}
+                       → 201 {"id": "<uuid>", "iniciadaEm": "2026-12-07T10:00:00"}
+
+POST /api/interacoes   {"sessaoId": "<uuid>", "tipoEvento": "ABRIR_EVENTO",
+                        "tela": "evento", "alvoTipo": "EVENTO", "alvoId": "unix"}
+                       → 201
+```
+
+| Campo | Regras |
+| --- | --- |
+| `sessaoId` | Obrigatório, até 36 caracteres; a sessão precisa existir (senão 404) |
+| `tipoEvento` | Obrigatório: `ABRIR_TELA`, `ABRIR_PERIODO`, `ABRIR_EVENTO`, `ABRIR_PERSONAGEM`, `ABRIR_TECNOLOGIA`, `ABRIR_EXPOSICAO`, `ABRIR_FONTE`, `FILTRAR_EIXO`, `FILTRAR_BRASIL`, `BUSCAR` |
+| `tela` | Obrigatório, até 60 caracteres |
+| `alvoTipo` | Opcional: `PERIODO`, `EIXO`, `EVENTO`, `PERSONAGEM`, `TECNOLOGIA`, `EXPOSICAO`, `BUSCA` |
+| `alvoId` | Opcional, até 120 caracteres (slug ou termo buscado) |
+| `ocorrido_em` | Definido pelo servidor, com o relógio da aplicação |
+
+O envio é assíncrono e as falhas são ignoradas, para nunca atrapalhar a navegação. Modelo completo em [docs/modelo-de-dados.md](docs/modelo-de-dados.md).
+
+## Conteúdo
+
+A planilha de pesquisa é a fonte única do conteúdo:
+
+```text
+Planilha → CSV → conteudo/*.txt e conteudo/midias.txt → scripts/gerar_acervo.py e gerar_textos.py
+         → migrações repetíveis do Flyway (R__*.sql) → banco → API → Angular
+```
+
+- `python scripts/planilha_csv_para_txt.py Eventos caminho/Eventos.csv` e `python scripts/midias_csv_para_txt.py Midias.csv` convertem as abas exportadas.
+- `python scripts/gerar_acervo.py` e `python scripts/gerar_textos.py` validam o conteúdo e geram `R__acervo_e_cronologia.sql` e `R__textos_e_midias.sql`.
+- Não edite à mão os arquivos gerados nem as migrações V1 a V5.
+- Textos ampliados em `conteudo/textos/<slug>.md`, com marcações próprias: `## Seção`, `- lista`, `> **Rótulo.** destaque`, `:: data | marco`, `[[imagem N]]`, `[[comparar N M]]`, `[[interativo nome]]`, blocos de código e links internos `[texto](/evento/slug)`.
+- Interativos: componentes registrados no `@switch` de `app/src/app/shared/texto-rico.ts` e ilustrações configuráveis em `app/src/app/shared/diagramas.ts`. O gerador recusa nomes desconhecidos.
+- Imagens com `provisoria = Sim` são de uso acadêmico interno e devem ser trocadas antes de qualquer publicação (`SELECT url, fonte_url FROM midia WHERE provisoria = TRUE`). Hoje não há nenhuma.
+
+Regras de conteúdo: apenas história do software (hardware só como contexto); toda afirmação com fonte consultável; divergências entre fontes registradas; referências em ABNT.
+
+## Testes e verificações
+
+| Comando | O que faz |
+| --- | --- |
+| `scripts\verificar.ps1` | 41 testes da API (unidade e integração) |
+| `cd app; npx ng test --watch=false` | 24 testes do front-end |
+| `scripts\verificar-integracao.ps1` | Integração, com a API e o app rodando |
+| `python scripts\auditoria-paginas.py http://localhost:4200` | Os 71 verbetes no computador e no celular, temas claro e escuro |
+| `python scripts\gerar_auditoria.py auditoria-paginas.json` | Atualiza `docs/auditoria-verbetes.md` |
+| `python scripts\testar-responsividade.py http://localhost:4300` | 7 larguras, 86 páginas: rolagem horizontal e alvos de toque |
+| `python scripts\testar-pwa.py http://localhost:4300` | Instalação, service worker e comportamento sem internet |
+
+Os scripts Python precisam de `pip install playwright` e `python -m playwright install chromium`. Resultados, e o que foi testado por emulação ou em aparelho físico, em [docs/testes.md](docs/testes.md).
+
+## Documentação
+
+Índice completo em [docs/README.md](docs/README.md): arquitetura, modelo de dados, testes, IHC, análise de algoritmos, paradigmas, Business Model Canvas, identidade visual, personas, mobile/PWA e decisões.
 
 ## Prazos
 
 - Ponto de controle: 03/12/2026
 - Entrega: 05/12/2026, 23h59
 - Apresentação: 07/12/2026
-
-## Regras de conteúdo
-
-- Apenas história do software; hardware entra só como contexto.
-- Cada item tem ao menos uma fonte consultável; divergências entre fontes ficam registradas.
-- Referências em ABNT.
-
-## Textos ampliados e imagens dos verbetes
-
-- `conteudo/textos/<slug>.md`: texto ampliado do verbete (seções `@@ fontes` e `@@ texto`). No texto: `## Seção`, `- lista`, `> **Rótulo.** destaque`, `:: data | marco`, `[[imagem N]]`, `[[comparar N M]]`, `[[interativo nome]]`, blocos de código com três crases e links internos `[texto](/evento/slug)`.
-- Interativos: componentes próprios registrados no `@switch` de `app/src/app/shared/texto-rico.ts` e ilustrações configuráveis em `app/src/app/shared/diagramas.ts`. O gerador lê os dois arquivos e recusa nomes desconhecidos e verbetes sem imagem nem recurso visual.
-- Fluxo das imagens: aba "Mídias" da planilha → baixar como CSV → `python3 scripts/midias_csv_para_txt.py Midias.csv` (gera `conteudo/midias.txt`) → `python3 scripts/gerar_textos.py`. Não edite `midias.txt` à mão: a alteração parte da planilha.
-- `python3 scripts/gerar_textos.py` valida verbetes, imagens, links internos, interativos e tamanhos de coluna e gera `R__textos_e_midias.sql`, migração repetível: o Flyway a reaplica quando muda, sem apagar `api\data`.
-
-Imagens com `provisoria = Sim` são materiais protegidos usados apenas no ambiente acadêmico. Antes de qualquer publicação, troque-as: `SELECT url, fonte_url FROM midia WHERE provisoria = TRUE`.

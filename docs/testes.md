@@ -1,0 +1,182 @@
+# Testes
+
+Este documento registra o que foi testado, como e com qual resultado. Ele separa três coisas que não devem ser confundidas:
+
+- **testes automatizados**: código que roda sozinho e falha se o comportamento mudar;
+- **verificações por emulação**: Playwright com Chromium simulando tamanhos de tela, toque e falta de rede;
+- **testes em aparelhos físicos**: celulares e tablets reais.
+
+> **Situação em 28/11/2026:** nenhum teste foi feito ainda em aparelho físico. Tudo o que se refere a celular e tablet foi verificado por emulação no Chromium. A seção 6 traz o roteiro para fazer esse teste antes da apresentação.
+
+Não usamos ferramenta de cobertura de código (JaCoCo ou similar), então este documento não informa porcentagem de cobertura.
+
+## 1. Resumo
+
+| Conjunto | Ferramenta | Onde rodou | Resultado |
+| --- | --- | --- | --- |
+| API: unidade e integração | JUnit 5, Mockito, Spring Boot Test, MockMvc | Windows 11 (computador do aluno), `scripts/verificar.ps1` | 41 testes, 0 falhas (BUILD SUCCESS) |
+| Front-end: unidade | Vitest (builder `@angular/build:unit-test`, jsdom) | Ambiente Linux de desenvolvimento | 24 testes em 4 arquivos, 0 falhas |
+| Integração ponta a ponta | PowerShell, `scripts/verificar-integracao.ps1` | Windows 11, com API e app rodando | 41 verificações OK |
+| Auditoria das páginas | Playwright, `scripts/auditoria-paginas.py` | Windows 11 (imagens reais) e Linux (imagens substituídas) | 71 verbetes × 4 contextos + páginas gerais, 0 falhas |
+| Responsividade | Playwright, `scripts/testar-responsividade.py` | Linux, Chromium emulando toque | 7 larguras × 86 páginas, 0 falhas |
+| PWA | Playwright, `scripts/testar-pwa.py` | Linux, Chromium | 11 verificações OK; atualização de versão OK com `--atualizacao` |
+| Aparelhos físicos | — | — | **Não realizado** |
+
+## 2. API (JUnit 5)
+
+Comando: `powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1` (roda `mvn test`; instala o Maven em `C:\Dev\tools` se faltar). Os testes de integração sobem a aplicação com um H2 em memória e aplicam todas as migrações do Flyway, então também conferem o SQL gerado a partir da planilha.
+
+| Classe | Tipo | Testes | O que garante |
+| --- | --- | --- | --- |
+| `servico/InteracaoServiceTest` | Unidade (Mockito) | 2 | Data e hora da interação vêm do relógio; sessão inexistente é recusada e nada é gravado |
+| `servico/TextoTest` | Unidade | 3 | Busca ignora acentos e maiúsculas; marcações internas do texto não entram na busca |
+| `controlador/ApiIntegracaoTest` | Integração (MockMvc) | 7 | Rotas respondem 200, 201, 400 e 404 nos casos certos; busca exige ao menos dois caracteres |
+| `controlador/ConteudoSeedTest` | Integração | 5 | Os cinco períodos e os eventos da planilha estão no banco, com fontes, personagens, tecnologias e relações |
+| `controlador/CronologiaTest` | Integração | 9 | Todas as listas seguem a ordem cronológica; cada ano cai na faixa do seu período; anterior e próximo seguem a linha do tempo |
+| `controlador/VerbetesAmpliadosTest` | Integração | 12 | Todo verbete tem texto ampliado, fontes e imagem ou interativo; links, imagens e interativos apontam para algo que existe; datas corrigidas |
+| `controlador/DocumentacaoTest` | Integração | 3 | Swagger UI e a descrição OpenAPI respondem |
+| **Total** | | **41** | |
+
+### 2.1 Os dois testes de unidade pedidos em Teste de Software
+
+O PDF pede dois testes de unidade. Os escolhidos estão em `InteracaoServiceTest`, porque cobrem a regra central do requisito de Construção de Software II: gravar cada interação com data e hora, tipo, tela e sessão.
+
+O serviço recebe um `Clock` pelo construtor em vez de chamar `LocalDateTime.now()` direto. No teste, o relógio é fixo, então a data gravada é previsível. Os repositórios são substituídos por mocks do Mockito, e nenhum banco é usado.
+
+```java
+@BeforeEach
+void preparar() {
+    Clock relogioFixo = Clock.fixed(Instant.parse("2026-12-01T15:00:00Z"), ZoneId.of("UTC"));
+    servico = new InteracaoService(sessoes, interacoes, relogioFixo);
+}
+```
+
+**Teste 1: `registraInteracaoComDataEHoraDoRelogio`**
+
+```java
+@Test
+void registraInteracaoComDataEHoraDoRelogio() {
+    // Arrange: a sessão existe e o repositório devolve o que recebeu
+    when(sessoes.existsById("sessao-1")).thenReturn(true);
+    when(interacoes.save(any(Interacao.class))).thenAnswer(chamada -> chamada.getArgument(0));
+
+    // Act
+    InteracaoResponse resposta = servico.registrar(new InteracaoRequest(
+            "sessao-1", TipoEvento.ABRIR_PERIODO, "periodo", AlvoTipo.PERIODO, "internet"));
+
+    // Assert: captura o objeto salvo e confere a data do relógio fixo
+    ArgumentCaptor<Interacao> capturado = ArgumentCaptor.forClass(Interacao.class);
+    verify(interacoes).save(capturado.capture());
+    assertEquals(LocalDateTime.of(2026, 12, 1, 15, 0), capturado.getValue().getOcorridoEm());
+    assertEquals(TipoEvento.ABRIR_PERIODO, resposta.tipoEvento());
+    assertEquals("internet", resposta.alvoId());
+}
+```
+
+- **Objetivo:** garantir que a interação é gravada com a data e a hora do relógio da aplicação e que os campos do pedido chegam à resposta.
+- **Técnica:** padrão Arrange-Act-Assert; `ArgumentCaptor` para inspecionar o objeto passado ao repositório.
+- **Se falhar:** a data passou a vir de outro lugar (por exemplo, do cliente) ou algum campo deixou de ser copiado.
+
+**Teste 2: `rejeitaInteracaoDeSessaoInexistente`**
+
+```java
+@Test
+void rejeitaInteracaoDeSessaoInexistente() {
+    when(sessoes.existsById("fantasma")).thenReturn(false);
+
+    assertThrows(RecursoNaoEncontradoException.class, () -> servico.registrar(new InteracaoRequest(
+            "fantasma", TipoEvento.ABRIR_TELA, "inicio", null, null)));
+
+    verify(interacoes, never()).save(any(Interacao.class));
+}
+```
+
+- **Objetivo:** garantir que uma interação de uma sessão que não existe é recusada (a API responde 404) e que nada é gravado.
+- **Técnica:** `assertThrows` para o caso de erro; `verify(..., never())` para provar que o repositório não foi chamado.
+- **Se falhar:** o banco passaria a aceitar interações órfãs, e as estatísticas da apresentação ficariam erradas.
+
+Um terceiro exemplo, sem mocks, é `TextoTest`: funções puras de normalização de texto testadas só com entradas e saídas.
+
+## 3. Front-end (Vitest)
+
+Comando: `cd app; npx ng test --watch=false`.
+
+| Arquivo | Testes | O que garante |
+| --- | --- | --- |
+| `core/rotulos.spec.ts` | 4 | Ordem cronológica numérica, desempate estável, lista original intacta, datas aproximadas e intervalos |
+| `core/pwa.spec.ts` | 5 | Eventos de conexão; o convite de instalação só abre quando o visitante pede; detecção de app instalado; mensagem honesta sem internet |
+| `shared/texto-rico.parser.spec.ts` | 5 | O parser do texto ampliado reconhece seções, listas, destaques, marcos, imagens, código, links e interativos |
+| `shared/interativos.spec.ts` | 10 | Cada interativo monta e responde: camadas GNU/Linux, JVM, Pix, LLM, dígitos do CPF, recursão, atenção e diagramas |
+| **Total** | **24** | |
+
+Resultado em 28/11/2026: 24 aprovados, 0 falhas. `ng build` de produção sem avisos (orçamentos de tamanho respeitados).
+
+## 4. Verificações automatizadas com Playwright
+
+Os três scripts abaixo usam Python 3 e Playwright (`pip install playwright` e `python -m playwright install chromium`).
+
+### 4.1 Auditoria das páginas (`scripts/auditoria-paginas.py`)
+
+Abre os 71 verbetes em quatro contextos (computador e celular, tema claro e escuro) e as páginas gerais. Confere erros no console, imagens quebradas, links internos, rolagem horizontal e se a API respondeu. O resultado alimenta `docs/auditoria-verbetes.md` (via `scripts/gerar_auditoria.py`).
+
+- Windows 11, com imagens reais da internet: 0 falhas (rodada anterior, executada pelo aluno).
+- Linux, contra o build de produção com service worker (`http://localhost:4300`), com as imagens externas trocadas por uma imagem local (`--stub-imagens`): 0 falhas em 28/11/2026.
+
+### 4.2 Responsividade (`scripts/testar-responsividade.py`)
+
+Abre 86 páginas (todas as rotas e os 71 verbetes) em sete larguras: 320, 375, 390 e 430 px (celulares), 768 px (tablet), 1024 px (notebook) e 1440 px (desktop). Em cada uma, mede:
+
+- rolagem horizontal involuntária (`scrollWidth` maior que a largura da janela);
+- alvos de toque menores que 44 × 44 px, nas larguras até 1024 px, com toque emulado (critério WCAG 2.5.5);
+- nos celulares, presença da barra de navegação inferior e cabeçalho em uma linha só.
+
+As imagens externas são trocadas por uma imagem gerada de 1600 × 900 px, para que as figuras ocupem o espaço que ocupariam com a foto real. O service worker é bloqueado nesse teste, porque as requisições feitas por ele escapariam da troca de imagens.
+
+| Largura | Antes das correções | Depois |
+| --- | --- | --- |
+| 320–430 px | Sem rolagem horizontal; alvos pequenos no sumário lateral, nas fichas, no botão de alternar, nos botões da máquina de Turing, nas abas dos diagramas e nas palavras do interativo de atenção | 0 falhas |
+| 768 e 1024 px | Mesmos alvos pequenos | 0 falhas |
+| 1440 px | — (sem toque) | 0 falhas |
+
+### 4.3 PWA (`scripts/testar-pwa.py`)
+
+Roda contra o build de produção servido por `scripts/servir-pwa.py`. Confere:
+
+1. critérios de instalação do Chrome (`Page.getInstallabilityErrors` sem erros);
+2. manifesto com nome curto e modo `standalone`;
+3. ícones de 192 e 512 px, inclusive máscaráveis;
+4. ícone da Tela de Início do iOS (`apple-touch-icon`);
+5. página controlada pelo service worker;
+6. página já visitada abre sem internet;
+7. aviso discreto de falta de conexão;
+8. página nunca visitada explica o motivo, sem prometer conteúdo;
+9. a interface (shell) abre sem internet em qualquer rota;
+10. aviso de conexão restabelecida;
+11. com `--atualizacao`: uma nova versão publicada faz aparecer o aviso "Há uma versão nova do museu", e o botão Atualizar carrega a versão nova.
+
+Resultado em 28/11/2026: todos OK, no Chromium (emulação de rede desligada pelo próprio Playwright).
+
+## 5. Verificações manuais
+
+| Verificação | Como | Resultado |
+| --- | --- | --- |
+| Aparência no celular (390 px) nos temas claro e escuro, menu em folha inferior, sumário recolhível | Capturas de tela do Chromium emulado | Aprovado |
+| Celular estreito (320 px) | Capturas de tela emuladas | Aprovado |
+| Tablet (768 px): menu suspenso com véu | Capturas de tela emuladas | Aprovado |
+| Desktop (1440 px): layout inalterado em relação à versão anterior | Capturas de tela | Aprovado |
+| Swagger UI escuro e claro | Navegador no Windows | Aprovado (rodadas anteriores) |
+
+## 6. Pendente: teste em aparelhos físicos
+
+Antes da apresentação, recomenda-se repetir em ao menos um Android e, se possível, um iPhone:
+
+1. Rodar a API e `python scripts\servir-pwa.py`, abrir um túnel HTTPS (ver [mobile-pwa.md](mobile-pwa.md)) e acessar o endereço do túnel no celular.
+2. Android/Chrome: conferir o convite "Instalar o aplicativo" no menu, instalar, abrir pelo ícone e ver se abre em tela cheia.
+3. iPhone/Safari: Compartilhar → Adicionar à Tela de Início; abrir pelo ícone.
+4. Navegar por três verbetes, ativar o modo avião, reabrir os três (devem abrir) e um quarto não visitado (deve mostrar a mensagem de sem conexão).
+5. Conferir toque nos botões da barra inferior, no menu Mais, no sumário do verbete e nas galerias.
+6. Registrar aqui o modelo do aparelho, a versão do sistema e o resultado.
+
+| Aparelho | Sistema | Navegador | Resultado |
+| --- | --- | --- | --- |
+| *(a preencher)* | | | |

@@ -11,7 +11,7 @@
 | personagem | id, slug, nome, tipo (PESSOA ou ORGANIZACAO), ano_nascimento, ano_falecimento, pais, biografia |
 | tecnologia | id, slug, nome, categoria, ano_criacao, descricao |
 | fonte | id, titulo, autores, tipo, ano_publicacao, url, acessado_em |
-| midia | id, tipo, url, legenda, alt, entidade vinculada |
+| midia | id, tipo, url, legenda, texto_alternativo, credito, licenca, fonte_url, ordem, provisoria, evento_id, personagem_id ou tecnologia_id |
 | exposicao | id, slug, titulo, descricao, ordem |
 
 ## Tabelas de ligação (7)
@@ -26,11 +26,13 @@ evento_relacao, evento_personagem, evento_tecnologia, evento_fonte, personagem_f
 - `tipo_evento`: ABRIR_TELA, ABRIR_PERIODO, ABRIR_EVENTO, ABRIR_PERSONAGEM, ABRIR_TECNOLOGIA, ABRIR_EXPOSICAO, ABRIR_FONTE, FILTRAR_EIXO, FILTRAR_BRASIL, BUSCAR.
 - `alvo_tipo`: PERIODO, EIXO, EVENTO, PERSONAGEM, TECNOLOGIA, EXPOSICAO, BUSCA.
 
-## Endpoints previstos
-- GET: `/api/eixos`, `/api/periodos`, `/api/periodos/{slug}/eventos`, `/api/eventos/{slug}`, `/api/eventos?brasil=true`, `/api/personagens`, `/api/personagens/{slug}`, `/api/tecnologias`, `/api/tecnologias/{slug}`, `/api/exposicoes`, `/api/exposicoes/{slug}`, `/api/busca?q=`, `/api/fontes`, `/api/estatisticas`.
-- POST: `/api/sessoes`, `/api/interacoes`.
+## Endpoints
+Todos implementados. A tabela completa, com parâmetros e respostas, está em [arquitetura.md](arquitetura.md), seção 8, e na documentação OpenAPI (`/swagger-ui.html`).
 
-Os nomes exatos de colunas e restrições serão fechados nas migrações do Flyway.
+## Migrações
+- `V1__modelo_inicial.sql` a `V5__cronologia.sql`: estrutura, restrições e carga inicial. Não são editadas depois de aplicadas.
+- `R__acervo_e_cronologia.sql` e `R__textos_e_midias.sql`: migrações repetíveis geradas pelos scripts; o Flyway as reaplica quando o conteúdo muda, sem apagar `api/data`.
+- Diagrama entidade-relacionamento em [arquitetura.md](arquitetura.md), seção 7.
 
 ## Carga de conteúdo
 - `conteudo/*.txt`: exportação das abas Eventos, Personagens, Tecnologias, Exposições e Relações (separador ` || `).
