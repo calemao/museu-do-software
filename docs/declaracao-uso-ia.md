@@ -4,7 +4,7 @@ Este arquivo registra, de forma transparente, como uma ferramenta de inteligênc
 
 ## Texto sugerido
 
-> A equipe (Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares) utilizou a ferramenta de inteligência artificial Claude (Anthropic) como assistente durante o desenvolvimento do Museu do Software. A ferramenta foi usada para: escrever e revisar código do front-end, da API e dos scripts de verificação; redigir e revisar a documentação, o relatório técnico de Análise e Projeto de Algoritmos, o documento de Teste de Software e a apresentação; pesquisar e conferir referências bibliográficas, licenças de imagens e editais; e executar verificações automatizadas.
+> A equipe (Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares) utilizou uma ferramenta de inteligência artificial generativa como assistente durante o desenvolvimento do Museu do Software. A ferramenta foi usada para: escrever e revisar código do front-end, da API e dos scripts de verificação; redigir e revisar a documentação, o relatório técnico de Análise e Projeto de Algoritmos, o documento de Teste de Software e a apresentação; pesquisar e conferir referências bibliográficas, licenças de imagens e editais; e executar verificações automatizadas.
 >
 > O experimento de ordenação apresentado no relatório técnico foi executado em 28/11/2026 em um ambiente Linux em nuvem disponibilizado pela ferramenta, e não em computador dos integrantes. Os tempos foram registrados como medidos, sem ajustes, e o código permite repetir a medição.
 >
@@ -16,3 +16,4 @@ Este arquivo registra, de forma transparente, como uma ferramenta de inteligênc
 
 - Confirmar com a equipe a descrição de quem revisou o quê (este arquivo não atribui tarefas individuais).
 - Confirmar com os professores se a declaração deve ir dentro de cada documento, na entrega geral ou em ambos.
+- O texto não traz o nome comercial da ferramenta. Se os professores pedirem o nome e a versão, a equipe deve incluí-los.

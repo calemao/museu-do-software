@@ -231,7 +231,7 @@ O experimento mede o tempo real das duas ordenações para verificar se o cresci
 - **Critério:** é apresentada a **mediana** das 7 execuções, menos sensível a interrupções do sistema que a média. O mínimo e o máximo ficam registrados no arquivo `resultados.csv`.
 - **Medição:** `System.nanoTime()` antes e depois da ordenação de uma cópia do vetor. Ao fim de cada execução, o programa confere se o vetor ficou ordenado.
 - **Ambiente:** OpenJDK 21.0.13, Linux de 64 bits, processador Intel Xeon a 2,10 GHz com 2 núcleos disponíveis e cerca de 8 GB de memória, em 28/11/2026. O programa usa uma única *thread*.
-- **Onde foi executado:** em um ambiente Linux em nuvem disponibilizado pela ferramenta de inteligência artificial Claude (Anthropic), usada pela equipe como assistente no desenvolvimento do projeto. A execução **não** ocorreu em computador dos integrantes. Os arquivos `Ordenacao.java`, `resultados.csv` e `ambiente.txt` permitem repetir a medição em qualquer computador com Java 21; novas medições devem ser registradas à parte, sem substituir estas.
+- **Onde foi executado:** em um ambiente Linux em nuvem disponibilizado por uma ferramenta de inteligência artificial generativa usada pela equipe como assistente no desenvolvimento do projeto. A execução **não** ocorreu em computador dos integrantes. Os arquivos `Ordenacao.java`, `resultados.csv` e `ambiente.txt` permitem repetir a medição em qualquer computador com Java 21; novas medições devem ser registradas à parte, sem substituir estas.
 
 Comando para repetir o experimento: `java Ordenacao.java 7 > resultados.csv`, na pasta `experimento`.
 
