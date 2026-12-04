@@ -38,3 +38,6 @@ scripts/.axe/
 
 # Cache do Python
 __pycache__/
+
+# Pacote gerado por scripts/montar_entrega_final.py
+entregas/ENTREGA_FINAL.zip

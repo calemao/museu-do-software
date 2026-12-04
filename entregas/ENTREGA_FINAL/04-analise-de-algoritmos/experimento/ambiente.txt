@@ -1,0 +1,8 @@
+Execucao do experimento: 28/11/2026
+Sistema: Linux x86_64 (ambiente Linux de desenvolvimento em nuvem; nao e o computador do aluno)
+Processador: Intel(R) Xeon(R) Processor @ 2.10GHz, 2 nucleos disponiveis
+Memoria: 7 GB
+Java: openjdk version "21.0.13.1" 2026-11-17
+Comando: java Ordenacao.java 7 > resultados.csv
+Medicao: 30 execucoes de aquecimento global (n = 8000); por tamanho e algoritmo, 3 descartadas e 7 medidas; resultado = mediana
+Grafico e razoes: python grafico.py > razoes.txt

@@ -1,0 +1,3 @@
+Rotas GET comparadas: 213; requisicoes POST comparadas: 11
+Estatisticas depois das interacoes: {"totalSessoes": 1, "totalInteracoes": 5, "porTipoEvento": {"ABRIR_EVENTO": 1, "ABRIR_PERIODO": 1, "ABRIR_TELA": 1, "BUSCAR": 1, "FILTRAR_EIXO": 1}, "porTela": {"periodo": 1, "linha-do-tempo": 1, "evento": 1, "inicio": 1, "busca": 1}}
+Nenhuma diferenca entre PostgreSQL e H2.
