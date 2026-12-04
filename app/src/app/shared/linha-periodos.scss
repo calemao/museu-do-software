@@ -168,3 +168,15 @@ li.passado::before {
     justify-items: center;
   }
 }
+
+/* Tema claro: o fundo tingido do item ativo ou sob o ponteiro baixava o contraste dos textos pequenos
+   para cerca de 4,2:1 (revisao de acessibilidade de 03/12/2026). Escurecidos so nesse estado: 4,8:1 ou mais. */
+:host-context([data-tema='claro']) .no:is(:hover, [aria-pressed='true']) {
+  .ano {
+    color: #7f5023;
+  }
+
+  .n {
+    color: #585c62;
+  }
+}

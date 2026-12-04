@@ -15,6 +15,7 @@ import { EventoCard } from '../shared/evento-card';
   template: `
     <h1>Percursos guiados</h1>
     <p class="lead">Roteiros temáticos que ligam verbetes numa sequência de leitura, em ordem cronológica.</p>
+    <h2 class="sr-only">Lista de percursos</h2>
     <app-carga [estado]="lista()">
       <ul class="grade">
         @for (x of lista().dados ?? []; track x.slug) {

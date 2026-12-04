@@ -17,6 +17,7 @@ import { FontesLista } from '../shared/fontes-lista';
   template: `
     <h1>Tecnologias</h1>
     <p class="lead">Linguagens, sistemas e plataformas que moldaram o software.</p>
+    <h2 class="sr-only">Lista de tecnologias</h2>
     <app-carga [estado]="lista()">
       <ul class="grade">
         @for (t of lista().dados ?? []; track t.slug) {

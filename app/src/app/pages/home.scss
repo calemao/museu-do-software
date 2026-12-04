@@ -192,8 +192,14 @@
 }
 
 @media (max-width: 40rem) {
+  /* no celular o nome sai da tela, mas continua no nome do link para o leitor de tela ("1950 Fundação") */
   .regua .nome {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 }
 
