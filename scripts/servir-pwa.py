@@ -3,15 +3,18 @@
 
 Uso (na raiz do repositorio, com a API rodando em :8080):
     cd app && npx ng build && cd ..
-    python scripts/servir-pwa.py            # http://localhost:4300
+    python scripts/servir-pwa.py                    # http://localhost:4300, so neste computador
     python scripts/servir-pwa.py --porta 5000 --api http://localhost:8080
+    python scripts/servir-pwa.py --rede --https certificado.pem chave.pem   # HTTPS na rede local (iPhone)
 
 Por que existe: o `ng serve` nao ativa o service worker, entao a instalacao, o cache e o modo offline
-so podem ser testados com o build de producao. O servidor responde em todas as interfaces (0.0.0.0) para
-o celular abrir pela rede local; o service worker, porem, so funciona em contexto seguro (HTTPS ou
-localhost). Para instalar no celular, use um tunel HTTPS (veja docs/mobile-pwa.md).
+so podem ser testados com o build de producao. O service worker so funciona em contexto seguro:
+HTTPS ou localhost. Por padrao o servidor atende apenas este computador (127.0.0.1); `--rede` abre
+para a rede local (nunca para a internet), e `--https` usa um certificado local (mkcert). O passo a
+passo para Android (adb reverse, sem certificado) e iPhone (HTTPS local) esta em docs/mobile-pwa.md.
 """
 import argparse
+import ssl
 import http.server
 import mimetypes
 import socketserver
@@ -92,12 +95,22 @@ def main():
     args = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     args.add_argument("--porta", type=int, default=4300)
     args.add_argument("--api", default="http://localhost:8080")
+    args.add_argument("--rede", action="store_true", help="atende a rede local (0.0.0.0), e nao so este computador")
+    args.add_argument("--https", nargs=2, metavar=("CERTIFICADO", "CHAVE"), help="arquivos .pem gerados pelo mkcert")
     opcoes = args.parse_args()
     if not (DIST / "index.html").is_file():
         raise SystemExit(f"Build nao encontrado em {DIST}. Rode antes: cd app && npx ng build")
     Manipulador.api = opcoes.api.rstrip("/")
-    with Servidor(("0.0.0.0", opcoes.porta), Manipulador) as servidor:
-        print(f"Museu do Software (PWA) em http://localhost:{opcoes.porta}  |  API: {Manipulador.api}")
+    endereco = "0.0.0.0" if opcoes.rede else "127.0.0.1"
+    with Servidor((endereco, opcoes.porta), Manipulador) as servidor:
+        esquema = "http"
+        if opcoes.https:
+            contexto = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            contexto.load_cert_chain(opcoes.https[0], opcoes.https[1])
+            servidor.socket = contexto.wrap_socket(servidor.socket, server_side=True)
+            esquema = "https"
+        alcance = "rede local" if opcoes.rede else "somente este computador"
+        print(f"Museu do Software (PWA) em {esquema}://localhost:{opcoes.porta} ({alcance})  |  API: {Manipulador.api}")
         print("Ctrl+C para parar.")
         try:
             servidor.serve_forever()

@@ -75,15 +75,25 @@ with sync_playwright() as p:
         for caminho in paginas:
             guia.goto(B + caminho)
             guia.wait_for_selector("main h1, main .msg", timeout=10000)
-            # imagens "lazy" fora da tela ainda nao tem tamanho: carrega todas antes de medir
-            guia.evaluate("document.querySelectorAll('img[loading=lazy]').forEach((i) => (i.loading = 'eager'))")
+            # imagens "lazy" fora da tela ainda nao tem tamanho: carrega todas antes de medir. A troca para
+            # "eager" e refeita a cada verificacao, porque as figuras do texto ampliado entram na pagina
+            # depois do titulo; sem isso, uma figura que chegasse depois ficava com 2 px de altura
+            guia.wait_for_load_state("networkidle")
             try:
-                guia.wait_for_function("[...document.images].every((i) => i.complete && i.naturalWidth > 0)", timeout=5000)
+                guia.wait_for_function("""() => {
+                    document.querySelectorAll('img[loading=lazy]').forEach((i) => (i.loading = 'eager'));
+                    return [...document.images].every((i) => i.complete && i.naturalWidth > 0);
+                }""", timeout=8000)
+                # espera a decodificacao terminar: so "complete" nao garante que a moldura ja tem o tamanho final
+                guia.evaluate("Promise.all([...document.images].map((i) => i.decode().catch(() => null)))")
             except Exception:
                 pass
             m = guia.evaluate(MEDIR, toque)
-            if m["rolagem"] > 1 or m["pequenos"]:
+            for _ in range(3):
+                if m["rolagem"] <= 1 and not m["pequenos"]:
+                    break
                 # confirma depois de uma pausa: uma imagem ainda decodificando encolhe a moldura por um instante
+                # (em maquina lenta uma pausa so nao bastava e gerava falha intermitente nos botoes "Ampliar imagem")
                 guia.wait_for_timeout(1500)
                 m = guia.evaluate(MEDIR, toque)
             if m["rolagem"] > 1:

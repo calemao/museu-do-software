@@ -28,6 +28,7 @@ auditoria-paginas.json
 
 # Resultado da revisao de acessibilidade com axe-core
 auditoria-acessibilidade.json
+revisao-acessibilidade.json
 
 # PostgreSQL embutido usado por scripts/validar-migracoes-postgres.mjs
 scripts/.pglite/
