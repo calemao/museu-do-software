@@ -61,16 +61,16 @@ museu-do-software/
 ├── api/          API REST Spring Boot (porta 8080); banco H2 em api/data
 ├── app/          Front-end Angular e PWA (porta 4200 em desenvolvimento)
 ├── conteudo/     Exportações da planilha (*.txt) e textos ampliados (textos/<slug>.md)
-├── scripts/      Geradores de migração, verificações, testes com Playwright e backup do banco
+├── scripts/      Geradores de migração e dos documentos de entrega, verificações, testes com Playwright e backup do banco
 ├── docs/         Documentação técnica e acadêmica (índice em docs/README.md)
-└── entregas/     PDFs das disciplinas e apresentação de 07/12 (índice em entregas/README.md)
+└── entregas/     Uma pasta por disciplina (DOCX e PDF) e a apresentação de 07/12
 ```
 
 > **Não apague `api/data`.** É o banco local. O Flyway atualiza o conteúdo sozinho quando as migrações repetíveis mudam.
 
 ## Como executar
 
-Pré-requisitos: Java 21, Node.js 22.22 ou mais recente (exigência do Angular 22) e Python 3 para os scripts. O Maven é instalado por `scripts/verificar.ps1` se faltar.
+Pré-requisitos: Java 21, Node.js 22.22 ou mais recente (exigência do Angular 22) e Python 3 para os scripts. Se o Maven não estiver instalado, `scripts/verificar.ps1` baixa a versão 3.9.11 para `C:\Dev\tools`; nesse caso, troque `mvn` por `C:\Dev\tools\apache-maven-3.9.11\bin\mvn.cmd` nos comandos abaixo.
 
 Comandos para Windows (PowerShell), a partir da raiz do repositório:
 
@@ -125,7 +125,7 @@ Base: `http://localhost:8080/api`. Documentação interativa: `/swagger-ui.html`
 | POST | `/interacoes` | Registra uma interação |
 | GET | `/estatisticas` | Totais por tipo de evento e por tela |
 
-Erros seguem um formato único em JSON: 400 para pedido inválido e 404 para recurso inexistente.
+Erros seguem um formato único em JSON (Problem Details): 400 para pedido inválido e 404 para recurso inexistente. Parâmetros, exemplos de resposta reais e códigos de status de cada rota estão em [docs/api.md](docs/api.md).
 
 Todas as listas seguem `Cronologia.ORDEM`: período e depois ano, mês e dia comparados como números, nunca como texto. Cada evento traz `chaveCronologica` para o front ordenar listas combinadas. Diagramas e detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
@@ -134,7 +134,7 @@ Todas as listas seguem `Cronologia.ORDEM`: período e depois ano, mês e dia com
 O app grava as ações do visitante para acompanhamento de uso, sem dados pessoais:
 
 ```http
-POST /api/sessoes      {"dispositivo": "celular"}
+POST /api/sessoes      {"dispositivo": "mobile"}
                        → 201 {"id": "<uuid>", "iniciadaEm": "2026-12-07T10:00:00"}
 
 POST /api/interacoes   {"sessaoId": "<uuid>", "tipoEvento": "ABRIR_EVENTO",
@@ -151,7 +151,7 @@ POST /api/interacoes   {"sessaoId": "<uuid>", "tipoEvento": "ABRIR_EVENTO",
 | `alvoId` | Opcional, até 120 caracteres (slug ou termo buscado) |
 | `ocorrido_em` | Definido pelo servidor, com o relógio da aplicação |
 
-O envio é assíncrono e as falhas são ignoradas, para nunca atrapalhar a navegação. Modelo completo em [docs/modelo-de-dados.md](docs/modelo-de-dados.md).
+O envio é assíncrono e as falhas são ignoradas, para nunca atrapalhar a navegação. Modelo completo em [docs/modelo-de-dados.md](docs/modelo-de-dados.md); registros reais gravados pelo app e consultas de exemplo para analytics em [docs/api.md](docs/api.md).
 
 ## Conteúdo
 
