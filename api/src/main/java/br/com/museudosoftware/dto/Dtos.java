@@ -90,9 +90,9 @@ public final class Dtos {
                     e.isDataAproximada(), e.getNotaData(), Cronologia.chave(e),
                     e.isBrasil(), e.getCategoria(), e.getPrioridade(), e.getPeriodo().getSlug(),
                     e.getEixo().getSlug(),
-                    e.getFontes().stream().map(FonteDto::de).toList(),
-                    e.getPersonagens().stream().map(p -> new RefDto(p.getSlug(), p.getNome())).toList(),
-                    e.getTecnologias().stream().map(t -> new RefDto(t.getSlug(), t.getNome())).toList(),
+                    Ordem.fontes(e.getFontes()),
+                    e.getPersonagens().stream().map(p -> new RefDto(p.getSlug(), p.getNome())).sorted(Ordem.REFS).toList(),
+                    e.getTecnologias().stream().map(t -> new RefDto(t.getSlug(), t.getNome())).sorted(Ordem.REFS).toList(),
                     EventoResumoDto.emOrdem(e.getRelacionados()),
                     e.getMidias().stream().map(MidiaDto::de).toList(),
                     anterior == null ? null : EventoResumoDto.de(anterior),
@@ -124,7 +124,7 @@ public final class Dtos {
         public static PersonagemDetalheDto de(Personagem p) {
             return new PersonagemDetalheDto(p.getSlug(), p.getNome(), p.getTipo(),
                     p.getAnoNascimento(), p.getAnoFalecimento(), p.getPais(), p.getBiografia(),
-                    p.getFontes().stream().map(FonteDto::de).toList(),
+                    Ordem.fontes(p.getFontes()),
                     EventoResumoDto.emOrdem(p.getEventos()));
         }
     }
@@ -140,7 +140,7 @@ public final class Dtos {
                                        List<EventoResumoDto> eventos) {
         public static TecnologiaDetalheDto de(Tecnologia t) {
             return new TecnologiaDetalheDto(t.getSlug(), t.getNome(), t.getCategoria(), t.getAnoCriacao(),
-                    t.getDescricao(), t.getFontes().stream().map(FonteDto::de).toList(),
+                    t.getDescricao(), Ordem.fontes(t.getFontes()),
                     EventoResumoDto.emOrdem(t.getEventos()));
         }
     }

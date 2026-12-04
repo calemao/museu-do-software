@@ -3,6 +3,7 @@ package br.com.museudosoftware.servico;
 import br.com.museudosoftware.dominio.Evento;
 import br.com.museudosoftware.dominio.Exposicao;
 
+import br.com.museudosoftware.dto.Ordem;
 import br.com.museudosoftware.dto.Dtos.BuscaDto;
 import br.com.museudosoftware.dto.Dtos.EixoDto;
 import br.com.museudosoftware.dto.Dtos.EventoDetalheDto;
@@ -95,7 +96,8 @@ public class CatalogoService {
     }
 
     public List<PersonagemResumoDto> listarPersonagens() {
-        return personagens.findAllByOrderByNomeAsc().stream().map(PersonagemResumoDto::de).toList();
+        return personagens.findAll().stream().map(PersonagemResumoDto::de)
+                .sorted(Ordem.porNome(PersonagemResumoDto::nome, PersonagemResumoDto::slug)).toList();
     }
 
     public PersonagemDetalheDto buscarPersonagem(String slug) {
@@ -105,7 +107,8 @@ public class CatalogoService {
     }
 
     public List<TecnologiaResumoDto> listarTecnologias() {
-        return tecnologias.findAllByOrderByNomeAsc().stream().map(TecnologiaResumoDto::de).toList();
+        return tecnologias.findAll().stream().map(TecnologiaResumoDto::de)
+                .sorted(Ordem.porNome(TecnologiaResumoDto::nome, TecnologiaResumoDto::slug)).toList();
     }
 
     public TecnologiaDetalheDto buscarTecnologia(String slug) {
@@ -131,7 +134,7 @@ public class CatalogoService {
     }
 
     public List<FonteDto> listarFontes() {
-        return fontes.findAllByOrderByTituloAsc().stream().map(FonteDto::de).toList();
+        return fontes.findAll().stream().map(FonteDto::de).sorted(Ordem.FONTES).toList();
     }
 
     public BuscaDto buscar(String termo) {
@@ -164,12 +167,14 @@ public class CatalogoService {
             achados = achados.sorted(Cronologia.ORDEM);
         }
         List<EventoResumoDto> achadosEventos = achados.map(EventoResumoDto::de).toList();
-        List<PersonagemResumoDto> achadosPersonagens = personagens.findAllByOrderByNomeAsc().stream()
+        List<PersonagemResumoDto> achadosPersonagens = personagens.findAll().stream()
                 .filter(p -> Texto.contem(p.getNome(), alvo))
-                .map(PersonagemResumoDto::de).toList();
-        List<TecnologiaResumoDto> achadasTecnologias = tecnologias.findAllByOrderByNomeAsc().stream()
+                .map(PersonagemResumoDto::de)
+                .sorted(Ordem.porNome(PersonagemResumoDto::nome, PersonagemResumoDto::slug)).toList();
+        List<TecnologiaResumoDto> achadasTecnologias = tecnologias.findAll().stream()
                 .filter(t -> Texto.contem(t.getNome(), alvo))
-                .map(TecnologiaResumoDto::de).toList();
+                .map(TecnologiaResumoDto::de)
+                .sorted(Ordem.porNome(TecnologiaResumoDto::nome, TecnologiaResumoDto::slug)).toList();
         return new BuscaDto(termo.trim(), achadosEventos, achadosPersonagens, achadasTecnologias);
     }
 }
