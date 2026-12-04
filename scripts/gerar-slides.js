@@ -90,6 +90,9 @@ async function main() {
     pendente: await icone(fi.FiAlertCircle, HEX.accent2), professor: await icone(fi.FiAward, HEX.accent2),
     visitante: await icone(fi.FiCoffee, HEX.accent4), estudante: await icone(fi.FiBook, HEX.accent1),
     seta: await icone(fi.FiArrowRight, HEX.dk2),
+    codigo: await icone(fi.FiCode, HEX.accent1), teste: await icone(fi.FiCheckSquare, HEX.accent5),
+    layout: await icone(fi.FiLayout, HEX.accent3), curva: await icone(fi.FiTrendingUp, HEX.accent2),
+    camadas: await icone(fi.FiLayers, HEX.accent4), negocio: await icone(fi.FiBriefcase, HEX.accent6),
   };
 
   const cartao = (s, nome, x, y, w, h) => s.addShape(pres.shapes.ROUNDED_RECTANGLE, {
@@ -118,8 +121,9 @@ async function main() {
   s.addText([
     { text: "Equipe: Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares", options: { color: C.text1, breakLine: true } },
     { text: "Engenharia de Software, 6º período · Faculdade SENAI FATESG", options: { breakLine: true } },
-    { text: "Projeto Integrador 2026/2 · Abordagem 1, eixo Software · 07/12/2026" },
-  ], { x: 0.7, y: 5.3, w: 6.6, h: 1.1, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "Equipe e instituição" });
+    { text: "Projeto Integrador 2026/2 · Abordagem 1, eixo Software · 07/12/2026", options: { breakLine: true } },
+    { text: "Professora líder: Carmen Cecilia Centeno da Silva" },
+  ], { x: 0.7, y: 5.2, w: 6.6, h: 1.4, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "Equipe e instituição" });
   imagem(s, "Página inicial do museu", path.join(TELAS, "desktop-inicio-escuro.png"), 7.5, 1.6, 5.3, 3.31);
   s.addNotes("Apresentar o projeto e a equipe: um museu web responsivo sobre a história do software, do século XIX à inteligência artificial, com destaque para o Brasil. Abordagem 1 do PI (Museu Web Responsivo), eixo Software.");
 
@@ -283,7 +287,7 @@ async function main() {
   s.addText([{ text: "Emulação no Chromium", options: { bold: true, fontSize: 17, color: C.text1, breakLine: true } }, { text: "11 de 11 verificações OK, mais a troca de versão", options: { fontSize: 14, color: C.text2 } }],
     { x: 8.25, y: 2.0, w: 4.2, h: 0.9, margin: 0, isTextBox: true, objectName: "Emulação" });
   s.addImage({ data: I.pendente, x: 7.7, y: 3.25, w: 0.38, h: 0.38, objectName: "Celular ícone" });
-  s.addText([{ text: "Celular físico", options: { bold: true, fontSize: 17, color: C.text1, breakLine: true } }, { text: "Instalação e uso sem internet: pendente até 03/12 (atualizar após o teste)", options: { fontSize: 14, color: C.accent2 } }],
+  s.addText([{ text: "Celular físico", options: { bold: true, fontSize: 17, color: C.text1, breakLine: true } }, { text: "Instalação e uso sem internet em aparelho real: ainda não testados", options: { fontSize: 14, color: C.accent2 } }],
     { x: 8.25, y: 3.15, w: 4.2, h: 1.1, margin: 0, isTextBox: true, objectName: "Celular físico" });
   s.addText("Service worker exige HTTPS ou localhost: Android pelo cabo USB, iPhone com HTTPS local. Nada exposto à internet.", { x: 7.4, y: 4.7, w: 5.3, h: 0.7, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "HTTPS" });
   s.addNotes("Explicar a diferença entre testado por emulação e testado em aparelho real. Se o teste no celular for feito antes da apresentação, trocar o texto do cartão pelo resultado registrado em docs/testes.md, seção 6.");
@@ -302,6 +306,43 @@ async function main() {
   });
   s.addText("Resultados de 03/12/2026, em ambiente de desenvolvimento. Ainda sem teste com usuários, leitor de tela ou celular real.", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Ressalva" });
   s.addNotes("Todos os números são de 03/12/2026, em ambiente Linux em nuvem usado no desenvolvimento (ver docs/testes.md). Cobertura alta não quer dizer código sem defeito: mostra o que os testes executam. Contar os dois achados: a revisão de acessibilidade encontrou 3 problemas, corrigidos; a comparação entre PostgreSQL e H2 encontrou uma ordem de fontes que dependia do banco, também corrigida. Se a suíte for rodada de novo no Windows antes da apresentação, atualizar a data.");
+
+  // Produtos das disciplinas
+  pres.addSection({ title: "Produtos das disciplinas" });
+  s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Produtos das disciplinas" });
+  s.addText("Seis produtos, um museu", { placeholder: "title" });
+  const produtos = [
+    [I.codigo, "Construção de Software II", "App Angular/PWA e API Spring Boot", "Cada interação gravada com data e hora, tipo, tela e sessão"],
+    [I.teste, "Teste de Software", "Dois testes de unidade documentados", "JUnit 5 e Mockito: relógio fixo e sessão inexistente"],
+    [I.layout, "Interação Humano-Computador", "Projeto de interação", "12 problemas da avaliação heurística, todos corrigidos"],
+    [I.curva, "Análise e Projeto de Algoritmos", "Relatório técnico com experimento", "Com 128 mil itens, a inserção foi cerca de 70 vezes mais lenta"],
+    [I.camadas, "Paradigmas de Programação", "Orientação a objetos, funcional e reativo", "Os 10 critérios com trechos reais de Java e Angular"],
+    [I.negocio, "Empreendedorismo", "Canvas, marca e persona", "Gratuito para quem visita; licença para instituições"],
+  ];
+  produtos.forEach(([ic, disc, prod, fato], i) => {
+    const x = 0.6 + (i % 3) * 4.1, y = 1.65 + Math.floor(i / 3) * 2.45;
+    cartao(s, "Produto " + (i + 1), x, y, 3.85, 2.2);
+    s.addImage({ data: ic, x: x + 0.3, y: y + 0.3, w: 0.42, h: 0.42, objectName: "Produto ícone " + (i + 1) });
+    s.addText(disc, { x: x + 0.9, y: y + 0.25, w: 2.8, h: 0.55, fontSize: 13, bold: true, color: C.accent1, valign: "middle", margin: 0, isTextBox: true, objectName: "Produto disciplina " + (i + 1) });
+    s.addText([{ text: prod, options: { bold: true, fontSize: 16, color: C.text1, breakLine: true } }, { text: fato, options: { fontSize: 13, color: C.text2 } }],
+      { x: x + 0.3, y: y + 0.95, w: 3.3, h: 1.1, valign: "top", margin: 0, isTextBox: true, objectName: "Produto texto " + (i + 1) });
+  });
+  s.addText("Cada produto tem PDF e arquivo editável na pasta entregas/ENTREGA_FINAL.", { x: 0.6, y: 6.6, w: 12.1, h: 0.3, fontSize: 12, color: C.text2, margin: 0, isTextBox: true, objectName: "Onde estão" });
+  s.addNotes("Um minuto para mostrar que cada disciplina tem o seu produto. Construção de Software II: o próprio sistema e a documentação. Teste de Software: os dois testes de unidade do serviço de interações. IHC: o projeto de interação, com a avaliação heurística; não houve protótipo antes da implementação, e isso está dito no documento. Algoritmos: o relatório sobre a evolução da computação e a complexidade, com o experimento de ordenação. Paradigmas: onde cada paradigma aparece no código. Empreendedorismo: o próximo slide.");
+
+  s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Produtos das disciplinas" });
+  s.addText("O museu como produto", { placeholder: "title" });
+  imagem(s, "Business Model Canvas", path.join(IMG, "bmc.png"), 0.7, 1.75, 7.1, 3.99);
+  s.addText("Business Model Canvas: nove blocos, todos ainda hipóteses", { x: 0.6, y: 5.95, w: 7.3, h: 0.35, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Legenda BMC" });
+  s.addImage({ path: path.join(IMG, "logo-escuro.png"), x: 8.3, y: 1.7, w: 4.4, h: 0.97, objectName: "Logotipo", altText: "Logotipo do Museu do Software" });
+  s.addText([
+    { text: "Quem paga", options: { bold: true, fontSize: 16, color: C.accent1, breakLine: true } },
+    { text: "Instituições de ensino (licença) e editais de fomento; gratuito para o visitante", options: { fontSize: 14, color: C.text1, breakLine: true } },
+    { text: " ", options: { fontSize: 8, breakLine: true } },
+    { text: "Persona principal", options: { bold: true, fontSize: 16, color: C.accent1, breakLine: true } },
+    { text: "Larissa, estudante que lê pelo celular. No Brasil, 65% acessam a internet só pelo celular e 39% já ficaram sem dados (TIC Domicílios 2025)", options: { fontSize: 14, color: C.text1 } },
+  ], { x: 8.3, y: 3.0, w: 4.4, h: 3.2, valign: "top", margin: 0, isTextBox: true, objectName: "Modelo e persona" });
+  s.addNotes("O Canvas trata o museu como produto: gratuito para quem visita, pago por instituições de ensino, com relatórios de uso, e por editais. A marca junta o museu, com a serifa, e o código, com as chaves e o cursor. A persona usa dados públicos reais, mas não houve entrevistas: tudo está marcado como hipótese.");
 
   // 12. Limitações
   pres.addSection({ title: "Fechamento" });
@@ -324,7 +365,7 @@ async function main() {
     { text: "Hospedar com HTTPS e PostgreSQL", options: { bullet: true, breakLine: true } },
     { text: "Canal para sugestões e correções de conteúdo", options: { bullet: true } },
   ], { x: 7.1, y: 2.65, w: 5.3, h: 2.7, fontSize: 15, color: C.text1, paraSpaceAfter: 8, valign: "top", margin: 0, isTextBox: true, objectName: "Próximos lista" });
-  s.addNotes("Mostrar as limitações com franqueza: o que foi verificado por ferramentas e o que depende de pessoas e aparelhos reais. A versão móvel em Angular (PWA) no lugar de React Native foi autorizada pela professora. Mencionar aqui o uso de ferramentas de IA como apoio (trecho no roteiro).");
+  s.addNotes("Mostrar as limitações com franqueza: o que foi verificado por ferramentas e o que depende de pessoas e aparelhos reais. A versão móvel em Angular (PWA) no lugar de React Native foi autorizada pela professora líder do PI. Mencionar aqui o uso de ferramentas de IA como apoio (trecho no roteiro).");
 
   // 13. Conclusão
   s = pres.addSlide({ masterName: "Titulo", sectionTitle: "Fechamento" });
