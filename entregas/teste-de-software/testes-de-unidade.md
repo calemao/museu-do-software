@@ -237,35 +237,33 @@ class InteracaoServiceTest {
 
 **Resultado esperado:** o teste passa. Ele falharia se o serviço passasse a aceitar interações órfãs, o que distorceria as estatísticas de uso do museu.
 
-**Alcance deste teste:** ele comprova que o serviço lança a exceção e não grava nada. A conversão dessa exceção na resposta HTTP 404 é feita por outra classe, `ApiExceptionHandler` (método anotado com `@ExceptionHandler(RecursoNaoEncontradoException.class)`, que devolve `HttpStatus.NOT_FOUND`), e por isso não é coberta por um teste de unidade do serviço. Para verificar a resposta HTTP, a equipe incluiu em 28/11/2026 o teste de integração `retorna404ParaInteracaoDeSessaoInexistente`, em `ApiIntegracaoTest`, que envia a requisição pelo MockMvc e espera o status 404. **Esse teste ainda não foi executado** (ver seção "Evidência de execução").
+**Alcance deste teste:** ele comprova que o serviço lança a exceção e não grava nada. A conversão dessa exceção na resposta HTTP 404 é feita por outra classe, `ApiExceptionHandler` (método anotado com `@ExceptionHandler(RecursoNaoEncontradoException.class)`, que devolve `HttpStatus.NOT_FOUND`), e por isso não é coberta por um teste de unidade do serviço. Para verificar a resposta HTTP, a equipe incluiu em 28/11/2026 o teste de integração `retorna404ParaInteracaoDeSessaoInexistente`, em `ApiIntegracaoTest`, que envia a requisição pelo MockMvc e espera o status 404. Esse teste foi executado em 03/12/2026 e passou (ver seção "Evidência de execução").
 
 # Evidência de execução
 
-Os testes foram executados pelo script `scripts/verificar.ps1`, que roda `mvn test` no módulo da API. Trecho real do registro gerado em `.verificacao/resultado.log`:
+## Execução mais recente (03/12/2026)
 
-```text
-[INFO] Running br.com.museudosoftware.servico.InteracaoServiceTest
-[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.474 s
-       -- in br.com.museudosoftware.servico.InteracaoServiceTest
-[INFO] Tests run: 41, Failures: 0, Errors: 0, Skipped: 0
-[INFO] BUILD SUCCESS
-[INFO] Finished at: 2026-11-28T15:13:29-03:00
-```
-
-Relatório do Surefire (`api/target/surefire-reports/TEST-br.com.museudosoftware.servico.InteracaoServiceTest.xml`):
+Relatório do Surefire (`api/target/surefire-reports/TEST-br.com.museudosoftware.servico.InteracaoServiceTest.xml`), execução de 03/12/2026 às 23h28:
 
 | Teste | Tempo | Resultado |
 | --- | --- | --- |
-| `registraInteracaoComDataEHoraDoRelogio` | 0,013 s | Aprovado |
-| `rejeitaInteracaoDeSessaoInexistente` | 0,459 s | Aprovado |
+| `registraInteracaoComDataEHoraDoRelogio` | 0,021 s | Aprovado |
+| `rejeitaInteracaoDeSessaoInexistente` | 1,636 s | Aprovado |
 
-Ambiente da execução: Windows 11, Java 21.0.11 (OpenJDK), Apache Maven 3.9.11, no computador de Christian Amsberg Janner, em 28/11/2026 às 15h13. Os dois testes fizeram parte de um conjunto de 41 testes da API, todos aprovados nessa execução. O tempo maior do segundo teste inclui a inicialização do Mockito, que ocorre no primeiro teste executado da classe.
+Resumo do Maven na mesma execução:
 
-**Validade da evidência para a versão atual:**
+```text
+[INFO] Tests run: 48, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
 
-- A classe testada (`InteracaoService`) e o arquivo de testes (`InteracaoServiceTest`) não foram alterados desde 27/11/2026. O código mostrado neste documento é o mesmo que foi executado às 15h13.
-- Depois dessa execução, duas mudanças foram feitas em outras partes da API: a busca passou a usar `HashSet` (classe `CatalogoService`, às 17h21) e foi incluído o teste de integração do status 404. **O conjunto completo ainda não foi executado depois dessas mudanças.** O resultado "41 testes, 0 falhas" vale para a versão anterior.
-- A nova execução deve ser feita com `scripts\verificar.ps1`. Quando houver resultado, ele deve substituir ou complementar esta seção, com data, hora e o número de testes (42 esperados).
+Os dois testes fizeram parte de um conjunto de 48 testes da API, todos aprovados, já com a busca usando `HashSet` e com o teste de integração `retorna404ParaInteracaoDeSessaoInexistente` (aprovado, 0,010 s). Na mesma execução, a cobertura medida pelo JaCoCo foi de 100% das linhas de `InteracaoService` e de 96,3% das linhas da API; os tempos acima incluem o custo do agente de cobertura. O tempo maior do segundo teste inclui a inicialização do Mockito, que ocorre no primeiro teste executado da classe.
+
+Ambiente: Linux em nuvem disponibilizado por uma ferramenta de inteligência artificial generativa usada pela equipe no desenvolvimento, com OpenJDK 21.0.13 e Apache Maven 3.9.11, em modo offline, com as dependências copiadas do cache Maven do computador de Christian Amsberg Janner. A execução **não** ocorreu em computador dos integrantes. O comando da seção "Como executar" reproduz o resultado no Windows.
+
+## Execução anterior (28/11/2026)
+
+No Windows 11 do computador de Christian Amsberg Janner (Java 21.0.11, Maven 3.9.11), às 15h13, os dois testes também passaram (0,013 s e 0,459 s), num conjunto de 41 testes. Essa execução era anterior à troca para `HashSet` e ao teste de integração do 404, e foi substituída pela de 03/12/2026. A classe testada e os dois testes não mudaram entre as duas execuções.
 
 # Como executar
 
@@ -284,4 +282,4 @@ mvn test -Dtest=InteracaoServiceTest
 
 # Considerações finais
 
-Os dois testes cobrem o caminho de sucesso e o principal caminho de erro da regra mais importante da API. Eles rodam em menos de meio segundo, não dependem de banco nem de rede e dão o mesmo resultado em qualquer máquina, graças aos mocks e ao relógio fixo. O projeto tem ainda outros testes, de unidade e de integração (39 na execução de 28/11/2026, mais o teste de integração do status 404 incluído depois), descritos em `docs/testes.md`.
+Os dois testes cobrem o caminho de sucesso e o principal caminho de erro da regra mais importante da API. Eles rodam em menos de meio segundo, não dependem de banco nem de rede e dão o mesmo resultado em qualquer máquina, graças aos mocks e ao relógio fixo. O projeto tem ainda outros 46 testes, de unidade e de integração, descritos em `docs/testes.md`.

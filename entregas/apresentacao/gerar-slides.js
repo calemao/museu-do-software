@@ -280,16 +280,16 @@ async function main() {
   s.addText([{ text: "Emulação no Chromium", options: { bold: true, fontSize: 17, color: C.text1, breakLine: true } }, { text: "11 de 11 verificações OK, mais a troca de versão", options: { fontSize: 14, color: C.text2 } }],
     { x: 8.25, y: 2.0, w: 4.2, h: 0.9, margin: 0, isTextBox: true, objectName: "Emulação" });
   s.addImage({ data: I.pendente, x: 7.7, y: 3.25, w: 0.38, h: 0.38, objectName: "Celular ícone" });
-  s.addText([{ text: "Celular físico", options: { bold: true, fontSize: 17, color: C.text1, breakLine: true } }, { text: "Instalação e uso sem internet: pendente até 28/11 (atualizar após o teste)", options: { fontSize: 14, color: C.accent2 } }],
+  s.addText([{ text: "Celular físico", options: { bold: true, fontSize: 17, color: C.text1, breakLine: true } }, { text: "Instalação e uso sem internet: pendente até 03/12 (atualizar após o teste)", options: { fontSize: 14, color: C.accent2 } }],
     { x: 8.25, y: 3.15, w: 4.2, h: 1.1, margin: 0, isTextBox: true, objectName: "Celular físico" });
-  s.addText("Service worker exige HTTPS: no celular, o teste usa um túnel HTTPS temporário.", { x: 7.4, y: 4.7, w: 5.3, h: 0.7, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "HTTPS" });
+  s.addText("Service worker exige HTTPS ou localhost: Android pelo cabo USB, iPhone com HTTPS local. Nada exposto à internet.", { x: 7.4, y: 4.7, w: 5.3, h: 0.7, fontSize: 14, color: C.text2, margin: 0, isTextBox: true, objectName: "HTTPS" });
   s.addNotes("Explicar a diferença entre testado por emulação e testado em aparelho real. Se o teste no celular for feito antes da apresentação, trocar o texto do cartão pelo resultado registrado em docs/testes.md, seção 6.");
 
   // 11. Testes
   s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Mobile e testes" });
   s.addText("Testes e resultados obtidos", { placeholder: "title" });
-  const tiles = [["41", "testes da API", "JUnit 5 e Mockito · 28/11, antes das últimas mudanças"], ["24", "testes do front-end", "Vitest"], ["0", "violações de acessibilidade", "axe-core · 52 combinações"],
-    ["0", "falhas de responsividade", "7 larguras × 86 páginas"], ["11/11", "verificações do PWA", "emulação no Chromium"], ["0", "falhas na auditoria", "71 verbetes × 4 contextos"]];
+  const tiles = [["48", "testes da API", "JUnit 5 e Mockito · 0 falhas"], ["96%", "das linhas da API cobertas", "JaCoCo · 88% dos desvios"], ["28", "testes do front-end", "Vitest · 0 falhas"],
+    ["224", "requisições sem diferença", "API em PostgreSQL 16 comparada ao H2"], ["0", "violações de acessibilidade", "axe-core e revisão complementar"], ["0", "falhas de responsividade", "7 larguras × 86 páginas · PWA 11/11"]];
   tiles.forEach(([n, t, d], i) => {
     const x = 0.6 + (i % 3) * 4.1, y = 1.7 + Math.floor(i / 3) * 2.3;
     cartao(s, "Resultado " + (i + 1), x, y, 3.85, 2.0);
@@ -297,8 +297,8 @@ async function main() {
     s.addText([{ text: t, options: { bold: true, fontSize: 16, color: C.text1, breakLine: true } }, { text: d, options: { fontSize: 13, color: C.text2 } }],
       { x: x + 0.3, y: y + 1.05, w: 3.3, h: 0.8, margin: 0, isTextBox: true, objectName: "Resultado texto " + (i + 1) });
   });
-  s.addText("Cobertura não medida. Sem teste com usuários nem com leitor de tela. Acessibilidade: 2 problemas corrigidos antes de chegar a zero.", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Ressalva" });
-  s.addNotes("Separar onde cada teste rodou: os 41 da API no Windows de um integrante, antes das últimas mudanças; os demais em ambiente Linux em nuvem, com Chromium. Antes da apresentação, rodar verificar.ps1 de novo (42 testes esperados) e atualizar este slide com o resultado real.");
+  s.addText("Resultados de 03/12/2026, em ambiente de desenvolvimento. Ainda sem teste com usuários, leitor de tela ou celular real.", { x: 0.6, y: 6.35, w: 12.1, h: 0.4, fontSize: 13, color: C.text2, margin: 0, isTextBox: true, objectName: "Ressalva" });
+  s.addNotes("Todos os números são de 03/12/2026, em ambiente Linux em nuvem usado no desenvolvimento (ver docs/testes.md). Cobertura alta não quer dizer código sem defeito: mostra o que os testes executam. Contar os dois achados: a revisão de acessibilidade encontrou 3 problemas, corrigidos; a comparação entre PostgreSQL e H2 encontrou uma ordem de fontes que dependia do banco, também corrigida. Se a suíte for rodada de novo no Windows antes da apresentação, atualizar a data.");
 
   // 12. Limitações
   pres.addSection({ title: "Fechamento" });
@@ -312,7 +312,7 @@ async function main() {
     { text: "Leitor de tela real não verificado", options: { bullet: true, breakLine: true } },
     { text: "PWA ainda não testado em celular real", options: { bullet: true, breakLine: true } },
     { text: "Fotos dependem de sites externos", options: { bullet: true, breakLine: true } },
-    { text: "Versão móvel em Angular (PWA), não React Native: a confirmar com o professor", options: { bullet: true } },
+    { text: "Sem protótipo de interface anterior à implementação", options: { bullet: true } },
   ], { x: 0.95, y: 2.65, w: 5.3, h: 2.7, fontSize: 15, color: C.text1, paraSpaceAfter: 8, valign: "top", margin: 0, isTextBox: true, objectName: "Limitações lista" });
   s.addText("Próximos passos", { x: 7.1, y: 2.05, w: 5.3, h: 0.5, fontSize: 20, bold: true, color: C.accent1, margin: 0, isTextBox: true, objectName: "Próximos título" });
   s.addText([
@@ -321,7 +321,7 @@ async function main() {
     { text: "Hospedar com HTTPS e PostgreSQL", options: { bullet: true, breakLine: true } },
     { text: "Canal para sugestões e correções de conteúdo", options: { bullet: true } },
   ], { x: 7.1, y: 2.65, w: 5.3, h: 2.7, fontSize: 15, color: C.text1, paraSpaceAfter: 8, valign: "top", margin: 0, isTextBox: true, objectName: "Próximos lista" });
-  s.addNotes("Mostrar as limitações com franqueza: o que foi verificado por ferramentas e o que depende de pessoas e aparelhos reais.");
+  s.addNotes("Mostrar as limitações com franqueza: o que foi verificado por ferramentas e o que depende de pessoas e aparelhos reais. A versão móvel em Angular (PWA) no lugar de React Native foi autorizada pela professora. Mencionar aqui o uso de ferramentas de IA como apoio (trecho no roteiro).");
 
   // 13. Conclusão
   s = pres.addSlide({ masterName: "Titulo", sectionTitle: "Fechamento" });

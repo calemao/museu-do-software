@@ -2,73 +2,97 @@
 
 Equipe: Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares.
 
-Duração sugerida: 12 a 15 minutos de fala e demonstração, mais perguntas. Os slides estão em `apresentacao.pptx` (editável) e `apresentacao.pdf` (14 slides). As falas abaixo são sugestões. A coluna "Quem fala" deve ser preenchida pela equipe; a divisão não foi definida neste documento.
+Duração: de 12 a 15 minutos de fala e demonstração, mais perguntas. Slides em `apresentacao.pptx` (editável) e `apresentacao.pdf` (14 slides). As falas são sugestões; adaptem ao jeito de cada um.
+
+## Divisão das falas (proposta)
+
+A divisão abaixo equilibra o tempo entre os três. É uma **sugestão** de quem apresenta cada parte; ela não indica quem fez cada atividade do projeto, e a equipe pode trocar os nomes livremente. Nas falas, usem "nós" ou "a equipe", e não "eu fiz", a não ser que a equipe tenha combinado o contrário.
+
+| Parte | Slides | Tempo | Quem apresenta (sugestão) |
+| --- | --- | --- | --- |
+| 1. Introdução e justificativa | 1–2 | 1:45 | Lucca Lopes Araújo |
+| 2. Objetivos e proposta do museu | 3–4 | 1:30 | Lucca Lopes Araújo |
+| 3. Eixo temático e acervo | 5–6 | 1:30 | Lucas Valadares |
+| 4. Arquitetura e tecnologias | 7 | 1:00 | Lucas Valadares |
+| 5. Demonstração do sistema | 8–11 | 5:00 | Christian Amsberg Janner, operando o computador onde o sistema roda |
+| 6. Testes e resultados | 12 | 1:30 | Lucas Valadares |
+| 7. Limitações, uso de IA e conclusão | 13–14 | 1:45 | Lucca Lopes Araújo |
+| **Total** | | **14:00** | Lucca 5:00 · Lucas 4:00 · Christian 5:00 |
+
+Se a demonstração atrasar, cortem primeiro o item 9 da demonstração (tema) e o slide 9 (interativos já mostrados ao vivo).
 
 ## Antes da apresentação (no dia, uma hora antes)
 
-- [ ] Fazer o backup do banco com a API parada: `powershell -ExecutionPolicy Bypass -File .\scripts\backup-banco.ps1`.
+- [ ] Backup do banco com a API parada: `powershell -ExecutionPolicy Bypass -File .\scripts\backup-banco.ps1`.
 - [ ] Subir a API: `cd api; mvn spring-boot:run`, e conferir `http://localhost:8080/api/eventos`.
-- [ ] Gerar o build e servir o app: `cd app; npx ng build; cd ..` e depois `python scripts\servir-pwa.py --porta 4300 --api http://localhost:8080`.
-- [ ] Abrir `http://localhost:4300` no navegador da apresentação e **visitar antes** as páginas da demonstração (lista abaixo). Assim o service worker guarda as respostas da API e o navegador guarda as fotos: se a internet cair, essas páginas continuam abrindo.
-- [ ] Deixar o navegador em tela cheia (F11), com zoom de 110% ou 125% para o projetor, e o tema claro se o projetor for fraco.
-- [ ] Ter o PDF dos slides aberto em outra janela. Ele tem capturas de todas as telas: é o plano B se o computador ou a rede falharem.
-- [ ] Se for mostrar o celular: o teste com túnel HTTPS precisa ter sido feito antes (ver `docs/entrega.md`). Não dependa de instalar o app pela primeira vez durante a apresentação.
-- [ ] Atualizar o slide 11 (PWA) com o resultado do teste no celular, se ele tiver sido feito.
-- [ ] Rodar `scripts\verificar.ps1` e atualizar o slide 12 com o número real de testes da API (42 esperados) e a data da execução.
+- [ ] Gerar o build e servir o app: `cd app; npx ng build; cd ..` e depois `python scripts\servir-pwa.py`.
+- [ ] Abrir `http://localhost:4300` no navegador da apresentação e **visitar antes todas as páginas da demonstração** (lista abaixo). Assim o service worker guarda as respostas da API e o navegador guarda as fotos: se a internet cair, essas páginas continuam abrindo.
+- [ ] Navegador em tela cheia (F11), com zoom de 110% ou 125% para o projetor; tema claro se o projetor for fraco.
+- [ ] PDF dos slides aberto em outra janela: tem capturas de todas as telas e é o plano B.
+- [ ] Celular (opcional): só se o teste em aparelho físico já tiver sido feito ([../../docs/mobile-pwa.md](../../docs/mobile-pwa.md), seção 4). Não instalem o app pela primeira vez durante a apresentação.
+- [ ] Se o teste no celular tiver sido feito, atualizar o slide 11 com o resultado registrado em `docs/testes.md`, seção 6.
 
-Páginas para visitar antes: `/`, `/linha-do-tempo`, `/periodo/expansao`, `/evento/turing-on-computable-numbers`, `/evento/pix`, `/evento/unix`, `/exposicoes`, `/busca?q=compilador`, `/uso`, `/sobre`.
+Páginas para visitar antes: `/`, `/linha-do-tempo`, `/periodo/expansao`, `/evento/turing-on-computable-numbers`, `/evento/pix`, `/evento/unix`, `/exposicoes`, `/exposicao/da-ideia-ao-algoritmo`, `/busca?q=compilador`, `/uso`, `/sobre`.
 
 ## Sequência
 
-| Tempo | Slide | Quem fala | O que fazer | Fala sugerida |
+| Tempo | Slide | Quem (sugestão) | O que fazer | Fala sugerida |
 | --- | --- | --- | --- | --- |
-| 0:00 | 1. Capa | (definir) | Apresentar os três integrantes | "Somos Christian, Lucca e Lucas. O Museu do Software é um museu web sobre a história do software, do século XIX à inteligência artificial, com o Brasil em destaque. É a Abordagem 1 do PI, eixo Software." |
-| 0:45 | 2. Problema | (definir) | — | "Quem quer estudar essa história encontra conteúdo espalhado, muitas vezes sem fonte, e quase nada sobre o que foi feito aqui. Segundo a TIC Domicílios 2024, 60% dos usuários de internet no Brasil só acessam pelo celular. Então o museu precisava funcionar bem no celular." |
-| 1:45 | 3. Objetivos | (definir) | — | "Quatro objetivos: contar a história em cinco períodos, com fonte em cada verbete; colocar o Brasil na mesma linha do tempo; explicar com interativos; e funcionar em qualquer aparelho, registrando o uso." |
-| 2:30 | 4. Público | (definir) | — | "Pensamos em três perfis: estudante, professor e visitante. São personas provisórias, baseadas em dados públicos. Ainda não entrevistamos ninguém; o roteiro de entrevistas está pronto." |
-| 3:15 | 5. Eixo | (definir) | — | "O PI define quatro eixos: Segurança, Hardware, Software e IA, e cada grupo fica com um. O nosso é Software. Para organizar o acervo, dividimos o eixo em quatro categorias, que viram filtros na linha do tempo. Essa divisão é nossa e pedimos a confirmação do professor." |
-| 4:00 | 6. Acervo | (definir) | — | "São 71 verbetes, 84 imagens com crédito e licença conferidos e 52 verbetes com destaque brasileiro." |
-| 4:45 | 7. Arquitetura | (definir) | — | "O conteúdo não é digitado no banco. Ele sai de uma planilha de pesquisa, passa por scripts que validam tudo e vira migração do Flyway. A API em Spring Boot entrega o acervo e grava cada interação; o Angular consome a mesma API no computador e no celular." |
-| 5:45 | 8. Funcionalidades | (definir) | **Demonstração ao vivo** (roteiro abaixo) | "Agora vamos mostrar funcionando." |
-| 10:30 | 9. Interativos | (definir) | (se não mostrou ao vivo) | "Os interativos ficam dentro dos verbetes e explicam como as coisas funcionam." |
-| 11:00 | 10. Celular | (definir) | Opcional: mostrar no celular | "No celular, a mesma API com navegação própria: barra inferior, menu em folha e alvos de toque maiores. O teste automático, por emulação, não encontrou rolagem lateral em nenhuma das 86 páginas, de 320 a 1440 px." |
-| 11:45 | 11. PWA | (definir) | — | "O museu pode ser instalado como aplicativo, sem loja. Sem internet, abre o que já foi visitado e diz com clareza o que não está disponível. Isso foi testado por emulação; no celular real, [resultado do teste ou: ainda está pendente]." |
-| 12:30 | 12. Testes | (definir) | — | "[número da última execução] testes na API, 24 no front-end, auditoria de acessibilidade sem violações depois de duas correções, e as verificações de responsividade e do PWA. A cobertura de código ainda não foi medida, e não houve teste com usuários nem com leitor de tela." |
-| 13:15 | 13. Limitações | (definir) | — | "O que ainda falta: teste com usuários, leitor de tela, celular real, protótipo anterior à implementação e a confirmação do professor sobre a versão PWA no lugar de React Native." |
-| 14:00 | 14. Encerramento | (definir) | Abrir para perguntas | "Obrigado." |
+| 0:00 | 1. Capa | Lucca | Apresentar os três integrantes | "Somos Christian, Lucca e Lucas. O Museu do Software é um museu web sobre a história do software, do século XIX à inteligência artificial, com o Brasil em destaque. É a Abordagem 1 do Projeto Integrador, no eixo Software." |
+| 0:45 | 2. Problema | Lucca | — | "Quem quer estudar essa história encontra conteúdo espalhado, muitas vezes sem fonte, e quase nada sobre o que foi feito aqui. E, segundo a TIC Domicílios 2024, 60% dos usuários de internet no Brasil acessaram a rede só pelo celular. Então o museu precisava funcionar bem no celular." |
+| 1:45 | 3. Objetivos | Lucca | — | "Nossos objetivos: contar a história em cinco períodos, com fonte em cada verbete; colocar o Brasil na mesma linha do tempo; explicar com interativos; e funcionar em qualquer aparelho, registrando o uso." |
+| 2:30 | 4. Público | Lucca | — | "Pensamos em três perfis: estudante, professor e visitante. São personas provisórias, baseadas em dados públicos. Ainda não fizemos entrevistas; o roteiro está pronto." |
+| 3:15 | 5. Eixo | Lucas | — | "O PI define quatro eixos: Segurança, Hardware, Software e Inteligência Artificial, e cada grupo fica com um. O nosso é Software. Para organizar o acervo, dividimos o eixo em quatro categorias, que viram filtros na linha do tempo. Essa divisão é uma proposta nossa." |
+| 4:00 | 6. Acervo | Lucas | — | "São 71 verbetes, 84 imagens com crédito e licença conferidos e 52 verbetes com destaque brasileiro." |
+| 4:45 | 7. Arquitetura | Lucas | — | "O conteúdo não é digitado direto no banco: sai de uma planilha de pesquisa, passa por scripts que validam tudo e vira migração do Flyway. A API em Spring Boot entrega o acervo e grava cada interação; o Angular consome a mesma API no computador e no celular. Com autorização da professora, a versão móvel é um PWA, e não um app em React Native." |
+| 5:45 | 8. Funcionalidades | Christian | **Demonstração ao vivo** (roteiro abaixo) | "Agora vamos mostrar funcionando." |
+| 10:00 | 9. Interativos | Christian | Pular se já mostrou ao vivo | "Os interativos ficam dentro dos verbetes e explicam como as coisas funcionam." |
+| 10:15 | 10. Celular | Christian | Opcional: mostrar no celular | "No celular, a mesma API com navegação própria: barra inferior, menu em folha e alvos de toque maiores. O teste automático, por emulação, não encontrou rolagem lateral em nenhuma das 86 páginas, de 320 a 1440 px." |
+| 10:30 | 11. PWA | Christian | — | "O museu pode ser instalado como aplicativo, sem loja. Sem internet, abre o que já foi visitado e diz com clareza o que não está disponível. Isso foi verificado por emulação; no celular real, [resultado do teste, ou: o teste ainda está pendente]." |
+| 10:45 | 12. Testes | Lucas | — | "São 48 testes na API e 28 no front-end, todos passando. A cobertura da API é de 96% das linhas, mas cobertura só mostra o que os testes executam; por isso também revisamos o que cada teste confere. A API foi executada sobre PostgreSQL e respondeu igual ao H2 em 224 requisições. Essa comparação achou um defeito real, a ordem das fontes mudava conforme o banco, e ele foi corrigido. Acessibilidade: zero violações no axe-core, e uma revisão complementar encontrou e corrigiu três problemas. Ainda não houve teste com usuários, com leitor de tela nem em celular físico." |
+| 12:15 | 13. Limitações | Lucca | Trecho sobre IA (abaixo) | "O que ainda falta: teste com pessoas, leitor de tela, celular real, e não fizemos um protótipo antes de implementar." Em seguida, o trecho sobre o uso de IA. |
+| 13:30 | 14. Encerramento | Lucca | Abrir para perguntas | "Software tem história, e ela cabe no bolso. Obrigado; ficamos à disposição para perguntas." |
 
-## Demonstração (cerca de 5 minutos)
+### Trecho sobre o uso de inteligência artificial (slide 13, cerca de 30 segundos)
 
-Ordem pensada para não depender de nada instável. Tudo já foi visitado antes.
+> "Queremos ser transparentes sobre um ponto: usamos ferramentas de inteligência artificial como apoio durante o projeto, para escrever e revisar trechos de código, organizar a documentação, revisar textos e conferir referências e licenças, e para rodar parte das verificações automatizadas. As decisões do projeto, a escolha do que entra no acervo e a revisão do que foi produzido ficaram com a equipe, e nós respondemos pelo que estamos entregando. Os resultados de testes que mostramos são os que de fato foram obtidos, e as limitações que citamos continuam valendo."
 
-1. **Início** (`/`): mostrar a proposta e a régua dos cinco períodos.
-2. **Linha do tempo** (`/linha-do-tempo`): marcar o filtro "Software no Brasil" e mostrar como a lista muda.
+Se alguém perguntar mais: os testes e o experimento de Análise de Algoritmos rodaram, em parte, num ambiente em nuvem da ferramenta, e isso está registrado em `docs/testes.md` e no relatório técnico.
+
+## Demonstração (cerca de 4 minutos e meio)
+
+Funcionalidades estáveis, já testadas e visitadas antes; funciona mesmo se a internet cair, porque a API e o app rodam no próprio computador e as páginas visitadas ficam no cache.
+
+1. **Início** (`/`): a proposta e a régua dos cinco períodos.
+2. **Linha do tempo** (`/linha-do-tempo`): ligar o filtro "Software no Brasil" e mostrar como a lista muda; depois filtrar por uma categoria do eixo.
 3. **Período Expansão** (`/periodo/expansao`): os cartões, a cor do período, anterior e próximo.
-4. **Verbete da máquina de Turing** (`/evento/turing-on-computable-numbers`): o sumário, as fontes no fim e o interativo (clicar em "Próximo passo" três ou quatro vezes).
+4. **Verbete da máquina de Turing** (`/evento/turing-on-computable-numbers`): o sumário "Nesta página", as fontes no fim e o interativo (três ou quatro cliques em "Próximo passo").
 5. **Verbete do Pix** (`/evento/pix`): o fluxo em seis etapas e as imagens com crédito e licença.
 6. **Busca**: Ctrl+K, digitar `compilador` (sem acento também funciona) e abrir um resultado.
-7. **Percursos** (`/exposicoes`): abrir um percurso e avançar um item.
-8. **Interações gravadas no banco** (critério 10 de Construção de Software II): abrir `/uso` e mostrar que as visitas desta própria demonstração aparecem nas estatísticas, por tipo de evento e por tela. Se quiser mostrar o dado bruto, abrir `http://localhost:8080/api/estatisticas` em outra aba. A consulta direta à tabela (`scripts\verificar-integracao.ps1 -Banco`) só funciona com a API parada, por isso deve ser feita depois da demonstração, ou mostrada por captura feita no ensaio.
+7. **Percursos** (`/exposicoes`): abrir "Da ideia ao algoritmo" e avançar um item.
+8. **Interações gravadas no banco** (critério 10 de Construção de Software II): abrir `/uso` e mostrar que as visitas desta própria demonstração aparecem nas estatísticas, por tipo de evento e por tela. Para o dado bruto, abrir `http://localhost:8080/api/estatisticas`. A consulta direta à tabela (`scripts\verificar-integracao.ps1 -Banco`) só funciona com a API parada; se quiserem mostrá-la, usem uma captura feita no ensaio.
 9. **Tema**: alternar claro e escuro.
 10. **Celular** (opcional, só se testado antes): abrir o app instalado e mostrar a barra inferior.
 
-O que **não** fazer ao vivo: instalar o PWA pela primeira vez, desligar a internet para testar o modo sem conexão sem ter ensaiado, ou abrir verbetes que não foram visitados antes (as fotos vêm de sites externos).
+O que **não** fazer ao vivo: instalar o PWA pela primeira vez; desligar a internet sem ter ensaiado; abrir verbetes que não foram visitados antes (as fotos vêm de sites externos).
 
 ## Plano B
 
 | Problema | O que fazer |
 | --- | --- |
-| Internet caiu | As páginas visitadas antes continuam abrindo. Fotos não visitadas não aparecem; siga a demonstração e explique que vêm do Wikimedia Commons. |
+| Internet caiu | API e app estão no computador e continuam funcionando. Fotos não visitadas não aparecem; seguir e explicar que vêm do Wikimedia Commons. |
 | API não sobe | Mostrar as telas pelos slides 8 a 11 (capturas reais) e explicar a arquitetura pelo slide 7. |
-| Projetor com pouco contraste | Mudar para o tema claro (botão do sol no cabeçalho). |
+| Projetor com pouco contraste | Mudar para o tema claro (botão no cabeçalho). |
 | Computador travou | Apresentar só com o PDF dos slides. |
 
 ## Perguntas prováveis
 
-- **Por que Angular e não React Native?** É a stack que a equipe domina e permitiu entregar o museu completo. O PWA cobre o uso no celular com o mesmo código. Se o professor exigir React Native, um app Expo pode consumir a mesma API sem mudar o back-end. *(Resposta do professor: preencher.)*
-- **Como as interações são gravadas?** Na primeira ação, o app cria uma sessão anônima (`POST /api/sessoes`). Cada ação gera um `POST /api/interacoes` com tipo de evento, tela e alvo; a data e a hora vêm do servidor.
-- **De onde vêm os dados?** De uma planilha de pesquisa com fonte para cada afirmação. Scripts validam o conteúdo e geram migrações do Flyway.
-- **As imagens podem ser usadas?** Cada uma tem autor, licença e página de origem registrados e conferidos; a maioria é do Wikimedia Commons, com licenças livres. Os detalhes estão em `docs/licencas-imagens.md`.
+- **Por que Angular e não React Native?** É a stack que a equipe domina e permitiu entregar o museu completo; o PWA cobre o uso no celular com o mesmo código e a mesma API. A professora autorizou essa arquitetura.
+- **Como as interações são gravadas?** Na primeira ação, o app cria uma sessão anônima (`POST /api/sessoes`). Cada ação gera um `POST /api/interacoes` com tipo de evento, tela e alvo; a data e a hora vêm do servidor, mesmo que o cliente mande outra.
+- **De onde vêm os dados?** De uma planilha de pesquisa com fonte para cada afirmação. Scripts validam o conteúdo e geram as migrações do Flyway.
+- **As imagens podem ser usadas?** Cada uma tem autor, licença e página de origem registrados e conferidos; a maioria é do Wikimedia Commons, com licenças livres. Detalhes em `docs/licencas-imagens.md`.
 - **Funciona sem internet?** Abre a interface e as páginas já visitadas. Busca, registro de uso e fotos não visitadas precisam de conexão.
-- **Como testou?** JUnit e Mockito na API, Vitest no front-end, Playwright para responsividade, PWA e auditoria das páginas, e axe-core para acessibilidade. Ainda falta teste com pessoas e em celular real.
+- **96% de cobertura quer dizer que não há defeitos?** Não. Mostra que os testes passam por quase todo o código. Por isso revisamos o que cada teste verifica e quebramos regras de propósito para confirmar que os testes falham.
+- **Funciona com PostgreSQL?** Sim: a API foi executada com o perfil `postgres` num PostgreSQL 16 descartável e comparada rota a rota com o H2. No dia a dia do projeto usamos H2.
 - **Por que o eixo foi dividido em quatro categorias?** Para organizar 71 verbetes e permitir filtros. O enunciado não pede essa divisão; é uma proposta da equipe.
+- **Usaram inteligência artificial?** Sim, como apoio; ver o trecho acima.
