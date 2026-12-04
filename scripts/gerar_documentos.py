@@ -28,6 +28,7 @@ DOCUMENTOS = [
     AQUI / "analise-algoritmos" / "relatorio-tecnico.md",
     AQUI / "paradigmas-programacao" / "paradigmas-de-programacao.md",
     AQUI / "empreendedorismo" / "empreendedorismo.md",
+    AQUI / "empreendedorismo" / "manual-da-marca.md",
 ]
 
 

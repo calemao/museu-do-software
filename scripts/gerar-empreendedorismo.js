@@ -58,7 +58,7 @@ function novaApresentacao(titulo) {
       { placeholder: { options: { name: "title", type: "title", x: 0.4, y: 0.25, w: 10.6, h: 0.6, fontSize: 26, bold: true, color: C.text1, align: "left", valign: "middle", margin: 0 }, text: "" } },
       { placeholder: { options: { name: "body", type: "body", x: 0.4, y: 0.82, w: 10.6, h: 0.35, fontSize: 12, color: C.text2, align: "left", valign: "top", margin: 0 }, text: "" } },
       { image: { path: SIMBOLO, x: 12.33, y: 0.25, w: 0.6, h: 0.6, altText: "Símbolo do Museu do Software" } },
-      { text: { text: "Museu do Software · Projeto Integrador 2026/2 · Faculdade SENAI FATESG", options: { x: 0.4, y: 7.12, w: 9, h: 0.26, fontSize: 9, color: C.text2, margin: 0 } } },
+      { text: { text: "Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares · Museu do Software · Projeto Integrador 2026/2 · Faculdade SENAI FATESG", options: { x: 0.4, y: 7.12, w: 11.5, h: 0.26, fontSize: 9, color: C.text2, margin: 0 } } },
     ],
     slideNumber: { x: 12.4, y: 7.12, w: 0.5, h: 0.26, fontSize: 9, color: HEX.dk2, align: "right" },
   });
@@ -86,7 +86,7 @@ async function gerarBmc() {
   const C = pres.SchemeColor;
   const s = pres.addSlide({ masterName: "Quadro" });
   s.addText("Business Model Canvas", { placeholder: "title" });
-  s.addText("O Museu do Software como produto: gratuito para quem visita, pago por instituições de ensino e por fomento", { placeholder: "body" });
+  s.addText([{ text: "Gratuito para quem visita, pago por instituições de ensino e por fomento. " }, { text: "Blocos ainda não validados com clientes (04/12/2026).", options: { color: HEX.accent2, italic: true } }], { placeholder: "body" });
 
   const x0 = 0.4, larg = 12.53, col = larg / 5, gap = 0.08;
   const yTopo = 1.3, hTopo = 4.2, yBase = yTopo + hTopo + gap, hBase = 1.45;
@@ -146,9 +146,6 @@ async function gerarBmc() {
     "Editais de fomento à cultura e à educação; patrocínio de empresas do setor",
     "Gratuito para o visitante",
   ] });
-  s.addText("Todos os blocos são hipóteses de projeto: nenhum foi validado com clientes ou parceiros até 04/12/2026.", {
-    x: 5.6, y: 7.12, w: 6.6, h: 0.26, fontSize: 9.5, italic: true, color: C.accent2, align: "right", margin: 0, isTextBox: true, objectName: "Aviso",
-  });
   s.addNotes("Business Model Canvas do Museu do Software. Ordem de leitura sugerida: segmentos (1), proposta de valor (2), canais (3), relacionamento (4), receitas (5), recursos (6), atividades (7), parcerias (8) e custos (9). Detalhes e análise de viabilidade em empreendedorismo.pdf.");
 
   const arquivo = path.join(PASTA, "bmc.pptx");
