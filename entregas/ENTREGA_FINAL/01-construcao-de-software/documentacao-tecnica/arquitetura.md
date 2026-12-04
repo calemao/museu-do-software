@@ -330,7 +330,7 @@ O dicionário de campos e as restrições estão em [modelo-de-dados.md](modelo-
 
 As decisões e as datas estão em [decisoes.md](decisoes.md). As principais:
 
-- **Angular em vez de React Native.** O projeto começou previsto em Expo e foi implementado em Angular, a stack que a equipe domina. A versão para celular é um PWA do mesmo código ([mobile-pwa.md](mobile-pwa.md)).
+- **Angular em vez de React Native.** O projeto começou previsto em Expo e foi implementado em Angular, a stack que a equipe domina. A versão para celular é um PWA do mesmo código ([mobile-pwa.md](mobile-pwa.md)). A arquitetura foi autorizada pela professora líder do PI e pelo professor de Construção de Software II.
 - **Conteúdo como código.** Planilha → scripts → migrações repetíveis. Assim o conteúdo tem histórico no Git, revisão e validação automática.
 - **DTOs como records.** O contrato da API fica explícito e imutável; as entidades JPA ficam internas.
 - **Ordem cronológica numérica.** `Cronologia.chave` evita comparar datas como texto, e o front recebe a chave pronta para ordenar listas combinadas.

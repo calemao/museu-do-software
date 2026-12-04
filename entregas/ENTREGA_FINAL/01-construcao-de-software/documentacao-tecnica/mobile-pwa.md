@@ -12,7 +12,7 @@ Decisão tomada em 28/11/2026 e registrada em [decisoes.md](decisoes.md).
 | --- | --- | --- | --- |
 | **Só site responsivo** | Nenhum trabalho extra | Não instala, não funciona sem internet, depende de lembrar o endereço | Já existia; serviu de base |
 | **PWA em Angular** (escolhida) | Mesmo código, mesma API e mesmos dados; instala no Android e no iPhone sem loja; cache para uso sem internet; atualizações chegam sozinhas | No iPhone a instalação é manual e algumas APIs são limitadas; exige HTTPS | Implementada |
-| React Native com Expo | App nativo de verdade; atende ao texto do PDF de Construção de Software II | Segundo código-fonte inteiro em outra stack; reescrever 15 telas e os interativos a uma semana da entrega | Não adotada; a professora líder do PI autorizou o Angular + PWA |
+| React Native com Expo | App nativo de verdade; atende ao texto do PDF de Construção de Software II | Segundo código-fonte inteiro em outra stack; reescrever 15 telas e os interativos a uma semana da entrega | Não adotada; o Angular + PWA foi autorizado pelos professores responsáveis |
 | Capacitor ou Ionic (empacotar o Angular) | Gera apps de loja a partir do mesmo código | Precisa de Android Studio e Xcode, contas de loja e assinatura; pouco ganho sobre o PWA para um museu de leitura | Não adotada |
 | Flutter, Kotlin ou Swift | Desempenho nativo | Outra linguagem e outro código; fora do escopo | Descartada |
 
@@ -20,7 +20,7 @@ Decisão tomada em 28/11/2026 e registrada em [decisoes.md](decisoes.md).
 
 O PDF de Construção de Software II pede um aplicativo em **React Native com TypeScript** e avalia o uso de hooks. O projeto foi implementado em Angular, a stack que a equipe domina, e o requisito de celular é atendido pelo PWA. As equivalências com os hooks estão em [paradigmas-programacao.md](paradigmas-programacao.md), critério 5.
 
-**A professora líder do PI autorizou a arquitetura Angular + PWA** no lugar de React Native (registrado pela equipe em 03/12/2026). Por isso não haverá app Expo. Se a autorização tiver sido dada por escrito, guarde a mensagem junto da entrega; se foi verbal, este registro é o que existe.
+**A arquitetura Angular + PWA, no lugar de React Native, foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva, e pelo professor de Construção de Software II, Jonatas Edward Dias De Oliveira.** Por isso não há app Expo.
 
 A escolha também se apoia em dados de uso: 65% dos usuários de internet no Brasil acessaram a rede só pelo celular em 2025 (TIC Domicílios 2025; ver [personas.md](personas.md)).
 

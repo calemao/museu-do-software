@@ -313,7 +313,7 @@ public List<EventoResumoDto> filtrarEventos(Boolean brasil, String eixoSlug) {
 
 ## Equivalência com os hooks do React
 
-O enunciado de Construção de Software II cita os hooks do React. Com a arquitetura em Angular autorizada pela professora líder do PI, os mesmos conceitos aparecem com outros nomes:
+O enunciado de Construção de Software II cita os hooks do React. A arquitetura em Angular + PWA foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva, e pelo professor de Construção de Software II, Jonatas Edward Dias De Oliveira. Nela, os mesmos conceitos aparecem com outros nomes:
 
 | React (hooks) | Angular (neste projeto) | Exemplo |
 | --- | --- | --- |

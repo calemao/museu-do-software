@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `PI2026-2_ENG6.pdf` (documento do Projeto Integrador, 9 páginas) | Problema, requisitos 3.1 e 3.2, produtos de entrega por disciplina (seção 4), critérios de avaliação (seção 5), cronograma e instruções | Única fonte escrita disponível. As referências abaixo indicam página e item desse PDF |
 | Orientações detalhadas de cada disciplina | O PDF manda procurar os professores para receber os detalhes de cada entrega (p. 9, instrução 1) | **Não encontradas** no repositório nem nos arquivos recebidos. Não há resposta escrita de professor registrada |
-| Respostas dos professores às mensagens de `entrega.md`, seção 7 | Decisão sobre React Native, "progresso nos desafios" e eixos | React Native: **resolvido** (a professora líder do PI autorizou o Angular + PWA, registro da equipe em 03/12/2026). Eixos e "progresso nos desafios": **sem resposta registrada** |
+| Respostas dos professores às mensagens de `entrega.md`, seção 7 | Decisão sobre React Native, "progresso nos desafios" e eixos | React Native: **resolvido** (Angular + PWA autorizado pela professora líder do PI e pelo professor de Construção de Software II). Eixos e "progresso nos desafios": **sem resposta registrada** |
 
 Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece como "26/12/2026 e 03/12/2026", e a apresentação final como "07/12/2025". As instruções da mesma página dizem 05/12/2026 até 23h59 para a entrega e 07/12/2026 para as apresentações. Este documento usa as datas das instruções. A data do primeiro ponto de controle deve ser confirmada com a professora líder.
 
@@ -47,7 +47,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
-| Aplicação em React Native com TypeScript | p. 6, "O que fazer?" | O app é Angular 22 com TypeScript, responsivo e instalável como PWA | **Atendido com autorização da professora líder do PI** (arquitetura Angular + PWA no lugar de React Native; registro da equipe em 03/12/2026) | Guardar a mensagem da professora com a entrega, se tiver sido por escrito |
+| Aplicação em React Native com TypeScript | p. 6, "O que fazer?" | O app é Angular 22 com TypeScript, responsivo e instalável como PWA | **Atendido**, com a arquitetura Angular + PWA autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva, e pelo professor de Construção de Software II, Jonatas Edward Dias De Oliveira | — |
 | API Spring Boot própria que grava interações | p. 6 | `POST /api/sessoes` e `POST /api/interacoes`; tabela `interacao` | Atendido | — |
 | Registrar períodos e eixos acessados e conteúdos abertos | p. 6 | Eventos `ABRIR_PERIODO`, `FILTRAR_EIXO`, `ABRIR_EVENTO`, `ABRIR_PERSONAGEM`, `ABRIR_TECNOLOGIA`, `ABRIR_EXPOSICAO`, `ABRIR_FONTE`, `BUSCAR`, `ABRIR_TELA` | Atendido | — |
 | Registrar "respostas e progresso nos desafios" | p. 6 | Não há desafios na Abordagem 1; não há tela de progresso para o visitante | Pendente de validação do professor | Resposta à mensagem 7.2 |
@@ -56,7 +56,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | README com execução, endpoints e modelo de dados | p. 6; p. 8, critério 9 | `README.md`, `docs/arquitetura.md`, `docs/modelo-de-dados.md`, Swagger UI | Atendido | — |
 | Validação de entrada e códigos HTTP | p. 7, critério 3 | `ApiIntegracaoTest` e `BuscaFiltrosEInteracoesTest` (200, 201, 400, 404, corpo ilegível) | Atendido (48 testes, 0 falhas em 03/12/2026) | — |
 | Estrutura de código | p. 7, critério 5 | `app/src/app/core`, `pages`, `shared`; `api/.../controlador`, `servico`, `repositorio`, `dominio`, `dto` | Atendido | — |
-| Hooks `useState`/`useEffect` com carregamento e erro | p. 7, critério 6 | Equivalentes em Angular (signals e efeitos), com estados de carregamento e erro (`paradigmas-programacao.md`, critério 5) | Atendido por equivalência, dentro da autorização para Angular + PWA | — |
+| Hooks `useState`/`useEffect` com carregamento e erro | p. 7, critério 6 | Equivalentes em Angular (signals e efeitos), com estados de carregamento e erro (`paradigmas-programacao.md`, critério 5) | Atendido por equivalência, na arquitetura autorizada pelos professores responsáveis | — |
 | Design responsivo | p. 7, critério 7 | Ver 3.2.7 | Pendente de teste externo | Celular real |
 | TypeScript, nomes e histórico Git | p. 7, critério 8 | Tipos dos dados da API em `core/models.ts`; `strict` e `strictTemplates` ativados no `tsconfig.json` em 04/12/2026 (o código já compilava sem erros nesse modo); Prettier; histórico de commits com mensagens no padrão `tipo: descrição` | Atendido | — |
 | Demonstração mostrando interações no banco | p. 8, critério 10 | `/uso`, `/api/estatisticas`; teste automatizado lê a tabela `interacao` (03/12/2026); `scripts/verificar-integracao.ps1 -Banco` (com a API parada) | Pendente de ensaio | Ensaiar a demonstração (`entregas/apresentacao/roteiro.md`, item 8) |

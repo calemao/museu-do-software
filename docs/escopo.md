@@ -53,7 +53,7 @@ Museu do Software, Abordagem 1 (Museu Web Responsivo), eixo Software, cinco per�
 
 ## Pendências
 - Perguntar ao professor sobre "respostas e progresso nos desafios" no museu web.
-- Confirmar com o professor de Construção de Software II se o PWA em Angular atende ao requisito de app React Native.
+- PWA em Angular no lugar do app React Native: autorizado pela professora líder do PI e pelo professor de Construção de Software II.
 - Testar o PWA em aparelhos físicos (roteiro em `testes.md`).
 - Preencher o nome dos professores nos documentos de `entregas/` (relatório de APA e testes de unidade já gerados em PDF e DOCX).
 - Anexar o protótipo, se houver (ver `ihc.md`).

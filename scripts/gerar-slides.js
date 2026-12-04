@@ -234,6 +234,7 @@ async function main() {
   });
   linhaIcone(s, "Interações", I.grafico, 0.6, 4.5, "Cada ação do visitante vira um registro", "POST /api/interacoes grava data e hora, tipo de evento, tela e sessão; /uso mostra as estatísticas.", 4.6);
   linhaIcone(s, "Camadas", I.mapa, 6.6, 4.5, "API em camadas, front reativo", "Controller → Service → Repository, DTOs imutáveis; Angular com signals e rotas sob demanda.", 4.9);
+  s.addText("Angular + PWA no lugar de React Native: arquitetura autorizada pela professora líder do PI e pelo professor de Construção de Software II.", { x: 0.6, y: 6.25, w: 12.1, h: 0.35, fontSize: 13, italic: true, color: C.text2, margin: 0, isTextBox: true, objectName: "Autorização" });
   s.addNotes("O conteúdo não é digitado no banco: sai da planilha, passa por scripts que validam slugs, imagens e links, e vira migração repetível do Flyway. A API Spring entrega o acervo e registra as interações; o Angular consome a mesma API no computador e no celular.");
 
   // 7. Funcionalidades
@@ -365,7 +366,7 @@ async function main() {
     { text: "Hospedar com HTTPS e PostgreSQL", options: { bullet: true, breakLine: true } },
     { text: "Canal para sugestões e correções de conteúdo", options: { bullet: true } },
   ], { x: 7.1, y: 2.65, w: 5.3, h: 2.7, fontSize: 15, color: C.text1, paraSpaceAfter: 8, valign: "top", margin: 0, isTextBox: true, objectName: "Próximos lista" });
-  s.addNotes("Mostrar as limitações com franqueza: o que foi verificado por ferramentas e o que depende de pessoas e aparelhos reais. A versão móvel em Angular (PWA) no lugar de React Native foi autorizada pela professora líder do PI. Mencionar aqui o uso de ferramentas de IA como apoio (trecho no roteiro).");
+  s.addNotes("Mostrar as limitações com franqueza: o que foi verificado por ferramentas e o que depende de pessoas e aparelhos reais. A versão móvel em Angular (PWA) no lugar de React Native foi autorizada pela professora líder do PI e pelo professor de Construção de Software II. Mencionar aqui o uso de ferramentas de IA como apoio (trecho no roteiro).");
 
   // 13. Conclusão
   s = pres.addSlide({ masterName: "Titulo", sectionTitle: "Fechamento" });

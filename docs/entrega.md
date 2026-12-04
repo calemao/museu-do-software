@@ -4,7 +4,7 @@ O que falta fazer até a apresentação, com os comandos e as mensagens prontas.
 
 Prazos: entrega em **05/12/2026 às 23h59**, apresentação em **07/12/2026**.
 
-Decisões já resolvidas: a professora líder do PI autorizou a arquitetura Angular + PWA no lugar de React Native (não haverá app Expo); o uso de IA será mencionado oralmente na apresentação (trecho no roteiro), sem declaração formal; o `git push` foi autorizado pela equipe, e a mudança do repositório para público será feita pelo dono do repositório.
+Decisões já resolvidas: a arquitetura Angular + PWA no lugar de React Native foi autorizada pela professora líder do PI e pelo professor de Construção de Software II (não há app Expo); o uso de IA será mencionado oralmente na apresentação (trecho no roteiro), sem declaração formal; o `git push` foi autorizado pela equipe, e a mudança do repositório para público será feita pelo dono do repositório.
 
 ## 1. Sequência de verificação no Windows
 
@@ -111,7 +111,7 @@ Serviços gratuitos costumam ter disco temporário, então o H2 em arquivo perde
 
 | Assunto | Situação |
 | --- | --- |
-| React Native ou PWA (Construção de Software II) | **Resolvido:** a professora líder do PI autorizou o Angular + PWA |
+| React Native ou PWA (Construção de Software II) | **Resolvido:** Angular + PWA autorizado pela professora líder do PI e pelo professor de Construção de Software II |
 | Declaração de uso de IA | **Resolvido:** não foi pedida; a menção será oral (roteiro) |
 | "Respostas e progresso nos desafios" (mensagem 7.1 abaixo) | Sem resposta registrada |
 | Subdivisão do eixo Software e requisito 3.1.2 (mensagem 7.2 abaixo) | Sem resposta registrada |

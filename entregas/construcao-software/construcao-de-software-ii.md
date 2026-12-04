@@ -95,7 +95,7 @@ Goiânia
 
 O produto pedido pela disciplina é uma aplicação responsiva que registre e armazene em banco de dados as interações dos visitantes, para uso futuro em análises de comportamento (*analytics*), entregue com o link do repositório e um README que explique a execução, os endpoints e o modelo dos dados de interação.
 
-O enunciado indica React Native com TypeScript. **A arquitetura adotada pela equipe foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva (autorização verbal), depois de a equipe consultar o professor da disciplina, Jonatas Edward Dias De Oliveira, que não viu problema desde que a aplicação fosse igualmente funcional:** um único front-end em Angular com TypeScript, responsivo e instalável no celular como PWA (*Progressive Web App*), consumindo uma API própria em Spring Boot. Por isso não há app React Native nem Expo, e os critérios que citam recursos do React são atendidos pelos equivalentes do Angular, explicados na seção 5.6.
+O enunciado indica React Native com TypeScript. **A arquitetura adotada pela equipe foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva, e pelo professor de Construção de Software II, Jonatas Edward Dias De Oliveira, responsável por essa definição na disciplina:** um único front-end em Angular com TypeScript, responsivo e instalável no celular como PWA (*Progressive Web App*), consumindo uma API própria em Spring Boot. Por isso não há app React Native nem Expo, e os critérios que citam recursos do React são atendidos pelos equivalentes do Angular, explicados na seção 5.6.
 
 Repositório (aplicativo e API no mesmo repositório): <https://github.com/calemao/museu-do-software>
 
@@ -228,7 +228,7 @@ Situação: **atendido**.
 
 ## Critério 6: Gestão do estado
 
-O critério cita `useState` e `useEffect`, do React. No Angular, os mesmos papéis são cumpridos por *signals*, por observáveis do RxJS e por serviços. O projeto **não** usa hooks do React.
+O critério cita `useState` e `useEffect`, do React. Como a arquitetura em Angular + PWA foi autorizada pelos professores responsáveis (seção 1), o critério é atendido pelos recursos equivalentes do Angular: *signals*, observáveis do RxJS e serviços. O projeto **não** usa hooks do React, e a tabela abaixo mostra a correspondência entre os dois.
 
 **Carregamento e erro.** Toda chamada à API passa pela função `comEstado`, que transforma o observável da requisição num estado com três situações:
 
@@ -265,7 +265,7 @@ protected readonly evento = toSignal(
 | Efeito e carga | `useEffect` | `toSignal` com operadores RxJS; `effect()` para efeitos de interface (aviso de conexão que some em 4 s) |
 | Lógica reutilizável | Hook personalizado | Serviços injetáveis (`InteracaoService`, `PwaService`) e a função `comEstado` |
 
-Não há botão "tentar de novo": depois de um erro, o visitante recarrega a página ou navega de novo. Situação: **atendido**, por equivalência autorizada.
+Não há botão "tentar de novo": depois de um erro, o visitante recarrega a página ou navega de novo. Situação: **atendido**, por equivalência, na arquitetura autorizada pelos professores responsáveis.
 
 ## Critério 7: Design responsivo
 

@@ -38,7 +38,7 @@ Resumo. A matriz completa, com fontes e situação item a item, está em [confor
 | Construção de Software II | Documento com os 10 critérios e evidências | `entregas/construcao-software/construcao-de-software-ii.pdf` | Pronto |
 | | API Spring que grava interações (data e hora, tipo, tela, sessão) | `api/`, [arquitetura.md](arquitetura.md) seções 5 e 8, [api.md](api.md) | Feito |
 | | README com execução, endpoints e modelo de dados | [../README.md](../README.md), [modelo-de-dados.md](modelo-de-dados.md) | Feito |
-| | App em React Native + TypeScript com hooks | App em Angular + PWA; equivalência em [paradigmas-programacao.md](paradigmas-programacao.md) | Feito com **autorização da professora líder do PI** para Angular + PWA |
+| | App em React Native + TypeScript com hooks | App em Angular + PWA; equivalência em [paradigmas-programacao.md](paradigmas-programacao.md) | Feito, com Angular + PWA **autorizado pela professora líder do PI e pelo professor da disciplina** |
 | | Design responsivo | [mobile-pwa.md](mobile-pwa.md), [testes.md](testes.md) seção 4.2 | Feito (testado por emulação) |
 | | "Respostas e progresso nos desafios" | Só navegação é registrada; sem desafios na Abordagem 1 | **Confirmar com o professor** |
 | | Eixos temáticos (3.1.2 e 3.2.3) | Eixo Software, com quatro categorias propostas pela equipe | **Confirmar com o professor** |
