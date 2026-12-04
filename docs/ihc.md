@@ -118,9 +118,9 @@ O script `scripts/revisar-acessibilidade.py` confere o que o axe-core não cobre
 
 | # | Problema | Critério WCAG | Correção |
 | --- | --- | --- | --- |
-| 12 | `/tecnologias` e `/exposicoes` saltavam de `h1` para `h3` | 1.3.1 Informações e relações | Título de seção `h2` visível só para leitores de tela |
-| 13 | Tema claro: no item selecionado da faixa de períodos da página inicial, o ano e a contagem tinham contraste de 4,19:1 e 4,23:1 | 1.4.3 Contraste mínimo (4,5:1) | Cores escurecidas só nesse estado: 4,8:1 ou mais |
-| 14 | No celular, os links de período da página inicial eram anunciados só pelo ano ("1950") | 2.4.4 Finalidade do link | O nome do período sai da tela, mas fica dentro do link ("1950 Fundação") |
+| 13 | `/tecnologias` e `/exposicoes` saltavam de `h1` para `h3` | 1.3.1 Informações e relações | Título de seção `h2` visível só para leitores de tela |
+| 14 | Tema claro: no item selecionado da faixa de períodos da página inicial, o ano e a contagem tinham contraste de 4,19:1 e 4,23:1 | 1.4.3 Contraste mínimo (4,5:1) | Cores escurecidas só nesse estado: 4,8:1 ou mais |
+| 15 | No celular, os links de período da página inicial eram anunciados só pelo ano ("1950") | 2.4.4 Finalidade do link | O nome do período sai da tela, mas fica dentro do link ("1950 Fundação") |
 
 Também conferidos, sem problemas: idioma, um `h1` por tela, marcos de página, link de pular funcionando, percurso completo com Tab sem armadilha e com foco visível, alvos de toque de 24 px (critério 2.5.8, com as exceções previstas), contraste da barra inferior e do brilho dos cartões. Detalhes em [testes.md](testes.md), seção 4.4.
 

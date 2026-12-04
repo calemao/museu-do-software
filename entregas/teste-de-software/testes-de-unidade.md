@@ -97,7 +97,7 @@ O Museu do Software é um museu web responsivo sobre a história do software, de
 
 O registro de interações é um requisito central do projeto: cada ação do visitante (abrir uma tela, um período, um verbete, fazer uma busca) deve ser gravada com **data e hora, tipo de evento, tela e sessão**. Por isso, os dois testes de unidade escolhidos para esta entrega verificam a classe responsável por essa regra, `InteracaoService`.
 
-Este documento apresenta o objetivo de cada teste, o código-fonte completo, o funcionamento e o resultado de uma execução real.
+Este documento apresenta o objetivo de cada teste, o código-fonte completo, o funcionamento e o resultado de uma execução real. A atividade pede dois testes de unidade, e são esses dois o produto desta entrega; os outros 46 testes da API (de unidade e de integração) aparecem só como contexto da execução.
 
 # Contexto: a classe testada
 
@@ -128,7 +128,9 @@ Essa decisão de projeto é o que torna a classe testável. Em produção, o Spr
 # Técnicas utilizadas
 
 - **JUnit 5 (Jupiter):** anotações `@Test` e `@BeforeEach` e asserções `assertEquals` e `assertThrows`.
-- **Mockito:** os dois repositórios (`SessaoRepository` e `InteracaoRepository`) são substituídos por *mocks* (`@Mock`). Assim, o teste não depende de banco de dados e verifica só a regra do serviço.
+- **Mockito:** os dois repositórios (`SessaoRepository` e `InteracaoRepository`) são substituídos por *mocks* (`@Mock`), criados pela extensão `MockitoExtension`. Assim, o teste não depende de banco de dados e verifica só a regra do serviço.
+- **Simulação de respostas (*stubbing*):** `when(...).thenReturn(...)` define o que o mock devolve (a sessão existe ou não); `thenAnswer(chamada -> chamada.getArgument(0))` faz o `save` devolver o próprio objeto recebido, como o repositório real faria.
+- **Verificação de chamadas:** `verify(...)` confere que o repositório foi chamado; `verify(..., never())` confere que ele não foi chamado.
 - **Relógio fixo:** `Clock.fixed(...)` congela a data em 01/12/2026, 15h00 (UTC).
 - **Padrão Arrange-Act-Assert (preparar, agir, verificar):** cada teste prepara os mocks, chama o método e confere o resultado.
 - **ArgumentCaptor:** captura o objeto que o serviço enviou ao repositório, para inspecionar os campos gravados.
