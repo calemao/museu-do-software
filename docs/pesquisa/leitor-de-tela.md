@@ -1,6 +1,13 @@
 # Checklist de verificação com leitores de tela
 
-A revisão automática (axe-core) e a navegação por teclado já foram verificadas ([../ihc.md](../ihc.md), seção 6). Este checklist cobre o que só um leitor de tela real mostra. **Não foi aplicado até 28/11/2026.**
+A revisão automática (axe-core), a revisão complementar (títulos, marcos, percurso com Tab, alvos de toque, contraste) e a árvore de acessibilidade do Chromium já foram verificadas ([../testes.md](../testes.md), seção 4.4). Este checklist cobre o que só um leitor de tela real mostra: o que é falado, em que ordem e com que entonação. **Não foi aplicado até 03/12/2026.** Nenhum leitor de tela estava disponível no ambiente em nuvem usado nas verificações, e quem verifica precisa ouvir a fala; por isso não há teste com leitor de tela a declarar.
+
+## Roteiro de execução (cerca de 30 minutos por leitor)
+
+1. **Ambiente:** com a API e o build de produção no ar (procedimento em [../mobile-pwa.md](../mobile-pwa.md)). No Windows, use o NVDA com o Chrome; se o NVDA não estiver instalado, o Narrador do Windows (Ctrl+Win+Enter) serve para um primeiro teste, mas registre qual foi usado. No celular, TalkBack (Android) ou VoiceOver (iPhone).
+2. **Páginas, nesta ordem:** início (`/`), linha do tempo (`/linha-do-tempo`, incluindo os filtros), um verbete longo (`/evento/unix`), um verbete com interativo (`/evento/turing-on-computable-numbers`), a busca (`/busca?q=compilador` e o diálogo Ctrl+K), uma página inexistente (`/pagina-que-nao-existe`) e, no celular, o menu "Mais".
+3. **Para cada página:** percorra só com o leitor (sem olhar a tela, se possível), preencha a tabela abaixo e anote a fala exata quando algo soar errado.
+4. **Ao terminar:** copie o resumo para [../ihc.md](../ihc.md), seção 6, com data, leitor, versão, aparelho e navegador. Problemas viram linhas na tabela de problemas, com gravidade de 0 a 4.
 
 | Leitor | Plataforma | Como ligar |
 | --- | --- | --- |

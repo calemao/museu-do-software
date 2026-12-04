@@ -1,19 +1,22 @@
-# Declaração de uso de ferramentas de inteligência artificial
+# Uso de ferramentas de inteligência artificial
 
-Este arquivo registra, de forma transparente, como uma ferramenta de inteligência artificial foi usada no projeto. **Não foi encontrada no repositório nem no enunciado do PI nenhuma regra institucional sobre o uso de IA**; antes da entrega, a equipe deve confirmar com os professores se a declaração é exigida e em que formato. O texto abaixo pode ser incluído como apêndice nos documentos ou entregue à parte.
+Registro, para transparência, de como uma ferramenta de inteligência artificial generativa foi usada no projeto. **Os professores não pediram declaração formal** (informação da equipe em 03/12/2026). Por decisão da equipe, o uso será mencionado oralmente na apresentação; o trecho está em [../entregas/apresentacao/roteiro.md](../entregas/apresentacao/roteiro.md). Este arquivo não é um documento de entrega.
 
-## Texto sugerido
+## Para que a ferramenta foi usada
 
-> A equipe (Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares) utilizou uma ferramenta de inteligência artificial generativa como assistente durante o desenvolvimento do Museu do Software. A ferramenta foi usada para: escrever e revisar código do front-end, da API e dos scripts de verificação; redigir e revisar a documentação, o relatório técnico de Análise e Projeto de Algoritmos, o documento de Teste de Software e a apresentação; pesquisar e conferir referências bibliográficas, licenças de imagens e editais; e executar verificações automatizadas.
->
-> O experimento de ordenação apresentado no relatório técnico foi executado em 28/11/2026 em um ambiente Linux em nuvem disponibilizado pela ferramenta, e não em computador dos integrantes. Os tempos foram registrados como medidos, sem ajustes, e o código permite repetir a medição.
->
-> Os testes da API apresentados no documento de Teste de Software foram executados no computador de um dos integrantes (Windows 11). As verificações de front-end, responsividade, PWA, acessibilidade e migrações em PostgreSQL embutido foram executadas no ambiente da ferramenta, com Chromium.
->
-> O conteúdo histórico do acervo foi pesquisado com fontes registradas em cada verbete. A equipe revisou o material produzido e é responsável pelo conteúdo entregue.
+- Escrever e revisar código do front-end, da API e dos scripts de verificação.
+- Organizar e revisar a documentação, o relatório técnico de Análise e Projeto de Algoritmos, o documento de Teste de Software, os slides e o roteiro.
+- Pesquisar e conferir referências bibliográficas, licenças de imagens e editais.
+- Executar verificações automatizadas.
 
-## O que ajustar antes de usar
+As decisões do projeto, a escolha do que entra no acervo e a revisão do material ficaram com a equipe, que responde pelo conteúdo entregue. Este registro não atribui tarefas individuais.
 
-- Confirmar com a equipe a descrição de quem revisou o quê (este arquivo não atribui tarefas individuais).
-- Confirmar com os professores se a declaração deve ir dentro de cada documento, na entrega geral ou em ambos.
-- O texto não traz o nome comercial da ferramenta. Se os professores pedirem o nome e a versão, a equipe deve incluí-los.
+## Onde as verificações rodaram
+
+| O quê | Onde | Data |
+| --- | --- | --- |
+| Experimento de ordenação do relatório técnico | Ambiente Linux em nuvem da ferramenta, não em computador dos integrantes | 28/11/2026 |
+| Testes da API (41) | Windows 11 do computador de Christian Amsberg Janner | 28/11/2026 |
+| Testes da API (48), cobertura, front-end (28), responsividade, PWA, acessibilidade, API sobre PostgreSQL | Ambiente Linux em nuvem da ferramenta, com as dependências do Maven copiadas do cache do computador de Christian Amsberg Janner | 03/12/2026 |
+
+Os resultados foram registrados como obtidos, sem ajustes, em [testes.md](testes.md). O texto não traz o nome comercial da ferramenta; se alguém pedir, a equipe informa.

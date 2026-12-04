@@ -1,6 +1,6 @@
 # Personas
 
-> **Atenção:** as personas abaixo são **hipóteses de projeto**. Não foram feitas entrevistas nem pesquisas com usuários do museu. Os nomes e as histórias são fictícios. Os dados de mercado citados na seção 1 são reais e servem só de contexto; eles não descrevem o público do museu diretamente. Antes de tratar as personas como validadas, elas precisam ser confirmadas com usuários reais (roteiro de entrevistas e ficha em [pesquisa/entrevistas-personas.md](pesquisa/entrevistas-personas.md)).
+> **Atenção:** as personas abaixo são **hipóteses de projeto**. Não foram feitas entrevistas nem pesquisas com usuários do museu. Os nomes e as histórias são fictícios. Os dados de mercado citados na seção 1 são reais e servem só de contexto; eles não descrevem o público do museu diretamente. Antes de tratar as personas como validadas, elas precisam ser confirmadas com usuários reais (roteiro de entrevistas e ficha em [pesquisa/entrevistas-personas.md](pesquisa/entrevistas-personas.md), revisado em 03/12/2026 para não induzir respostas; nenhuma entrevista aplicada até essa data).
 
 ## Metodologia
 

@@ -15,9 +15,9 @@ A ISO 9241-11 define usabilidade como o quanto um produto pode ser usado por usu
 | Eficiência | Poucos toques até o conteúdo; busca tolerante a acentos | Tempo e número de toques por tarefa; registros de `/api/interacoes` |
 | Satisfação | Leitura confortável nos dois temas; interativos que explicam | Questionário curto (por exemplo, SUS) após a tarefa |
 
-> **Limite honesto:** até 28/11/2026 não foi feito teste com usuários. As medidas acima são o plano de medição. Os registros de interação da API (`/api/estatisticas`) mostram o uso real do museu, mas não substituem um teste de usabilidade com tarefas definidas.
+> **Limite honesto:** até 03/12/2026 não foi feito teste com usuários. As medidas acima são o plano de medição. Os registros de interação da API (`/api/estatisticas`) mostram o uso real do museu, mas não substituem um teste de usabilidade com tarefas definidas.
 
-O roteiro completo do teste, com nove tarefas reais do museu, ficha por participante, questionário SUS e tabela de consolidação, está em [pesquisa/teste-usabilidade.md](pesquisa/teste-usabilidade.md). Quando o teste for aplicado, o resumo dos resultados deve ser registrado aqui.
+O roteiro do teste, revisado em 03/12/2026, está em [pesquisa/teste-usabilidade.md](pesquisa/teste-usabilidade.md): objetivo, perfil e quantidade de participantes (5 sugeridos, no mínimo 3), dez tarefas reais do museu, perguntas pós-uso, questionário SUS, critérios definidos antes da aplicação e modelo de apresentação dos resultados. Quando o teste for aplicado, o resumo deve ser registrado aqui.
 
 ## 2. Público-alvo
 
@@ -31,7 +31,7 @@ As personas que detalham esses grupos estão em [personas.md](personas.md). Elas
 
 ## 3. Protótipo
 
-O PDF pede um protótipo antes da implementação. **Não há protótipo anterior à implementação registrado.** Em 28/11/2026, o repositório e a pasta de projetos foram revistos em busca de esboços, wireframes ou arquivos de ferramentas de design, e nada foi encontrado. A estrutura de telas foi definida no escopo ([escopo.md](escopo.md), seção "Museu web") e evoluiu direto no código. Se houver esboços em papel, eles devem ser fotografados e anexados aqui antes da entrega.
+O PDF pede um protótipo antes da implementação. **Não há protótipo anterior à implementação registrado.** Em 28/11/2026 e de novo em 03/12/2026, o repositório (inclusive todo o histórico de commits) e a pasta de projetos foram revistos em busca de esboços, wireframes ou arquivos de ferramentas de design (Figma, XD, Excalidraw, draw.io), e nada foi encontrado. A ausência fica registrada; nenhum protótipo foi criado depois para parecer anterior. A estrutura de telas foi definida no escopo ([escopo.md](escopo.md), seção "Museu web") e evoluiu direto no código. Se houver esboços em papel, eles devem ser fotografados e anexados aqui antes da entrega.
 
 ### Documentação retrospectiva das telas
 
@@ -101,24 +101,36 @@ Problemas 1 a 9 foram verificados novamente depois das correções pelo script d
 
 ## 6. Acessibilidade
 
-### Revisão automática (28/11/2026)
+### Revisão automática (28/11/2026, repetida em 03/12/2026)
 
 O script `scripts/auditar-acessibilidade.py` roda o axe-core 4.14 com as regras WCAG 2.0, 2.1 e 2.2, níveis A e AA, em 13 telas (início, linha do tempo, período, dois verbetes, personagens, tecnologias, percursos, busca, referências, uso, sobre e página inexistente), no computador e no celular, nos temas claro e escuro: 52 combinações.
 
 | Rodada | Resultado |
 | --- | --- |
 | Antes das correções | 2 regras violadas: contraste do ano de Primórdios no tema claro (página inicial) e nome acessível diferente do texto visível no botão de busca e nas etapas do Pix (problemas 10 e 11 da seção 5) |
-| Depois das correções | **0 violações** nas 52 combinações |
+| Depois das correções | **0 violações** nas 52 combinações (confirmado de novo em 03/12/2026) |
 
 O mesmo script percorre os 12 primeiros elementos com a tecla Tab em cada tela e confere se o foco tem destaque visível: nenhum problema encontrado. Uma rodada extra com as regras de boas práticas do axe-core, em seis telas, também não apontou problemas.
 
-Ferramentas automáticas encontram só parte das barreiras. O resultado acima **não substitui** teste com pessoas nem verificação com leitor de tela real.
+### Revisão complementar (03/12/2026)
+
+O script `scripts/revisar-acessibilidade.py` confere o que o axe-core não cobre ou deixa "para revisar", nas mesmas 13 telas, no computador e no celular. Encontrou 3 problemas, todos corrigidos:
+
+| # | Problema | Critério WCAG | Correção |
+| --- | --- | --- | --- |
+| 12 | `/tecnologias` e `/exposicoes` saltavam de `h1` para `h3` | 1.3.1 Informações e relações | Título de seção `h2` visível só para leitores de tela |
+| 13 | Tema claro: no item selecionado da faixa de períodos da página inicial, o ano e a contagem tinham contraste de 4,19:1 e 4,23:1 | 1.4.3 Contraste mínimo (4,5:1) | Cores escurecidas só nesse estado: 4,8:1 ou mais |
+| 14 | No celular, os links de período da página inicial eram anunciados só pelo ano ("1950") | 2.4.4 Finalidade do link | O nome do período sai da tela, mas fica dentro do link ("1950 Fundação") |
+
+Também conferidos, sem problemas: idioma, um `h1` por tela, marcos de página, link de pular funcionando, percurso completo com Tab sem armadilha e com foco visível, alvos de toque de 24 px (critério 2.5.8, com as exceções previstas), contraste da barra inferior e do brilho dos cartões. Detalhes em [testes.md](testes.md), seção 4.4.
+
+Ferramentas automáticas encontram só parte das barreiras. Os resultados acima **não substituem** teste com pessoas nem verificação com leitor de tela real.
 
 ### O que está implementado
 
 - Idioma da página declarado (`lang="pt-BR"`), título próprio em cada tela e um único título principal (`h1`) por página.
 - Link "Pular para o conteúdo" como primeiro item da página.
-- Contraste: os dois temas atendem ao mínimo de 4,5:1 para texto (conferido pelo axe-core); o tema claro também serve para projetor.
+- Contraste: os dois temas atendem ao mínimo de 4,5:1 para texto (conferido pelo axe-core e pela revisão complementar); o tema claro também serve para projetor.
 - Navegação por teclado: foco visível em todos os controles (`:focus-visible` com contorno de 3 px); menu e busca operáveis só com teclado; Esc fecha o menu.
 - Leitores de tela: imagens com texto alternativo vindo da planilha; ícones decorativos ocultos (`aria-hidden`); avisos com `role="status"` e `aria-live="polite"`; botão do menu com `aria-expanded`; links externos avisam que abrem em nova aba.
 - Movimento: animações respeitam `prefers-reduced-motion`.
@@ -126,5 +138,5 @@ Ferramentas automáticas encontram só parte das barreiras. O resultado acima **
 
 ### Pendente (depende de execução externa)
 
-- **Verificação com leitor de tela real** (NVDA, TalkBack ou VoiceOver): não realizada. Checklist pronto em [pesquisa/leitor-de-tela.md](pesquisa/leitor-de-tela.md).
+- **Verificação com leitor de tela real** (NVDA, TalkBack ou VoiceOver): não realizada. Nenhum leitor de tela estava disponível no ambiente usado nas verificações automáticas. A árvore de acessibilidade do Chromium (nomes e papéis entregues aos leitores) foi conferida, mas ninguém ouviu a fala. Roteiro e checklist prontos em [pesquisa/leitor-de-tela.md](pesquisa/leitor-de-tela.md).
 - **Teste com zoom de 200%** e com fonte grande do sistema no celular: incluído no mesmo checklist (item 17).

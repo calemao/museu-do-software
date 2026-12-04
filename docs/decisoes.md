@@ -26,3 +26,7 @@
 | 28/11/2026 | Revisão de acessibilidade com axe-core: contraste do período Primórdios no tema claro corrigido (`#7f5f33`) e nomes acessíveis alinhados ao texto visível (WCAG 2.5.3). |
 | 28/11/2026 | Personas e BMC mantidos como hipóteses; materiais de pesquisa em `docs/pesquisa/` para validar depois. Nenhuma oportunidade de fomento aberta e compatível encontrada na consulta de 28/11/2026. |
 | 28/11/2026 | Perfil Maven `cobertura` (JaCoCo 0.8.14) e validação das migrações em PostgreSQL embutido (`scripts/validar-migracoes-postgres.mjs`). |
+| 03/12/2026 | A professora autorizou a arquitetura **Angular + PWA** no lugar de React Native (informação registrada pela equipe; se houver mensagem escrita, guardá-la com a entrega). Não haverá app Expo. Encerra a pendência de 28/11. |
+| 03/12/2026 | O uso de ferramentas de IA será mencionado oralmente na apresentação (trecho em `entregas/apresentacao/roteiro.md`); os professores não pediram declaração formal. |
+| 03/12/2026 | Fontes, personagens e tecnologias passam a ser ordenados em Java (ordem alfabética em português, classe `dto/Ordem`), porque a ordem vinda do banco era diferente no H2 e no PostgreSQL. |
+| 03/12/2026 | `scripts/servir-pwa.py` atende só `127.0.0.1` por padrão; `--rede` abre para a rede local e `--https` usa certificado local (mkcert). Teste no celular sem túnel público: Android por USB (`adb reverse`), iPhone por HTTPS local. |

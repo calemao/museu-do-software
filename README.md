@@ -101,7 +101,7 @@ python scripts\servir-pwa.py --porta 4300 --api http://localhost:8080
 # abra http://localhost:4300
 ```
 
-Para instalar num celular, exponha a porta 4300 por um túnel HTTPS (`cloudflared tunnel --url http://localhost:4300` ou `ngrok http 4300`) e abra o endereço `https://` gerado. Android: menu Mais → "Instalar o aplicativo". iPhone: Safari → Compartilhar → "Adicionar à Tela de Início".
+Para instalar num celular sem expor o computador à internet: no Android, ligue o celular pelo cabo USB, rode `adb reverse tcp:4300 tcp:4300` e abra `http://localhost:4300` no Chrome do celular (menu Mais → "Instalar o aplicativo"); no iPhone, sirva por HTTPS na rede local com um certificado do mkcert (`python scripts\servir-pwa.py --rede --https certificado.pem chave.pem`) e instale pelo Safari (Compartilhar → "Adicionar à Tela de Início"). Passo a passo em [docs/mobile-pwa.md](docs/mobile-pwa.md), seção 4.
 
 Sem internet, abrem a interface e as páginas já visitadas. Busca, registro de interações e fotos de outros sites precisam de conexão. Detalhes em [docs/mobile-pwa.md](docs/mobile-pwa.md).
 
@@ -175,20 +175,22 @@ Regras de conteúdo: apenas história do software (hardware só como contexto); 
 
 | Comando | O que faz |
 | --- | --- |
-| `scripts\verificar.ps1` | 41 testes da API (unidade e integração) |
-| `cd app; npx ng test --watch=false` | 24 testes do front-end |
+| `scripts\verificar.ps1` | 48 testes da API (unidade e integração) |
+| `cd app; npx ng test --watch=false` | 28 testes do front-end |
 | `scripts\verificar-integracao.ps1` | Integração, com a API e o app rodando |
 | `python scripts\auditoria-paginas.py http://localhost:4200` | Os 71 verbetes no computador e no celular, temas claro e escuro |
 | `python scripts\gerar_auditoria.py auditoria-paginas.json` | Atualiza `docs/auditoria-verbetes.md` |
 | `python scripts\testar-responsividade.py http://localhost:4300` | 7 larguras, 86 páginas: rolagem horizontal e alvos de toque |
 | `python scripts\testar-pwa.py http://localhost:4300` | Instalação, service worker e comportamento sem internet |
 | `python scripts\auditar-acessibilidade.py http://localhost:4300 <axe.min.js>` | Regras WCAG A e AA com axe-core em 13 telas, temas e aparelhos, e foco do teclado |
+| `python scripts\revisar-acessibilidade.py http://localhost:4300 <axe.min.js>` | Títulos, marcos, link de pular, percurso completo com Tab, alvos de 24 px e contraste que o axe não decide |
 | `node scripts\validar-migracoes-postgres.mjs` | Aplica as migrações num PostgreSQL embutido (PGlite) e confere o acervo |
-| `scripts\verificar.ps1 -Cobertura` | Testes da API com relatório de cobertura (JaCoCo) |
+| `scripts\verificar.ps1 -Cobertura` | Testes da API com relatório de cobertura (JaCoCo) em `api\target\site\jacoco\index.html` |
+| `python scripts\comparar-h2-postgres.py <api-postgres> <api-h2>` | Compara rota por rota a API em PostgreSQL com a API em H2 |
 | `scripts\backup-banco.ps1` | Backup conferido de `api/data` (com a API parada); `-Restaurar <pasta>` restaura |
 | `python scripts\auditar_licencas.py` | Gera `docs/licencas-imagens.md` com as condições de cada licença |
 
-Os scripts Python precisam de `pip install playwright` e `python -m playwright install chromium`. Resultados, e o que foi testado por emulação ou em aparelho físico, em [docs/testes.md](docs/testes.md).
+Os scripts Python precisam de `pip install playwright` e `python -m playwright install chromium`. Resultados, e o que foi testado por emulação ou em aparelho físico, em [docs/testes.md](docs/testes.md). Última execução completa: 03/12/2026, com 48 testes na API (cobertura de 96,3% das linhas), 28 no front-end, 0 violações de acessibilidade e a API validada também sobre PostgreSQL 16.
 
 ## Documentação
 

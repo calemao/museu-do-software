@@ -193,8 +193,8 @@ flowchart LR
         SP["scripts/servir-pwa.py :4300<br/>arquivos + proxy /api"]
         SB2["API :8080"]
         BUILD --> SP --> SB2
-        TUN["Túnel HTTPS<br/>(cloudflared ou ngrok)"] --> SP
-        CEL["Celular"] --> TUN
+        LOC["Android: USB + adb reverse (localhost)<br/>iPhone: HTTPS local com mkcert"] --> SP
+        CEL["Celular"] --> LOC
     end
     subgraph Prod["Produção (proposta)"]
         RP["Servidor HTTPS<br/>(Nginx ou similar)<br/>arquivos do build + proxy /api"]
@@ -204,8 +204,8 @@ flowchart LR
     end
 ```
 
-- O service worker só funciona em HTTPS ou em `localhost`. Para instalar no celular durante a apresentação, é preciso um túnel HTTPS até o computador (detalhes em [mobile-pwa.md](mobile-pwa.md)).
-- O perfil `postgres` (`application-postgres.yml`) existe para uma implantação real; o PI usa H2 em arquivo.
+- O service worker só funciona em HTTPS ou em `localhost`. Para instalar no celular, o Android acessa `localhost` pelo cabo USB (`adb reverse`) e o iPhone usa HTTPS na rede local com certificado do mkcert; nenhum dos dois expõe o computador à internet (detalhes em [mobile-pwa.md](mobile-pwa.md), seção 4).
+- O perfil `postgres` (`application-postgres.yml`) existe para uma implantação real; o PI usa H2 em arquivo. A API foi executada com esse perfil sobre PostgreSQL 16 em 03/12/2026, com respostas idênticas às do H2 ([testes.md](testes.md), seção 4.5).
 - O ambiente de produção é uma proposta: não há servidor público configurado.
 
 ## 7. Modelo entidade-relacionamento

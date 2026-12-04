@@ -1,30 +1,32 @@
 # Guia de entrega
 
-Tudo o que falta fazer até a apresentação, com os comandos e as mensagens prontas. Situação em 28/11/2026.
+O que falta fazer até a apresentação, com os comandos e as mensagens prontas. Situação em 03/12/2026.
 
-Prazos: ponto de controle em **03/12/2026**, entrega em **05/12/2026 às 23h59**, apresentação em **07/12/2026**.
+Prazos: entrega em **05/12/2026 às 23h59**, apresentação em **07/12/2026**.
+
+Decisões já resolvidas: a professora autorizou a arquitetura Angular + PWA no lugar de React Native (não haverá app Expo); o uso de IA será mencionado oralmente na apresentação (trecho no roteiro), sem declaração formal; o `git push` foi autorizado pela equipe, e a mudança do repositório para público será feita pelo dono do repositório.
 
 ## 1. Sequência de verificação no Windows
 
-Os resultados de testes deste repositório foram obtidos assim: a API no Windows de Christian Amsberg Janner (28/11, antes da última mudança na busca); o front-end, a responsividade, o PWA, a acessibilidade e as migrações em PostgreSQL em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento ([declaracao-uso-ia.md](declaracao-uso-ia.md)). Repita no Windows, nesta ordem, a partir da raiz do repositório:
+Em 03/12/2026, a suíte completa foi executada num ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento ([testes.md](testes.md), seção 1): 48 testes na API, cobertura medida, 28 testes no front-end, responsividade, PWA, acessibilidade e a API sobre PostgreSQL. Repetir no Windows é opcional, mas recomendado antes da apresentação, a partir da raiz do repositório:
 
 ```powershell
 # 0. backup do banco (API parada)
 powershell -ExecutionPolicy Bypass -File .\scripts\backup-banco.ps1
 
-# 1. testes da API, com cobertura (inclui a mudança da busca com HashSet)
+# 1. testes da API, com cobertura
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar.ps1 -Cobertura
-#    esperado: Tests run: 42, Failures: 0 e as linhas "Cobertura de linhas" e "Cobertura de desvios"
+#    esperado: Tests run: 48, Failures: 0; relatório em api\target\site\jacoco\index.html
 
 # 2. front-end: dependências, testes e build
 cd app; npm install; npx ng test --watch=false; npx ng build; cd ..
-#    esperado: 24 testes aprovados; build sem avisos
+#    esperado: 28 testes aprovados; build sem avisos
 
 # 3. em outro terminal: API
 cd api; mvn spring-boot:run
 
 # 4. em outro terminal: app de produção com proxy para a API
-python scripts\servir-pwa.py --porta 4300 --api http://localhost:8080
+python scripts\servir-pwa.py
 
 # 5. em outro terminal: verificações com Playwright (uma vez: pip install playwright; python -m playwright install chromium)
 python scripts\testar-pwa.py http://localhost:4300
@@ -34,22 +36,20 @@ python scripts\gerar_auditoria.py auditoria-paginas.json
 
 # 6. acessibilidade (uma vez: npm install --prefix scripts\.axe axe-core)
 python scripts\auditar-acessibilidade.py http://localhost:4300 scripts\.axe\node_modules\axe-core\axe.min.js
+python scripts\revisar-acessibilidade.py http://localhost:4300 scripts\.axe\node_modules\axe-core\axe.min.js
 
 # 7. integração ponta a ponta (com o app em desenvolvimento na 4200: cd app; npm start)
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar-integracao.ps1
 
 # 8. banco, com a API parada (somente leitura)
 powershell -ExecutionPolicy Bypass -File .\scripts\verificar-integracao.ps1 -Banco
-
-# 9. migrações em PostgreSQL embutido (uma vez: npm install --prefix scripts\.pglite @electric-sql/pglite)
-node scripts\validar-migracoes-postgres.mjs
 ```
 
-Depois de rodar, registre em `docs/testes.md` (seção 1) a data e o resultado de cada item, inclusive o percentual de cobertura do passo 1. O passo 5 regenera `docs/auditoria-verbetes.md` com as imagens reais.
+Se repetir, registre em `docs/testes.md` (seção 1) a data e o resultado; se algum número mudar, atualize também o slide 12.
 
 ## 2. Backup e restauração do banco
 
-O banco local fica em `api/data` (H2 em arquivo). **Em 28/11/2026 não havia backup válido**: as duas pastas de backup existentes em `C:\Dev\Projetos\_backup` estavam vazias, porque a cópia foi tentada com a API rodando (o Windows bloqueia o arquivo). Elas foram renomeadas com o sufixo `-VAZIO-banco-em-uso` para não serem confundidas com backups.
+O banco local fica em `api/data` (H2 em arquivo). **Até 28/11/2026 não havia backup válido**: as duas pastas de backup existentes em `C:\Dev\Projetos\_backup` estavam vazias, porque a cópia foi tentada com a API rodando (o Windows bloqueia o arquivo). Elas foram renomeadas com o sufixo `-VAZIO-banco-em-uso` para não serem confundidas com backups.
 
 ```powershell
 # backup (pare a API antes; o script recusa se o arquivo estiver em uso)
@@ -64,156 +64,94 @@ Restauração manual, se preferir: pare a API, renomeie `api\data` para `api\dat
 
 Faça um backup antes da apresentação e outro depois dela (as interações da apresentação também ficam no banco).
 
-## 3. Teste do PWA no celular (HTTPS)
+## 3. Teste do PWA no celular
 
-O service worker só funciona em HTTPS ou em `localhost`. Pelo endereço da rede local (`http://192.168.x.x`), o celular mostra o layout, mas não instala o app nem guarda páginas para uso sem internet.
+O procedimento completo está em [mobile-pwa.md](mobile-pwa.md), seção 4: o que significa o teste, o que a emulação já cobriu e o passo a passo para Android (cabo USB e `adb reverse`, sem certificado) e iPhone (HTTPS na rede local com mkcert). Nenhum dos dois caminhos expõe o computador à internet. Túneis públicos (cloudflared, ngrok) **não** devem ser usados sem autorização da equipe.
 
-**Atenção:** um túnel HTTPS deixa o museu acessível pela internet enquanto estiver aberto. Abra só durante o teste, não compartilhe o endereço e feche o túnel (Ctrl+C) ao terminar. Nenhum túnel foi aberto durante a preparação desta entrega.
+Resumo:
 
-```powershell
-# 1. build de produção
-cd app; npx ng build; cd ..
+1. Back-end: `cd api; mvn spring-boot:run`.
+2. Front-end: `cd app; npx ng build; cd ..`.
+3. Android: `python scripts\servir-pwa.py` e `adb reverse tcp:4300 tcp:4300` (ou "Port forwarding" em `chrome://inspect`); no celular, `http://localhost:4300`.
+   iPhone: `mkcert -cert-file certificado.pem -key-file chave.pem <IP> localhost` e `python scripts\servir-pwa.py --rede --https certificado.pem chave.pem`; no Safari, `https://<IP>:4300`, depois de confiar no certificado raiz do mkcert.
+4. Siga o roteiro de 7 verificações (navegação por toque, instalação, modo aplicativo, modo avião, reconexão, atualização, tema e fonte grande).
+5. Registre tudo na ficha de [testes.md](testes.md), seção 6, e atualize o slide 11 da apresentação.
 
-# 2. API (terminal 1) e app com proxy (terminal 2)
-cd api; mvn spring-boot:run
-python scripts\servir-pwa.py --porta 4300 --api http://localhost:8080
+## 4. PostgreSQL
 
-# 3. túnel HTTPS temporário (terminal 3) — escolha um
-cloudflared tunnel --url http://localhost:4300
-#   (instalar: winget install --id Cloudflare.cloudflared)
-ngrok http 4300
-#   (exige conta gratuita e "ngrok config add-authtoken <token>")
-```
+**Feito em 03/12/2026:** a API foi executada com o perfil `postgres` num PostgreSQL 16 descartável e comparada rota a rota com a API em H2 (224 requisições, nenhuma diferença depois da correção da ordem das fontes). Detalhes, limites e os comandos para repetir no Windows com Docker estão em [testes.md](testes.md), seção 4.5. Use sempre um banco **descartável**, nunca um banco com dados reais; o H2 local (`api/data`) não é tocado nesse teste.
 
-4. Abra no celular o endereço `https://...` mostrado pelo túnel e visite três verbetes.
-5. Instale: Android/Chrome (menu Mais → "Instalar o aplicativo") ou iPhone/Safari (Compartilhar → "Adicionar à Tela de Início").
-6. Ligue o modo avião, abra o app pelo ícone, reabra os três verbetes (devem abrir) e um quarto nunca visitado (deve aparecer a mensagem de sem conexão). Desligue o modo avião (deve aparecer "Conexão restabelecida").
-7. Aviso de nova versão: no computador, `python scripts\testar-pwa.py http://localhost:4300 --atualizacao` gera uma versão de teste; reabra o app no celular e confira o aviso "Há uma versão nova do museu". Depois, `cd app; npx ng build` volta à versão normal.
-8. Registre tudo na ficha de `docs/testes.md`, seção 6, e atualize o slide 10 da apresentação.
+## 5. Repositório: push e acesso
 
-## 4. Validação com PostgreSQL
-
-Já validado: as migrações rodam num PostgreSQL embutido (`scripts/validar-migracoes-postgres.mjs`). Falta subir a API com o perfil `postgres`, que testa o mapeamento do JPA e a conexão. Use sempre um banco **descartável**, nunca um banco com dados reais.
-
-Com Docker:
+O repositório é `github.com/calemao/museu-do-software`. O `git push` foi autorizado em 03/12/2026, depois de uma auditoria de segurança da árvore e do histórico (sem segredos, bancos, backups ou logs versionados; senha do PostgreSQL só por variável de ambiente). O push não pôde ser feito a partir do ambiente da ferramenta de IA, que só tem permissão de leitura no GitHub; deve ser feito no terminal do computador:
 
 ```powershell
-docker run --name museu-pg-teste -e POSTGRES_DB=museu -e POSTGRES_USER=museu -e POSTGRES_PASSWORD=museu -p 5432:5432 -d postgres:16
-$env:MUSEU_DB_URL = "jdbc:postgresql://localhost:5432/museu"
-$env:MUSEU_DB_USER = "museu"
-$env:MUSEU_DB_PASSWORD = "museu"
-cd api; mvn spring-boot:run "-Dspring-boot.run.profiles=postgres"
-# em outro terminal
-curl http://localhost:8080/api/eventos
-# ao terminar: Ctrl+C na API e depois
-docker rm -f museu-pg-teste
+cd C:\Dev\Projetos\museu-do-software
+git status          # deve estar limpo
+git log --oneline origin/main..HEAD
+git push origin main
 ```
 
-Sem Docker: instale o PostgreSQL, crie um banco vazio `museu` com um usuário próprio e use as mesmas variáveis. O H2 local (`api/data`) não é tocado nesse teste.
+Para dar acesso a um professor enquanto o repositório for privado: no GitHub, repositório → **Settings** → **Collaborators** → **Add people** → usuário ou e-mail do professor → papel **Read**. A mudança para público é feita pelo dono do repositório, em **Settings** → **General** → **Danger Zone** → **Change visibility**.
 
-Esperado: o Flyway aplica V1 a V5 e as duas repetíveis, o Hibernate valida as tabelas (`ddl-auto: validate`) e `/api/eventos` devolve os 71 eventos.
-
-## 5. Acesso do professor ao repositório privado
-
-O repositório é `github.com/calemao/museu-do-software`. Nenhuma permissão foi alterada. Para dar acesso:
-
-1. No GitHub, abra o repositório → **Settings** → **Collaborators** (ou **Collaborators and teams**).
-2. **Add people** → digite o usuário ou e-mail do professor → escolha o papel **Read** (só leitura basta para avaliar).
-3. O professor recebe um convite por e-mail e precisa aceitá-lo. Confirme na mesma tela se o convite aparece como aceito.
-4. Antes do prazo, envie os commits locais: `git push origin main` (ainda não feito; há commits locais à frente do remoto).
-
-Antes de enviar, confira que não há segredos no repositório (`git ls-files | Select-String ".env"` não deve listar nada; o `.gitignore` já ignora `.env`, `*.key` e `*.pem`).
+Antes de tornar público: os e-mails de autor dos commits ficam visíveis no histórico. As imagens do acervo são referenciadas por endereço e não estão no repositório; as capturas de tela em `docs/img/telas` e nos slides foram feitas com as fotos externas trocadas por blocos cinza, então não redistribuem imagens de terceiros. O site publicado, porém, exibe essas imagens: confira `docs/licencas-imagens.md` (13 imagens com ponto de atenção, classificadas em [conformidade.md](conformidade.md), seção 10).
 
 ## 6. Hospedagem com HTTPS (avaliação, nada publicado)
 
-Para o professor testar sem o seu computador ligado, o museu precisa de um endereço HTTPS público. Alternativas, da mais simples à mais completa:
+Para alguém testar sem o computador da equipe ligado, o museu precisa de um endereço HTTPS público. Alternativas:
 
 | Opção | Front-end | API | Banco | Observações |
 | --- | --- | --- | --- | --- |
-| Túnel temporário | `servir-pwa.py` no seu computador | No seu computador | H2 local | Só enquanto o computador estiver ligado; bom para a apresentação e para o teste no celular |
-| Serviços gerenciados | Hospedagem de site estático com fallback de SPA (ex.: Cloudflare Pages, Netlify, Vercel) | Serviço de contêiner ou de aplicações Java (ex.: Render, Railway, Fly.io) | PostgreSQL gerenciado (ex.: Neon, Supabase) com o perfil `postgres` | Front e API em domínios diferentes: o CORS da API já aceita qualquer origem em `/api/**`, mas o app hoje chama `/api` no mesmo endereço, então seria preciso configurar a URL da API no build ou um *rewrite* `/api/*` no serviço do front |
-| Servidor próprio (VPS) | Nginx servindo `app/dist/app/browser` com HTTPS (Let's Encrypt) | `java -jar` da API atrás do mesmo Nginx (`/api` → 8080) | PostgreSQL no mesmo servidor | Mesmo endereço para tudo, sem mudar o app; dá mais trabalho de manutenção |
+| Serviços gerenciados | Hospedagem de site estático com fallback de SPA (ex.: Cloudflare Pages, Netlify, Vercel) | Serviço de contêiner ou de aplicações Java (ex.: Render, Railway, Fly.io) | PostgreSQL gerenciado (ex.: Neon, Supabase) com o perfil `postgres` | Front e API em domínios diferentes: seria preciso configurar a URL da API no build ou um *rewrite* `/api/*` no serviço do front |
+| Servidor próprio (VPS) | Nginx servindo `app/dist/app/browser` com HTTPS (Let's Encrypt) | `java -jar` da API atrás do mesmo Nginx (`/api` → 8080) | PostgreSQL no mesmo servidor | Mesmo endereço para tudo, sem mudar o app; mais manutenção |
 
-Cuidados: serviços gratuitos costumam ter disco temporário, então o H2 em arquivo perderia as interações a cada reinício; por isso a opção gerenciada pede PostgreSQL. Planos e limites gratuitos mudam com frequência: confira as condições atuais antes de escolher. Publicar só com a sua autorização e depois de confirmar as licenças das imagens para uso público (`docs/licencas-imagens.md`).
+Serviços gratuitos costumam ter disco temporário, então o H2 em arquivo perderia as interações a cada reinício; por isso a opção gerenciada pede PostgreSQL (já validado com a API). Planos e limites gratuitos mudam com frequência. **Nada deve ser publicado sem autorização da equipe.**
 
-## 7. Mensagens para os professores
+## 7. Pendências com os professores
 
-### 7.1 Construção de Software II: React Native ou PWA
+| Assunto | Situação |
+| --- | --- |
+| React Native ou PWA (Construção de Software II) | **Resolvido:** a professora autorizou o Angular + PWA |
+| Declaração de uso de IA | **Resolvido:** não foi pedida; a menção será oral (roteiro) |
+| "Respostas e progresso nos desafios" (mensagem 7.1 abaixo) | Sem resposta registrada |
+| Subdivisão do eixo Software e requisito 3.1.2 (mensagem 7.2 abaixo) | Sem resposta registrada |
+| Nome do(a) professor(a) de Teste de Software e de Análise e Projeto de Algoritmos | Preencher "[preencher]" nos documentos de `entregas/` |
 
-> **Assunto:** Projeto Integrador 2026/2 — dúvida sobre o requisito de aplicativo móvel
->
-> Professor(a), boa tarde.
->
-> No Projeto Integrador da nossa equipe (Museu do Software, Abordagem 1, eixo Software; integrantes Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares), a API foi feita em Java 21 com Spring Boot e grava cada interação do visitante com data e hora, tipo de evento, tela e sessão, como pede o documento.
->
-> O front-end foi feito em Angular com TypeScript, responsivo e instalável no celular como aplicativo (PWA), consumindo a mesma API. Ele funciona no Android e no iPhone, abre sem internet as páginas já visitadas e usa estado reativo (signals), com tratamento de carregamento e erro em todas as telas. No documento, relacionamos esses recursos aos hooks do React (useState, useEffect, useMemo).
->
-> O documento da disciplina menciona React Native com TypeScript. A versão PWA em Angular atende ao requisito, ou é obrigatório entregar também um aplicativo em React Native? Se for obrigatório, faremos um aplicativo Expo enxuto consumindo a mesma API.
->
-> Obrigado,
-> Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares
+Se alguma dessas respostas já tiver chegado, registre aqui e em [conformidade.md](conformidade.md).
 
-### 7.2 "Respostas e progresso nos desafios"
+### 7.1 "Respostas e progresso nos desafios"
 
 > Professor(a), o documento do PI pede que a API grave as interações do visitante, incluindo "respostas e progresso nos desafios". Como o nosso projeto é da Abordagem 1 (Museu Web Responsivo), sem jogos nem desafios, a API registra os períodos, eixos, verbetes, personagens, tecnologias, percursos e buscas acessados, com data e hora, tipo de evento, tela e sessão, e mostra as estatísticas numa página de uso. Esse registro de navegação atende ao requisito no caso do museu web, ou o(a) senhor(a) espera algum tipo de desafio ou progresso também nessa abordagem?
 
-### 7.3 Subdivisão do eixo Software
+### 7.2 Subdivisão do eixo Software
 
 > Professor(a), o documento do PI define quatro eixos temáticos (Segurança da Computação, Hardware, Software e Inteligência Artificial), e o nosso projeto trata do eixo Software. Para organizar o acervo, dividimos esse eixo em quatro categorias próprias: Fundamentos e linguagens, Sistemas e plataformas, Sociedade e mercado, e Contexto de hardware. Essa subdivisão é uma proposta da equipe e não aparece no documento. Podemos mantê-la, ou o(a) senhor(a) prefere outra organização? Além disso, o requisito 3.1.2 pede que o sistema apresente informações relacionadas aos quatro eixos. Como cada grupo fica com um eixo, entendemos que basta tratar o eixo Software, citando os outros eixos só quando o verbete depende deles (por exemplo, o contexto de hardware). Esse entendimento está correto?
 
-## 8. Se o React Native for exigido: proposta enxuta
-
-Aplicativo Expo com TypeScript, em uma pasta `mobile/`, consumindo a API existente. Nenhuma regra de negócio é duplicada: o app só lê `/api/**` e envia `/api/sessoes` e `/api/interacoes`.
-
-| Item | Proposta |
-| --- | --- |
-| Telas | Início (períodos), Período (lista de eventos), Verbete (resumo, texto ampliado sem os interativos, fontes) e Busca |
-| Hooks | `useState` para filtros e busca; `useEffect` para carregar dados e registrar `ABRIR_TELA`/`ABRIR_EVENTO`; hook próprio `useApi(url)` com carregamento e erro; `useMemo` para ordenar pela `chaveCronologica` |
-| Navegação | Expo Router (abas e pilha) |
-| Interações | Mesmo contrato do Angular: cria a sessão na primeira ação e envia cada interação, ignorando falhas |
-| API | Endereço configurável (`EXPO_PUBLIC_API_URL`); no celular, o IP do computador na rede local ou o endereço do túnel |
-| Fora do escopo | Interativos, instalação PWA, modo sem internet, temas |
-| Esforço estimado | 2 a 3 dias de trabalho, aproveitando a API pronta |
-
-Não foi implementado: depende da resposta do professor.
-
-## 9. Riscos para a entrega
+## 8. Riscos para a entrega
 
 | Risco | Impacto | O que fazer |
 | --- | --- | --- |
-| O professor exigir React Native | Alto: entregável a mais em poucos dias | Enviar a mensagem 7.1 até 30/11; se exigido, seguir a proposta da seção 8 |
-| Testes da API não repetidos depois da mudança na busca | Médio | Rodar o passo 1 da seção 1 antes do ponto de controle |
+| Commits não enviados ao GitHub | Alto se esquecer | `git push origin main` no terminal do computador (seção 5) |
 | Sem backup válido do banco | Médio | Rodar `backup-banco.ps1` com a API parada |
-| PWA não testado em celular real | Médio: a apresentação não pode afirmar que funciona no celular | Fazer o teste da seção 3 e registrar |
-| Fotos externas não carregarem na apresentação | Baixo a médio | Visitar antes as páginas da demonstração; plano B com os slides (`entregas/apresentacao/roteiro.md`) |
-| Protótipo de IHC não registrado | Médio na avaliação de IHC | Anexar esboços, se existirem; caso contrário, assumir a lacuna (já documentada em `ihc.md`) |
-| Personas sem pesquisa própria | Médio na avaliação de Empreendedorismo | Fazer ao menos 3 entrevistas com o roteiro pronto |
-| Nome do professor em branco nos documentos | Baixo | Preencher "Professor(a) da disciplina: [preencher]" em `entregas/teste-de-software/testes-de-unidade.md` e `entregas/analise-algoritmos/relatorio-tecnico.md` (e, por consequência, nos .docx e .pdf gerados) e regenerar |
-| Uso de IA não declarado | Médio a alto, conforme a regra de cada professor | Revisar e adaptar `docs/declaracao-uso-ia.md`; perguntar aos professores se e como a declaração deve ser anexada |
-| Divisão das falas não definida | Médio na apresentação | Preencher a coluna "Quem fala" do roteiro e ensaiar com os três integrantes |
-| Commits não enviados ao GitHub | Alto se esquecer | `git push origin main` antes de 05/12 |
+| PWA não testado em celular real | Médio: a apresentação não pode afirmar que funciona no celular | Fazer o teste da seção 3 e registrar; se não der tempo, dizer que foi verificado só por emulação |
+| Nome do professor em branco nos documentos | Baixo | Preencher "[preencher]" em `entregas/teste-de-software/testes-de-unidade.md` e `entregas/analise-algoritmos/relatorio-tecnico.md` e regenerar (`python entregas/gerar_documentos.py`) |
+| Fotos externas não carregarem na apresentação | Baixo a médio | Visitar antes as páginas da demonstração; plano B com os slides |
+| Protótipo de IHC não registrado | Médio na avaliação de IHC | Nenhum esboço foi encontrado; assumir a lacuna (documentada em `ihc.md`) |
+| Personas e BMC sem pesquisa própria | Médio na avaliação de Empreendedorismo | Fazer ao menos 3 entrevistas com o roteiro pronto, se houver tempo |
+| Sem teste com usuários nem com leitor de tela | Médio na avaliação de IHC | Roteiros prontos em `docs/pesquisa/`; não declarar resultado sem aplicação |
+| Respostas sobre eixos e "progresso nos desafios" não chegarem | Médio | Manter a ressalva na apresentação e na matriz de conformidade |
 
-## 10. Checklist por prazo
+## 9. Checklist por prazo
 
 | Prazo | Ação | Prioridade | Responsável |
 | --- | --- | --- | --- |
-| Até 30/11 | Enviar as mensagens 7.1, 7.2 e 7.3 aos professores | Alta | Equipe |
-| Até 30/11 | Perguntar aos professores sobre a declaração de uso de IA (`docs/declaracao-uso-ia.md`) | Alta | Equipe |
-| Até 03/12 | Backup do banco (seção 2) | Alta | Equipe |
-| Até 03/12 | Sequência de verificação no Windows (seção 1), incluindo cobertura | Alta | Equipe |
-| Até 03/12 | Registrar resultados e cobertura em `docs/testes.md` | Alta | Equipe |
-| Até 03/12 | Teste do PWA no celular com túnel HTTPS (seção 3) | Alta | Equipe |
-| Até 03/12 | Validação da API com PostgreSQL descartável (seção 4) | Média | Equipe |
-| Até 05/12 | Preencher o nome dos professores e regenerar os PDFs (`python entregas/gerar_documentos.py`) | Alta | Equipe |
-| Até 05/12 | Teste de usabilidade com 3 a 5 pessoas (`docs/pesquisa/teste-usabilidade.md`) | Média | Equipe |
-| Até 05/12 | Entrevistas para personas e BMC (`docs/pesquisa/`) | Média | Equipe |
-| Até 05/12 | Verificação com leitor de tela (`docs/pesquisa/leitor-de-tela.md`) | Média | Equipe |
-| Até 05/12 | Se exigido, app Expo enxuto (seção 8) | Alta, se exigido | Equipe |
-| Até 05/12 | Dar acesso de leitura ao professor e `git push origin main` (seção 5) | Alta | Equipe |
-| Até 05/12 | Entregar os PDFs de Teste de Software e de APA | Alta | Equipe |
-| Até 05/12 | Revisar a declaração de uso de IA e anexá-la conforme a orientação recebida | Alta | Equipe |
-| Até 07/12 | Atualizar os slides 11 (PWA, celular) e 12 (número real de testes da API) | Média | Equipe |
-| Até 07/12 | Definir quem fala em cada slide (coluna do roteiro) e ensaiar a demonstração das interações gravadas (`/uso`) | Alta | Equipe |
-| Até 07/12 | Ensaiar a apresentação com o roteiro (`entregas/apresentacao/roteiro.md`) | Alta | Equipe |
-| 07/12 | Backup do banco antes e depois da apresentação | Média | Equipe |
-| Após respostas | Ajustar escopo e documentação conforme as respostas dos professores | Alta | Equipe e professores |
+| Até 04/12 | `git push origin main` no terminal do computador (seção 5) | Alta | Christian Amsberg Janner (dono do repositório) |
+| Até 04/12 | Backup do banco com a API parada (seção 2) | Alta | Quem estiver com o computador da apresentação |
+| Até 04/12 | Teste do PWA em ao menos um celular (seção 3) e registro na ficha | Alta | Equipe (precisa de um celular e do computador) |
+| Até 05/12 | Preencher o nome dos professores e regenerar os PDFs | Alta | Equipe |
+| Até 05/12 | Entregar os PDFs de Teste de Software e de Análise e Projeto de Algoritmos e o link do repositório | Alta | Equipe |
+| Até 05/12 | Se possível: teste de usabilidade com 3 a 5 pessoas, entrevistas e leitor de tela (`docs/pesquisa/`) | Média | Equipe (depende de participantes) |
+| Até 07/12 | Confirmar a divisão das falas (proposta no roteiro) e ensaiar com cronômetro | Alta | Os três integrantes |
+| Até 07/12 | Atualizar o slide 11 com o resultado do celular, se o teste for feito | Média | Equipe |
+| 07/12 | Backup do banco antes e depois da apresentação | Média | Quem estiver com o computador |
+| Depois | Mudar o repositório para público, se e quando decidido | — | Christian Amsberg Janner |
