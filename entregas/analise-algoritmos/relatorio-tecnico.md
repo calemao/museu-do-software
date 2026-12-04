@@ -61,9 +61,9 @@ Relatório técnico
 ::: {custom-style="Natureza"}
 Relatório técnico apresentado à disciplina de Análise e Projeto de Algoritmos do curso de Engenharia de Software da Faculdade SENAI FATESG, como parte do Projeto Integrador 2026/2 (Museu do Software).
 
-Professor(a) da disciplina: [preencher]
+Professora da disciplina: Carmen Cecilia Centeno da Silva
 
-Professora líder do Projeto Integrador: Carmen Cecilia Centeno
+Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 :::
 
 ::: {custom-style="Capa"}

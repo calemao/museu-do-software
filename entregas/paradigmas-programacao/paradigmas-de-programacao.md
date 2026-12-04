@@ -61,9 +61,9 @@ Onde e como cada paradigma foi aplicado, critério por critério
 ::: {custom-style="Natureza"}
 Trabalho apresentado à disciplina de Paradigmas de Linguagem de Programação do curso de Engenharia de Software da Faculdade SENAI FATESG, como parte do Projeto Integrador 2026/2.
 
-Professor(a) da disciplina: [preencher]
+Professor da disciplina: Allan da Silva Braga
 
-Professora líder do Projeto Integrador: Carmen Cecilia Centeno
+Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 :::
 
 ::: {custom-style="Capa"}
@@ -313,7 +313,7 @@ public List<EventoResumoDto> filtrarEventos(Boolean brasil, String eixoSlug) {
 
 ## Equivalência com os hooks do React
 
-O enunciado de Construção de Software II cita os hooks do React. Com a arquitetura em Angular autorizada pela professora, os mesmos conceitos aparecem com outros nomes:
+O enunciado de Construção de Software II cita os hooks do React. Com a arquitetura em Angular autorizada pela professora líder do PI, os mesmos conceitos aparecem com outros nomes:
 
 | React (hooks) | Angular (neste projeto) | Exemplo |
 | --- | --- | --- |

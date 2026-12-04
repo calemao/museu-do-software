@@ -61,9 +61,9 @@ Documentação técnica e evidências dos critérios de avaliação
 ::: {custom-style="Natureza"}
 Trabalho apresentado à disciplina de Construção de Software II do curso de Engenharia de Software da Faculdade SENAI FATESG, como parte do Projeto Integrador 2026/2.
 
-Professor(a) da disciplina: [preencher]
+Professor da disciplina: Jonatas Edward Dias De Oliveira
 
-Professora líder do Projeto Integrador: Carmen Cecilia Centeno
+Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 :::
 
 ::: {custom-style="Capa"}
@@ -95,7 +95,7 @@ Goiânia
 
 O produto pedido pela disciplina é uma aplicação responsiva que registre e armazene em banco de dados as interações dos visitantes, para uso futuro em análises de comportamento (*analytics*), entregue com o link do repositório e um README que explique a execução, os endpoints e o modelo dos dados de interação.
 
-O enunciado indica React Native com TypeScript. **A professora da disciplina autorizou a arquitetura adotada pela equipe:** um único front-end em Angular com TypeScript, responsivo e instalável no celular como PWA (*Progressive Web App*), consumindo uma API própria em Spring Boot. Por isso não há app React Native nem Expo, e os critérios que citam recursos do React são atendidos pelos equivalentes do Angular, explicados na seção 5.6.
+O enunciado indica React Native com TypeScript. **A arquitetura adotada pela equipe foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva (autorização verbal), depois de a equipe consultar o professor da disciplina, Jonatas Edward Dias De Oliveira, que não viu problema desde que a aplicação fosse igualmente funcional:** um único front-end em Angular com TypeScript, responsivo e instalável no celular como PWA (*Progressive Web App*), consumindo uma API própria em Spring Boot. Por isso não há app React Native nem Expo, e os critérios que citam recursos do React são atendidos pelos equivalentes do Angular, explicados na seção 5.6.
 
 Repositório (aplicativo e API no mesmo repositório): <https://github.com/calemao/museu-do-software>
 

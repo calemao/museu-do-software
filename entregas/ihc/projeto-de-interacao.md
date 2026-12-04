@@ -61,9 +61,9 @@ Do público-alvo às melhorias feitas a partir da avaliação heurística
 ::: {custom-style="Natureza"}
 Trabalho apresentado à disciplina de Interação Humano-Computador do curso de Engenharia de Software da Faculdade SENAI FATESG, como parte do Projeto Integrador 2026/2.
 
-Professor(a) da disciplina: [preencher]
+Professor da disciplina: Jonatas Edward Dias De Oliveira
 
-Professora líder do Projeto Integrador: Carmen Cecilia Centeno
+Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 :::
 
 ::: {custom-style="Capa"}

@@ -61,9 +61,9 @@ Registro de interações da API: dois testes com JUnit 5 e Mockito
 ::: {custom-style="Natureza"}
 Trabalho apresentado à disciplina de Teste de Software do curso de Engenharia de Software da Faculdade SENAI FATESG, como parte do Projeto Integrador 2026/2.
 
-Professor(a) da disciplina: [preencher]
+Professor da disciplina: Reinaldo de Souza Junior
 
-Professora líder do Projeto Integrador: Carmen Cecilia Centeno
+Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 :::
 
 ::: {custom-style="Capa"}

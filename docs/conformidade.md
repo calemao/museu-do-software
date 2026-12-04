@@ -1,6 +1,8 @@
 # Matriz de conformidade com o enunciado do PI
 
-**Equipe:** Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares. **Professora líder do PI:** Carmen Cecilia Centeno.
+**Equipe:** Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares. **Professora líder do PI:** Carmen Cecilia Centeno da Silva.
+
+**Professores por disciplina** (nomes informados pela equipe em 04/12/2026; disciplina de cada um conferida em materiais das próprias disciplinas): Construção de Software II e IHC, Jonatas Edward Dias De Oliveira; Teste de Software, Reinaldo de Souza Junior; Análise e Projeto de Algoritmos, Carmen Cecilia Centeno da Silva; Paradigmas de Linguagem de Programação, Allan da Silva Braga; Empreendedorismo, Wellington Ribeiro Lopes.
 
 **Situação em:** 04/12/2026 (revisões anteriores: 03/12/2026 e 28/11/2026).
 
@@ -10,7 +12,7 @@
 | --- | --- | --- |
 | `PI2026-2_ENG6.pdf` (documento do Projeto Integrador, 9 páginas) | Problema, requisitos 3.1 e 3.2, produtos de entrega por disciplina (seção 4), critérios de avaliação (seção 5), cronograma e instruções | Única fonte escrita disponível. As referências abaixo indicam página e item desse PDF |
 | Orientações detalhadas de cada disciplina | O PDF manda procurar os professores para receber os detalhes de cada entrega (p. 9, instrução 1) | **Não encontradas** no repositório nem nos arquivos recebidos. Não há resposta escrita de professor registrada |
-| Respostas dos professores às mensagens de `entrega.md`, seção 7 | Decisão sobre React Native, "progresso nos desafios" e eixos | React Native: **resolvido** (a professora autorizou o Angular + PWA, registro da equipe em 03/12/2026). Eixos e "progresso nos desafios": **sem resposta registrada** |
+| Respostas dos professores às mensagens de `entrega.md`, seção 7 | Decisão sobre React Native, "progresso nos desafios" e eixos | React Native: **resolvido** (a professora líder do PI autorizou o Angular + PWA, registro da equipe em 03/12/2026). Eixos e "progresso nos desafios": **sem resposta registrada** |
 
 Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece como "26/12/2026 e 03/12/2026", e a apresentação final como "07/12/2025". As instruções da mesma página dizem 05/12/2026 até 23h59 para a entrega e 07/12/2026 para as apresentações. Este documento usa as datas das instruções. A data do primeiro ponto de controle deve ser confirmada com a professora líder.
 
@@ -45,7 +47,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
-| Aplicação em React Native com TypeScript | p. 6, "O que fazer?" | O app é Angular 22 com TypeScript, responsivo e instalável como PWA | **Atendido com autorização da professora** (arquitetura Angular + PWA no lugar de React Native; registro da equipe em 03/12/2026) | Guardar a mensagem da professora com a entrega, se tiver sido por escrito |
+| Aplicação em React Native com TypeScript | p. 6, "O que fazer?" | O app é Angular 22 com TypeScript, responsivo e instalável como PWA | **Atendido com autorização da professora líder do PI** (arquitetura Angular + PWA no lugar de React Native; registro da equipe em 03/12/2026) | Guardar a mensagem da professora com a entrega, se tiver sido por escrito |
 | API Spring Boot própria que grava interações | p. 6 | `POST /api/sessoes` e `POST /api/interacoes`; tabela `interacao` | Atendido | — |
 | Registrar períodos e eixos acessados e conteúdos abertos | p. 6 | Eventos `ABRIR_PERIODO`, `FILTRAR_EIXO`, `ABRIR_EVENTO`, `ABRIR_PERSONAGEM`, `ABRIR_TECNOLOGIA`, `ABRIR_EXPOSICAO`, `ABRIR_FONTE`, `BUSCAR`, `ABRIR_TELA` | Atendido | — |
 | Registrar "respostas e progresso nos desafios" | p. 6 | Não há desafios na Abordagem 1; não há tela de progresso para o visitante | Pendente de validação do professor | Resposta à mensagem 7.2 |
@@ -64,7 +66,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
 | 2 testes de unidade | p. 6, item 2 | `InteracaoServiceTest` (2 testes, Mockito) | Atendido | — |
-| PDF com o código documentado e explicado | p. 6, item 2 | `entregas/teste-de-software/testes-de-unidade.pdf` | Atendido, com pendência | Preencher o nome do professor (a seção de evidência já traz a execução de 03/12/2026) |
+| PDF com o código documentado e explicado | p. 6, item 2 | `entregas/teste-de-software/testes-de-unidade.pdf` | Atendido | — (professor identificado em 04/12/2026; a seção de evidência traz a execução de 03/12/2026) |
 | Evidência de execução válida para o código atual | Boa prática; não está no PDF | Suíte completa executada em 03/12/2026: 48 testes, 0 falhas, depois da troca para `HashSet` e com o teste de 404 por HTTP; cobertura de 96,3% das linhas | Atendido | Se a suíte for rodada de novo no Windows, registrar a data no documento de Teste de Software |
 
 ## 5. Interação Humano-Computador
@@ -87,7 +89,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | Distinguir desempenho de complexidade assintótica | p. 6, item 3 | Seção de complexidade e experimento | Atendido | — |
 | Fundamentação teórica, estudo de caso, análise de complexidade | p. 7, "Entrega" | Estudo de caso explícito: experimento em Java com dados, gráfico e razões | Atendido | — |
 | Reprodutibilidade e transparência do experimento | Boa prática | `experimento/` com código, CSV, razões, gráfico e `ambiente.txt`. Executado em ambiente Linux em nuvem da ferramenta de IA, não em computador dos integrantes | Atendido | Opcional: repetir no Windows de um integrante e registrar como segunda execução, sem substituir a primeira |
-| Identificação | — | Três integrantes na capa | Atendido, com pendência | Preencher o nome do professor |
+| Identificação | — | Três integrantes e professora na capa | Atendido | — |
 
 ## 7. Paradigmas de Linguagem de Programação
 

@@ -222,7 +222,7 @@ public List<EventoResumoDto> filtrarEventos(Boolean brasil, String eixoSlug) {
 
 ### Equivalência com os hooks do React
 
-O enunciado de Construção de Software II cita os hooks do React. Com a arquitetura em Angular autorizada pela professora, os mesmos conceitos aparecem com outros nomes:
+O enunciado de Construção de Software II cita os hooks do React. Com a arquitetura em Angular autorizada pela professora líder do PI, os mesmos conceitos aparecem com outros nomes:
 
 | React (hooks) | Angular (neste projeto) | Exemplo |
 | --- | --- | --- |
