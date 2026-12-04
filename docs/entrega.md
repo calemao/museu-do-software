@@ -134,7 +134,7 @@ Se alguma dessas respostas já tiver chegado, registre aqui e em [conformidade.m
 | Commits não enviados ao GitHub | Alto se esquecer | `git push origin main` no terminal do computador (seção 5) |
 | Sem backup válido do banco | Médio | Rodar `backup-banco.ps1` com a API parada |
 | PWA não testado em celular real | Médio: a apresentação não pode afirmar que funciona no celular | Fazer o teste da seção 3 e registrar; se não der tempo, dizer que foi verificado só por emulação |
-| Nome do professor em branco nos documentos | Baixo | Preencher "[preencher]" em `entregas/teste-de-software/testes-de-unidade.md` e `entregas/analise-algoritmos/relatorio-tecnico.md` e regenerar (`python entregas/gerar_documentos.py`) |
+| Nome do professor em branco nos documentos | Baixo | Preencher "[preencher]" nos arquivos `.md` de cada pasta de `entregas/` (Construção de Software II, Teste de Software, IHC, Análise de Algoritmos, Paradigmas e Empreendedorismo) e regenerar (`python scripts/gerar_documentos.py`) |
 | Fotos externas não carregarem na apresentação | Baixo a médio | Visitar antes as páginas da demonstração; plano B com os slides |
 | Protótipo de IHC não registrado | Médio na avaliação de IHC | Nenhum esboço foi encontrado; assumir a lacuna (documentada em `ihc.md`) |
 | Personas e BMC sem pesquisa própria | Médio na avaliação de Empreendedorismo | Fazer ao menos 3 entrevistas com o roteiro pronto, se houver tempo |

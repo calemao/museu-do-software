@@ -18,11 +18,11 @@ Decisão tomada em 28/11/2026 e registrada em [decisoes.md](decisoes.md).
 
 ### Relação com o PDF
 
-O PDF de Construção de Software II pede um aplicativo em **React Native com TypeScript** e avalia o uso de hooks. O projeto foi implementado em Angular, a stack que a equipe domina, e o requisito de celular é atendido pelo PWA. As equivalências com os hooks estão em [paradigmas.md](paradigmas.md), seção 3.
+O PDF de Construção de Software II pede um aplicativo em **React Native com TypeScript** e avalia o uso de hooks. O projeto foi implementado em Angular, a stack que a equipe domina, e o requisito de celular é atendido pelo PWA. As equivalências com os hooks estão em [paradigmas-programacao.md](paradigmas-programacao.md), critério 5.
 
 **A professora autorizou a arquitetura Angular + PWA** no lugar de React Native (registrado pela equipe em 03/12/2026). Por isso não haverá app Expo. Se a autorização tiver sido dada por escrito, guarde a mensagem junto da entrega; se foi verbal, este registro é o que existe.
 
-A escolha também se apoia em dados de uso: 60% dos usuários de internet no Brasil acessam a rede só pelo celular (TIC Domicílios 2024; ver [personas.md](personas.md)).
+A escolha também se apoia em dados de uso: 65% dos usuários de internet no Brasil acessaram a rede só pelo celular em 2025 (TIC Domicílios 2025; ver [personas.md](personas.md)).
 
 ## 2. O que foi implementado
 

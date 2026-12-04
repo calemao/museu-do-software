@@ -39,7 +39,7 @@ Páginas para visitar antes: `/`, `/linha-do-tempo`, `/periodo/expansao`, `/even
 | Tempo | Slide | Quem (sugestão) | O que fazer | Fala sugerida |
 | --- | --- | --- | --- | --- |
 | 0:00 | 1. Capa | Lucca | Apresentar os três integrantes | "Somos Christian, Lucca e Lucas. O Museu do Software é um museu web sobre a história do software, do século XIX à inteligência artificial, com o Brasil em destaque. É a Abordagem 1 do Projeto Integrador, no eixo Software." |
-| 0:45 | 2. Problema | Lucca | — | "Quem quer estudar essa história encontra conteúdo espalhado, muitas vezes sem fonte, e quase nada sobre o que foi feito aqui. E, segundo a TIC Domicílios 2024, 60% dos usuários de internet no Brasil acessaram a rede só pelo celular. Então o museu precisava funcionar bem no celular." |
+| 0:45 | 2. Problema | Lucca | — | "Quem quer estudar essa história encontra conteúdo espalhado, muitas vezes sem fonte, e quase nada sobre o que foi feito aqui. E, segundo a TIC Domicílios 2025, 65% dos usuários de internet no Brasil acessaram a rede só pelo celular. Então o museu precisava funcionar bem no celular." |
 | 1:45 | 3. Objetivos | Lucca | — | "Nossos objetivos: contar a história em cinco períodos, com fonte em cada verbete; colocar o Brasil na mesma linha do tempo; explicar com interativos; e funcionar em qualquer aparelho, registrando o uso." |
 | 2:30 | 4. Público | Lucca | — | "Pensamos em três perfis: estudante, professor e visitante. São personas provisórias, baseadas em dados públicos. Ainda não fizemos entrevistas; o roteiro está pronto." |
 | 3:15 | 5. Eixo | Lucas | — | "O PI define quatro eixos: Segurança, Hardware, Software e Inteligência Artificial, e cada grupo fica com um. O nosso é Software. Para organizar o acervo, dividimos o eixo em quatro categorias, que viram filtros na linha do tempo. Essa divisão é uma proposta nossa." |
@@ -64,7 +64,7 @@ Se alguém perguntar mais: os testes e o experimento de Análise de Algoritmos r
 Funcionalidades estáveis, já testadas e visitadas antes; funciona mesmo se a internet cair, porque a API e o app rodam no próprio computador e as páginas visitadas ficam no cache.
 
 1. **Início** (`/`): a proposta e a régua dos cinco períodos.
-2. **Linha do tempo** (`/linha-do-tempo`): ligar o filtro "Software no Brasil" e mostrar como a lista muda; depois filtrar por uma categoria do eixo.
+2. **Linha do tempo** (`/linha-do-tempo`): marcar "Mostrar só o que aconteceu no Brasil" e mostrar como a lista muda; depois filtrar por uma categoria do eixo.
 3. **Período Expansão** (`/periodo/expansao`): os cartões, a cor do período, anterior e próximo.
 4. **Verbete da máquina de Turing** (`/evento/turing-on-computable-numbers`): o sumário "Nesta página", as fontes no fim e o interativo (três ou quatro cliques em "Próximo passo").
 5. **Verbete do Pix** (`/evento/pix`): o fluxo em seis etapas e as imagens com crédito e licença.

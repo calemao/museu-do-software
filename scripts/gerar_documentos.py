@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Gera os documentos de entrega (DOCX editável + PDF) a partir dos arquivos Markdown desta pasta.
+Gera os documentos de entrega (DOCX editável + PDF) a partir dos arquivos Markdown de entregas/.
 
 Formatação baseada nas normas ABNT: fonte Arial 12, espaçamento 1,5, texto justificado,
 margens de 3 cm (superior e esquerda) e 2 cm (inferior e direita), numeração no canto superior direito.
 
 Requisitos: pandoc, LibreOffice (soffice) e python-docx.
-Uso (na raiz do repositório):  python entregas/gerar_documentos.py
+Uso (na raiz do repositório):  python scripts/gerar_documentos.py  [arquivo.md ...]
 """
 import shutil
 import subprocess
@@ -20,10 +20,14 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
 
-AQUI = Path(__file__).resolve().parent
+AQUI = Path(__file__).resolve().parent.parent / "entregas"
 DOCUMENTOS = [
+    AQUI / "construcao-software" / "construcao-de-software-ii.md",
     AQUI / "teste-de-software" / "testes-de-unidade.md",
+    AQUI / "ihc" / "projeto-de-interacao.md",
     AQUI / "analise-algoritmos" / "relatorio-tecnico.md",
+    AQUI / "paradigmas-programacao" / "paradigmas-de-programacao.md",
+    AQUI / "empreendedorismo" / "empreendedorismo.md",
 ]
 
 

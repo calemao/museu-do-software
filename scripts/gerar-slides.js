@@ -1,4 +1,4 @@
-// Gera apresentacao.pptx (apresentação de 07/12/2026). Uso: node gerar-slides.js
+// Gera entregas/apresentacao/apresentacao.pptx (apresentação de 07/12/2026). Uso: node scripts/gerar-slides.js
 // Requisitos: pptxgenjs, react, react-dom, react-icons e sharp (npm install pptxgenjs react react-dom react-icons sharp)
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -7,9 +7,10 @@ const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
 const fi = require("react-icons/fi");
 
-const RAIZ = path.resolve(__dirname, "..", "..");
+const RAIZ = path.resolve(__dirname, "..");
 const TELAS = path.join(RAIZ, "docs", "img", "telas");
-const IMG = path.join(__dirname, "img");
+const PASTA = path.join(RAIZ, "entregas", "apresentacao");
+const IMG = path.join(PASTA, "img");
 
 const THEME = {
   name: "Museu do Software",
@@ -39,6 +40,8 @@ async function aplicarCores(arquivo, tema) {
     zip.file(n, xml.replace(/<a:clrScheme[\s\S]*?<\/a:clrScheme>/, esquema));
   }
   fs.writeFileSync(arquivo, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
+  // entradas de pasta no ZIP atrapalham a abertura em serviços de nuvem
+  try { require("child_process").execFileSync("zip", ["-dq", arquivo, "*/"]); } catch { /* sem zip: segue */ }
 }
 
 async function icone(Comp, cor) {
@@ -128,11 +131,11 @@ async function main() {
   linhaIcone(s, "Sem fonte", I.lupa, 0.6, 3.1, "Pouca fonte verificável", "Muitos textos de divulgação não dizem de onde vem a informação.");
   linhaIcone(s, "Brasil", I.bandeira, 0.6, 4.4, "A contribuição brasileira quase não aparece", "Patinho Feio, SOX, urna eletrônica e Pix raramente estão na mesma linha do tempo que Unix e Java.");
   cartao(s, "Cartão do dado", 7.6, 1.8, 5.1, 3.6);
-  s.addText("60%", { x: 7.9, y: 2.0, w: 4.5, h: 1.3, fontSize: 72, bold: true, color: C.accent1, fontFace: THEME.headFontFace, margin: 0, isTextBox: true, objectName: "Dado" });
-  s.addText("dos usuários de internet no Brasil acessaram a rede apenas pelo celular em 2024", { x: 7.9, y: 3.3, w: 4.5, h: 1.1, fontSize: 18, color: C.text1, margin: 0, isTextBox: true, objectName: "Dado legenda" });
-  s.addText("Fonte: CETIC.br / NIC.br, TIC Domicílios 2024", { x: 7.9, y: 4.6, w: 4.5, h: 0.4, fontSize: 11, color: C.text2, margin: 0, isTextBox: true, objectName: "Dado fonte" });
+  s.addText("65%", { x: 7.9, y: 2.0, w: 4.5, h: 1.3, fontSize: 72, bold: true, color: C.accent1, fontFace: THEME.headFontFace, margin: 0, isTextBox: true, objectName: "Dado" });
+  s.addText("dos usuários de internet no Brasil acessaram a rede apenas pelo celular em 2025", { x: 7.9, y: 3.3, w: 4.5, h: 1.1, fontSize: 18, color: C.text1, margin: 0, isTextBox: true, objectName: "Dado legenda" });
+  s.addText("Fonte: CETIC.br / NIC.br, TIC Domicílios 2025", { x: 7.9, y: 4.6, w: 4.5, h: 0.4, fontSize: 11, color: C.text2, margin: 0, isTextBox: true, objectName: "Dado fonte" });
   s.addText("Por isso o museu precisa funcionar bem no celular, e não só no computador.", { x: 0.6, y: 5.9, w: 12, h: 0.5, fontSize: 16, italic: true, color: C.accent2, margin: 0, isTextBox: true, objectName: "Conclusão" });
-  s.addNotes("Três problemas: conteúdo disperso, pouca fonte verificável e a contribuição brasileira invisível. O dado da TIC Domicílios 2024 justifica a prioridade ao celular. É um dado nacional de contexto, não uma pesquisa com o nosso público.");
+  s.addNotes("Três problemas: conteúdo disperso, pouca fonte verificável e a contribuição brasileira invisível. O dado da TIC Domicílios 2025 justifica a prioridade ao celular. É um dado nacional de contexto, não uma pesquisa com o nosso público.");
 
   // 3. Objetivos
   s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Contexto" });
@@ -337,7 +340,7 @@ async function main() {
   s.addText("github.com/calemao/museu-do-software", { x: 0.7, y: 5.7, w: 6.4, h: 0.5, fontSize: 14, color: C.text2, fontFace: "Courier New", margin: 0, isTextBox: true, objectName: "Repositório" });
   s.addNotes("Fechar com as três ideias e abrir para perguntas.");
 
-  const saida = path.join(__dirname, "apresentacao.pptx");
+  const saida = path.join(PASTA, "apresentacao.pptx");
   await pres.writeFile({ fileName: saida });
   await aplicarCores(saida, THEME);
   console.log("gerado:", saida);

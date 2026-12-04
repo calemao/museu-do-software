@@ -2,7 +2,7 @@
 
 **Equipe:** Christian Amsberg Janner, Lucca Lopes Araújo e Lucas Valadares. **Professora líder do PI:** Carmen Cecilia Centeno.
 
-**Situação em:** 03/12/2026 (revisão anterior: 28/11/2026).
+**Situação em:** 04/12/2026 (revisões anteriores: 03/12/2026 e 28/11/2026).
 
 ## Fontes consultadas
 
@@ -24,7 +24,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | --- | --- | --- | --- | --- |
 | Organizar por cinco períodos | p. 3, item 3.1.1 | Linha do tempo e páginas `/periodo/...`; teste `ConteudoSeedTest` (5 períodos) e `CronologiaTest` | Atendido | — |
 | Informações relacionadas aos quatro eixos | p. 3, item 3.1.2; p. 1 ("Ambas as abordagens deverão contemplar quatro eixos"); p. 3 ("Cada grupo ficará responsável por um dos quatro eixos") | O grupo trata o eixo Software. Verbetes de hardware aparecem só como contexto (5 verbetes na categoria "Contexto de hardware") | Pendente de validação do professor | Confirmar se tratar um eixo atende ao 3.1.2 (mensagem 7.3 de `entrega.md`) |
-| Relacionar o internacional ao brasileiro | p. 3, item 3.1.3 | Filtro "Software no Brasil" e destaque brasileiro em 52 dos 71 verbetes | Atendido | — |
+| Relacionar o internacional ao brasileiro | p. 3, item 3.1.3 | Filtro "Mostrar só o que aconteceu no Brasil" na linha do tempo e destaque brasileiro em 52 dos 71 verbetes | Atendido | — |
 | Informações com referências e fontes | p. 3, item 3.1.4 | Fontes em cada verbete; `VerbetesAmpliadosTest` exige fontes; `auditoria-verbetes.md` | Atendido | — |
 | Navegação entre períodos, tecnologias e acontecimentos | p. 3, item 3.1.5 | Rotas de período, evento, personagem e tecnologia; anterior e próximo; links entre verbetes; busca | Atendido | — |
 
@@ -54,9 +54,9 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | README com execução, endpoints e modelo de dados | p. 6; p. 8, critério 9 | `README.md`, `docs/arquitetura.md`, `docs/modelo-de-dados.md`, Swagger UI | Atendido | — |
 | Validação de entrada e códigos HTTP | p. 7, critério 3 | `ApiIntegracaoTest` e `BuscaFiltrosEInteracoesTest` (200, 201, 400, 404, corpo ilegível) | Atendido (48 testes, 0 falhas em 03/12/2026) | — |
 | Estrutura de código | p. 7, critério 5 | `app/src/app/core`, `pages`, `shared`; `api/.../controlador`, `servico`, `repositorio`, `dominio`, `dto` | Atendido | — |
-| Hooks `useState`/`useEffect` com carregamento e erro | p. 7, critério 6 | Equivalentes em Angular (signals e efeitos), com estados de carregamento e erro (`paradigmas.md`, seção 3) | Atendido por equivalência, dentro da autorização para Angular + PWA | — |
+| Hooks `useState`/`useEffect` com carregamento e erro | p. 7, critério 6 | Equivalentes em Angular (signals e efeitos), com estados de carregamento e erro (`paradigmas-programacao.md`, critério 5) | Atendido por equivalência, dentro da autorização para Angular + PWA | — |
 | Design responsivo | p. 7, critério 7 | Ver 3.2.7 | Pendente de teste externo | Celular real |
-| TypeScript, nomes e histórico Git | p. 7, critério 8 | Histórico de commits; TypeScript com tipos dos dados da API (`core/models.ts`). O modo `strict` do compilador **não** está ativado no `tsconfig.json` | Parcialmente atendido | Avaliar ativar `strict` (pode exigir ajustes) e fazer o `git push` com autorização da equipe |
+| TypeScript, nomes e histórico Git | p. 7, critério 8 | Tipos dos dados da API em `core/models.ts`; `strict` e `strictTemplates` ativados no `tsconfig.json` em 04/12/2026 (o código já compilava sem erros nesse modo); Prettier; histórico de commits com mensagens no padrão `tipo: descrição` | Atendido | — |
 | Demonstração mostrando interações no banco | p. 8, critério 10 | `/uso`, `/api/estatisticas`; teste automatizado lê a tabela `interacao` (03/12/2026); `scripts/verificar-integracao.ps1 -Banco` (com a API parada) | Pendente de ensaio | Ensaiar a demonstração (`entregas/apresentacao/roteiro.md`, item 8) |
 
 ## 4. Teste de Software
@@ -64,13 +64,14 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
 | 2 testes de unidade | p. 6, item 2 | `InteracaoServiceTest` (2 testes, Mockito) | Atendido | — |
-| PDF com o código documentado e explicado | p. 6, item 2 | `entregas/teste-de-software/testes-de-unidade.pdf` | Atendido, com pendência | Preencher o nome do professor; reexecutar a suíte e atualizar a seção de evidência |
+| PDF com o código documentado e explicado | p. 6, item 2 | `entregas/teste-de-software/testes-de-unidade.pdf` | Atendido, com pendência | Preencher o nome do professor (a seção de evidência já traz a execução de 03/12/2026) |
 | Evidência de execução válida para o código atual | Boa prática; não está no PDF | Suíte completa executada em 03/12/2026: 48 testes, 0 falhas, depois da troca para `HashSet` e com o teste de 404 por HTTP; cobertura de 96,3% das linhas | Atendido | Se a suíte for rodada de novo no Windows, registrar a data no documento de Teste de Software |
 
 ## 5. Interação Humano-Computador
 
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
+| Documentação do projeto de interação, do público-alvo às melhorias | p. 6, seção 4, item 3 | `entregas/ihc/projeto-de-interacao.pdf` (e `.docx`), que consolida `ihc.md`, `identidade-visual.md` e `testes.md` | Entregue | Preencher o nome do professor |
 | Público-alvo descrito | p. 8, critério 1 | `ihc.md`, seção 2; `personas.md` | Atendido | — |
 | Protótipo criado antes da implementação | p. 8, critério 2 | Nenhum protótipo anterior foi encontrado; só capturas retrospectivas, identificadas como tal | **Não atendido** | Anexar esboços se existirem; caso contrário, assumir a lacuna |
 | Heurísticas de Nielsen | p. 8, critério 3 | `ihc.md`, seção 4 | Atendido | — |
@@ -92,15 +93,25 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
-| Critérios 1 a 10 (orientação a objetos, estado reativo, funcional, arquitetura, documentação) | p. 8 | `docs/paradigmas.md` | Atendido conforme documentado | O PDF não descreve o produto de entrega desta disciplina (p. 7, item 5 vazio): confirmar o formato com o professor. O critério 6 fala em "widgets"; o app usa componentes Angular |
+| Produto de entrega | p. 7, seção 4, item 5 | `entregas/paradigmas-programacao/paradigmas-de-programacao.pdf` (e `.docx`); `docs/paradigmas-programacao.md` | Entregue | **Inconsistência do PDF:** a seção 4, item 5, tem só o título, sem descrever o produto; na seção 5, os critérios estão no item 4 e o item 5 repete o título vazio. A equipe adotou os critérios do item 4 e um documento técnico como produto; confirmar o formato com o professor |
+| 1. Classes e objetos | p. 8, critério 1 | Entidades em `api/.../dominio/`, serviços, componentes | Atendido | — |
+| 2. Herança, abstração e polimorfismo | p. 8, critério 2 | Exceções e repositórios herdam do Java e do Spring; `Clock`, `Estado<T>`; `ApiExceptionHandler`, genéricos, união `Bloco` | Atendido, com ressalva | Não há hierarquia própria entre entidades (decisão de 27/11/2026) |
+| 3. Encapsulamento e modularização | p. 8, critério 3 | Entidades sem setters públicos; pacotes por camada; 15 rotas com `loadComponent` | Atendido | — |
+| 4. Funções e métodos com responsabilidade clara | p. 8, critério 4 | `InteracaoService` (API e app), `rotulos.ts` | Atendido | — |
+| 5. Streams ou estados reativos | p. 8, critério 5 | `comEstado`, `toSignal` + `switchMap`, `computed`, `effect`; Stream API | Atendido | — |
+| 6. Widgets declarativos e reutilizáveis | p. 8, critério 6 | Componentes standalone (`EventoCard` em 8 telas, `Carga` em 10) | Atendido | O PDF diz "widgets"; o equivalente no Angular é o componente |
+| 7. Programação funcional | p. 8, critério 7 | 19 `record`s, `toList()`, `readonly`, funções puras, `Comparator` composto | Atendido | — |
+| 8. Padrão arquitetural | p. 8, critério 8 | Camadas na API; páginas, serviços e componentes no app; `docs/arquitetura.md` | Atendido, com ressalva | Não é Clean Architecture |
+| 9. Código limpo e comentado | p. 8, critério 9 | Nomes do domínio, Prettier, `strict`; comentários em 4,8% (Java) e 3,4% (TypeScript) das linhas | Atendido, com ressalva | Poucos comentários fora das regras não óbvias |
+| 10. Documentação dos paradigmas | p. 8, critério 10 | `docs/paradigmas-programacao.md` | Atendido | — |
 
 ## 8. Empreendedorismo
 
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
-| BMC com os nove blocos | p. 7; p. 8, critério 1 | `docs/business-model-canvas.md` | Atendido como hipótese | Validação com entrevistas (`docs/pesquisa/entrevistas-bmc.md`) |
-| Marca do produto | p. 7; p. 8, critério 2 | `docs/identidade-visual.md`, logotipo no app | Atendido | — |
-| Persona com embasamento em estudos reais | p. 7; p. 8, critério 3 | `personas.md`, com dados públicos (TIC Domicílios 2024) | Parcialmente atendido | Sem pesquisa própria; aplicar o roteiro de entrevistas |
+| BMC com os nove blocos, coerência, proposta de valor e viabilidade | p. 7; p. 8, critério 1 | `entregas/empreendedorismo/bmc.pptx` (editável) e `bmc.pdf`; `empreendedorismo.pdf`, seção 2 (coerência entre blocos e viabilidade); `docs/business-model-canvas.md` | Atendido como proposta | Nenhum bloco validado; receita sem valores (`docs/pesquisa/entrevistas-bmc.md`) |
+| Marca do produto | p. 7; p. 8, critério 2 | `entregas/empreendedorismo/marca/` (logotipo e símbolo em SVG com letras em contorno e PNG; versões escura, clara e monocromáticas); manual simplificado em `empreendedorismo.pdf`, seção 3; logotipo no app | Atendido | Marca não testada com o público |
+| Persona com embasamento em estudos reais | p. 7; p. 8, critério 3 | `entregas/empreendedorismo/persona.pptx` e `persona.pdf`; `empreendedorismo.pdf`, seção 4; `personas.md`. Dados de TIC Domicílios 2025 (Cetic.br) e Censo da Educação Superior 2025 (Inep), conferidos em 04/12/2026; cada característica marcada como dado público, hipótese ou fictícia | Parcialmente atendido | Sem pesquisa própria; aplicar o roteiro de entrevistas |
 
 ## 9. Regras gerais
 
@@ -132,3 +143,17 @@ Classificação feita a partir de `licencas-imagens.md`. Não é parecer jurídi
 | API rodando sobre PostgreSQL real (`--spring.profiles.active=postgres`) | **Atendido em 03/12/2026:** PostgreSQL 16 descartável; 224 requisições com respostas idênticas às do H2, depois da correção de um defeito de ordenação encontrado na comparação (`testes.md`, seção 4.5) |
 | Backup válido do banco H2 | **Não realizado**; rodar `scripts\backup-banco.ps1` com a API parada |
 | Cobertura de código (JaCoCo) | **Medida em 03/12/2026:** linhas 96,3% (360/374), desvios 88,3% (53/60); lacunas listadas em `testes.md`, seção 2.2 |
+
+## 12. Integração e padronização (seção 3.4)
+
+Em 28/11/2026, a equipe decidiu que a coordenação com os outros grupos ficaria fora do escopo (`decisoes.md`). Os itens abaixo mostram o que o produto atende sozinho e o que dependeria dos outros grupos.
+
+| Critério comum | Fonte original | Evidência | Situação | O que falta |
+| --- | --- | --- | --- | --- |
+| 1. Coerência histórica | p. 4, item 3.4.1 | Ordem cronológica em todas as listas (`CronologiaTest`); fontes em cada verbete; `auditoria-verbetes.md` | Atendido | — |
+| 2. Padronização temática (quatro eixos e cinco períodos) | p. 4, item 3.4.2 | Cinco períodos do PDF; o grupo trata o eixo Software | Parcialmente atendido | Depende da resposta sobre os eixos (mensagem 7.3 de `entrega.md`) |
+| 3. Contextualização brasileira | p. 4, item 3.4.3 | 52 dos 71 verbetes com destaque brasileiro; filtro na linha do tempo | Atendido | — |
+| 4. Identidade visual comum aos produtos do museu | p. 4, item 3.4.4 | Identidade própria (`identidade-visual.md`); não houve alinhamento com os outros grupos | Não atendido (fora do escopo por decisão da equipe) | Combinar elementos comuns com os outros grupos, se a professora exigir |
+| 5. Integração de conteúdos entre os grupos | p. 4, item 3.4.5 | Não houve coordenação de pesquisa com os outros grupos | Não atendido (fora do escopo por decisão da equipe) | Idem |
+| 6. Usabilidade | p. 4, item 3.4.6 | `entregas/ihc/projeto-de-interacao.pdf`; auditorias automáticas | Atendido por inspeção e automação | Teste com usuários |
+| 7. Documentação de fontes, funcionalidades e decisões | p. 4, item 3.4.7 | Fontes por verbete e `licencas-imagens.md`; `README.md` e `docs/api.md`; `decisoes.md` | Atendido | — |
