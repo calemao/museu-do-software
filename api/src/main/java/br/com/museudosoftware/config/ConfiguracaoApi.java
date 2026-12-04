@@ -14,7 +14,7 @@ public class ConfiguracaoApi implements WebMvcConfigurer {
         return Clock.systemDefaultZone();
     }
 
-    /** Libera o app (Expo web, outra porta) a chamar a API durante o desenvolvimento. */
+    /** Libera chamadas de outra origem (o app servido em outra porta) durante o desenvolvimento. */
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/api/**")
