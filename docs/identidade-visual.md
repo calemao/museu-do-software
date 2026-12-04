@@ -6,6 +6,10 @@
 - **Símbolo:** `{ ▮ }`. As chaves lembram um bloco de código; o retângulo no centro é o cursor de um terminal, como se o museu estivesse "esperando o próximo comando". O símbolo é escrito em JetBrains Mono, a fonte de código do projeto.
 - **Logotipo:** o símbolo seguido do nome "Museu do Software" em Fraunces, no cabeçalho de todas as páginas.
 
+### Arquivos da marca
+
+Logotipo e símbolo em SVG (letras convertidas em contornos) e PNG, nas versões escura, clara e monocromáticas, em `entregas/empreendedorismo/marca/`, gerados por `scripts/gerar_marca.py`. O manual simplificado (regras de uso, área de proteção, tamanho mínimo) está em `entregas/empreendedorismo/empreendedorismo.pdf`, seção 3.
+
 ### Ícones do aplicativo
 
 Gerados por `scripts/gerar_icones_pwa.py` a partir do símbolo, com a fonte embutida (para não depender de fontes instaladas):

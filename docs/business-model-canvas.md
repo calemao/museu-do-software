@@ -2,6 +2,8 @@
 
 Modelo de negócio do Museu do Software, nos nove blocos do Business Model Canvas (Osterwalder e Pigneur). É uma **proposta de projeto acadêmico**: nenhum dos blocos foi validado com clientes ou parceiros, e não há receita nem custo real além do tempo de desenvolvimento. Os valores e parcerias citados são hipóteses a testar.
 
+> Versão visual editável: `entregas/empreendedorismo/bmc.pptx` (e `bmc.pdf`). Análise de coerência e de viabilidade em `entregas/empreendedorismo/empreendedorismo.pdf`.
+
 > Roteiro de entrevistas por bloco revisado em 03/12/2026 ([pesquisa/entrevistas-bmc.md](pesquisa/entrevistas-bmc.md)). Nenhuma entrevista foi aplicada até essa data; os nove blocos continuam sendo hipóteses.
 
 ## Quadro

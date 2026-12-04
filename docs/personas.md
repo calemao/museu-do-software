@@ -2,6 +2,8 @@
 
 > **Atenção:** as personas abaixo são **hipóteses de projeto**. Não foram feitas entrevistas nem pesquisas com usuários do museu. Os nomes e as histórias são fictícios. Os dados de mercado citados na seção 1 são reais e servem só de contexto; eles não descrevem o público do museu diretamente. Antes de tratar as personas como validadas, elas precisam ser confirmadas com usuários reais (roteiro de entrevistas e ficha em [pesquisa/entrevistas-personas.md](pesquisa/entrevistas-personas.md), revisado em 03/12/2026 para não induzir respostas; nenhuma entrevista aplicada até essa data).
 
+> Versão visual: `entregas/empreendedorismo/persona.pptx` (e `persona.pdf`), com a origem de cada característica marcada.
+
 ## Metodologia
 
 As personas foram construídas como **personas provisórias** (*proto-personas*), a partir de três insumos:
@@ -14,9 +16,9 @@ Não houve entrevistas, questionários nem observação de usuários. Por isso, 
 
 | Característica atribuída | Persona | Apoio |
 | --- | --- | --- |
-| Acessa a internet principalmente pelo celular | Larissa, Seu Antônio | Dado público (TIC Domicílios 2024), em nível nacional; não medido no público do museu |
-| Estuda fora da sala de aula, em horários variados | Larissa | Indício indireto (49% das matrículas a distância, Censo da Educação Superior 2023); não medido |
-| Tem conexão instável ou plano de dados limitado | Larissa | Suposição |
+| Acessa a internet principalmente pelo celular | Larissa, Seu Antônio | Dado público (TIC Domicílios 2025), em nível nacional; não medido no público do museu |
+| Estuda fora da sala de aula, em horários variados | Larissa | Indício indireto (EaD com 5,45 milhões das 10,6 milhões de matrículas, Censo da Educação Superior 2025; 38% dos usuários de internet estudaram por conta própria on-line, TIC Domicílios 2025); não medido |
+| Tem plano de dados limitado | Larissa | Dado público em nível nacional (39% dos usuários de celular tiveram o pacote de dados esgotado nos três meses anteriores, TIC Domicílios 2025); não medido no público do museu |
 | Precisa de fontes aceitas pelos professores | Larissa | Suposição (baseada na experiência da equipe) |
 | Projeta conteúdo em aula e usaria percursos prontos | Prof. Marcos | Suposição |
 | Tem dificuldade com alvos de toque pequenos | Seu Antônio | Suposição; critério de acessibilidade (WCAG 2.5.5), não pesquisa |
@@ -29,14 +31,19 @@ Para validar, aplique o roteiro de [pesquisa/entrevistas-personas.md](pesquisa/e
 
 | Dado | Fonte | Consequência para o projeto |
 | --- | --- | --- |
-| 60% dos usuários de internet no Brasil acessaram a rede **apenas pelo celular** em 2024; nas classes D e E, 86% | CETIC.br / NIC.br, pesquisa TIC Domicílios 2024 | O museu precisa funcionar bem no celular, não só no computador. Base da decisão pelo PWA ([mobile-pwa.md](mobile-pwa.md)) |
-| O celular é usado por 99% de quem acessa a internet no país | CETIC.br, TIC Domicílios 2024 | Celular é o dispositivo comum a praticamente todos os visitantes |
-| O ensino superior teve cerca de 9,9 milhões de matrículas em 2023, e 49% delas (4,9 milhões) eram a distância | Inep/MEC, Censo da Educação Superior 2023 | Muitos estudantes estudam fora da sala de aula, em horários e lugares variados; conteúdo acessível no celular e sem internet ajuda |
+| 65% dos usuários de internet no Brasil acessaram a rede **apenas pelo celular** em 2025 (60% em 2024); nas classes D e E, 87% | Cetic.br / NIC.br, TIC Domicílios 2025 | O museu precisa funcionar bem no celular, não só no computador. Base da decisão pelo PWA ([mobile-pwa.md](mobile-pwa.md)) |
+| O celular é usado por 99% de quem acessa a internet no país | Cetic.br, TIC Domicílios 2025 |
+| 39% dos usuários de celular tiveram o pacote de dados esgotado pelo menos uma vez nos três meses anteriores à entrevista | Cetic.br, TIC Domicílios 2025 | Páginas já visitadas precisam abrir sem internet; o PWA guarda o que foi aberto |
+| 38% dos usuários de internet estudaram on-line por conta própria e 17% fizeram cursos a distância | Cetic.br, TIC Domicílios 2025 | Há hábito de estudo autônomo pela internet, público do museu fora da sala de aula | Celular é o dispositivo comum a praticamente todos os visitantes |
+| O ensino superior teve 10,6 milhões de matrículas em 2025: 5,45 milhões a distância, 5,12 milhões presenciais e cerca de 51 mil semipresenciais | Inep/MEC, Censo da Educação Superior 2025 (divulgado em 26/11/2026) | Muitos estudantes estudam fora da sala de aula, em horários e lugares variados; conteúdo acessível no celular e sem internet ajuda |
 
 Referências:
 
-- COMITÊ GESTOR DA INTERNET NO BRASIL. *Pesquisa sobre o uso das tecnologias de informação e comunicação nos domicílios brasileiros: TIC Domicílios 2024*. São Paulo: CGI.br, 2025. Disponível em: https://cetic.br/pt/pesquisa/domicilios/. Acesso em: 28 nov. 2026.
-- INSTITUTO NACIONAL DE ESTUDOS E PESQUISAS EDUCACIONAIS ANÍSIO TEIXEIRA. *Censo da Educação Superior 2023: notas estatísticas*. Brasília: Inep, 2024. Disponível em: https://www.gov.br/inep/. Acesso em: 28 nov. 2026.
+- COMITÊ GESTOR DA INTERNET NO BRASIL. *Pesquisa sobre o uso das tecnologias de informação e comunicação nos domicílios brasileiros: TIC Domicílios 2025*: resumo executivo. São Paulo: CGI.br, 2026. Disponível em: https://cetic.br/pt/pesquisa/domicilios/. Acesso em: 4 dez. 2026. Coleta presencial entre março e setembro de 2025.
+- AGÊNCIA GOV. Brasil tem recorde de estudantes na graduação. Brasília, 26 nov. 2026. Divulgação dos resultados do Censo da Educação Superior 2025 (Inep). Disponível em: https://agenciagov.ebc.com.br/noticias/202611/brasil-tem-recorde-de-estudantes-na-graduacao. Acesso em: 4 dez. 2026.
+- ITATIAIA. Ensino superior no Brasil alcança recorde de 10,6 milhões de matrículas em 2025. 26 nov. 2026. Fonte dos números por modalidade. Disponível em: https://www.itatiaia.com.br/educacao/ensino-superior-no-brasil-alcanca-recorde-de-106-milhoes-de-matriculas-em-2025/. Acesso em: 4 dez. 2026.
+
+Os números de 2025 substituem os usados na primeira versão (TIC Domicílios 2024 e Censo da Educação Superior 2023), conferidos de novo em 04/12/2026 nas fontes acima.
 
 ## 2. Persona principal: Larissa, estudante de computação
 
