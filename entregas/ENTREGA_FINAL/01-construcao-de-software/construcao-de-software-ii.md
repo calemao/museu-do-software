@@ -17,9 +17,11 @@ LUCAS VALADARES
 
 &nbsp;
 
-**MUSEU DO SOFTWARE: APLICAÇÃO RESPONSIVA E API DE INTERAÇÕES**
+&nbsp;
 
-Documentação técnica e evidências dos critérios de avaliação
+**MUSEU DO SOFTWARE:** aplicação responsiva e API de interações
+
+&nbsp;
 
 &nbsp;
 
@@ -38,9 +40,8 @@ Goiânia
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: quebra
+:::
 
 ::: {custom-style="Capa"}
 CHRISTIAN AMSBERG JANNER
@@ -51,9 +52,9 @@ LUCAS VALADARES
 
 &nbsp;
 
-**MUSEU DO SOFTWARE: APLICAÇÃO RESPONSIVA E API DE INTERAÇÕES**
+&nbsp;
 
-Documentação técnica e evidências dos critérios de avaliação
+**MUSEU DO SOFTWARE:** aplicação responsiva e API de interações
 
 &nbsp;
 :::
@@ -73,37 +74,55 @@ Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 
 &nbsp;
 
+&nbsp;
+
 Goiânia
 
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: quebra
+:::
 
-```{=openxml}
-<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>SUMÁRIO</w:t></w:r></w:p>
-<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \o "1-2" \h \z \u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Atualize este campo para gerar o sumário.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
-```
+::: {.resumo titulo="Resumo"}
+Este trabalho documenta a aplicação desenvolvida para a disciplina de Construção de Software II no Projeto Integrador 2026/2 da Faculdade SENAI FATESG: o Museu do Software, museu virtual sobre a história do software. A solução reúne um *front-end* em Angular com TypeScript, responsivo e instalável no celular como aplicativo web progressivo (PWA), e uma API REST em Spring Boot que entrega o acervo e grava em banco de dados cada interação do visitante, com data e hora, tipo de evento, tela e sessão. Essa arquitetura substitui o React Native indicado no enunciado e foi autorizada pela professora líder do projeto e pelo professor da disciplina. O documento descreve a execução do sistema, os *endpoints*, o modelo dos dados de interação para análises de uso e as evidências de cada um dos dez critérios de avaliação, entre elas registros reais gravados em PostgreSQL por um navegador e os testes automatizados da API. Nove critérios estão atendidos, um deles por emulação, pois a responsividade não foi testada em celular físico; a demonstração ainda depende de ensaio da equipe.
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+**Palavras-chave:** aplicação web progressiva; API REST; registro de interações; Angular; Spring Boot.
+:::
+
+::: {.resumo titulo="Abstract"}
+This work documents the application developed for the Software Construction II course in the 2026/2 Integrative Project at Faculdade SENAI FATESG: the Software Museum, a virtual museum about the history of software. The solution combines an Angular and TypeScript front end, responsive and installable on phones as a progressive web app (PWA), with a Spring Boot REST API that serves the collection and stores every visitor interaction in a database, with date and time, event type, screen and session. This architecture replaces the React Native framework named in the assignment and was authorized by the project's lead professor and by the course professor. The document describes how to run the system, the endpoints, the interaction data model for usage analytics and the evidence for each of the ten assessment criteria, including real records stored in PostgreSQL by a browser and the automated API tests. Nine criteria are met, one of them through emulation, since responsiveness was not tested on a physical phone; the demonstration still depends on a team rehearsal.
+
+**Keywords:** progressive web app; REST API; interaction logging; Angular; Spring Boot.
+:::
+
+::: {.lista tipo="Figura"}
+:::
+
+::: {.lista tipo="Quadro"}
+:::
+
+::: sumario
+:::
+
+::: fim-pretextual
+:::
 
 # Introdução
 
-O produto pedido pela disciplina é uma aplicação responsiva que registre e armazene em banco de dados as interações dos visitantes, para uso futuro em análises de comportamento (*analytics*), entregue com o link do repositório e um README que explique a execução, os endpoints e o modelo dos dados de interação.
+O produto pedido pela disciplina no Projeto Integrador (Faculdade SENAI FATESG, 2026) é uma aplicação responsiva que registre e armazene em banco de dados as interações dos visitantes, para uso futuro em análises de comportamento (*analytics*), entregue com o link do repositório e um README que explique a execução, os endpoints e o modelo dos dados de interação.
 
 O enunciado indica React Native com TypeScript. **A arquitetura adotada pela equipe foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva, e pelo professor de Construção de Software II, Jonatas Edward Dias De Oliveira, responsável por essa definição na disciplina:** um único front-end em Angular com TypeScript, responsivo e instalável no celular como PWA (*Progressive Web App*), consumindo uma API própria em Spring Boot. Por isso não há app React Native nem Expo, e os critérios que citam recursos do React são atendidos pelos equivalentes do Angular, explicados na seção 5.6.
 
-Repositório (aplicativo e API no mesmo repositório): <https://github.com/calemao/museu-do-software>
+O código do aplicativo e da API está num único repositório (Janner; Araújo; Valadares, 2026), em <https://github.com/calemao/museu-do-software>. O @qd-partes resume as partes do sistema.
 
+::: {.quadro #qd-partes titulo="Partes do sistema e tecnologias" fonte="Elaborado pelos autores (2026)."}
 | Parte | Pasta | Tecnologia |
 | --- | --- | --- |
 | Aplicativo | `app/` | Angular 22, TypeScript 6, PWA com `@angular/service-worker` |
 | API | `api/` | Java 21, Spring Boot 3.4.5, Spring Data JPA, Bean Validation, Flyway |
 | Banco | `api/data` (local) | H2 em arquivo no uso diário; PostgreSQL pelo perfil `postgres` |
+:::
 
 # Como executar
 
@@ -124,8 +143,9 @@ Para testar a versão instalável (PWA), é preciso o build de produção (`npx 
 
 # Endpoints
 
-Base `http://localhost:8080/api`. A referência completa, com parâmetros, exemplos de resposta reais e códigos de status de cada rota, está em `docs/api.md`.
+Base `http://localhost:8080/api`. A referência completa, com parâmetros, exemplos de resposta reais e códigos de status de cada rota, está em `docs/api.md`. O @qd-endpoints resume as rotas.
 
+::: {.quadro #qd-endpoints titulo="Endpoints da API" fonte="Elaborado pelos autores (2026)."}
 | Método | Rota | Respostas | Finalidade |
 | --- | --- | --- | --- |
 | GET | `/eixos`, `/periodos` | 200 | Categorias do eixo Software e os 5 períodos |
@@ -140,11 +160,13 @@ Base `http://localhost:8080/api`. A referência completa, com parâmetros, exemp
 | POST | `/sessoes` | 201 | Abre uma sessão anônima |
 | POST | `/interacoes` | 201, 400, 404 | Registra uma interação |
 | GET | `/estatisticas` | 200 | Totais por tipo de evento e por tela |
+:::
 
 # Modelo dos dados de interação
 
-Duas tabelas, criadas pela migração `V1__modelo_inicial.sql`:
+Duas tabelas, criadas pela migração `V1__modelo_inicial.sql`, guardam os dados de interação; as colunas estão no @qd-modelo.
 
+::: {.quadro #qd-modelo titulo="Colunas das tabelas de sessão e de interação" fonte="Elaborado pelos autores (2026)."}
 | Tabela | Coluna | Tipo | Significado |
 | --- | --- | --- | --- |
 | `sessao` | `id` | VARCHAR(36) | UUID gerado pela API na primeira ação do visitante |
@@ -157,9 +179,11 @@ Duas tabelas, criadas pela migração `V1__modelo_inicial.sql`:
 | | `alvo_tipo` | VARCHAR(20) | Tipo do conteúdo (período, eixo, evento, busca...) |
 | | `alvo_id` | VARCHAR(120) | Slug do conteúdo, eixo filtrado ou termo buscado |
 | | `ocorrido_em` | TIMESTAMP | Data e hora da ação, sempre do relógio do servidor |
+:::
 
-Registros reais, gravados em 04/12/2026 quando um navegador (Chromium emulando um celular) percorreu o aplicativo ligado à API sobre um PostgreSQL 16 descartável, e consultados direto no banco:
+Registros reais, gravados em 04/12/2026 quando um navegador (Chromium emulando um celular) percorreu o aplicativo ligado à API sobre um PostgreSQL 16 descartável, e consultados direto no banco, estão no @qd-registros.
 
+::: {.quadro #qd-registros titulo="Registros de interação gravados na demonstração de 04/12/2026" fonte="consulta à tabela `interacao` do PostgreSQL, feita pelos autores em 04/12/2026."}
 | id | tipo_evento | tela | alvo_tipo | alvo_id | ocorrido_em (04/12/2026) |
 | --- | --- | --- | --- | --- | --- |
 | 4 | ABRIR_TELA | home | | | 01:09:01.258 |
@@ -170,23 +194,30 @@ Registros reais, gravados em 04/12/2026 quando um navegador (Chromium emulando u
 | 9 | ABRIR_EVENTO | evento | EVENTO | unix | 01:09:05.295 |
 | 10 | BUSCAR | busca | BUSCA | cobol | 01:09:06.914 |
 | 11 | ABRIR_TELA | estatisticas | | | 01:09:08.132 |
+:::
 
 Horários com milissegundos truncados; a saída completa da consulta está em `docs/evidencias/demonstracao-interacoes-2026-12-04.txt`.
 
 Todas as linhas pertencem à sessão `511640e5-08a3-4f4c-b4fd-4a3deb3b3af9`, com `dispositivo = mobile`. Os ids começam em 4 porque uma primeira tentativa do roteiro automatizado gravou 3 linhas, que foram apagadas antes da repetição. Com essas colunas é possível, por exemplo, contar os verbetes mais abertos, os termos mais buscados, o tamanho e a duração de cada visita e o uso por tipo de aparelho; as consultas SQL estão em `docs/api.md`.
 
-![Página "Uso do museu" depois do percurso acima. Mostra 7 interações porque os números são pedidos à API antes de a abertura da própria página ser gravada; no banco, essa abertura é a linha 11.](img/uso-apos-demonstracao.png){width=40%}
+A @fig-uso mostra a página "Uso do museu" depois desse percurso. Ela indica 7 interações porque os números são pedidos à API antes de a abertura da própria página ser gravada; no banco, essa abertura é a linha 11.
+
+![Página "Uso do museu" depois do percurso de demonstração](img/uso-apos-demonstracao.png){#fig-uso width=40% fonte="captura de tela do aplicativo, feita pelos autores em 04/12/2026."}
 
 # Critérios de avaliação
 
 ## Critério 1: Implementação funcional
 
+O @qd-criterio1 mostra onde cada requisito de navegação e de conteúdo aparece no aplicativo.
+
+::: {.quadro #qd-criterio1 titulo="Requisitos de navegação e conteúdo no aplicativo" fonte="Elaborado pelos autores (2026)."}
 | Requisito | Onde está no aplicativo |
 | --- | --- |
 | Navegação por períodos | Régua dos 5 períodos na página inicial; páginas `/periodo/:slug` com anterior e próximo; linha do tempo agrupada por período |
 | Navegação por eixo | O grupo trata o eixo Software, dividido pela equipe em 4 categorias (Sistemas e plataformas: 32 verbetes; Fundamentos e linguagens: 22; Sociedade e mercado: 12; Contexto de hardware: 5), que são filtros na linha do tempo |
 | Conteúdos | 71 verbetes com texto ampliado, fontes e imagens com crédito; 50 personagens; percursos guiados; interativos (máquina de Turing, JVM, Pix e outros) |
 | Destaques brasileiros | 52 dos 71 verbetes marcados como brasileiros, com selo nos cartões e filtro "Mostrar só o que aconteceu no Brasil" |
+:::
 
 As 15 rotas estão em `app/src/app/app.routes.ts`. Situação: **atendido**. A interpretação de que o grupo trata só o eixo Software e de que as 4 categorias são uma proposta da equipe foi enviada aos professores e não teve resposta registrada.
 
@@ -209,7 +240,7 @@ public record InteracaoRequest(@NotBlank @Size(max = 36) String sessaoId,
 }
 ```
 
-Os códigos de status são 200 nas leituras, 201 na criação de sessão e interação, 400 para corpo ou parâmetro inválido e 404 para recurso inexistente, todos com corpo no formato *Problem Details* (`ApiExceptionHandler`). Evidência: 48 testes da API, 0 falhas, em 03/12/2026, incluindo os casos 400 e 404 (`docs/testes.md`). Situação: **atendido**.
+Os códigos de status são 200 nas leituras, 201 na criação de sessão e interação, 400 para corpo ou parâmetro inválido e 404 para recurso inexistente, todos com corpo no formato *Problem Details* definido pela RFC 9457 (Nottingham; Wilde; Dalal, 2023), montado pela classe `ApiExceptionHandler`. Evidência: 48 testes da API, 0 falhas, em 03/12/2026, incluindo os casos 400 e 404 (`docs/testes.md`). Situação: **atendido**.
 
 ## Critério 4: Modelo de dados para analytics
 
@@ -217,18 +248,22 @@ Cada interação guarda data e hora (`ocorrido_em`), tipo de evento, tela e sess
 
 ## Critério 5: Estrutura do código
 
+A organização do código está no @qd-estrutura.
+
+::: {.quadro #qd-estrutura titulo="Organização do código" fonte="Elaborado pelos autores (2026)."}
 | Pasta | Conteúdo |
 | --- | --- |
 | `app/src/app/core/` | Serviços de acesso à API (`ApiService`), interações, PWA, tema, busca global; modelos de dados (`models.ts`) e estado de carga (`estado.ts`) |
 | `app/src/app/pages/` | Telas (uma por rota, carregadas sob demanda) |
 | `app/src/app/shared/` | Componentes reutilizáveis: cartões, figuras, carga, barra inferior e os interativos |
 | `api/.../controlador`, `servico`, `repositorio`, `dominio`, `dto`, `config` | Camadas da API |
+:::
 
 Situação: **atendido**.
 
 ## Critério 6: Gestão do estado
 
-O critério cita `useState` e `useEffect`, do React. Como a arquitetura em Angular + PWA foi autorizada pelos professores responsáveis (seção 1), o critério é atendido pelos recursos equivalentes do Angular: *signals*, observáveis do RxJS e serviços. O projeto **não** usa hooks do React, e a tabela abaixo mostra a correspondência entre os dois.
+O critério cita `useState` e `useEffect`, do React. Como a arquitetura em Angular + PWA foi autorizada pelos professores responsáveis (seção 1), o critério é atendido pelos recursos equivalentes do Angular: *signals*, observáveis do RxJS e serviços. O projeto **não** usa hooks do React, e o @qd-hooks mostra a correspondência entre os dois.
 
 **Carregamento e erro.** Toda chamada à API passa pela função `comEstado`, que transforma o observável da requisição num estado com três situações:
 
@@ -258,12 +293,14 @@ protected readonly evento = toSignal(
 );
 ```
 
+::: {.quadro #qd-hooks titulo="Correspondência entre os hooks do React e os recursos do Angular" fonte="Elaborado pelos autores (2026)."}
 | Papel | React | Neste projeto |
 | --- | --- | --- |
 | Estado local | `useState` | `signal()`, por exemplo os filtros `eixo` e `soBrasil` da linha do tempo |
 | Valor derivado | `useMemo` | `computed()`, por exemplo a lista filtrada e os grupos por período |
 | Efeito e carga | `useEffect` | `toSignal` com operadores RxJS; `effect()` para efeitos de interface (aviso de conexão que some em 4 s) |
 | Lógica reutilizável | Hook personalizado | Serviços injetáveis (`InteracaoService`, `PwaService`) e a função `comEstado` |
+:::
 
 Não há botão "tentar de novo": depois de um erro, o visitante recarrega a página ou navega de novo. Situação: **atendido**, por equivalência, na arquitetura autorizada pelos professores responsáveis.
 
@@ -277,11 +314,15 @@ Tipos dos dados da API em `core/models.ts`; `strict` e `strictTemplates` ativado
 
 ## Critério 9: Documentação técnica
 
+O @qd-documentacao indica onde está cada item pedido.
+
+::: {.quadro #qd-documentacao titulo="Onde está a documentação técnica pedida" fonte="Elaborado pelos autores (2026)."}
 | Pedido | Onde |
 | --- | --- |
 | Execução do app e da API | `README.md`, seção "Como executar" |
 | Endpoints | `README.md`, seção "API"; detalhe em `docs/api.md`; Swagger em `/swagger-ui.html` |
 | Modelo dos dados de interação | `README.md`, seção "Registro de interações"; `docs/modelo-de-dados.md`; diagrama em `docs/arquitetura.md` |
+:::
 
 Situação: **atendido**.
 
@@ -297,9 +338,23 @@ O roteiro da demonstração está em `entregas/apresentacao/roteiro.md`. Sequên
 
 Situação: **pendente de ensaio** pela equipe.
 
-# Limitações
+# Considerações finais
+
+A aplicação atende ao que a disciplina pede: navega pelos períodos e pelo eixo Software, mostra o acervo com destaques brasileiros e grava cada interação com data e hora, tipo de evento, tela e sessão, num modelo pronto para análises de uso. As evidências vêm de registros reais no banco, de testes automatizados e de verificações por emulação, e cada critério traz a situação encontrada, inclusive o que ainda depende da equipe.
+
+## Limitações
 
 - O teste do PWA em celular físico ainda não foi feito; os resultados de responsividade e de instalação vêm de emulação.
 - A API usa H2 no dia a dia. Com PostgreSQL, foi executada e comparada rota a rota com o H2 em 03/12/2026 (`docs/testes.md`, seção 4.5), mas a suíte JUnit roda só com H2.
 - As mensagens de validação de campo vêm do Hibernate Validator, em inglês.
 - Não há tela para o visitante acompanhar o próprio progresso: o registro serve à análise de uso, não a desafios.
+
+# Referências {.unnumbered}
+
+::: {custom-style="Referencias"}
+FACULDADE SENAI FATESG. **Projeto Integrador 2026/2**: Museu Interativo da Computação: uma jornada pela evolução tecnológica no mundo e no Brasil. Goiânia: Faculdade SENAI FATESG, 2026. Documento da disciplina, 10 p.
+
+JANNER, Christian Amsberg; ARAÚJO, Lucca Lopes; VALADARES, Lucas. **Museu do Software**: código-fonte do aplicativo e da API. GitHub, 2026. Disponível em: <https://github.com/calemao/museu-do-software>. Acesso em: 5 dez. 2026.
+
+NOTTINGHAM, Mark; WILDE, Erik; DALAL, Sanjay. **RFC 9457**: problem details for HTTP APIs. [*S. l.*]: Internet Engineering Task Force, jul. 2023. DOI: https://doi.org/10.17487/RFC9457. Disponível em: <https://www.rfc-editor.org/rfc/rfc9457>. Acesso em: 5 dez. 2026.
+:::

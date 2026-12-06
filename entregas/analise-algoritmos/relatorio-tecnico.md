@@ -17,9 +17,11 @@ LUCAS VALADARES
 
 &nbsp;
 
-**A EVOLUÇÃO DA COMPUTAÇÃO E SEUS IMPACTOS NA COMPLEXIDADE DE ALGORITMOS**
+&nbsp;
 
-Relatório técnico
+**A EVOLUÇÃO DA COMPUTAÇÃO E SEUS IMPACTOS NA COMPLEXIDADE DE ALGORITMOS:** relatório técnico
+
+&nbsp;
 
 &nbsp;
 
@@ -38,9 +40,8 @@ Goiânia
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: quebra
+:::
 
 ::: {custom-style="Capa"}
 CHRISTIAN AMSBERG JANNER
@@ -51,9 +52,9 @@ LUCAS VALADARES
 
 &nbsp;
 
-**A EVOLUÇÃO DA COMPUTAÇÃO E SEUS IMPACTOS NA COMPLEXIDADE DE ALGORITMOS**
+&nbsp;
 
-Relatório técnico
+**A EVOLUÇÃO DA COMPUTAÇÃO E SEUS IMPACTOS NA COMPLEXIDADE DE ALGORITMOS:** relatório técnico
 
 &nbsp;
 :::
@@ -73,35 +74,33 @@ Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 
 &nbsp;
 
+&nbsp;
+
 Goiânia
 
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
-
-::: {custom-style="Capa"}
-**RESUMO**
+::: quebra
 :::
 
+::: {.resumo titulo="Resumo"}
 Este relatório discute como a evolução da computação, em especial a do software, eixo temático do projeto, e a do hardware que o executa, se relaciona com a análise da complexidade de algoritmos. A contextualização histórica vai da Nota G de Ada Lovelace (1843) e da máquina de Turing (1936) aos avanços do software (linguagens de alto nível e compiladores, algoritmos como o *Quicksort*, programação estruturada, sistemas e bibliotecas) e, no hardware, da Lei de Moore ao fim do ganho automático de desempenho por aumento de frequência, em meados dos anos 2000. Em seguida, apresentam-se os conceitos de complexidade temporal e espacial e a notação assintótica (O, Ω e Θ), com atenção à diferença entre desempenho medido, que depende da máquina, e taxa de crescimento, que depende do algoritmo. Como estudo de caso, foi realizado um experimento reproduzível em Java 21 que compara a ordenação por inserção, O(n²), com a ordenação por intercalação (*merge sort*), O(n log n), em vetores de 1.000 a 128.000 inteiros. Os tempos medianos confirmam as previsões teóricas: ao dobrar a entrada, o tempo da inserção cresceu entre 3,7 e 4,4 vezes e o da intercalação entre 2,0 e 2,2 vezes a partir de 8.000 elementos; com 128.000 elementos, a inserção foi cerca de 70 vezes mais lenta. Conclui-se que o hardware mais rápido amplia o tamanho dos problemas tratáveis, mas não altera a classe de complexidade de um algoritmo, e que a escolha do algoritmo continua determinando se uma solução escala.
 
 **Palavras-chave:** complexidade de algoritmos; notação assintótica; ordenação; história do software; evolução da computação.
+:::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: {.lista tipo="Figura"}
+:::
 
-```{=openxml}
-<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>SUMÁRIO</w:t></w:r></w:p>
-<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \o "1-2" \h \z \u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Atualize este campo para gerar o sumário.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
-```
+::: {.lista tipo="Tabela"}
+:::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: sumario
+:::
+
+::: fim-pretextual
+:::
 
 # Introdução
 
@@ -113,7 +112,7 @@ O tema dialoga com o projeto integrador do semestre, o Museu do Software, desenv
 
 O objetivo geral é analisar a relação entre a evolução da computação, em especial a do software e a do hardware que o sustenta, e a complexidade de algoritmos. Os objetivos específicos são: (a) descrever as principais fases da evolução da computação; (b) explicar complexidade temporal e espacial e a notação assintótica; (c) comparar, em teoria e por experimento, algoritmos de ordenação O(n²) e O(n log n); e (d) discutir por que hardware mais rápido melhora o desempenho real sem eliminar os limites impostos pela complexidade assintótica.
 
-A apresentação do relatório segue a ABNT NBR 10719 (ABNT, 2015); as citações seguem a NBR 10520 (ABNT, 2023) e as referências, a NBR 6023 (ABNT, 2025).
+A apresentação do relatório segue a ABNT NBR 10719 (ABNT, 2025a); as citações seguem a NBR 10520 (ABNT, 2023) e as referências, a NBR 6023 (ABNT, 2025b).
 
 # Contextualização histórica
 
@@ -185,21 +184,15 @@ Knuth (1976) defendeu o uso conjunto das três notações justamente para evitar
 
 A notação assintótica separa duas grandezas que costumam ser confundidas. O **desempenho** é o tempo efetivamente medido: depende do processador, da memória, do compilador e da linguagem. A **taxa de crescimento** descreve como o custo aumenta quando a entrada aumenta: depende apenas do algoritmo. Uma máquina mais rápida reduz as constantes; ela não muda a taxa de crescimento.
 
-A Tabela 1 mostra quantas operações cada classe exige para alguns tamanhos de entrada. Os valores são calculados diretamente pelas fórmulas, sem considerar constantes.
+A @tb-operacoes mostra quantas operações cada classe exige para alguns tamanhos de entrada. Os valores são calculados diretamente pelas fórmulas, sem considerar constantes.
 
-::: {custom-style="Table Caption"}
-Tabela 1 — Número de operações por classe de complexidade
-:::
-
+::: {.tabela #tb-operacoes titulo="Número de operações por classe de complexidade" fonte="elaborada pelos autores (2026)."}
 | *n* | log₂ *n* | *n* | *n* log₂ *n* | *n*² | 2ⁿ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 10 | 3,3 | 10 | 33 | 100 | 1.024 |
 | 1.000 | 10 | 1.000 | 9.966 | 10⁶ | ≈ 10³⁰¹ |
 | 10⁶ | 20 | 10⁶ | ≈ 2 × 10⁷ | 10¹² | — |
 | 10⁹ | 30 | 10⁹ | ≈ 3 × 10¹⁰ | 10¹⁸ | — |
-
-::: {custom-style="Fonte"}
-Fonte: elaborado pela equipe (2026).
 :::
 
 Com *n* = 10⁹, a diferença entre *n* log *n* e *n*² é de cerca de 30 milhões de vezes. Nenhum avanço de hardware dentro de uma geração humana compensa uma diferença dessa ordem.
@@ -239,12 +232,9 @@ Comando para repetir o experimento: `java Ordenacao.java 7 > resultados.csv`, na
 
 ## Resultados
 
-A Tabela 2 apresenta os tempos medianos medidos. As duas últimas colunas mostram por quanto o tempo foi multiplicado em relação ao tamanho anterior (que tem metade dos elementos).
+A @tb-tempos apresenta os tempos medianos medidos. As duas últimas colunas mostram por quanto o tempo foi multiplicado em relação ao tamanho anterior (que tem metade dos elementos).
 
-::: {custom-style="Table Caption"}
-Tabela 2 — Tempos medianos de ordenação (milissegundos)
-:::
-
+::: {.tabela #tb-tempos titulo="Tempos medianos de ordenação, em milissegundos" fonte="dados do experimento descrito na seção 6.1 (2026)."}
 | *n* | Inserção | Intercalação | Inserção ÷ intercalação | Razão da inserção | Razão da intercalação |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 1.000 | 0,065 | 0,046 | 1,4 | — | — |
@@ -255,22 +245,11 @@ Tabela 2 — Tempos medianos de ordenação (milissegundos)
 | 32.000 | 61,102 | 3,220 | 19,0 | 4,38 | 2,21 |
 | 64.000 | 227,212 | 6,743 | 33,7 | 3,72 | 2,09 |
 | 128.000 | 952,165 | 13,699 | 69,5 | 4,19 | 2,03 |
-
-::: {custom-style="Fonte"}
-Fonte: dados do experimento descrito na seção 6.1 (2026).
 :::
 
-O Gráfico 1 mostra os mesmos dados em escalas logarítmicas. Nesse tipo de gráfico, uma função potência aparece como reta, e a inclinação indica o expoente: a reta da inserção é aproximadamente duas vezes mais inclinada que a da intercalação.
+O @gr-tempos mostra os mesmos dados em escalas logarítmicas. Nesse tipo de gráfico, uma função potência aparece como reta, e a inclinação indica o expoente: a reta da inserção é aproximadamente duas vezes mais inclinada que a da intercalação.
 
-::: {custom-style="Table Caption"}
-Gráfico 1 — Tempo de ordenação em função do tamanho da entrada
-:::
-
-![](grafico-tempos.png){width=15cm}
-
-::: {custom-style="Fonte"}
-Fonte: dados do experimento descrito na seção 6.1 (2026).
-:::
+![Tempo de ordenação em função do tamanho da entrada](grafico-tempos.png){#gr-tempos tipo="Gráfico" width=15cm fonte="dados do experimento descrito na seção 6.1 (2026)."}
 
 ## Análise
 
@@ -297,7 +276,7 @@ Um exemplo do próprio Museu do Software ilustra o ponto em escala menor. Na bus
 
 Há, por fim, limites que o hardware moderno torna mais visíveis em vez de menos. Os modelos de linguagem atuais usam o mecanismo de atenção dos *Transformers*, cujo custo cresce com o quadrado do tamanho do texto processado (Vaswani *et al.*, 2017). Mesmo com aceleradores especializados, esse crescimento quadrático limita o tamanho dos textos e motivou uma linha inteira de pesquisa sobre variantes mais eficientes da atenção. A história se repete: o hardware avança, os problemas crescem, e a complexidade do algoritmo volta a ser o fator que decide o que é viável.
 
-# Conclusão
+# Considerações finais
 
 A evolução da computação multiplicou por muitas ordens de grandeza a capacidade de processamento, de memória e de armazenamento. Esse progresso, porém, não tornou a análise de algoritmos menos importante. Ele mudou a natureza dos problemas: dos programas que precisavam caber em poucos kilobytes passou-se a programas que precisam explorar a hierarquia de memória e vários núcleos, e o fim do ganho automático de frequência devolveu ao software a responsabilidade pelo desempenho.
 
@@ -308,11 +287,11 @@ Conclui-se que o hardware moderno melhora o desempenho real de todos os algoritm
 # Referências {.unnumbered}
 
 ::: {custom-style="Referencias"}
-ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 6023**: informação e documentação: referências: elaboração. 3. ed. Rio de Janeiro: ABNT, 2025.
-
 ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 10520**: informação e documentação: citações em documentos: apresentação. 2. ed. Rio de Janeiro: ABNT, 2023.
 
-ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 10719**: informação e documentação: relatório técnico e/ou científico: apresentação. 4. ed. Rio de Janeiro: ABNT, 2015.
+ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 10719**: informação e documentação: relatório técnico e/ou científico: apresentação. Rio de Janeiro: ABNT, 2025a.
+
+ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. **ABNT NBR 6023**: informação e documentação: referências: elaboração. 3. ed. Rio de Janeiro: ABNT, 2025b.
 
 BACKUS, John W. *et al*. The FORTRAN automatic coding system. *In*: WESTERN JOINT COMPUTER CONFERENCE, 1957, Los Angeles. **Proceedings** [...]. New York: ACM, 1957. p. 188-198.
 

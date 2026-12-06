@@ -17,9 +17,11 @@ LUCAS VALADARES
 
 &nbsp;
 
-**TESTES DE UNIDADE DO PROJETO MUSEU DO SOFTWARE**
+&nbsp;
 
-Registro de interações da API: dois testes com JUnit 5 e Mockito
+**TESTES DE UNIDADE DO PROJETO MUSEU DO SOFTWARE:** registro de interações da API: dois testes com JUnit 5 e Mockito
+
+&nbsp;
 
 &nbsp;
 
@@ -38,9 +40,8 @@ Goiânia
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: quebra
+:::
 
 ::: {custom-style="Capa"}
 CHRISTIAN AMSBERG JANNER
@@ -51,9 +52,9 @@ LUCAS VALADARES
 
 &nbsp;
 
-**TESTES DE UNIDADE DO PROJETO MUSEU DO SOFTWARE**
+&nbsp;
 
-Registro de interações da API: dois testes com JUnit 5 e Mockito
+**TESTES DE UNIDADE DO PROJETO MUSEU DO SOFTWARE:** registro de interações da API: dois testes com JUnit 5 e Mockito
 
 &nbsp;
 :::
@@ -73,23 +74,36 @@ Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 
 &nbsp;
 
+&nbsp;
+
 Goiânia
 
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: quebra
+:::
 
-```{=openxml}
-<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>SUMÁRIO</w:t></w:r></w:p>
-<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \o "1-2" \h \z \u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Atualize este campo para gerar o sumário.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
-```
+::: {.resumo titulo="Resumo"}
+Este trabalho apresenta os dois testes de unidade elaborados para a disciplina de Teste de Software no Projeto Integrador 2026/2 da Faculdade SENAI FATESG. Os testes verificam a classe `InteracaoService` da API do Museu do Software, responsável por gravar cada interação do visitante com data e hora, tipo de evento, tela e sessão. O primeiro teste confirma que, quando a sessão existe, a interação é gravada com a data e a hora de um relógio fixo e com os dados do pedido; o segundo confirma que a interação de uma sessão inexistente é recusada e que nada é gravado. Os testes usam JUnit 5 e Mockito, com objetos simulados no lugar dos repositórios, simulação de respostas, verificação de chamadas, captura de argumentos, relógio fixo e o padrão preparar, agir e verificar, o que os torna independentes de banco de dados e de rede. O documento traz o código-fonte completo, o funcionamento de cada teste e a evidência de execução de 03/12/2026, em que os dois testes passaram num conjunto de 48 testes da API, sem falhas.
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+**Palavras-chave:** teste de unidade; JUnit 5; Mockito; objeto simulado; API REST.
+:::
+
+::: {.resumo titulo="Abstract"}
+This work presents the two unit tests written for the Software Testing course in the 2026/2 Integrative Project at Faculdade SENAI FATESG. The tests check the `InteracaoService` class of the Software Museum API, which stores every visitor interaction with date and time, event type, screen and session. The first test confirms that, when the session exists, the interaction is stored with the date and time of a fixed clock and with the request data; the second confirms that an interaction from a nonexistent session is rejected and nothing is stored. The tests use JUnit 5 and Mockito, with mock objects in place of the repositories, stubbing, call verification, argument capture, a fixed clock and the arrange, act and assert pattern, which makes them independent of databases and networks. The document includes the complete source code, how each test works and the execution evidence from December 3, 2026, when both tests passed within a set of 48 API tests, with no failures.
+
+**Keywords:** unit testing; JUnit 5; Mockito; mock object; REST API.
+:::
+
+::: {.lista tipo="Tabela"}
+:::
+
+::: sumario
+:::
+
+::: fim-pretextual
+:::
 
 # Introdução
 
@@ -97,7 +111,7 @@ O Museu do Software é um museu web responsivo sobre a história do software, de
 
 O registro de interações é um requisito central do projeto: cada ação do visitante (abrir uma tela, um período, um verbete, fazer uma busca) deve ser gravada com **data e hora, tipo de evento, tela e sessão**. Por isso, os dois testes de unidade escolhidos para esta entrega verificam a classe responsável por essa regra, `InteracaoService`.
 
-Este documento apresenta o objetivo de cada teste, o código-fonte completo, o funcionamento e o resultado de uma execução real. A atividade pede dois testes de unidade, e são esses dois o produto desta entrega; os outros 46 testes da API (de unidade e de integração) aparecem só como contexto da execução.
+Este documento apresenta o objetivo de cada teste, pedido no Projeto Integrador (Faculdade SENAI FATESG, 2026),, o código-fonte completo, o funcionamento e o resultado de uma execução real. A atividade pede dois testes de unidade, e são esses dois o produto desta entrega; os outros 46 testes da API (de unidade e de integração) aparecem só como contexto da execução.
 
 # Contexto: a classe testada
 
@@ -127,8 +141,8 @@ Essa decisão de projeto é o que torna a classe testável. Em produção, o Spr
 
 # Técnicas utilizadas
 
-- **JUnit 5 (Jupiter):** anotações `@Test` e `@BeforeEach` e asserções `assertEquals` e `assertThrows`.
-- **Mockito:** os dois repositórios (`SessaoRepository` e `InteracaoRepository`) são substituídos por *mocks* (`@Mock`), criados pela extensão `MockitoExtension`. Assim, o teste não depende de banco de dados e verifica só a regra do serviço.
+- **JUnit 5 (Jupiter):** anotações `@Test` e `@BeforeEach` e asserções `assertEquals` e `assertThrows` (JUnit Team, [2024]).
+- **Mockito:** os dois repositórios (`SessaoRepository` e `InteracaoRepository`) são substituídos por *mocks* (`@Mock`), criados pela extensão `MockitoExtension`. Assim, o teste não depende de banco de dados e verifica só a regra do serviço (Mockito, [2026]).
 - **Simulação de respostas (*stubbing*):** `when(...).thenReturn(...)` define o que o mock devolve (a sessão existe ou não); `thenAnswer(chamada -> chamada.getArgument(0))` faz o `save` devolver o próprio objeto recebido, como o repositório real faria.
 - **Verificação de chamadas:** `verify(...)` confere que o repositório foi chamado; `verify(..., never())` confere que ele não foi chamado.
 - **Relógio fixo:** `Clock.fixed(...)` congela a data em 01/12/2026, 15h00 (UTC).
@@ -245,12 +259,14 @@ class InteracaoServiceTest {
 
 ## Execução mais recente (03/12/2026)
 
-Relatório do Surefire (`api/target/surefire-reports/TEST-br.com.museudosoftware.servico.InteracaoServiceTest.xml`), execução de 03/12/2026 às 23h28:
+Relatório do Surefire (`api/target/surefire-reports/TEST-br.com.museudosoftware.servico.InteracaoServiceTest.xml`), execução de 03/12/2026 às 23h28, resumido na @tb-execucao.
 
+::: {.tabela #tb-execucao titulo="Resultado dos dois testes na execução de 03/12/2026" fonte="relatório do Surefire da execução de 03/12/2026 (`TEST-br.com.museudosoftware.servico.InteracaoServiceTest.xml`)."}
 | Teste | Tempo | Resultado |
 | --- | --- | --- |
 | `registraInteracaoComDataEHoraDoRelogio` | 0,021 s | Aprovado |
 | `rejeitaInteracaoDeSessaoInexistente` | 1,636 s | Aprovado |
+:::
 
 Resumo do Maven na mesma execução:
 
@@ -284,4 +300,16 @@ mvn test -Dtest=InteracaoServiceTest
 
 # Considerações finais
 
-Os dois testes cobrem o caminho de sucesso e o principal caminho de erro da regra mais importante da API. Eles rodam em menos de meio segundo, não dependem de banco nem de rede e dão o mesmo resultado em qualquer máquina, graças aos mocks e ao relógio fixo. O projeto tem ainda outros 46 testes, de unidade e de integração, descritos em `docs/testes.md`.
+Os dois testes cobrem o caminho de sucesso e o principal caminho de erro da regra mais importante da API. Eles rodam em menos de dois segundos, mesmo com o agente de cobertura e a inicialização do Mockito, não dependem de banco nem de rede e dão o mesmo resultado em qualquer máquina, graças aos mocks e ao relógio fixo. O projeto tem ainda outros 46 testes, de unidade e de integração, descritos em `docs/testes.md` do repositório (Janner; Araújo; Valadares, 2026).
+
+# Referências {.unnumbered}
+
+::: {custom-style="Referencias"}
+FACULDADE SENAI FATESG. **Projeto Integrador 2026/2**: Museu Interativo da Computação: uma jornada pela evolução tecnológica no mundo e no Brasil. Goiânia: Faculdade SENAI FATESG, 2026. Documento da disciplina, 10 p.
+
+JANNER, Christian Amsberg; ARAÚJO, Lucca Lopes; VALADARES, Lucas. **Museu do Software**: código-fonte do aplicativo e da API. GitHub, 2026. Disponível em: <https://github.com/calemao/museu-do-software>. Acesso em: 5 dez. 2026.
+
+JUNIT TEAM. **JUnit 5 user guide**: version 5.11.4. [*S. l.*]: JUnit Team, [2024]. Disponível em: <https://docs.junit.org/5.11.4/user-guide/>. Acesso em: 5 dez. 2026.
+
+MOCKITO. **Mockito**: tasty mocking framework for unit tests in Java. [*S. l.*]: Mockito, [2026]. Disponível em: <https://site.mockito.org/>. Acesso em: 5 dez. 2026.
+:::

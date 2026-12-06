@@ -361,7 +361,7 @@ Este documento é a documentação pedida. A versão formatada para entrega (DOC
 
 **Avaliação: atendido.**
 
-## Resumo
+## Considerações finais
 
 | Critério | Situação |
 | --- | --- |

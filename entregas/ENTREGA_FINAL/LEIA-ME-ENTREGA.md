@@ -46,3 +46,11 @@ Cada pasta tem um produto. O arquivo principal para leitura é sempre o PDF; os 
 - Não houve teste com usuários, entrevistas, verificação com leitor de tela nem teste do PWA em celular físico. Os roteiros estão prontos no repositório, em `docs/pesquisa`.
 - O Canvas e as personas são hipóteses de projeto. Os dados de mercado vêm de pesquisas públicas (TIC Domicílios 2025 e Censo da Educação Superior 2025).
 - Os resultados de testes são de 03/12/2026, em ambiente de desenvolvimento, como informado em cada documento.
+
+## Formatação
+
+Os cinco trabalhos acadêmicos (pastas 01 a 05) e o documento consolidado de Empreendedorismo seguem a ABNT: NBR 14724:2024 (apresentação), NBR 10520:2023 (citações), NBR 6023:2025 (referências), NBR 6024:2012 (numeração das seções), NBR 6027:2012 (sumário) e NBR 6028:2021 (resumo). O relatório de Análise e Projeto de Algoritmos segue a estrutura de relatório técnico da NBR 10719, e as tabelas seguem as Normas de Apresentação Tabular do IBGE. O manual da marca, o Canvas, a persona, os slides, o roteiro, o README e a documentação técnica têm formato próprio, porque não são trabalhos acadêmicos.
+
+Cada PDF foi gerado a partir do DOCX que está na mesma pasta. Ao abrir um DOCX no Word, atualize os campos (Ctrl+A e depois F9) para refazer o sumário e as listas de ilustrações, quadros e tabelas; o conteúdo continua o mesmo.
+
+Os links relativos dentro dos arquivos `.md` copiados para este pacote apontam para o repositório, onde os arquivos citados estão.

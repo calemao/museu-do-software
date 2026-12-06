@@ -17,9 +17,11 @@ LUCAS VALADARES
 
 &nbsp;
 
-**MUSEU DO SOFTWARE: PARADIGMAS DE PROGRAMAÇÃO NO CÓDIGO**
+&nbsp;
 
-Onde e como cada paradigma foi aplicado, critério por critério
+**MUSEU DO SOFTWARE:** paradigmas de programação no código, critério por critério
+
+&nbsp;
 
 &nbsp;
 
@@ -38,9 +40,8 @@ Goiânia
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: quebra
+:::
 
 ::: {custom-style="Capa"}
 CHRISTIAN AMSBERG JANNER
@@ -51,9 +52,9 @@ LUCAS VALADARES
 
 &nbsp;
 
-**MUSEU DO SOFTWARE: PARADIGMAS DE PROGRAMAÇÃO NO CÓDIGO**
+&nbsp;
 
-Onde e como cada paradigma foi aplicado, critério por critério
+**MUSEU DO SOFTWARE:** paradigmas de programação no código, critério por critério
 
 &nbsp;
 :::
@@ -73,27 +74,43 @@ Professora líder do Projeto Integrador: Carmen Cecilia Centeno da Silva
 
 &nbsp;
 
+&nbsp;
+
 Goiânia
 
 2026
 :::
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+::: quebra
+:::
 
-```{=openxml}
-<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/></w:rPr><w:t>SUMÁRIO</w:t></w:r></w:p>
-<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \o "1-2" \h \z \u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Atualize este campo para gerar o sumário.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
-```
+::: {.resumo titulo="Resumo"}
+Este trabalho mostra onde e como os paradigmas de programação foram aplicados no código do Museu do Software, desenvolvido no Projeto Integrador 2026/2 da Faculdade SENAI FATESG, para a disciplina de Paradigmas de Linguagem de Programação. O sistema combina a orientação a objetos, na API em Java 21 com Spring Boot e nos serviços do aplicativo; a programação funcional, nas transformações de dados com *streams*, funções puras e imutabilidade; e a programação reativa e declarativa, na interface em Angular com *signals*, RxJS e *templates* declarativos. Cada um dos dez critérios de avaliação é examinado numa seção própria, com trechos reais do código, o caminho de cada arquivo e uma avaliação do quanto foi atendido. Sete critérios estão atendidos e três têm ressalvas registradas: a herança aparece só a partir de classes do Java e do Spring, por decisão de projeto; o padrão arquitetural é o de camadas, e não a arquitetura limpa; e os comentários ocupam menos de 5% das linhas, concentrados nas regras que não são óbvias.
 
-```{=openxml}
-<w:p><w:r><w:br w:type="page"/></w:r></w:p>
-```
+**Palavras-chave:** paradigmas de programação; orientação a objetos; programação funcional; programação reativa; Angular.
+:::
+
+::: {.resumo titulo="Abstract"}
+This work shows where and how programming paradigms were applied in the code of the Software Museum, developed in the 2026/2 Integrative Project at Faculdade SENAI FATESG, for the Programming Language Paradigms course. The system combines object orientation, in the Java 21 and Spring Boot API and in the application services; functional programming, in data transformations with streams, pure functions and immutability; and reactive and declarative programming, in the Angular interface with signals, RxJS and declarative templates. Each of the ten assessment criteria is examined in its own section, with real code excerpts, the path of each file and an assessment of how far it was met. Seven criteria are met and three have recorded reservations: inheritance appears only from Java and Spring classes, by design decision; the architectural pattern is layered rather than clean architecture; and comments take up less than 5% of the lines, concentrated on rules that are not obvious.
+
+**Keywords:** programming paradigms; object orientation; functional programming; reactive programming; Angular.
+:::
+
+::: {.lista tipo="Quadro"}
+:::
+
+::: {.lista tipo="Tabela"}
+:::
+
+::: sumario
+:::
+
+::: fim-pretextual
+:::
 
 # Introdução
 
-O Projeto Integrador pede que a solução mostre onde e como os paradigmas de programação foram aplicados. Este documento percorre os dez critérios de avaliação da disciplina, um por seção, com trechos reais do código, o caminho de cada arquivo e uma avaliação honesta do quanto cada critério é atendido.
+O Projeto Integrador (Faculdade SENAI FATESG, 2026) pede que a solução mostre onde e como os paradigmas de programação foram aplicados. Este documento percorre os dez critérios de avaliação da disciplina, um por seção, com trechos reais do código, o caminho de cada arquivo e uma avaliação honesta do quanto cada critério é atendido.
 
 O projeto combina três paradigmas:
 
@@ -101,12 +118,16 @@ O projeto combina três paradigmas:
 - **Programação funcional**, nas transformações de dados (streams do Java, funções puras e imutabilidade).
 - **Programação reativa e declarativa**, na interface (Angular com *signals*, RxJS e templates declarativos).
 
+O @qd-partes indica onde está cada parte do código analisado.
+
+::: {.quadro #qd-partes titulo="Partes do código analisadas" fonte="Elaborado pelos autores (2026)."}
 | Parte | Pasta | Tecnologia |
 | --- | --- | --- |
 | API | `api/src/main/java/br/com/museudosoftware/` | Java 21, Spring Boot 3.4.5, Spring Data JPA |
 | Aplicativo | `app/src/app/` | Angular 22, TypeScript 6 com `strict` e `strictTemplates` |
+:::
 
-Repositório: <https://github.com/calemao/museu-do-software>. Nos caminhos abaixo, `api/.../` abrevia `api/src/main/java/br/com/museudosoftware/`.
+O código está no repositório do projeto (Janner; Araújo; Valadares, 2026), em <https://github.com/calemao/museu-do-software>. Nos caminhos abaixo, `api/.../` abrevia `api/src/main/java/br/com/museudosoftware/`.
 
 ## Observação sobre o enunciado
 
@@ -313,8 +334,9 @@ public List<EventoResumoDto> filtrarEventos(Boolean brasil, String eixoSlug) {
 
 ## Equivalência com os hooks do React
 
-O enunciado de Construção de Software II cita os hooks do React. A arquitetura em Angular + PWA foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva, e pelo professor de Construção de Software II, Jonatas Edward Dias De Oliveira. Nela, os mesmos conceitos aparecem com outros nomes:
+O enunciado de Construção de Software II cita os hooks do React. A arquitetura em Angular + PWA foi autorizada pela professora líder do Projeto Integrador, Carmen Cecilia Centeno da Silva, e pelo professor de Construção de Software II, Jonatas Edward Dias De Oliveira. Nela, os mesmos conceitos aparecem com outros nomes, como mostra o @qd-hooks.
 
+::: {.quadro #qd-hooks titulo="Correspondência entre os hooks do React e os recursos do Angular" fonte="Elaborado pelos autores (2026)."}
 | React (hooks) | Angular (neste projeto) | Exemplo |
 | --- | --- | --- |
 | `useState` | `signal()` | `menuAberto` em `app.ts`; `online` em `PwaService` |
@@ -323,6 +345,7 @@ O enunciado de Construção de Software II cita os hooks do React. A arquitetura
 | Hook personalizado | Serviço injetável ou função reutilizável | `comEstado()`, `InteracaoService`, `PwaService` |
 | Carregamento e erro | `Estado<T>` + componente `Carga` | todas as páginas |
 | Props | `input()` / `output()` | `BarraApp` (`menuAberto` e `alternarMenu`) |
+:::
 
 **Avaliação: atendido.**
 
@@ -364,7 +387,7 @@ Uso medido no código: `EventoCard` aparece em 8 arquivos de tela e `Carga` em 1
 
 ## Imutabilidade
 
-- Os 19 DTOs da API são `record`s do Java (`api/.../dto/Dtos.java`): imutáveis, com `equals`, `hashCode` e `toString` gerados.
+- Os 19 DTOs da API são `record`s do Java (`api/.../dto/Dtos.java`), recurso definido pela JEP 395 (Bierman, 2020): imutáveis, com `equals`, `hashCode` e `toString` gerados.
 - `Stream.toList()` devolve listas que não podem ser modificadas.
 - No TypeScript, campos `readonly` em componentes e serviços (238 ocorrências fora dos testes), parâmetros `readonly T[]` e `as const` em tabelas fixas.
 
@@ -437,12 +460,14 @@ Os diagramas estão em `docs/arquitetura.md`.
 - **Padronização:** Prettier configurado no aplicativo (`app/.prettierrc`); TypeScript com `strict` e `strictTemplates`; build de produção sem avisos.
 - **Métodos curtos e testáveis**, com efeitos colaterais isolados nos serviços; 48 testes na API e 28 no aplicativo.
 
-Medição feita em 04/12/2026 (linhas não vazias, sem os testes):
+A @tb-comentarios mostra a medição feita em 04/12/2026, contando linhas não vazias e sem os arquivos de teste.
 
+::: {.tabela #tb-comentarios titulo="Linhas de código e de comentário, sem os testes" fonte="contagem feita pelos autores em 04/12/2026."}
 | Parte | Arquivos | Linhas de código | Linhas de comentário | Proporção |
 | --- | --- | --- | --- | --- |
 | API (Java) | 39 | 1.205 | 58 | 4,8% |
 | Aplicativo (TypeScript) | 50 | 4.398 | 148 | 3,4% |
+:::
 
 **Avaliação: atendido, com ressalva.** O código é legível e padronizado, mas os comentários são poucos e ficam nas regras que não são óbvias. Classes simples (entidades, DTOs, repositórios) não têm comentários, porque os nomes já dizem o que fazem. Se o professor considerar "bem comentado" como documentação de cada classe pública, esse ponto não é atendido por completo.
 
@@ -452,8 +477,11 @@ Este documento é a documentação pedida. A mesma análise está no repositóri
 
 **Avaliação: atendido.**
 
-# Resumo
+# Considerações finais
 
+O código do museu aplica os três paradigmas em lugares bem definidos: objetos nas entidades, nos serviços e nos componentes; funções e imutabilidade nas transformações de dados; e estado reativo e *templates* declarativos na interface. O @qd-resumo resume a situação de cada critério, inclusive as três ressalvas.
+
+::: {.quadro #qd-resumo titulo="Situação de cada critério" fonte="Elaborado pelos autores (2026)."}
 | Critério | Situação |
 | --- | --- |
 | 1. Classes e objetos | Atendido |
@@ -466,3 +494,14 @@ Este documento é a documentação pedida. A mesma análise está no repositóri
 | 8. Padrão arquitetural | Atendido, com ressalva (camadas, não Clean Architecture) |
 | 9. Código limpo, legível e comentado | Atendido, com ressalva (poucos comentários) |
 | 10. Documentação dos paradigmas | Atendido |
+:::
+
+# Referências {.unnumbered}
+
+::: {custom-style="Referencias"}
+BIERMAN, Gavin. **JEP 395**: records. [*S. l.*]: OpenJDK, 2020. Disponível em: <https://openjdk.org/jeps/395>. Acesso em: 5 dez. 2026.
+
+FACULDADE SENAI FATESG. **Projeto Integrador 2026/2**: Museu Interativo da Computação: uma jornada pela evolução tecnológica no mundo e no Brasil. Goiânia: Faculdade SENAI FATESG, 2026. Documento da disciplina, 10 p.
+
+JANNER, Christian Amsberg; ARAÚJO, Lucca Lopes; VALADARES, Lucas. **Museu do Software**: código-fonte do aplicativo e da API. GitHub, 2026. Disponível em: <https://github.com/calemao/museu-do-software>. Acesso em: 5 dez. 2026.
+:::
