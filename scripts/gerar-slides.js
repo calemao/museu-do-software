@@ -198,8 +198,7 @@ async function main() {
     chartColors: [HEX.accent1], showLegend: false, catAxisLabelColor: HEX.dk1, catAxisLabelFontFace: "+mn-lt", catAxisLabelFontSize: 13, catAxisOrientation: "maxMin",
     valAxisHidden: true, valGridLine: { style: "none" }, catGridLine: { style: "none" }, objectName: "Gráfico de verbetes por categoria",
   });
-  s.addText("Categorias da equipe: não aparecem no enunciado; confirmação pedida ao professor.", { x: 0.6, y: 6.15, w: 12.1, h: 0.4, fontSize: 13, color: C.accent2, margin: 0, isTextBox: true, objectName: "Ressalva categorias" });
-  s.addNotes("O enunciado define quatro eixos (Segurança, Hardware, Software e IA), e cada grupo fica com um. O nosso é Software. Para organizar o acervo, a equipe dividiu o eixo em quatro categorias, que servem de filtro na linha do tempo. Essa divisão é nossa e foi submetida ao professor.");
+  s.addNotes("O enunciado define quatro eixos (Segurança, Hardware, Software e IA), e cada grupo fica com um. O nosso é Software. Para organizar o acervo, a equipe dividiu o eixo em quatro categorias, que servem de filtro na linha do tempo. Essa divisão é uma proposta da equipe; o enunciado não a exige.");
 
   // 6. Acervo
   s = pres.addSlide({ masterName: "Conteudo", sectionTitle: "Produto" });
