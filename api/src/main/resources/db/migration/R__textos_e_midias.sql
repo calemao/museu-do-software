@@ -1,4 +1,4 @@
--- GERADO por scripts/gerar_textos.py a partir de conteudo/textos/*.md e conteudo/midias.txt.
+-- GERADO por scripts/gerar-migracoes.mjs a partir de conteudo/textos/*.md e conteudo/midias.txt.
 -- Nao edite a mao. Migracao repetivel: o Flyway a reaplica quando o conteudo muda.
 DELETE FROM midia;
 DELETE FROM evento_fonte WHERE fonte_id IN (SELECT id FROM fonte WHERE origem = 'texto');

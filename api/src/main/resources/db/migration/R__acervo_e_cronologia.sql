@@ -1,4 +1,4 @@
--- GERADO por scripts/gerar_acervo.py a partir de conteudo/*.txt (planilha). Nao editar a mao.
+-- GERADO por scripts/gerar-migracoes.mjs a partir de conteudo/*.txt (planilha). Nao editar a mao.
 -- Idempotente: pode rodar quantas vezes o Flyway quiser. Nao apaga eventos nem interacoes.
 
 -- Fontes dos registros acrescentados depois da V3

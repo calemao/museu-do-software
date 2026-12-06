@@ -3,21 +3,19 @@
 // Não substitui subir a API com o perfil postgres: valida o SQL, não o mapeamento do JPA.
 //
 // Uso (na raiz do repositório):
-//   npm install --prefix scripts/.pglite @electric-sql/pglite
+//   npm install --prefix scripts
 //   node scripts/validar-migracoes-postgres.mjs
 import fs from 'node:fs';
 import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath, pathToFileURL } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const raiz = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const pasta = path.join(raiz, 'api', 'src', 'main', 'resources', 'db', 'migration');
 let PGlite;
 try {
-  const req = createRequire(path.join(raiz, 'scripts', '.pglite', 'package.json'));
-  ({ PGlite } = await import(pathToFileURL(req.resolve('@electric-sql/pglite')).href));
+  ({ PGlite } = await import('@electric-sql/pglite'));
 } catch {
-  console.error('Instale antes: npm install --prefix scripts/.pglite @electric-sql/pglite');
+  console.error('Instale antes: npm install --prefix scripts');
   process.exit(2);
 }
 

@@ -1,5 +1,5 @@
 // Gera entregas/apresentacao/apresentacao.pptx (apresentação de 07/12/2026). Uso: node scripts/gerar-slides.js
-// Requisitos: pptxgenjs, react, react-dom, react-icons e sharp (npm install pptxgenjs react react-dom react-icons sharp)
+// Requisitos: npm install --prefix scripts
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 const React = require("react");

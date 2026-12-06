@@ -1,8 +1,8 @@
 // Gera os quadros visuais de Empreendedorismo em entregas/empreendedorismo/:
 //   bmc.pptx      Business Model Canvas em um slide editável
 //   persona.pptx  persona principal, personas secundárias e fontes dos dados
-// Uso: node scripts/gerar-empreendedorismo.js (depois de python scripts/gerar_marca.py, que gera o símbolo)
-// Requisito: pptxgenjs (npm install pptxgenjs)
+// Uso: node scripts/gerar-empreendedorismo.js (usa o símbolo já gerado em entregas/empreendedorismo/marca/)
+// Requisitos: npm install --prefix scripts
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");

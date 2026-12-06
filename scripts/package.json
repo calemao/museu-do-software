@@ -1,0 +1,16 @@
+{
+  "name": "museu-do-software-scripts",
+  "private": true,
+  "description": "Scripts de conteúdo, verificação e geração de materiais do Museu do Software. Instale com: npm install --prefix scripts",
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "axe-core": "^4.10.0",
+    "jszip": "^3.10.1",
+    "playwright": "^1.63.0",
+    "pptxgenjs": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-icons": "^5.4.0",
+    "sharp": "^0.34.0"
+  }
+}

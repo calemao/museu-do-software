@@ -1,6 +1,6 @@
 # Licenças das imagens
 
-Arquivo gerado por `scripts/auditar_licencas.py` a partir de `conteudo/midias.txt`. Não edite à mão.
+Arquivo gerado por `scripts/auditar-licencas.mjs` a partir de `conteudo/midias.txt`. Não edite à mão.
 
 Este documento resume **o que cada licença exige** numa publicação. A conferência de cada licença na página de origem foi feita à mão e está registrada na planilha (coluna de observação) e no inventário de [auditoria-verbetes.md](auditoria-verbetes.md). Ter uma licença registrada não autoriza qualquer uso: as condições abaixo valem para qualquer publicação.
 
