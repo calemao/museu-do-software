@@ -83,7 +83,7 @@ Complexidade: **O(L)** em tempo e em espaço para um texto de *L* caracteres, po
 
 ## 4. Geração das migrações a partir da planilha
 
-**Onde:** `scripts/gerar_acervo.py` e `scripts/gerar_textos.py`.
+**Onde:** `scripts/gerar-migracoes.mjs`.
 
 - Leitura dos arquivos: O(N), com *N* o total de linhas.
 - Validação de referências (link interno para slug inexistente, imagem fora da faixa, interativo desconhecido): os slugs e os nomes válidos ficam em conjuntos (`set`), e cada consulta é O(1) em média, então validar *r* referências custa O(r) em vez de O(r · n).
@@ -115,8 +115,8 @@ O relatório pedido no PDF, "A Evolução da Computação e seus Impactos na Com
 
 - `relatorio-tecnico.pdf`: versão para entrega (24 páginas, estrutura de relatório técnico da ABNT NBR 10719, apresentação pela NBR 14724:2024, citações pela NBR 10520:2023 e referências pela NBR 6023:2025);
 - `relatorio-tecnico.docx`: versão editável (no Word, atualize os campos com Ctrl+A e F9 para refazer sumário e listas);
-- `relatorio-tecnico.md`: texto-fonte, convertido pelo script `scripts/gerar_documentos.py`;
+- `relatorio-tecnico.md`: texto-fonte usado para gerar o DOCX e o PDF entregues (o gerador, em Python, foi retirado em 05/12/2026; o DOCX passa a ser a versão editável);
 - `experimento/`: código do experimento (`Ordenacao.java`), tempos medidos (`resultados.csv`), razões calculadas e gráfico.
 
-O experimento comparou a ordenação por inserção, O(n²), com a ordenação por intercalação, O(n log n), em Java 21, de 1.000 a 128.000 elementos, com 7 execuções medidas por tamanho e mediana como critério. A partir de 8.000 elementos, dobrar a entrada multiplicou o tempo da inserção por 3,7 a 4,4 e o da intercalação por 2,0 a 2,2; com 128.000 elementos, a inserção foi 69,5 vezes mais lenta. As medições foram feitas em um ambiente Linux em nuvem disponibilizado pela ferramenta de IA usada no desenvolvimento (Intel Xeon 2,10 GHz, 2 núcleos, OpenJDK 21.0.13), não em computador dos integrantes ([declaracao-uso-ia.md](declaracao-uso-ia.md)); para repetir, rode `java Ordenacao.java 7 > resultados.csv` na pasta `experimento` e depois `python grafico.py`.
+O experimento comparou a ordenação por inserção, O(n²), com a ordenação por intercalação, O(n log n), em Java 21, de 1.000 a 128.000 elementos, com 7 execuções medidas por tamanho e mediana como critério. A partir de 8.000 elementos, dobrar a entrada multiplicou o tempo da inserção por 3,7 a 4,4 e o da intercalação por 2,0 a 2,2; com 128.000 elementos, a inserção foi 69,5 vezes mais lenta. As medições foram feitas em um ambiente Linux em nuvem disponibilizado pela ferramenta de IA usada no desenvolvimento (Intel Xeon 2,10 GHz, 2 núcleos, OpenJDK 21.0.13), não em computador dos integrantes ([declaracao-uso-ia.md](declaracao-uso-ia.md)); para repetir, rode `java Ordenacao.java 7 > resultados.csv` na pasta `experimento` e depois `node razoes.mjs > razoes.txt` (o gráfico foi gerado a partir do mesmo CSV).
 

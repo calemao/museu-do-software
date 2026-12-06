@@ -4,7 +4,7 @@ Análise da planilha (71 eventos desde 28/11/2026). Todos os verbetes têm texto
 
 ## Como acrescentar um evento novo
 
-A V3 (conteúdo inicial) já foi aplicada e está congelada. Desde 28/11/2026, eventos novos entram por linha nova na aba Eventos da planilha, com o slug na coluna J; `scripts/gerar_acervo.py` gera a migração repetível `R__acervo_e_cronologia.sql`, que insere ou atualiza os registros sem tocar na V3. Foi assim que entraram Protheus, ADVPL e TL++.
+A V3 (conteúdo inicial) já foi aplicada e está congelada. Desde 28/11/2026, eventos novos entram por linha nova na aba Eventos da planilha, com o slug na coluna J; `scripts/gerar-migracoes.mjs` gera a migração repetível `R__acervo_e_cronologia.sql`, que insere ou atualiza os registros sem tocar na V3. Foi assim que entraram Protheus, ADVPL e TL++.
 
 ## Lacunas encontradas
 

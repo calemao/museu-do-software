@@ -103,7 +103,7 @@ Problemas 1 a 9 foram verificados novamente depois das correções pelo script d
 
 ### Revisão automática (28/11/2026, repetida em 03/12/2026)
 
-O script `scripts/auditar-acessibilidade.py` roda o axe-core 4.14 com as regras WCAG 2.0, 2.1 e 2.2, níveis A e AA, em 13 telas (início, linha do tempo, período, dois verbetes, personagens, tecnologias, percursos, busca, referências, uso, sobre e página inexistente), no computador e no celular, nos temas claro e escuro: 52 combinações.
+O script `scripts/auditar-acessibilidade.mjs` roda o axe-core 4.14 com as regras WCAG 2.0, 2.1 e 2.2, níveis A e AA, em 13 telas (início, linha do tempo, período, dois verbetes, personagens, tecnologias, percursos, busca, referências, uso, sobre e página inexistente), no computador e no celular, nos temas claro e escuro: 52 combinações.
 
 | Rodada | Resultado |
 | --- | --- |
@@ -114,7 +114,7 @@ O mesmo script percorre os 12 primeiros elementos com a tecla Tab em cada tela e
 
 ### Revisão complementar (03/12/2026)
 
-O script `scripts/revisar-acessibilidade.py` confere o que o axe-core não cobre ou deixa "para revisar", nas mesmas 13 telas, no computador e no celular. Encontrou 3 problemas, todos corrigidos:
+O script `scripts/revisar-acessibilidade.mjs` confere o que o axe-core não cobre ou deixa "para revisar", nas mesmas 13 telas, no computador e no celular. Encontrou 3 problemas, todos corrigidos:
 
 | # | Problema | Critério WCAG | Correção |
 | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ Ferramentas automáticas encontram só parte das barreiras. Os resultados acima 
 - Navegação por teclado: foco visível em todos os controles (`:focus-visible` com contorno de 3 px); menu e busca operáveis só com teclado; Esc fecha o menu.
 - Leitores de tela: imagens com texto alternativo vindo da planilha; ícones decorativos ocultos (`aria-hidden`); avisos com `role="status"` e `aria-live="polite"`; botão do menu com `aria-expanded`; links externos avisam que abrem em nova aba.
 - Movimento: animações respeitam `prefers-reduced-motion`.
-- Toque: alvos de pelo menos 44 × 44 px em telas de toque (WCAG 2.5.5), conferidos por `scripts/testar-responsividade.py`.
+- Toque: alvos de pelo menos 44 × 44 px em telas de toque (WCAG 2.5.5), conferidos por `scripts/testar-responsividade.mjs`.
 
 ### Pendente (depende de execução externa)
 

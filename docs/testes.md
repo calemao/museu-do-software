@@ -17,11 +17,11 @@ Este documento registra o que foi testado, como e com qual resultado. Ele separa
 | API sobre PostgreSQL real | Spring Boot com o perfil `postgres` + PostgreSQL 16.15 | Idem, banco descartável | Migrações aplicadas pelo Flyway; 213 rotas GET e 11 POST com respostas idênticas às do H2 (seção 4.5) |
 | Front-end: unidade | Vitest (builder `@angular/build:unit-test`, jsdom) | Idem | **28 testes em 5 arquivos, 0 falhas** |
 | Integração ponta a ponta | PowerShell, `scripts/verificar-integracao.ps1` | Windows 11, com API e app rodando, 28/11/2026 | 41 verificações OK |
-| Auditoria das páginas | Playwright, `scripts/auditoria-paginas.py` | Windows 11 (imagens reais) e Linux (imagens substituídas), 28/11/2026 | 71 verbetes × 4 contextos + páginas gerais, 0 falhas |
-| Responsividade | Playwright, `scripts/testar-responsividade.py` | Linux, Chromium emulando toque, 03/12/2026 | 7 larguras × 86 páginas, 0 falhas |
-| PWA | Playwright, `scripts/testar-pwa.py` | Linux, Chromium, 03/12/2026 | 11 verificações OK |
-| Acessibilidade (axe-core) | axe-core 4.14.1 com Playwright, `scripts/auditar-acessibilidade.py` | Linux, Chromium, 03/12/2026 | 13 telas × 2 aparelhos × 2 temas: 0 regras violadas |
-| Acessibilidade (revisão complementar) | Playwright, `scripts/revisar-acessibilidade.py` | Linux, Chromium, 03/12/2026 | 13 telas × 2 aparelhos: 3 problemas encontrados e corrigidos; depois, 0 (seção 4.4) |
+| Auditoria das páginas | Playwright (script retirado em 05/12/2026; ver seção 4.1) | Windows 11 (imagens reais) e Linux (imagens substituídas), 28/11/2026 | 71 verbetes × 4 contextos + páginas gerais, 0 falhas |
+| Responsividade | Playwright, `scripts/testar-responsividade.mjs` | Linux, Chromium emulando toque, 03/12/2026 | 7 larguras × 86 páginas, 0 falhas |
+| PWA | Playwright, `scripts/testar-pwa.mjs` | Linux, Chromium, 03/12/2026 | 11 verificações OK |
+| Acessibilidade (axe-core) | axe-core 4.14.1 com Playwright, `scripts/auditar-acessibilidade.mjs` | Linux, Chromium, 03/12/2026 | 13 telas × 2 aparelhos × 2 temas: 0 regras violadas |
+| Acessibilidade (revisão complementar) | Playwright, `scripts/revisar-acessibilidade.mjs` | Linux, Chromium, 03/12/2026 | 13 telas × 2 aparelhos: 3 problemas encontrados e corrigidos; depois, 0 (seção 4.4) |
 | Migrações em PostgreSQL embutido | PGlite, `scripts/validar-migracoes-postgres.mjs` | Linux, 28/11/2026 | V1–V5 e repetíveis aplicadas, contagens conferidas |
 | Leitor de tela (NVDA, TalkBack, VoiceOver) | — | — | **Não realizado** (roteiro em [pesquisa/leitor-de-tela.md](pesquisa/leitor-de-tela.md)) |
 | Teste com usuários | — | — | **Não realizado** (roteiro em [pesquisa/teste-usabilidade.md](pesquisa/teste-usabilidade.md)) |
@@ -169,16 +169,16 @@ Resultado em 03/12/2026: 28 aprovados, 0 falhas. `ng build` de produção sem av
 
 ## 4. Verificações automatizadas com Playwright
 
-Os scripts abaixo usam Python 3 e Playwright (`pip install playwright` e `python -m playwright install chromium`).
+Os scripts abaixo usam Node.js e Playwright (`npm install --prefix scripts` e `npx --prefix scripts playwright install chromium`). Os scripts de verificação foram reescritos de Python para Node.js em 05/12/2026, com a mesma lógica; os resultados datados até 04/12/2026 foram obtidos com as versões em Python, que continuam no histórico do Git.
 
-### 4.1 Auditoria das páginas (`scripts/auditoria-paginas.py`)
+### 4.1 Auditoria das páginas
 
-Abre os 71 verbetes em quatro contextos (computador e celular, tema claro e escuro) e as páginas gerais. Confere erros no console, imagens quebradas, links internos, rolagem horizontal e se a API respondeu. O resultado alimenta `docs/auditoria-verbetes.md` (via `scripts/gerar_auditoria.py`).
+Abre os 71 verbetes em quatro contextos (computador e celular, tema claro e escuro) e as páginas gerais. Confere erros no console, imagens quebradas, links internos, rolagem horizontal e se a API respondeu. O resultado alimentou `docs/auditoria-verbetes.md`. Os dois scripts dessa auditoria (`auditoria-paginas.py` e `gerar_auditoria.py`) foram retirados em 05/12/2026: a responsividade e a acessibilidade de todas as páginas continuam cobertas pelas seções 4.2 e 4.4, e o inventário fica como registro.
 
 - Windows 11, com imagens reais da internet: 0 falhas (rodada anterior, executada no Windows de Christian Amsberg Janner).
 - Linux, contra o build de produção com service worker (`http://localhost:4300`), com as imagens externas trocadas por uma imagem local (`--stub-imagens`): 0 falhas em 28/11/2026. Não foi repetida em 03/12/2026.
 
-### 4.2 Responsividade (`scripts/testar-responsividade.py`)
+### 4.2 Responsividade (`scripts/testar-responsividade.mjs`)
 
 Abre 86 páginas (todas as rotas e os 71 verbetes) em sete larguras: 320, 375, 390 e 430 px (celulares), 768 px (tablet), 1024 px (notebook) e 1440 px (desktop). Em cada uma, mede:
 
@@ -196,9 +196,9 @@ As imagens externas são trocadas por uma imagem gerada de 1600 × 900 px, para 
 
 Em 03/12/2026, as repetições tiveram falhas intermitentes nos botões "Ampliar imagem", sempre em larguras e verbetes diferentes. A causa estava no script, não no app: as figuras do texto ampliado entram na página depois do título, e o script trocava as imagens para carregamento imediato antes de elas existirem; a figura que chegava depois ficava com 2 px de altura até a imagem carregar. Medidos de novo depois do carregamento, em todos os 71 verbetes, nenhum botão ficou abaixo de 44 px. O script passou a esperar a rede ficar ociosa, a reaplicar o carregamento imediato a cada verificação, a esperar a decodificação (`img.decode()`) e a confirmar até três vezes.
 
-### 4.3 PWA (`scripts/testar-pwa.py`)
+### 4.3 PWA (`scripts/testar-pwa.mjs`)
 
-Roda contra o build de produção servido por `scripts/servir-pwa.py`. Confere:
+Roda contra o build de produção servido por `scripts/servir-pwa.mjs`. Confere:
 
 1. critérios de instalação do Chrome (`Page.getInstallabilityErrors` sem erros);
 2. manifesto com nome curto e modo `standalone`;
@@ -216,9 +216,9 @@ Resultado em 28/11/2026 e de novo em 03/12/2026: todos OK, no Chromium (rede des
 
 ### 4.4 Acessibilidade
 
-**axe-core** (`scripts/auditar-acessibilidade.py`): regras WCAG 2.0, 2.1 e 2.2, níveis A e AA, em 13 telas, no computador e no celular, nos temas claro e escuro, e percurso com Tab conferindo o foco visível. Em 28/11/2026, 2 regras violadas foram corrigidas ([ihc.md](ihc.md), seção 6). Em 03/12/2026: 0 regras violadas e foco visível em todas as telas.
+**axe-core** (`scripts/auditar-acessibilidade.mjs`): regras WCAG 2.0, 2.1 e 2.2, níveis A e AA, em 13 telas, no computador e no celular, nos temas claro e escuro, e percurso com Tab conferindo o foco visível. Em 28/11/2026, 2 regras violadas foram corrigidas ([ihc.md](ihc.md), seção 6). Em 03/12/2026: 0 regras violadas e foco visível em todas as telas.
 
-**Revisão complementar** (`scripts/revisar-acessibilidade.py`, criado em 03/12/2026), no que o axe não cobre ou deixa "para revisar":
+**Revisão complementar** (`scripts/revisar-acessibilidade.mjs`, criado em 03/12/2026), no que o axe não cobre ou deixa "para revisar":
 
 | Verificação | Resultado antes | Correção | Resultado depois |
 | --- | --- | --- | --- |
@@ -245,7 +245,7 @@ Duas validações diferentes, que não devem ser confundidas:
 | **Migrações** num PostgreSQL embutido (PGlite 0.6.1, `scripts/validar-migracoes-postgres.mjs`) | O SQL das migrações V1–V5 e das repetíveis roda no PostgreSQL; contagens e a restrição `CHECK` de `tipo_evento` conferem | Feita em 28/11/2026 |
 | **API executada** com `--spring.profiles.active=postgres` contra um PostgreSQL de verdade | Conexão, Flyway, mapeamento do JPA (`ddl-auto: validate`), consultas, gravação e as respostas da API | **Feita em 03/12/2026** |
 
-Como foi feita a segunda: no ambiente Linux em nuvem (nota 1), foi criado um PostgreSQL 16.15 **descartável**, em pasta temporária, ouvindo só em `localhost`, com um banco vazio (`museu_teste`) e um usuário próprio. Nenhum dado real foi usado. A API subiu com o perfil `postgres` e as variáveis `MUSEU_DB_URL`, `MUSEU_DB_USER` e `MUSEU_DB_PASSWORD`; ao mesmo tempo, uma segunda instância subiu com H2 em memória. O script `scripts/comparar-h2-postgres.py` chamou as duas e comparou as respostas:
+Como foi feita a segunda: no ambiente Linux em nuvem (nota 1), foi criado um PostgreSQL 16.15 **descartável**, em pasta temporária, ouvindo só em `localhost`, com um banco vazio (`museu_teste`) e um usuário próprio. Nenhum dado real foi usado. A API subiu com o perfil `postgres` e as variáveis `MUSEU_DB_URL`, `MUSEU_DB_USER` e `MUSEU_DB_PASSWORD`; ao mesmo tempo, uma segunda instância subiu com H2 em memória. O script `scripts/comparar-h2-postgres.mjs` chamou as duas e comparou as respostas:
 
 - 213 rotas GET: todas as listas, todos os 71 verbetes, personagens, tecnologias e percursos, os eventos de cada período e de cada eixo, os filtros e 7 termos de busca nas duas ordens, além das respostas 400 e 404;
 - 11 POST: criação de sessão, 5 interações de tipos diferentes e 5 erros (sessão inexistente, campo obrigatório ausente, tipo inexistente, tela longa demais e JSON quebrado);
@@ -262,7 +262,7 @@ docker run --rm -d --name museu-pg-teste -e POSTGRES_DB=museu_teste -e POSTGRES_
 $env:MUSEU_DB_URL = "jdbc:postgresql://localhost:55432/museu_teste"; $env:MUSEU_DB_USER = "museu"; $env:MUSEU_DB_PASSWORD = "troque-esta-senha"
 cd api; mvn spring-boot:run "-Dspring-boot.run.arguments=--spring.profiles.active=postgres --server.port=18080"
 # em outro terminal, a API com H2 em memoria na porta 18081, e depois:
-python scripts\comparar-h2-postgres.py http://localhost:18080 http://localhost:18081
+node scripts\comparar-h2-postgres.mjs http://localhost:18080 http://localhost:18081
 docker stop museu-pg-teste   # o --rm apaga o container e os dados
 ```
 
@@ -272,7 +272,7 @@ O experimento de ordenação do relatório de Análise e Projeto de Algoritmos e
 
 ### 4.7 Compatibilidade com Windows
 
-Os scripts Python e Node usam caminhos com `pathlib`/`path` e gravam arquivos com quebra de linha LF, e funcionam no Windows com Python 3 e Node instalados. Os resultados das seções 3 e 4 foram obtidos em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento, não em computador dos integrantes ([declaracao-uso-ia.md](declaracao-uso-ia.md)); a sequência para repeti-los no Windows está em [entrega.md](entrega.md).
+Os scripts Node usam caminhos com `path` e gravam arquivos com quebra de linha LF, e funcionam no Windows com o Node instalado. Os resultados das seções 3 e 4 foram obtidos em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento, não em computador dos integrantes ([declaracao-uso-ia.md](declaracao-uso-ia.md)); os comandos para repeti-los no Windows estão no [README](../README.md#testes-e-verificações).
 
 ## 5. Verificações manuais
 

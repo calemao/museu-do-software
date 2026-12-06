@@ -1,6 +1,6 @@
 # Auditoria dos verbetes
 
-Gerada por `scripts/gerar_auditoria.py` a partir da planilha exportada (`conteudo/*.txt`), dos textos em `conteudo/textos/` e, na coluna Angular, do resumo da auditoria com Playwright (`scripts/auditoria-paginas.py`). A ordem das linhas é a da planilha; a ordem cronológica do museu é calculada pela API.
+Inventário gerado em 28/11/2026 a partir da planilha exportada (`conteudo/*.txt`), dos textos em `conteudo/textos/` e, na coluna Angular, do resumo da auditoria com Playwright. Os scripts que o geravam foram retirados em 05/12/2026; o documento fica como registro da conferência. A ordem das linhas é a da planilha; a ordem cronológica do museu é calculada pela API.
 
 ## Como ler as colunas
 
@@ -10,7 +10,7 @@ Gerada por `scripts/gerar_auditoria.py` a partir da planilha exportada (`conteud
 - **Referências**: fontes citadas pelo texto ampliado e total de fontes exibidas na página (texto e planilha).
 - **Ilustração do museu**: diagramas e simuladores interativos feitos para o museu (não são fotografias).
 - **Banco/API**: o verbete, o texto, as imagens e as fontes carregam pelas migrações (V1 a V5 e as duas repetíveis), conferido no PGlite com as migrações reais. A verificação no Spring/H2 real é feita por `scripts/verificar.ps1` e `scripts/verificar-integracao.ps1 -Banco`.
-- **Angular**: resultado da auditoria com Playwright em desktop e celular, modos claro e escuro. "Imagens simuladas" indica uma execução sem acesso à internet, em que as imagens externas foram trocadas por uma imagem local: confere a página, a legenda e o crédito, mas não o carregamento real. Para a conferência completa, rode `python scripts/auditoria-paginas.py http://localhost:4200` com a API e o Angular no ar e gere de novo este arquivo.
+- **Angular**: resultado da auditoria com Playwright em desktop e celular, modos claro e escuro. "Imagens simuladas" indica uma execução sem acesso à internet, em que as imagens externas foram trocadas por uma imagem local: confere a página, a legenda e o crédito, mas não o carregamento real. Para a conferência completa, rode `node scripts/auditoria-paginas.py http://localhost:4200` com a API e o Angular no ar e gere de novo este arquivo.
 
 ## Resumo
 

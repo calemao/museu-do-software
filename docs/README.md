@@ -25,7 +25,6 @@
 | [auditoria-verbetes.md](auditoria-verbetes.md) | Auditoria gerada dos 71 verbetes (texto, fontes, imagens, licenças) |
 | [lacunas-de-conteudo.md](lacunas-de-conteudo.md) | O que falta no acervo e por quê |
 | [licencas-imagens.md](licencas-imagens.md) | Condições de uso de cada licença das 84 imagens (gerado) |
-| [entrega.md](entrega.md) | Guia de entrega: comandos no Windows, backup, teste no celular, PostgreSQL, acesso do professor, hospedagem, mensagens aos professores e checklist por prazo |
 | [pesquisa/](pesquisa/) | Roteiros e fichas para teste de usabilidade, leitor de tela e entrevistas (revisados em 03/12/2026; ainda não aplicados) |
 | [../entregas/](../entregas/) | Uma pasta por disciplina, com os documentos de entrega em DOCX e PDF; slides e roteiro da apresentação |
 

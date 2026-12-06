@@ -1,43 +1,48 @@
-# segredos
+# segredos e configurações locais
 .env
 .env.*
 *.pem
 *.key
+*.p12
+*.jks
+application-local.*
 
 # sistema e editores
 .DS_Store
 Thumbs.db
+desktop.ini
 .idea/
 .vscode/
+*.swp
+~$*
 
-# dependências e builds (para quando houver código)
+# dependências e builds
 node_modules/
 target/
 build/
 dist/
+.angular/
 *.log
 
-# Resultado das verificacoes locais
-.verificacao/
-
-# Banco H2 local da API
+# banco H2 local da API e backups
 api/data/
+*.mv.db
+*.trace.db
+_backup/
 
-# Resultado da auditoria com Playwright
+# resultados locais das verificações
+.verificacao/
 auditoria-paginas.json
-
-# Resultado da revisao de acessibilidade com axe-core
 auditoria-acessibilidade.json
 revisao-acessibilidade.json
+test-results/
+playwright-report/
 
-# PostgreSQL embutido usado por scripts/validar-migracoes-postgres.mjs
+# pastas de versões anteriores das ferramentas de verificação
 scripts/.pglite/
-
-# axe-core usado por scripts/auditar-acessibilidade.py
 scripts/.axe/
-
-# Cache do Python
 __pycache__/
 
-# Pacote gerado por scripts/montar_entrega_final.py
-entregas/ENTREGA_FINAL.zip
+# pacotes gerados para entrega e arquivos de transferência
+*.zip
+*.bundle

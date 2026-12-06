@@ -27,7 +27,7 @@ flowchart LR
     UI -- "img src" --> IMG
 ```
 
-- O app conversa só com `/api/**`. Em desenvolvimento, o `ng serve` encaminha `/api` para a porta 8080 (`app/proxy.conf.json`); em produção, o mesmo servidor entrega o app e encaminha `/api` (ver `scripts/servir-pwa.py` e a seção de implantação).
+- O app conversa só com `/api/**`. Em desenvolvimento, o `ng serve` encaminha `/api` para a porta 8080 (`app/proxy.conf.json`); em produção, o mesmo servidor entrega o app e encaminha `/api` (ver `scripts/servir-pwa.mjs` e a seção de implantação).
 - As imagens dos verbetes são carregadas direto dos acervos de origem, com crédito e licença registrados na tabela `midia`.
 
 ## 2. Fluxo do conteúdo
@@ -37,8 +37,8 @@ flowchart LR
     P["Planilha de pesquisa<br/>(abas Eventos, Mídias...)"] --> CSV["CSV exportado"]
     CSV --> TXT["conteudo/*.txt<br/>midias.txt"]
     MD["conteudo/textos/&lt;slug&gt;.md<br/>(texto ampliado)"] --> GT
-    TXT --> GA["scripts/gerar_acervo.py"]
-    TXT --> GT["scripts/gerar_textos.py"]
+    TXT --> GA["scripts/gerar-migracoes.mjs"]
+    TXT --> GT["scripts/gerar-migracoes.mjs"]
     GA --> R1["R__acervo_e_cronologia.sql"]
     GT --> R2["R__textos_e_midias.sql"]
     R1 --> FW["Flyway<br/>(reaplica quando o checksum muda)"]
@@ -190,7 +190,7 @@ flowchart LR
     end
     subgraph Demo["Demonstração do PWA"]
         BUILD["ng build<br/>dist/app/browser + ngsw"]
-        SP["scripts/servir-pwa.py :4300<br/>arquivos + proxy /api"]
+        SP["scripts/servir-pwa.mjs :4300<br/>arquivos + proxy /api"]
         SB2["API :8080"]
         BUILD --> SP --> SB2
         LOC["Android: USB + adb reverse (localhost)<br/>iPhone: HTTPS local com mkcert"] --> SP

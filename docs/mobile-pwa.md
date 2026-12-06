@@ -30,7 +30,7 @@ A escolha também se apoia em dados de uso: 65% dos usuários de internet no Bra
 | --- | --- |
 | Manifesto | `app/public/manifest.webmanifest`: nome, nome curto "Museu Software", `display: standalone`, cores, idioma pt-BR, 10 ícones (8 comuns e 2 máscaráveis), atalhos para Linha do tempo, Software no Brasil e Percursos |
 | Service worker | `@angular/service-worker`, configurado em `app/ngsw-config.json` e registrado em `app.config.ts` só no build de produção, 30 s depois de o app ficar estável |
-| Ícones e tela de abertura | `scripts/gerar_icones_pwa.py`; a tela de abertura do Android é montada pelo sistema com o ícone, o nome e a cor de fundo `#0a0e13` |
+| Ícones e tela de abertura | Gerados a partir do símbolo da marca; a tela de abertura do Android é montada pelo sistema com o ícone, o nome e a cor de fundo `#0a0e13` |
 | Instalação no Android e no desktop | `PwaService` guarda o evento `beforeinstallprompt` e só abre o diálogo quando o visitante toca em "Instalar o aplicativo" (menu Mais, rodapé ou página Sobre). Não há pop-up automático |
 | Instalação no iPhone | O Safari não tem convite automático. O menu mostra "Instalar no iPhone", que leva ao passo a passo em Sobre (Compartilhar → Adicionar à Tela de Início). Meta tags `apple-mobile-web-app-*` e `apple-touch-icon` |
 | Atualizações | `SwUpdate` procura versão nova a cada 6 horas e quando o app volta a ficar visível. Com uma versão pronta, aparece "Há uma versão nova do museu" com o botão Atualizar. Se o cache ficar inconsistente, o app recarrega sozinho |
@@ -67,10 +67,10 @@ Testar a PWA num celular de verdade é conferir se o museu se comporta como **ap
 
 | Item | Emulação (Chromium) | Exige aparelho físico |
 | --- | --- | --- |
-| Manifesto, ícones, critérios de instalação | Validado (`testar-pwa.py`) | Ícone e nome na tela inicial de verdade |
+| Manifesto, ícones, critérios de instalação | Validado (`testar-pwa.mjs`) | Ícone e nome na tela inicial de verdade |
 | Service worker e cache da interface e da API | Validado | Comportamento com o modo avião do sistema |
-| Atualização de versão | Validado (`testar-pwa.py --atualizacao`) | Aviso aparecendo no app instalado |
-| Layout de 320 a 1440 px, alvos de toque, barra inferior | Validado (`testar-responsividade.py`) | Toque real, teclado virtual, entalhe, barra de gestos, fonte grande do sistema |
+| Atualização de versão | Validado (`testar-pwa.mjs --atualizacao`) | Aviso aparecendo no app instalado |
+| Layout de 320 a 1440 px, alvos de toque, barra inferior | Validado (`testar-responsividade.mjs`) | Toque real, teclado virtual, entalhe, barra de gestos, fonte grande do sistema |
 | Convite "Instalar o aplicativo" (Android) | Simulado | Diálogo real do Chrome |
 | Instalação pelo Safari (iPhone) | Não é possível | Compartilhar → Adicionar à Tela de Início |
 | Abrir em modo aplicativo (`standalone`) | Parcial | Abertura pelo ícone, sem a barra do navegador |
@@ -109,7 +109,7 @@ cd ..
 2. No computador (terminal 2):
 
    ```powershell
-   python scripts\servir-pwa.py                # atende só este computador (127.0.0.1)
+   node scripts\servir-pwa.mjs                # atende só este computador (127.0.0.1)
    ```
 
 3. Em outro terminal, encaminhe a porta. Use um dos dois jeitos:
@@ -124,7 +124,7 @@ cd ..
 
    ```powershell
    mkcert -cert-file certificado.pem -key-file chave.pem 192.168.1.120 localhost
-   python scripts\servir-pwa.py --rede --https certificado.pem chave.pem
+   node scripts\servir-pwa.mjs --rede --https certificado.pem chave.pem
    ```
 
    O Windows pode pedir permissão de firewall: libere só para **redes privadas**. Os arquivos `.pem` não vão para o Git; apague-os depois do teste.
@@ -145,7 +145,7 @@ Faça na ordem e registre na ficha de [testes.md](testes.md), seção 6.
 | 3 | Abrir pelo ícone e conferir o modo aplicativo | Sem barra de endereço, com tela de abertura do sistema | Sem barra do Safari |
 | 4 | Visitar 3 verbetes com internet; ligar o modo avião; reabrir o app e os 3 verbetes | Abrem; num verbete não visitado aparece o aviso de sem conexão | Igual |
 | 5 | Desligar o modo avião | Aparece "Conexão restabelecida" | Igual |
-| 6 | Atualização: com o app instalado, rode no computador `python scripts\testar-pwa.py http://localhost:4300 --atualizacao` (gera uma versão de teste em `app/dist`) e reabra o app | Aparece "Há uma versão nova do museu"; Atualizar recarrega | Igual (pode exigir fechar e abrir o app) |
+| 6 | Atualização: com o app instalado, rode no computador `node scripts\testar-pwa.mjs http://localhost:4300 --atualizacao` (gera uma versão de teste em `app/dist`) e reabra o app | Aparece "Há uma versão nova do museu"; Atualizar recarrega | Igual (pode exigir fechar e abrir o app) |
 | 7 | Tema escuro e claro, fonte grande do sistema e giro da tela | Nada cortado nem sobreposto | Igual |
 
 Depois do item 6, rode `cd app; npx ng build` para voltar à versão normal.
@@ -157,7 +157,7 @@ Depois do item 6, rode `cd app; npx ng build` para voltar à versão normal.
 - **Cache:** o iOS pode apagar os dados de um site pouco usado depois de algumas semanas; o app volta a baixar o que precisar na próxima visita com internet.
 - **Atualização:** no iPhone, o aviso de versão nova costuma aparecer só depois de fechar o app por completo e abrir de novo.
 
-Para produção, o papel do `servir-pwa.py` seria de um servidor com certificado público (por exemplo, Nginx com Let's Encrypt), servindo `app/dist/app/browser` e encaminhando `/api` para a API.
+Para produção, o papel do `servir-pwa.mjs` seria de um servidor com certificado público (por exemplo, Nginx com Let's Encrypt), servindo `app/dist/app/browser` e encaminhando `/api` para a API.
 
 ## 5. Limitações do iOS
 
@@ -170,16 +170,16 @@ Para produção, o papel do `servir-pwa.py` seria de um servidor com certificado
 
 | Script | O que confere | Resultado em 28/11/2026 |
 | --- | --- | --- |
-| `scripts/testar-pwa.py` | Critérios de instalação, manifesto, ícones, service worker, comportamento sem internet, avisos e (com `--atualizacao`) a troca de versão | Todos OK (Chromium); repetido em 03/12/2026 |
-| `scripts/testar-responsividade.py` | 7 larguras de 320 a 1440 px em 86 páginas: rolagem horizontal, alvos de toque e barra inferior | 0 falhas (Chromium com toque emulado); repetido em 03/12/2026, depois de ajustar a espera pelas imagens |
-| `scripts/auditoria-paginas.py` | Os 71 verbetes no celular e no computador, nos dois temas | 0 falhas |
+| `scripts/testar-pwa.mjs` | Critérios de instalação, manifesto, ícones, service worker, comportamento sem internet, avisos e (com `--atualizacao`) a troca de versão | Todos OK (Chromium); repetido em 03/12/2026 |
+| `scripts/testar-responsividade.mjs` | 7 larguras de 320 a 1440 px em 86 páginas: rolagem horizontal, alvos de toque e barra inferior | 0 falhas (Chromium com toque emulado); repetido em 03/12/2026, depois de ajustar a espera pelas imagens |
+| Auditoria das páginas (script retirado em 05/12/2026) | Os 71 verbetes no celular e no computador, nos dois temas | 0 falhas |
 
 Todos os resultados acima vêm de **emulação no Chromium**. O teste em aparelho físico ainda não foi feito; o procedimento está na seção 4 deste documento e a ficha, em [testes.md](testes.md), seção 6.
 
 ```powershell
-pip install playwright
-python -m playwright install chromium
-python scripts\testar-pwa.py http://localhost:4300
-python scripts\testar-pwa.py http://localhost:4300 --atualizacao
-python scripts\testar-responsividade.py http://localhost:4300
+npm install --prefix scripts
+npx --prefix scripts playwright install chromium
+node scripts\testar-pwa.mjs http://localhost:4300
+node scripts\testar-pwa.mjs http://localhost:4300 --atualizacao
+node scripts\testar-responsividade.mjs http://localhost:4300
 ```

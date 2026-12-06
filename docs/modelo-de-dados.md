@@ -36,7 +36,7 @@ Todos implementados. A tabela completa, com parâmetros e respostas, está em [a
 
 ## Carga de conteúdo
 - `conteudo/*.txt`: exportação das abas Eventos, Personagens, Tecnologias, Exposições e Relações (separador ` || `).
-- `python scripts/gerar_seed.py` gera `api/src/main/resources/db/migration/V3__conteudo_inicial.sql`. Não editar o V3 à mão: alterar a planilha, atualizar o `.txt` e gerar de novo.
+- A V3 (`V3__conteudo_inicial.sql`) foi gerada a partir desses arquivos em 27/11/2026 e está congelada (o Flyway confere o checksum). Correções e acréscimos da planilha entram pelas migrações repetíveis geradas por `node scripts/gerar-migracoes.mjs`. Não editar à mão nenhuma das migrações.
 - Fontes: o gerador separa as referências do campo "Fonte (consultável)"; referências sem URL ficam só com o título.
 - Relações entre eventos são gravadas nos dois sentidos para navegação.
 - Datas "a verificar" de nascimento e falecimento entram como nulas.

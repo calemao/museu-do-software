@@ -8,11 +8,11 @@
 
 ### Arquivos da marca
 
-Logotipo e símbolo em SVG (letras convertidas em contornos) e PNG, nas versões escura, clara e monocromáticas, em `entregas/empreendedorismo/marca/`, gerados por `scripts/gerar_marca.py`. O manual simplificado (regras de uso, área de proteção, tamanho mínimo) está em `entregas/empreendedorismo/empreendedorismo.pdf`, seção 3.
+Logotipo e símbolo em SVG (letras convertidas em contornos) e PNG, nas versões escura, clara e monocromáticas, em `entregas/empreendedorismo/marca/`, gerados em 28/11/2026 a partir das fontes do aplicativo, com as letras convertidas em contornos (o script, em Python, foi retirado em 05/12/2026; os arquivos ficam como estão). O manual simplificado (regras de uso, área de proteção, tamanho mínimo) está em `entregas/empreendedorismo/empreendedorismo.pdf`, seção 3.
 
 ### Ícones do aplicativo
 
-Gerados por `scripts/gerar_icones_pwa.py` a partir do símbolo, com a fonte embutida (para não depender de fontes instaladas):
+Gerados a partir do símbolo (script retirado em 05/12/2026; os ícones ficam em `app/public`), com a fonte embutida (para não depender de fontes instaladas):
 
 | Arquivo | Uso |
 | --- | --- |

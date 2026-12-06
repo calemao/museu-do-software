@@ -57,6 +57,6 @@ Museu do Software, Abordagem 1 (Museu Web Responsivo), eixo Software, cinco per�
 - Testar o PWA em aparelhos físicos (roteiro em `testes.md`).
 - Preencher o nome dos professores nos documentos de `entregas/` (relatório de APA e testes de unidade já gerados em PDF e DOCX).
 - Anexar o protótipo, se houver (ver `ihc.md`).
-- Aplicar os roteiros de `docs/pesquisa/` (usabilidade, leitor de tela, entrevistas). Checklist completo por prazo em `entrega.md`.
+- Aplicar os roteiros de `docs/pesquisa/` (usabilidade, leitor de tela, entrevistas).
 
 Paleta e layout já definidos (`identidade-visual.md`); IHC, BMC, marca e personas documentados em `docs/`.

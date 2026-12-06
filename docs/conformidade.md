@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | `PI2026-2_ENG6.pdf` (documento do Projeto Integrador, 9 páginas) | Problema, requisitos 3.1 e 3.2, produtos de entrega por disciplina (seção 4), critérios de avaliação (seção 5), cronograma e instruções | Única fonte escrita disponível. As referências abaixo indicam página e item desse PDF |
 | Orientações detalhadas de cada disciplina | O PDF manda procurar os professores para receber os detalhes de cada entrega (p. 9, instrução 1) | **Não encontradas** no repositório nem nos arquivos recebidos. Não há resposta escrita de professor registrada |
-| Respostas dos professores às mensagens de `entrega.md`, seção 7 | Decisão sobre React Native, "progresso nos desafios" e eixos | React Native: **resolvido** (Angular + PWA autorizado pela professora líder do PI e pelo professor de Construção de Software II). Eixos e "progresso nos desafios": **sem resposta registrada** |
+| Respostas dos professores às consultas da equipe | Decisão sobre React Native, "progresso nos desafios" e eixos | React Native: **resolvido** (Angular + PWA autorizado pela professora líder do PI e pelo professor de Construção de Software II). Eixos e "progresso nos desafios": **sem resposta registrada** |
 
 Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece como "26/12/2026 e 03/12/2026", e a apresentação final como "07/12/2025". As instruções da mesma página dizem 05/12/2026 até 23h59 para a entrega e 07/12/2026 para as apresentações. Este documento usa as datas das instruções. A data do primeiro ponto de controle deve ser confirmada com a professora líder.
 
@@ -25,7 +25,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | Requisito | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
 | Organizar por cinco períodos | p. 3, item 3.1.1 | Linha do tempo e páginas `/periodo/...`; teste `ConteudoSeedTest` (5 períodos) e `CronologiaTest` | Atendido | — |
-| Informações relacionadas aos quatro eixos | p. 3, item 3.1.2; p. 1 ("Ambas as abordagens deverão contemplar quatro eixos"); p. 3 ("Cada grupo ficará responsável por um dos quatro eixos") | O grupo trata o eixo Software. Verbetes de hardware aparecem só como contexto (5 verbetes na categoria "Contexto de hardware") | Pendente de validação do professor | Confirmar se tratar um eixo atende ao 3.1.2 (mensagem 7.3 de `entrega.md`) |
+| Informações relacionadas aos quatro eixos | p. 3, item 3.1.2; p. 1 ("Ambas as abordagens deverão contemplar quatro eixos"); p. 3 ("Cada grupo ficará responsável por um dos quatro eixos") | O grupo trata o eixo Software. Verbetes de hardware aparecem só como contexto (5 verbetes na categoria "Contexto de hardware") | Pendente de validação do professor | Confirmar se tratar um eixo atende ao 3.1.2 |
 | Relacionar o internacional ao brasileiro | p. 3, item 3.1.3 | Filtro "Mostrar só o que aconteceu no Brasil" na linha do tempo e destaque brasileiro em 52 dos 71 verbetes | Atendido | — |
 | Informações com referências e fontes | p. 3, item 3.1.4 | Fontes em cada verbete; `VerbetesAmpliadosTest` exige fontes; `auditoria-verbetes.md` | Atendido | — |
 | Navegação entre períodos, tecnologias e acontecimentos | p. 3, item 3.1.5 | Rotas de período, evento, personagem e tecnologia; anterior e próximo; links entre verbetes; busca | Atendido | — |
@@ -40,7 +40,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | Espaços expositivos com textos, imagens e multimídia | p. 4, item 3.2.4 | 84 imagens com crédito; interativos (máquina de Turing, JVM, recursão, atenção e outros); percursos em `/exposicoes` | Atendido | Não há vídeo; o PDF não o exige como item obrigatório |
 | Informações detalhadas sobre acontecimentos, tecnologias e personagens | p. 4, item 3.2.5 | Páginas de evento, tecnologia e personagem | Atendido | — |
 | Destaque brasileiro em cada período | p. 4, item 3.2.6 | Filtro e selo brasileiro por verbete | Atendido | — |
-| Interface responsiva | p. 4, item 3.2.7 | `testar-responsividade`: 0 falhas, 86 páginas × 7 larguras (320 a 1440 px), por emulação no Chromium | Pendente de teste externo | Conferir em celular real (`entrega.md`, seção 3) |
+| Interface responsiva | p. 4, item 3.2.7 | `testar-responsividade`: 0 falhas, 86 páginas × 7 larguras (320 a 1440 px), por emulação no Chromium | Pendente de teste externo | Conferir em celular real ([mobile-pwa.md](mobile-pwa.md), seção 4) |
 | Usabilidade e acessibilidade | p. 4, item 3.2.8 | Heurísticas de Nielsen em `ihc.md`; axe-core com 0 violações (03/12/2026); revisão complementar com 3 problemas corrigidos e 0 restantes (títulos, contraste do item selecionado, nome dos links de período); `testes.md`, seção 4.4 | Parcialmente atendido | Sem teste com usuários e sem leitor de tela (roteiros prontos em `docs/pesquisa/`) |
 
 ## 3. Construção de Software II (seção 4.1 e critérios 5.1)
@@ -52,7 +52,7 @@ Inconsistências do próprio PDF (p. 9, cronograma): o ponto de controle aparece
 | Registrar períodos e eixos acessados e conteúdos abertos | p. 6 | Eventos `ABRIR_PERIODO`, `FILTRAR_EIXO`, `ABRIR_EVENTO`, `ABRIR_PERSONAGEM`, `ABRIR_TECNOLOGIA`, `ABRIR_EXPOSICAO`, `ABRIR_FONTE`, `BUSCAR`, `ABRIR_TELA` | Atendido | — |
 | Registrar "respostas e progresso nos desafios" | p. 6 | Não há desafios na Abordagem 1; não há tela de progresso para o visitante | Pendente de validação do professor | Resposta à mensagem 7.2 |
 | Data e hora, tipo de evento, tela e sessão | p. 6; p. 7, critério 4 | Data e hora do servidor; `InteracaoServiceTest`; `modelo-de-dados.md` | Atendido | — |
-| Link dos repositórios do app e da API | p. 6, "O que entregar?" | Um repositório com `app/` e `api/` (privado) | Pendente de validação do professor | Confirmar se um repositório com as duas pastas basta; dar acesso ao professor (`entrega.md`, seção 5) |
+| Link dos repositórios do app e da API | p. 6, "O que entregar?" | Um repositório com `app/` e `api/` (privado) | Pendente de validação do professor | Confirmar se um repositório com as duas pastas basta; dar acesso ao professor |
 | README com execução, endpoints e modelo de dados | p. 6; p. 8, critério 9 | `README.md`, `docs/arquitetura.md`, `docs/modelo-de-dados.md`, Swagger UI | Atendido | — |
 | Validação de entrada e códigos HTTP | p. 7, critério 3 | `ApiIntegracaoTest` e `BuscaFiltrosEInteracoesTest` (200, 201, 400, 404, corpo ilegível) | Atendido (48 testes, 0 falhas em 03/12/2026) | — |
 | Estrutura de código | p. 7, critério 5 | `app/src/app/core`, `pages`, `shared`; `api/.../controlador`, `servico`, `repositorio`, `dominio`, `dto` | Atendido | — |
@@ -153,7 +153,7 @@ Em 28/11/2026, a equipe decidiu que a coordenação com os outros grupos ficaria
 | Critério comum | Fonte original | Evidência | Situação | O que falta |
 | --- | --- | --- | --- | --- |
 | 1. Coerência histórica | p. 4, item 3.4.1 | Ordem cronológica em todas as listas (`CronologiaTest`); fontes em cada verbete; `auditoria-verbetes.md` | Atendido | — |
-| 2. Padronização temática (quatro eixos e cinco períodos) | p. 4, item 3.4.2 | Cinco períodos do PDF; o grupo trata o eixo Software | Parcialmente atendido | Depende da resposta sobre os eixos (mensagem 7.3 de `entrega.md`) |
+| 2. Padronização temática (quatro eixos e cinco períodos) | p. 4, item 3.4.2 | Cinco períodos do PDF; o grupo trata o eixo Software | Parcialmente atendido | Depende da resposta sobre os eixos |
 | 3. Contextualização brasileira | p. 4, item 3.4.3 | 52 dos 71 verbetes com destaque brasileiro; filtro na linha do tempo | Atendido | — |
 | 4. Identidade visual comum aos produtos do museu | p. 4, item 3.4.4 | Identidade própria (`identidade-visual.md`); não houve alinhamento com os outros grupos | Não atendido (fora do escopo por decisão da equipe) | Combinar elementos comuns com os outros grupos, se a professora exigir |
 | 5. Integração de conteúdos entre os grupos | p. 4, item 3.4.5 | Não houve coordenação de pesquisa com os outros grupos | Não atendido (fora do escopo por decisão da equipe) | Idem |
