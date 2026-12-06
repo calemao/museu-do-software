@@ -244,7 +244,7 @@ npx --prefix scripts playwright install chromium
 | `node scripts\validar-migracoes-postgres.mjs` | Aplica as migrações num PostgreSQL embutido (PGlite) e confere o acervo |
 | `node scripts\comparar-h2-postgres.mjs <api-postgres> <api-h2>` | Compara rota por rota a API em PostgreSQL com a API em H2 |
 
-Resultados, e o que foi testado por emulação ou em aparelho físico, em [docs/testes.md](docs/testes.md). Última execução completa: 03/12/2026, com 48 testes na API (cobertura de 96,3% das linhas), 28 no front-end, 0 violações de acessibilidade e a API validada também sobre PostgreSQL 16.
+Resultados, e o que foi testado por emulação ou em aparelho físico, em [docs/testes.md](docs/testes.md). Última execução completa: 03/12/2026, com 48 testes na API (cobertura de 96,3% das linhas), 28 no front-end, 0 violações de acessibilidade e a API validada também sobre PostgreSQL 16. Em 05/12/2026, a API, a PWA, a responsividade e a acessibilidade foram repetidas no Windows 11, sem falhas ([docs/testes.md](docs/testes.md#11-execução-no-windows-05122026)).
 
 ## Documentação
 

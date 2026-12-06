@@ -6,6 +6,8 @@ Este documento registra o que foi testado, como e com qual resultado. Ele separa
 - **verificações por emulação**: Playwright com Chromium simulando tamanhos de tela, toque e falta de rede;
 - **testes em aparelhos físicos**: celulares e tablets reais.
 
+> **Situação em 05/12/2026:** as verificações principais foram repetidas no Windows 11, num computador da equipe, depois da reorganização do repositório: API, PWA, responsividade e acessibilidade passaram sem falhas (seção 1.1).
+>
 > **Situação em 03/12/2026:** a suíte da API (48 testes) e a do front-end (28 testes) passam, a cobertura da API foi medida e a API foi executada de verdade sobre PostgreSQL 16. A instalação do PWA, o uso sem internet e o aviso de nova versão **ainda não foram testados em aparelho físico**; o procedimento está em [mobile-pwa.md](mobile-pwa.md), seção 4. Não houve teste com usuários nem com leitor de tela.
 
 ## 1. Resumo
@@ -30,6 +32,33 @@ Este documento registra o que foi testado, como e com qual resultado. Ele separa
 **Nota 1.** "Linux" e "ambiente Linux em nuvem" indicam o ambiente da ferramenta de inteligência artificial usada no desenvolvimento (Intel Xeon de 2 núcleos, OpenJDK 21.0.13, Maven 3.9.11, Node 22), e não um computador dos integrantes. Nesse ambiente o Maven Central é bloqueado; os testes da API rodaram em modo offline, com as dependências copiadas do cache Maven do computador de Christian Amsberg Janner. O JaCoCo não estava nesse cache, então foi usado o agente oficial da versão 0.8.14 (pacote de lançamento publicado pelo projeto JaCoCo no GitHub) diretamente no `argLine` do Surefire, em vez do perfil `cobertura` do `pom.xml`. O resultado é o mesmo instrumento; no Windows, `scripts\verificar.ps1 -Cobertura` usa o perfil e baixa o plugin normalmente.
 
 **Nota 2.** A execução de 28/11/2026 no Windows (41 testes) foi substituída pela de 03/12/2026. Ela era anterior à troca de lista por `HashSet` na busca, ao teste de 404 por HTTP e aos testes novos desta rodada.
+
+### 1.1 Execução no Windows (05/12/2026)
+
+Depois da reorganização do repositório (scripts de verificação reescritos de Python para Node.js, seção 4), as verificações principais foram executadas no computador de Christian Amsberg Janner, em 05/12/2026, para confirmar que o projeto continua funcionando fora do ambiente em nuvem e que os scripts novos dão o mesmo resultado dos anteriores.
+
+**Ambiente**
+
+| Item | Versão ou configuração |
+| --- | --- |
+| Sistema | Windows 11, PowerShell 5.1 |
+| Java e Maven | OpenJDK 21 (Temurin), Maven 3.9.11 |
+| Node.js | 24.16.0 |
+| Navegador dos testes | Chrome for Testing 153 (Playwright 1.63, Chromium sem interface) |
+| API | `mvn spring-boot:run`, perfil padrão (H2 em arquivo, `api/data`), porta 8080 |
+| Front-end | Build de produção (`npx ng build`) servido por `node scripts/servir-pwa.mjs` na porta 4300, com `/api` encaminhado para a 8080 |
+
+**Resultados**
+
+| Verificação | Comando | Resultado |
+| --- | --- | --- |
+| API: unidade e integração | `scripts\verificar.ps1` | **48 testes, 0 falhas** (BUILD SUCCESS) |
+| Build de produção do front-end | `npx ng build` | Concluído sem erros |
+| PWA | `node scripts\testar-pwa.mjs` | **10 de 10 verificações OK**: critérios de instalação do Chrome, manifesto, ícones de 192 e 512 px (inclusive mascaráveis), ícone do iOS, página controlada pelo service worker, página já visitada abrindo sem internet, aviso de falta de conexão, explicação para página nunca visitada, interface abrindo offline em qualquer rota e aviso de conexão restabelecida |
+| Responsividade | `node scripts\testar-responsividade.mjs http://localhost:4300` | **0 falhas** em 86 páginas nas 7 larguras (320, 375, 390, 430, 768, 1024 e 1440 px): sem rolagem horizontal, alvos de toque de pelo menos 44 px e barra inferior no celular |
+| Acessibilidade (axe-core) | `node scripts\auditar-acessibilidade.mjs http://localhost:4300` | **0 regras violadas** (WCAG 2.0, 2.1 e 2.2, níveis A e AA) em 13 telas, no computador e no celular, nos temas claro e escuro; foco visível em todas as páginas |
+
+**Não repetido nesta execução:** cobertura (JaCoCo), testes do front-end (Vitest), revisão complementar de acessibilidade, simulação de nova versão (`testar-pwa.mjs --atualizacao`), API sobre PostgreSQL e integração com `verificar-integracao.ps1`. Os resultados dessas verificações continuam sendo os de 03/12/2026, no ambiente em nuvem (tabela acima). Todas as verificações do Playwright são por emulação no Chromium; o teste em aparelhos físicos continua pendente (seção 6).
 
 ## 2. API (JUnit 5)
 
@@ -272,7 +301,7 @@ O experimento de ordenação do relatório de Análise e Projeto de Algoritmos e
 
 ### 4.7 Compatibilidade com Windows
 
-Os scripts Node usam caminhos com `path` e gravam arquivos com quebra de linha LF, e funcionam no Windows com o Node instalado. Os resultados das seções 3 e 4 foram obtidos em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento, não em computador dos integrantes ([declaracao-uso-ia.md](declaracao-uso-ia.md)); os comandos para repeti-los no Windows estão no [README](../README.md#testes-e-verificações).
+Os scripts Node usam caminhos com `path` e gravam arquivos com quebra de linha LF, e funcionam no Windows com o Node instalado. Os resultados das seções 3 e 4 foram obtidos, até 03/12/2026, em um ambiente Linux em nuvem da ferramenta de IA usada no desenvolvimento, não em computador dos integrantes ([declaracao-uso-ia.md](declaracao-uso-ia.md)). Em 05/12/2026, a API, a PWA, a responsividade e a acessibilidade foram repetidas no Windows 11 com os scripts em Node.js, com o mesmo resultado (seção 1.1). Os comandos estão no [README](../README.md#testes-e-verificações).
 
 ## 5. Verificações manuais
 
